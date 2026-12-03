@@ -67,6 +67,22 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
     return () => window.removeEventListener('dsh-git-panel:switched', onSwitched)
   }, [activeRepo, refreshSummaries])
 
+  useEffect(() => {
+    const onStatusSync = (event: Event): void => {
+      const detail = (event as CustomEvent<{ path?: string; changedCount?: number }>).detail
+      const targetPath = detail?.path
+      const changedCount = detail?.changedCount
+      if (!targetPath || typeof changedCount !== 'number') return
+      setSummaries((prev) => {
+        const held = prev[targetPath]
+        if (!held || !held.isGit || held.changedCount === changedCount) return prev
+        return { ...prev, [targetPath]: { ...held, changedCount } }
+      })
+    }
+    window.addEventListener('dsh-git-panel:status-sync', onStatusSync)
+    return () => window.removeEventListener('dsh-git-panel:status-sync', onStatusSync)
+  }, [])
+
   const startRename = (entry: RepoEntry): void => {
     setEditingPath(entry.path)
     setAliasDraft(entry.alias ?? defaultName(entry.path))

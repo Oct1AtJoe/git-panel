@@ -141,6 +141,22 @@ function launchUi(url: string, mode: 'app' | 'browser', windowState?: WindowStat
         stdio: 'ignore',
       })
       child.unref()
+      if (process.platform === 'win32' && !process.env.GIT_PANEL_NO_BIND) {
+        const here = dirname(fileURLToPath(import.meta.url))
+        const launcherExe =
+          process.env.GIT_PANEL_LAUNCHER ||
+          [join(here, '..', 'bin', 'GitPanel.exe'), join(here, '..', '..', 'bin', 'GitPanel.exe')].find((p) =>
+            existsSync(p),
+          )
+        if (launcherExe && existsSync(launcherExe)) {
+          const binder = spawn(launcherExe, ['--bind-window', String(child.pid ?? 0), profileDir], {
+            detached: true,
+            windowsHide: true,
+            stdio: 'ignore',
+          })
+          binder.unref()
+        }
+      }
       return
     }
   }

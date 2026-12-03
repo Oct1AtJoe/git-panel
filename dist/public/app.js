@@ -27938,6 +27938,9 @@ function GitPanel(props) {
         return prev;
       });
       if (result.ok && list.length === 0) setDiffState(null);
+      if (result.ok) {
+        window.dispatchEvent(new CustomEvent("dsh-git-panel:status-sync", { detail: { path, changedCount: list.length } }));
+      }
       const viewing = diffStateRef.current;
       if (viewing !== null) {
         void api.diffFile(path, viewing.file, viewing.scope).then((res) => {
@@ -29468,6 +29471,21 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
     window.addEventListener("dsh-git-panel:switched", onSwitched);
     return () => window.removeEventListener("dsh-git-panel:switched", onSwitched);
   }, [activeRepo, refreshSummaries]);
+  (0, import_react9.useEffect)(() => {
+    const onStatusSync = (event) => {
+      const detail = event.detail;
+      const targetPath = detail?.path;
+      const changedCount = detail?.changedCount;
+      if (!targetPath || typeof changedCount !== "number") return;
+      setSummaries((prev) => {
+        const held = prev[targetPath];
+        if (!held || !held.isGit || held.changedCount === changedCount) return prev;
+        return { ...prev, [targetPath]: { ...held, changedCount } };
+      });
+    };
+    window.addEventListener("dsh-git-panel:status-sync", onStatusSync);
+    return () => window.removeEventListener("dsh-git-panel:status-sync", onStatusSync);
+  }, []);
   const startRename = (entry) => {
     setEditingPath(entry.path);
     setAliasDraft(entry.alias ?? defaultName(entry.path));
@@ -32135,6 +32153,7 @@ var WorkingChangesView = (0, import_react17.memo)(function WorkingChangesView2(p
       }
       return prev;
     });
+    window.dispatchEvent(new CustomEvent("dsh-git-panel:status-sync", { detail: { path: cwd, changedCount: nextFiles.length } }));
   }, [api, cwd, props.sessionId]);
   (0, import_react17.useEffect)(() => {
     void load();

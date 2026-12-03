@@ -104,6 +104,7 @@ export const WorkingChangesView = memo(function WorkingChangesView(props: Workin
       }
       return prev
     })
+    window.dispatchEvent(new CustomEvent('dsh-git-panel:status-sync', { detail: { path: cwd, changedCount: nextFiles.length } }))
   }, [api, cwd, props.sessionId])
 
   useEffect(() => {

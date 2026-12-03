@@ -1657,6 +1657,9 @@ export function GitPanel(props: {
       // 标签什么都没有，点「图谱」再切回来才恢复）。彻底对齐用 discardAll 里
       // 早已单独补的 setDiffState(null)，改在唯一的公共刷新出口收口。
       if (result.ok && list.length === 0) setDiffState(null)
+      if (result.ok) {
+        window.dispatchEvent(new CustomEvent('dsh-git-panel:status-sync', { detail: { path, changedCount: list.length } }))
+      }
       const viewing = diffStateRef.current
       if (viewing !== null) {
         void api.diffFile(path, viewing.file, viewing.scope).then((res) => {

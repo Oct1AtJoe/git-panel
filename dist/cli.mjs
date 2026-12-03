@@ -1345,7 +1345,7 @@ var RepoStore = class {
       }
       const [brRun, stRun] = await Promise.all([
         runner.run(["symbolic-ref", "--quiet", "--short", "HEAD"], p),
-        runner.run(["status", "--porcelain", "-uno"], p)
+        runner.run(["status", "--porcelain", "--untracked-files=all"], p)
       ]);
       let branch = brRun.exitCode === 0 ? brRun.stdout.trim() : "";
       if (!branch) {
@@ -2636,6 +2636,20 @@ function launchUi(url, mode, windowState) {
         stdio: "ignore"
       });
       child.unref();
+      if (process.platform === "win32" && !process.env.GIT_PANEL_NO_BIND) {
+        const here = dirname2(fileURLToPath(import.meta.url));
+        const launcherExe = process.env.GIT_PANEL_LAUNCHER || [join3(here, "..", "bin", "GitPanel.exe"), join3(here, "..", "..", "bin", "GitPanel.exe")].find(
+          (p) => existsSync3(p)
+        );
+        if (launcherExe && existsSync3(launcherExe)) {
+          const binder = spawn3(launcherExe, ["--bind-window", String(child.pid ?? 0), profileDir], {
+            detached: true,
+            windowsHide: true,
+            stdio: "ignore"
+          });
+          binder.unref();
+        }
+      }
       return;
     }
   }

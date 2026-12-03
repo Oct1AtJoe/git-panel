@@ -313,7 +313,7 @@ export class RepoStore {
       }
       const [brRun, stRun] = await Promise.all([
         runner.run(['symbolic-ref', '--quiet', '--short', 'HEAD'], p),
-        runner.run(['status', '--porcelain', '-uno'], p),
+        runner.run(['status', '--porcelain', '--untracked-files=all'], p),
       ])
       let branch = brRun.exitCode === 0 ? brRun.stdout.trim() : ''
       if (!branch) {
