@@ -1,0 +1,969 @@
+/* Zed / Linear 精密冷灰工程风设计系统（对齐 design-system/MASTER.md） */
+:root {
+  color-scheme: light;
+  --ds-font-family-ui: "Inter", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+  --ds-font-family-code: "JetBrains Mono", "Cascadia Code", "Cascadia Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* 3 层表面明度差：Rail (#F2F4F8) -> Panel (#F8FAFC) -> Canvas (#FFFFFF) */
+  --app-bg-rail: #F2F4F8;
+  --app-surface: #F8FAFC;
+  --app-bg: #FFFFFF;
+  --app-fg: #0F172A;
+  --app-muted: #5B6574;
+  --app-border: rgba(15, 23, 42, 0.10);
+  --app-border-strong: rgba(15, 23, 42, 0.18);
+  --app-accent: #2563EB;
+  --app-hover: rgba(15, 23, 42, 0.045);
+  --app-danger: #DC2626;
+  --gp-status-renamed: #7C3AED;
+  --gp-focus-ring: color-mix(in srgb, var(--app-accent) 32%, transparent);
+  --gp-shadow-float: 0 10px 30px rgba(15, 23, 42, 0.12), 0 1px 4px rgba(15, 23, 42, 0.06);
+  --gp-shadow-modal: 0 24px 56px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(15, 23, 42, 0.08);
+  --gp-scroll-thumb: rgba(15, 23, 42, 0.16);
+  --gp-scroll-thumb-hover: rgba(15, 23, 42, 0.28);
+
+  /* 供 Panel / Diff / BranchChip / FileTree 消费的统一语义令牌 */
+  --dsw-alias-bg-base: var(--app-bg);
+  --dsw-alias-bg-layer-2: var(--app-surface);
+  --dsw-alias-bg-layer-3: var(--app-bg-rail);
+  --dsw-alias-label-primary: #0F172A;
+  --dsw-alias-label-secondary: #334155;
+  --dsw-alias-label-tertiary: #475569;
+  --dsw-alias-label-caption: #5B6574;
+  --dsw-alias-border-l1: var(--app-border);
+  --dsw-alias-border-l2: var(--app-border-strong);
+  --dsw-alias-border-l3: var(--app-border);
+  --dsw-alias-brand-primary: var(--app-accent);
+  --dsw-alias-interactive-bg-hover: rgba(15, 23, 42, 0.05);
+  --dsw-alias-interactive-bg-active: rgba(37, 99, 235, 0.10);
+  --dsw-alias-state-error-primary: #DC2626;
+  --dsw-alias-state-success-primary: #15803D;
+  --dsw-alias-state-business-primary: #B45309;
+  --dsw-specific-menu: #FFFFFF;
+  --dsw-elevation-panel: var(--gp-shadow-float);
+}
+
+[data-ds-dark-theme] {
+  color-scheme: dark;
+  --app-bg-rail: #0D1016;
+  --app-surface: #131720;
+  --app-bg: #171C26;
+  --app-fg: #EDF2F7;
+  --app-muted: #8794A6;
+  --app-border: rgba(226, 232, 240, 0.09);
+  --app-border-strong: rgba(226, 232, 240, 0.17);
+  --app-accent: #58A6FF;
+  --app-hover: rgba(226, 232, 240, 0.06);
+  --app-danger: #F85149;
+  --gp-status-renamed: #A78BFA;
+  --gp-focus-ring: color-mix(in srgb, var(--app-accent) 34%, transparent);
+  --gp-shadow-float: 0 12px 34px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --gp-shadow-modal: 0 28px 64px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --gp-scroll-thumb: rgba(226, 232, 240, 0.16);
+  --gp-scroll-thumb-hover: rgba(226, 232, 240, 0.30);
+
+  --dsw-alias-bg-base: var(--app-bg);
+  --dsw-alias-bg-layer-2: var(--app-surface);
+  --dsw-alias-bg-layer-3: #1E2533;
+  --dsw-alias-label-primary: #EDF2F7;
+  --dsw-alias-label-secondary: #BCC6D4;
+  --dsw-alias-label-tertiary: #94A3B8;
+  --dsw-alias-label-caption: #8794A6;
+  --dsw-alias-border-l1: var(--app-border);
+  --dsw-alias-border-l2: var(--app-border-strong);
+  --dsw-alias-border-l3: var(--app-border);
+  --dsw-alias-brand-primary: var(--app-accent);
+  --dsw-alias-interactive-bg-hover: rgba(226, 232, 240, 0.07);
+  --dsw-alias-interactive-bg-active: rgba(88, 166, 255, 0.13);
+  --dsw-alias-state-error-primary: #F85149;
+  --dsw-alias-state-success-primary: #3FB950;
+  --dsw-alias-state-business-primary: #E3B341;
+  --dsw-specific-menu: #1C222E;
+  --dsw-elevation-panel: var(--gp-shadow-float);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-family: var(--ds-font-family-ui);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+code, pre, kbd {
+  font-family: var(--ds-font-family-code);
+}
+
+/* 全局自定义细滚动条 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gp-scroll-thumb);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gp-scroll-thumb-hover);
+}
+
+/* 全局统一可见焦点环（键盘导航） */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--gp-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.gp-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--app-bg);
+}
+
+/* 顶部工作台工具栏：44px 高，Rail 质感与分组清晰 */
+.gp-topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  height: 44px;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-bg-rail);
+  user-select: none;
+}
+
+/* 顶部工作区上下文胶囊组：当前仓库 + 分支 */
+.gp-context-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--app-bg) 70%, transparent);
+  border: 1px solid var(--app-border);
+}
+
+.gp-current-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 300px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--app-fg);
+}
+
+.gp-current-repo svg {
+  color: var(--app-muted);
+}
+
+.gp-current-name {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gp-current-path {
+  color: var(--app-muted);
+  font-size: 11px;
+  font-family: var(--ds-font-family-code);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.gp-context-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--app-border-strong);
+  flex: none;
+}
+
+.gp-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+/* 右侧紧凑仪器工具胶囊组 */
+.gp-tool-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--app-bg);
+  border: 1px solid var(--app-border);
+}
+
+.gp-cluster-sep {
+  width: 1px;
+  height: 14px;
+  margin: 0 2px;
+  background: var(--app-border);
+  flex: none;
+}
+
+.gp-select {
+  height: 28px;
+  max-width: 340px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--app-border-strong);
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.gp-select.compact {
+  height: 24px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  padding: 0 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.gp-select.compact:hover {
+  background: var(--app-hover);
+  color: var(--app-fg);
+}
+
+.gp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--app-border-strong);
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.gp-btn:hover:not(:disabled) {
+  background: var(--app-hover);
+  border-color: color-mix(in srgb, var(--app-fg) 24%, var(--app-border-strong));
+}
+
+.gp-btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.gp-btn.primary {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.gp-btn.primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: var(--app-accent);
+}
+
+.gp-btn.danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--app-danger) 55%, transparent);
+  color: var(--app-danger);
+  background: color-mix(in srgb, var(--app-danger) 8%, var(--app-bg));
+}
+
+.gp-btn.active-soft {
+  background: color-mix(in srgb, var(--app-accent) 12%, var(--app-bg));
+  border-color: color-mix(in srgb, var(--app-accent) 42%, var(--app-border));
+  color: var(--app-accent);
+}
+
+/* 工具胶囊内小按钮 */
+.gp-cluster-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.gp-cluster-btn:hover:not(:disabled) {
+  background: var(--app-hover);
+  color: var(--app-fg);
+}
+
+.gp-cluster-btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.gp-cluster-btn.icon-only {
+  width: 24px;
+  padding: 0;
+  justify-content: center;
+}
+
+.gp-cluster-btn.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--app-danger) 12%, transparent);
+  color: var(--app-danger);
+}
+
+.gp-badge-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  padding: 0 5px;
+  height: 16px;
+  line-height: 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--app-fg) 8%, transparent);
+  color: var(--app-muted);
+  font-weight: 600;
+}
+
+.gp-btn.active-soft .gp-badge-count {
+  background: color-mix(in srgb, var(--app-accent) 16%, transparent);
+  color: var(--app-accent);
+}
+
+.gp-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--app-muted);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.gp-icon-btn:hover:not(:disabled) {
+  background: var(--app-hover);
+  color: var(--app-fg);
+}
+
+.gp-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gp-path-prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.gp-path-input {
+  flex: 1;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--app-border-strong);
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.12s ease;
+}
+
+.gp-path-input:focus {
+  border-color: var(--app-accent);
+}
+
+.gp-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: color-mix(in srgb, var(--app-danger) 10%, var(--app-bg));
+  color: var(--app-danger);
+  border-bottom: 1px solid color-mix(in srgb, var(--app-danger) 30%, transparent);
+  font-size: 12px;
+}
+
+.gp-empty-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px;
+  text-align: center;
+  background: var(--app-bg);
+}
+
+.gp-empty-card {
+  max-width: 480px;
+  padding: 24px 28px;
+  border-radius: 12px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gp-workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  background: var(--app-bg);
+}
+
+/* 左侧多仓 Rail：Surface 0 */
+.gp-repos-col {
+  flex: none;
+  min-width: 170px;
+  height: 100%;
+  overflow: hidden;
+  background: var(--app-bg-rail);
+  border-right: 1px solid var(--app-border);
+}
+
+/* 中栏业务操作区：Surface 1 */
+.gp-left {
+  flex: none;
+  min-width: 280px;
+  height: 100%;
+  overflow: hidden;
+  background: var(--app-surface);
+  border-right: 1px solid var(--app-border);
+}
+
+/* 右栏审查画布：Surface 2 */
+.gp-right {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-bg);
+}
+
+.gp-repos {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.gp-repos-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.gp-repos-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.gp-repos-tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.gp-repos-search {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--app-border-strong);
+  border-radius: 6px;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-size: 11.5px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.12s ease;
+}
+
+.gp-repos-search:focus {
+  border-color: var(--app-accent);
+}
+
+.gp-repos-prune {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  font-size: 11px;
+  color: var(--app-danger);
+  background: color-mix(in srgb, var(--app-danger) 9%, transparent);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.gp-repos-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gp-repos-empty {
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--app-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* 仓库卡片：带左缘状态高亮与精细悬浮层 */
+.gp-repo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 9px 7px 11px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.gp-repo-card:hover {
+  background: color-mix(in srgb, var(--app-bg) 72%, transparent);
+  border-color: var(--app-border);
+}
+
+.gp-repo-card.active {
+  background: var(--app-bg);
+  border-color: color-mix(in srgb, var(--app-accent) 38%, var(--app-border-strong));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.gp-repo-card.active::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 7px;
+  bottom: 7px;
+  width: 2.5px;
+  border-radius: 999px;
+  background: var(--app-accent);
+}
+
+.gp-repo-card.missing {
+  opacity: 0.72;
+}
+
+.gp-repo-card-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gp-repo-pin {
+  flex: none;
+  display: inline-flex;
+  color: var(--app-accent);
+}
+
+.gp-repo-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--app-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gp-repo-alias-input {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 12px;
+  border: 1px solid var(--app-accent);
+  border-radius: 4px;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  outline: none;
+}
+
+.gp-repo-actions {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.gp-repo-card:hover .gp-repo-actions,
+.gp-repo-card.active .gp-repo-actions {
+  display: inline-flex;
+}
+
+.gp-repo-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--app-muted);
+  cursor: pointer;
+}
+
+.gp-repo-act-btn:hover {
+  background: var(--app-hover);
+  color: var(--app-fg);
+}
+
+.gp-repo-act-btn.danger:hover {
+  color: var(--app-danger);
+}
+
+.gp-repo-card-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--app-muted);
+}
+
+.gp-repo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  padding: 0 6px;
+  height: 17px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--app-fg) 7%, transparent);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 17px;
+}
+
+.gp-repo-badge.branch {
+  color: var(--app-accent);
+  background: color-mix(in srgb, var(--app-accent) 11%, transparent);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.gp-repo-badge.dirty {
+  color: var(--dsw-alias-state-business-primary);
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 13%, transparent);
+  font-weight: 600;
+}
+
+.gp-repo-badge.err {
+  color: var(--app-danger);
+  background: color-mix(in srgb, var(--app-danger) 12%, transparent);
+  font-weight: 600;
+}
+
+.gp-repo-path {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--ds-font-family-code);
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.78;
+}
+
+.gp-scan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.gp-scan-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.gp-scan-item:hover {
+  border-color: var(--app-border-strong);
+}
+
+.gp-scan-item.checked {
+  border-color: color-mix(in srgb, var(--app-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--app-accent) 9%, var(--app-bg));
+}
+
+.gp-scan-path {
+  font-size: 11px;
+  font-family: var(--ds-font-family-code);
+  color: var(--app-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gp-tag-muted {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--app-fg) 9%, transparent);
+  color: var(--app-muted);
+}
+
+/* 可视微弱的拖拽分栏手 */
+.gp-splitter {
+  flex: none;
+  width: 5px;
+  margin-left: -2px;
+  margin-right: -3px;
+  cursor: col-resize;
+  z-index: 20;
+  background: transparent;
+  transition: background 0.12s ease;
+}
+
+.gp-splitter:hover {
+  background: color-mix(in srgb, var(--app-accent) 40%, transparent);
+}
+
+/* 弹窗体系 */
+.gp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  background: rgba(9, 13, 22, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.gp-modal {
+  width: 100%;
+  max-width: 660px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--dsw-specific-menu);
+  color: var(--app-fg);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 12px;
+  box-shadow: var(--gp-shadow-modal);
+  overflow: hidden;
+}
+
+.gp-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-surface);
+}
+
+.gp-modal-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.gp-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--app-border);
+  background: var(--app-surface);
+}
+
+.gp-modal-empty {
+  padding: 18px;
+  text-align: center;
+  border: 1px dashed var(--app-border-strong);
+  border-radius: 8px;
+  color: var(--app-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.gp-model-card {
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  padding: 11px 12px;
+  background: var(--app-surface);
+}
+
+.gp-model-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.gp-model-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.gp-model-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--app-muted);
+}
+
+.gp-model-grid input {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--app-border-strong);
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.12s ease;
+}
+
+.gp-model-grid input:focus {
+  border-color: var(--app-accent);
+}
+
+.gp-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 5px;
+  border: 1px solid var(--app-border-strong);
+  background: var(--app-bg);
+  color: var(--app-fg);
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.gp-mini-btn:hover:not(:disabled) {
+  background: var(--app-hover);
+}
+
+.gp-mini-btn.danger {
+  color: var(--app-danger);
+}
+
+.gp-mini-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gp-modal-msg {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.gp-modal-msg.ok {
+  border: 1px solid color-mix(in srgb, var(--dsw-alias-state-success-primary) 45%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 9%, transparent);
+  color: var(--dsw-alias-state-success-primary);
+}
+
+.gp-modal-msg.err {
+  border: 1px solid color-mix(in srgb, var(--app-danger) 45%, transparent);
+  background: color-mix(in srgb, var(--app-danger) 9%, transparent);
+  color: var(--app-danger);
+}

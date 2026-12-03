@@ -1,0 +1,27 @@
+{
+  "name": "git-panel",
+  "version": "1.0.0",
+  "description": "Standalone agent-free local Git workbench (branches, commit graph, side-by-side diff, merge conflict resolver, AI commit message, workspace explorer).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "git-panel": "./bin/git-panel.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/cli.mjs",
+    "dev": "node scripts/build.mjs && node dist/cli.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}
