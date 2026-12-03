@@ -157,14 +157,8 @@ export const WorkingChangesView = memo(function WorkingChangesView(props: Workin
 
   return (
     <div className="dsh-review-root" data-conversation-composer-overlay="">
-      {/* 顶部信息条：说明当前看的是工作区，而不是某次提交 */}
+      {/* 顶部信息条：返回图谱置左上角，与提交审查面板布局对齐 */}
       <div className="dsh-review-wt-bar">
-        <span className="dsh-review-wt-title">{t('review.workspace')}</span>
-        <span className="dsh-review-wt-meta">
-          {loading ? t('review.loadingChanges') : t('review.filesCount', { count: String(files.length) })}
-        </span>
-        <span style={{ flex: 1 }} />
-        {/* 问题1：进入变更视图后必须能退回图谱，否则这个 Tab 变成单向入口 */}
         <button
           type="button"
           className="dsh-review-diff-btn"
@@ -173,6 +167,11 @@ export const WorkingChangesView = memo(function WorkingChangesView(props: Workin
         >
           {icon('arrowLeft', 12)} {t('review.backToGraph')}
         </button>
+        <span className="dsh-review-wt-title">{t('review.workspace')}</span>
+        <span className="dsh-review-wt-meta">
+          {loading ? t('review.loadingChanges') : t('review.filesCount', { count: String(files.length) })}
+        </span>
+        <span style={{ flex: 1 }} />
         <button type="button" className="dsh-review-diff-btn" onClick={() => void load()} disabled={loading}>
           {icon('refresh', 12)} {t('review.refresh')}
         </button>

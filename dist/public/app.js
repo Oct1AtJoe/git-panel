@@ -32179,9 +32179,6 @@ var WorkingChangesView = (0, import_react17.memo)(function WorkingChangesView2(p
   }, [treeWidth]);
   return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-review-root", "data-conversation-composer-overlay": "", children: [
     /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-review-wt-bar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-review-wt-title", children: t2("review.workspace") }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-review-wt-meta", children: loading ? t2("review.loadingChanges") : t2("review.filesCount", { count: String(files.length) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { style: { flex: 1 } }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
         "button",
         {
@@ -32196,6 +32193,9 @@ var WorkingChangesView = (0, import_react17.memo)(function WorkingChangesView2(p
           ]
         }
       ),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-review-wt-title", children: t2("review.workspace") }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-review-wt-meta", children: loading ? t2("review.loadingChanges") : t2("review.filesCount", { count: String(files.length) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { style: { flex: 1 } }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { type: "button", className: "dsh-review-diff-btn", onClick: () => void load(), disabled: loading, children: [
         icon("refresh", 12),
         " ",
