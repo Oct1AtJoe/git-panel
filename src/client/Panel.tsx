@@ -2667,12 +2667,8 @@ export function GitPanel(props: {
             api={api}
             changes={changes}
             activeFile={activeChangesFile ?? activePreviewFile}
-            onSelectFile={(filePath, changed) => {
-              if (changed) {
-                void loadDiff(filePath, 'worktree')
-              } else if (sessionId) {
-                reviewStore.selectPreviewFile(sessionId, filePath)
-              }
+            onSelectFile={(filePath) => {
+              if (sessionId) reviewStore.selectPreviewFile(sessionId, filePath)
             }}
           />
         ) : null}

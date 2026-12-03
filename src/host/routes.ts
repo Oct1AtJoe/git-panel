@@ -541,7 +541,8 @@ export function createApiHandler(service: GitService, store: RepoStore, control?
         case '/git-panel/open-path': {
           const file = field(payload, 'file')
           if (file === null) { json(res, { ok: false, error: BAD_REQUEST }, 400); return true }
-          const value = await service.openPath(root, file)
+          const reveal = (payload as Record<string, unknown>).reveal === true
+          const value = await service.openPath(root, file, reveal)
           json(res, value.ok ? { ok: true, value } : { ok: false, error: value.error ?? BAD_REQUEST })
           return true
         }

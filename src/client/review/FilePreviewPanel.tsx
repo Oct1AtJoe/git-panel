@@ -1,33 +1,44 @@
 /**
- * 未改动文件只读预览面板：当从左侧「文件」目录树点选未修改文件时在右侧主区展示。
+ * 文件源码预览与原地编辑一体面板：底层 highlight.js 彩色高亮 + 顶层透明 <textarea> 叠合编辑，
+ * 非折行下带同步等宽行号；保留原文件 CRLF/LF 行尾并通过 /git-panel/save-file 安全写回。
  */
-import { memo, useEffect, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react'
 import type { GitPanelApi } from '../api.ts'
 import { useT } from '../i18n.ts'
 import { icon } from '../icons.tsx'
+import { computeToggleComment } from './code-comment.ts'
+import { detectEol, highlightPreviewHtml } from './code-highlight.ts'
 
 export interface FilePreviewPanelProps {
   api: GitPanelApi
   cwd: string
   file: string
-  onBack: () => void
 }
 
+/** 仅内存中按「仓库::文件」暂存尚未保存的编辑草稿，防止切换文件误丢半途修改。 */
+const unsavedDrafts = new Map<string, string>()
+
 export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePreviewPanelProps) {
-  const { api, cwd, file, onBack } = props
+  const { api, cwd, file } = props
   const t = useT()
-  const [text, setText] = useState('')
+  const [baselineText, setBaselineText] = useState('')
+  const [draft, setDraft] = useState('')
   const [binary, setBinary] = useState(false)
   const [truncated, setTruncated] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [actionNote, setActionNote] = useState<{ text: string; kind: 'ok' | 'err' } | null>(null)
+  const [saving, setSaving] = useState(false)
   const [wrap, setWrap] = useState(false)
   const [fontSize, setFontSize] = useState(12.5)
+
+  const draftKey = `${cwd}::${file}`
 
   useEffect(() => {
     let cancelled = false
     setLoading(true)
     setError(null)
+    setActionNote(null)
     api.readFile(cwd, file).then((res) => {
       if (cancelled) return
       setLoading(false)
@@ -39,9 +50,14 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
         setError(res.value.error?.message || t('diff.loadFailed'))
         return
       }
+      const raw = res.value.text
+      const normalized = raw.replace(/\r\n?/gu, '\n')
       setBinary(res.value.binary)
       setTruncated(res.value.truncated)
-      setText(res.value.text)
+      setBaselineText(raw)
+      const editableNext = !res.value.binary && !res.value.truncated
+      const heldDraft = editableNext ? unsavedDrafts.get(`${cwd}::${file}`) : undefined
+      setDraft(heldDraft !== undefined ? heldDraft : normalized)
     }).catch((err) => {
       if (cancelled) return
       setLoading(false)
@@ -50,14 +66,170 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
     return () => { cancelled = true }
   }, [api, cwd, file, t])
 
-  const lines = text.replace(/\r\n?/gu, '\n').split('\n')
+  const normalizedBaseline = useMemo(() => baselineText.replace(/\r\n?/gu, '\n'), [baselineText])
+  const originalEol = useMemo(() => detectEol(baselineText), [baselineText])
+  const editable = !loading && error === null && !binary && !truncated
+  const dirty = editable && draft !== normalizedBaseline
+
+  useEffect(() => {
+    if (!dirty) return
+    const onBeforeUnload = (e: BeforeUnloadEvent): void => {
+      e.preventDefault()
+      e.returnValue = ''
+    }
+    window.addEventListener('beforeunload', onBeforeUnload)
+    return () => window.removeEventListener('beforeunload', onBeforeUnload)
+  }, [dirty])
+
+  const handleChange = useCallback((next: string): void => {
+    setDraft(next)
+    setActionNote(null)
+    if (next === normalizedBaseline) {
+      unsavedDrafts.delete(draftKey)
+    } else {
+      unsavedDrafts.set(draftKey, next)
+    }
+  }, [draftKey, normalizedBaseline])
+
+  const handleRevert = useCallback((): void => {
+    if (!dirty || saving) return
+    unsavedDrafts.delete(draftKey)
+    setDraft(normalizedBaseline)
+    setActionNote(null)
+  }, [dirty, saving, draftKey, normalizedBaseline])
+
+  const save = useCallback(async (): Promise<void> => {
+    if (!editable || !dirty || saving) return
+    setSaving(true)
+    setActionNote(null)
+    const payload = originalEol === '\r\n' ? draft.replace(/\n/gu, '\r\n') : draft
+    try {
+      const res = await api.saveFile(cwd, file, payload)
+      if (res.ok && res.value.ok) {
+        setBaselineText(payload)
+        unsavedDrafts.delete(draftKey)
+        setActionNote({ text: t('diff.saved'), kind: 'ok' })
+        window.dispatchEvent(new CustomEvent('dsh-git-panel:switched'))
+      } else {
+        const msg = res.ok ? (res.value.error?.message || t('diff.saveFailed')) : (res.error.message || t('diff.saveFailed'))
+        setActionNote({ text: msg, kind: 'err' })
+      }
+    } catch (err) {
+      setActionNote({ text: String(err), kind: 'err' })
+    } finally {
+      setSaving(false)
+    }
+  }, [api, cwd, file, editable, dirty, saving, originalEol, draft, draftKey, t])
+
+  const replaceRange = useCallback((
+    el: HTMLTextAreaElement,
+    replaceStart: number,
+    replaceEnd: number,
+    replacement: string,
+    nextStart: number,
+    nextEnd: number,
+  ): void => {
+    el.focus()
+    el.setSelectionRange(replaceStart, replaceEnd)
+    let inserted = false
+    try {
+      inserted = typeof document.execCommand === 'function' && document.execCommand('insertText', false, replacement)
+    } catch {
+      inserted = false
+    }
+    if (!inserted) {
+      handleChange(`${draft.slice(0, replaceStart)}${replacement}${draft.slice(replaceEnd)}`)
+    }
+    requestAnimationFrame(() => {
+      el.setSelectionRange(nextStart, nextEnd)
+    })
+  }, [draft, handleChange])
+
+  const handleKeyDown = useCallback((e: KeyboardEvent<HTMLTextAreaElement>): void => {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 's') {
+      e.preventDefault()
+      void save()
+      return
+    }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === '/' || e.code === 'Slash')) {
+      if (!editable) return
+      e.preventDefault()
+      const el = e.currentTarget
+      const plan = computeToggleComment(el.value, el.selectionStart, el.selectionEnd, file)
+      replaceRange(el, plan.replaceStart, plan.replaceEnd, plan.replacement, plan.nextSelectionStart, plan.nextSelectionEnd)
+      return
+    }
+    if (e.key === 'Escape') {
+      e.currentTarget.blur()
+      return
+    }
+    if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (!editable) return
+      e.preventDefault()
+      const el = e.currentTarget
+      const start = el.selectionStart
+      replaceRange(el, start, el.selectionEnd, '  ', start + 2, start + 2)
+    }
+  }, [save, editable, file, replaceRange])
+
+  const highlighted = useMemo(
+    () => (loading || error !== null || binary ? null : highlightPreviewHtml(draft, file)),
+    [loading, error, binary, draft, file],
+  )
+
+  const lineCount = useMemo(() => {
+    let count = 1
+    for (let i = 0; i < draft.length; i += 1) {
+      if (draft.charCodeAt(i) === 10) count += 1
+    }
+    return count
+  }, [draft])
+
+  const gutterText = useMemo(
+    () => Array.from({ length: lineCount }, (_, i) => i + 1).join('\n'),
+    [lineCount],
+  )
+
+  const gutterWidth = Math.max(48, String(lineCount).length * 9 + 18)
+  const textFlowStyle = useMemo(
+    () => ({
+      fontSize,
+      whiteSpace: wrap ? 'pre-wrap' : 'pre',
+      overflowWrap: wrap ? 'break-word' : 'normal',
+      wordBreak: 'normal',
+    }) as const,
+    [fontSize, wrap],
+  )
+
+  const plainRender = draft === '' || draft.endsWith('\n') ? `${draft}\u200b` : draft
 
   return (
     <div className="dsh-review-root">
       <div className="dsh-review-wt-bar">
         <span style={{ display: 'inline-flex', color: 'var(--review-muted)' }}>{icon('file', 14)}</span>
-        <span className="dsh-review-wt-title" title={file}>{file}</span>
-        {truncated ? <span className="dsh-review-wt-meta">（内容过长已截断）</span> : null}
+        <span
+          className="dsh-review-wt-title"
+          title={file}
+          style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+        >
+          {file}
+        </span>
+        {highlighted?.languageLabel ? <span className="dsh-review-lang-badge">{highlighted.languageLabel}</span> : null}
+        {highlighted?.skippedTooLarge ? (
+          <span className="dsh-review-wt-meta">{t('diff.highlightSkipped', { limit: '200KB / 5000L' })}</span>
+        ) : null}
+        {truncated ? (
+          <span className="dsh-review-wt-meta">{t('diff.truncatedReadonly')}</span>
+        ) : null}
+        {actionNote ? (
+          <span
+            className="dsh-review-wt-meta"
+            style={{ color: actionNote.kind === 'err' ? 'var(--review-del-color)' : 'var(--review-add-color)' }}
+            title={actionNote.text}
+          >
+            {actionNote.text}
+          </span>
+        ) : null}
         <span style={{ flex: 1 }} />
         <button
           type="button"
@@ -83,16 +255,43 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
         >
           A+
         </button>
+        {dirty ? (
+          <button
+            type="button"
+            className="dsh-review-diff-btn"
+            onClick={handleRevert}
+            disabled={saving}
+            title={t('diff.revertUnsaved')}
+          >
+            {icon('undo', 12)} {t('diff.revertUnsaved')}
+          </button>
+        ) : null}
+        {!truncated && !binary && error === null ? (
+          <button
+            type="button"
+            className={`dsh-review-diff-btn${dirty ? ' dirty' : ''}`}
+            onClick={() => void save()}
+            disabled={!editable || !dirty || saving}
+            title={dirty ? `${t('diff.saveToWorkspace')} (Ctrl+S)` : t('diff.inSync')}
+          >
+            {icon(dirty ? 'save' : 'check', 12)} {saving ? '...' : dirty ? t('diff.save') : t('diff.synced')}
+          </button>
+        ) : null}
         <button
           type="button"
           className="dsh-review-diff-btn"
-          onClick={() => void api.openPath(cwd, file)}
+          onClick={() => void api.openPath(cwd, file).then((r) => setActionNote(r.ok ? null : { text: r.error.message, kind: 'err' }))}
           title={t('diff.openOfficial')}
         >
           {icon('external', 12)} 系统打开
         </button>
-        <button type="button" className="dsh-review-diff-btn" onClick={onBack}>
-          {icon('arrowLeft', 12)} {t('review.backToGraph')}
+        <button
+          type="button"
+          className="dsh-review-diff-btn"
+          onClick={() => void api.openPath(cwd, file, true).then((r) => setActionNote(r.ok ? null : { text: r.error.message, kind: 'err' }))}
+          title={t('diff.openInFolderTitle')}
+        >
+          {icon('folder', 12)} {t('diff.openInFolder')}
         </button>
       </div>
 
@@ -110,36 +309,45 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
           <div>{t('diff.binary')}</div>
         </div>
       ) : (
-        <div style={{ flex: 1, overflow: 'auto', fontFamily: 'var(--ds-font-family-code, ui-monospace, Consolas, monospace)', fontSize, lineHeight: 1.6 }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <tbody>
-              {lines.map((line, i) => (
-                <tr key={i}>
-                  <td style={{
-                    width: 48,
-                    minWidth: 48,
-                    textAlign: 'right',
-                    padding: '0 8px 0 6px',
-                    color: 'var(--review-muted)',
-                    background: 'color-mix(in srgb, var(--dsw-alias-bg-layer-2, transparent) 55%, transparent)',
-                    borderRight: '1px solid var(--review-border)',
-                    fontVariantNumeric: 'tabular-nums',
-                    userSelect: 'none',
-                    verticalAlign: 'top',
-                  }}>
-                    {i + 1}
-                  </td>
-                  <td style={{
-                    padding: '0 12px 0 10px',
-                    whiteSpace: wrap ? 'pre-wrap' : 'pre',
-                    wordBreak: wrap ? 'break-word' : 'normal',
-                  }}>
-                    {line || ' '}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="dsh-review-editor-scroll">
+          <div className={`dsh-review-editor-body${wrap ? ' wrap' : ''}`}>
+            {!wrap ? (
+              <div
+                className="dsh-review-editor-gutter"
+                aria-hidden="true"
+                style={{ width: gutterWidth, minWidth: gutterWidth, fontSize, whiteSpace: 'pre' }}
+              >
+                {gutterText}
+              </div>
+            ) : null}
+            <div className={`dsh-review-editor-stage${wrap ? ' wrap' : ''}`}>
+              <pre
+                className="dsh-review-editor-layer dsh-review-editor-pre"
+                aria-hidden="true"
+                style={textFlowStyle}
+              >
+                {highlighted?.html !== null && highlighted?.html !== undefined ? (
+                  <code className="dsh-review-code-pre" dangerouslySetInnerHTML={{ __html: highlighted.html }} />
+                ) : (
+                  <code>{plainRender}</code>
+                )}
+              </pre>
+              <textarea
+                className="dsh-review-editor-layer dsh-review-editor-input"
+                style={textFlowStyle}
+                value={draft}
+                readOnly={!editable}
+                wrap={wrap ? 'soft' : 'off'}
+                spellCheck={false}
+                autoCapitalize="off"
+                autoComplete="off"
+                autoCorrect="off"
+                aria-label={file}
+                onChange={(e) => handleChange(e.target.value)}
+                onKeyDown={handleKeyDown}
+              />
+            </div>
+          </div>
         </div>
       )}
     </div>

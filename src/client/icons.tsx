@@ -85,7 +85,11 @@ const SHAPES: Record<IconName, Array<Record<string, unknown>>> = {
   code: [{ d: 'M5.9 4.2L2.4 8l3.5 3.8M10.1 4.2L13.6 8l-3.5 3.8' }],
   plus: [{ d: 'M8 3.2v9.6M3.2 8h9.6' }],
   minus: [{ d: 'M3.4 8h9.2' }],
-  save: [{ d: 'M8 2.6v6.4M5.2 6.4L8 9.2l2.8-2.8M3.4 13h9.2' }],
+  save: [
+    { d: 'M3.2 2.2h7.4l3.2 3.2v7.4a1 1 0 0 1-1 1H3.2a1 1 0 0 1-1-1V3.2a1 1 0 0 1 1-1z' },
+    { d: 'M5 13.8V9.2h6v4.6' },
+    { d: 'M5.2 2.2v3.2h4.4' },
+  ],
   check: [{ d: 'M3.4 8.4l3 3 6.2-6.8' }],
   close: [{ d: 'M4.4 4.4l7.2 7.2M11.6 4.4l-7.2 7.2' }],
   copy: [

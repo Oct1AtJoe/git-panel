@@ -3,14 +3,14 @@ import { spawn as spawn3 } from "node:child_process";
 import { existsSync as existsSync3, mkdirSync as mkdirSync2, readFileSync as readFileSync3, unlinkSync, writeFileSync as writeFileSync2 } from "node:fs";
 import { createServer } from "node:http";
 import { homedir as homedir3 } from "node:os";
-import { dirname as dirname2, join as join3, resolve } from "node:path";
+import { dirname as dirname3, join as join3, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // src/host/git-service.ts
 import { spawn } from "node:child_process";
 import { readFile as readBytes, readdir, realpath, stat } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join, relative as relativePath, resolve as resolvePath, sep } from "node:path";
+import { dirname, join, relative as relativePath, resolve as resolvePath, sep } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 var OUTPUT_CAP_BYTES = 1 << 20;
 var DIFF_TEXT_CAP_BYTES = 1 << 21;
@@ -706,15 +706,16 @@ var GitService = class {
   }
   /** 摘取一个提交到当前分支（git cherry-pick）。 */
   /**
-   * 用操作系统的默认程序打开工作区里的一个文件。
+   * 用操作系统的默认程序打开工作区里的一个文件，或在文件管理器中定位该文件。
    *
    * 只在浏览器里做不到这件事：调用方在 Node 侧。路径同样受工作区门禁约束——
-   * 只能打开工作区根之下的**已存在**文件，杜绝用它去开任意系统路径。
+   * 只能访问工作区根之下的**已存在**文件，杜绝用它去开任意系统路径。
    * @param path - 工作区根。
    * @param file - 工作区相对路径。
+   * @param reveal - 为 true 时在系统文件管理器中打开所在文件夹并选中文件。
    * @returns 打开的成败。
    */
-  async openPath(path, file) {
+  async openPath(path, file, reveal = false) {
     const root = await this.requireWorkspace(path);
     if (!safeRelative(file)) {
       return { ok: false, output: "", error: { code: "bad-path", message: `\u975E\u6CD5\u8DEF\u5F84\uFF1A${file}` } };
@@ -724,10 +725,13 @@ var GitService = class {
       return { ok: false, output: "", error: { code: "not-found", message: `\u6587\u4EF6\u4E0D\u5B58\u5728\uFF1A${file}` } };
     }
     try {
-      const [command, args] = process.platform === "win32" ? ["cmd", ["/c", "start", "", absolute]] : [process.platform === "darwin" ? "open" : "xdg-open", [absolute]];
+      const [command, args] = reveal ? process.platform === "win32" ? ["explorer.exe", ["/select,", absolute]] : process.platform === "darwin" ? ["open", ["-R", absolute]] : ["xdg-open", [dirname(absolute)]] : process.platform === "win32" ? ["cmd", ["/c", "start", "", absolute]] : [process.platform === "darwin" ? "open" : "xdg-open", [absolute]];
       const child = spawn(command, args, { cwd: root, detached: true, stdio: "ignore" });
       child.unref();
-      return { ok: true, output: `\u5DF2\u7528\u7CFB\u7EDF\u9ED8\u8BA4\u7A0B\u5E8F\u6253\u5F00\uFF1A${file}` };
+      return {
+        ok: true,
+        output: reveal ? `\u5DF2\u5728\u6587\u4EF6\u5939\u4E2D\u6253\u5F00\uFF1A${file}` : `\u5DF2\u7528\u7CFB\u7EDF\u9ED8\u8BA4\u7A0B\u5E8F\u6253\u5F00\uFF1A${file}`
+      };
     } catch (error) {
       return { ok: false, output: "", error: { code: "open-failed", message: error.message || "\u6253\u5F00\u5931\u8D25" } };
     }
@@ -1068,7 +1072,7 @@ import { spawn as spawn2 } from "node:child_process";
 import { copyFileSync, existsSync as existsSync2, mkdirSync, readFileSync as readFileSync2, realpathSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { readdir as readdir2, realpath as realpath2, stat as stat2 } from "node:fs/promises";
 import { homedir as homedir2 } from "node:os";
-import { basename, dirname, join as join2 } from "node:path";
+import { basename, dirname as dirname2, join as join2 } from "node:path";
 var MIN_WIN_W = 360;
 var MAX_WIN_W = 7680;
 var MIN_WIN_H = 260;
@@ -1190,7 +1194,7 @@ var RepoStore = class {
   save() {
     this.state.repoEntries = sortEntries(this.state.repoEntries);
     this.state.repos = this.state.repoEntries.map((e) => e.path);
-    mkdirSync(dirname(this.stateFile), { recursive: true });
+    mkdirSync(dirname2(this.stateFile), { recursive: true });
     if (this.lastMtimeMs !== -1 && existsSync2(this.stateFile)) {
       try {
         copyFileSync(this.stateFile, `${this.stateFile}.bak`);
@@ -2459,7 +2463,8 @@ function createApiHandler(service, store, control) {
             json(res, { ok: false, error: BAD_REQUEST }, 400);
             return true;
           }
-          const value = await service.openPath(root, file);
+          const reveal = payload.reveal === true;
+          const value = await service.openPath(root, file, reveal);
           json(res, value.ok ? { ok: true, value } : { ok: false, error: value.error ?? BAD_REQUEST });
           return true;
         }
@@ -2637,7 +2642,7 @@ function launchUi(url, mode, windowState) {
       });
       child.unref();
       if (process.platform === "win32" && !process.env.GIT_PANEL_NO_BIND) {
-        const here = dirname2(fileURLToPath(import.meta.url));
+        const here = dirname3(fileURLToPath(import.meta.url));
         const launcherExe = process.env.GIT_PANEL_LAUNCHER || [join3(here, "..", "bin", "GitPanel.exe"), join3(here, "..", "..", "bin", "GitPanel.exe")].find(
           (p) => existsSync3(p)
         );
@@ -2751,7 +2756,7 @@ async function main() {
     restart: () => terminate("restart"),
     shutdown: () => terminate("exit")
   });
-  const distDir = dirname2(fileURLToPath(import.meta.url));
+  const distDir = dirname3(fileURLToPath(import.meta.url));
   const publicDir = join3(distDir, "public");
   const server = createServer(async (req, res) => {
     try {
@@ -2787,7 +2792,7 @@ async function main() {
     if (manageLock) {
       const lockFile = getLockFilePath();
       try {
-        mkdirSync2(dirname2(lockFile), { recursive: true });
+        mkdirSync2(dirname3(lockFile), { recursive: true });
         writeFileSync2(lockFile, JSON.stringify({ port: actualPort, pid: process.pid }), "utf8");
       } catch {
       }
