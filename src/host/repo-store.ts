@@ -58,6 +58,17 @@ function sortEntries(entries: RepoEntry[]): RepoEntry[] {
   return [...pinned, ...normal]
 }
 
+/**
+ * 校验并收敛当前选中仓库：优先保持仍在列表且磁盘存活的 candidate；
+ * 若已删除或已不在列表，则自动回落到有序列表中首个存活目录（均无效则返回空）。
+ */
+function resolveValidActiveRepo(entries: readonly RepoEntry[], candidate: string): string {
+  if (candidate !== '' && entries.some((e) => e.path === candidate) && existsSync(candidate)) {
+    return candidate
+  }
+  return entries.find((e) => existsSync(e.path))?.path ?? ''
+}
+
 export class RepoStore {
   private readonly stateFile: string
   private state: PersistedState
@@ -102,14 +113,16 @@ export class RepoStore {
         }
       }
 
-      const activeRepo = typeof raw.activeRepo === 'string' ? raw.activeRepo : ''
+      const orderedEntries = sortEntries(entries)
+      const rawActiveRepo = typeof raw.activeRepo === 'string' ? raw.activeRepo : ''
+      const activeRepo = resolveValidActiveRepo(orderedEntries, rawActiveRepo)
       const aiModels = Array.isArray(raw.aiModels)
         ? raw.aiModels.filter((m): m is AiModelConfig =>
             typeof m === 'object' && m !== null && typeof m.baseUrl === 'string' && typeof m.model === 'string')
         : []
       const windowState = sanitizeWindowState(raw.windowState)
       return {
-        repoEntries: sortEntries(entries),
+        repoEntries: orderedEntries,
         activeRepo,
         aiModels,
         ...(windowState ? { windowState } : {}),
@@ -144,6 +157,16 @@ export class RepoStore {
       }
     } catch {
       /* 忽略 stat 瞬时失败 */
+    }
+  }
+
+  /** 确保 activeRepo 仍指向存活且在列中的仓库；若已被删除则回落到兜底项并落盘。 */
+  private reconcileActiveRepo(persistIfChanged = false): void {
+    const ordered = sortEntries(this.state.repoEntries)
+    const next = resolveValidActiveRepo(ordered, this.state.activeRepo)
+    if (next !== this.state.activeRepo) {
+      this.state.activeRepo = next
+      if (persistIfChanged) this.save()
     }
   }
 
@@ -229,7 +252,7 @@ export class RepoStore {
     const key = this.resolveStoredPath(canonical)
     this.state.repoEntries = this.state.repoEntries.filter((e) => e.path !== key)
     if (this.state.activeRepo === key) {
-      this.state.activeRepo = this.state.repoEntries[0]?.path ?? ''
+      this.state.activeRepo = resolveValidActiveRepo(sortEntries(this.state.repoEntries), '')
     }
     this.save()
   }
@@ -238,9 +261,7 @@ export class RepoStore {
     this.syncIfNewer()
     const before = this.state.repoEntries.length
     this.state.repoEntries = this.state.repoEntries.filter((e) => existsSync(e.path))
-    if (this.state.activeRepo && !this.state.repoEntries.some((e) => e.path === this.state.activeRepo)) {
-      this.state.activeRepo = this.state.repoEntries[0]?.path ?? ''
-    }
+    this.reconcileActiveRepo(false)
     const removed = before - this.state.repoEntries.length
     if (removed > 0) this.save()
     return removed
@@ -330,6 +351,7 @@ export class RepoStore {
 
   getSnapshot(): AppConfigSnapshot {
     this.syncIfNewer()
+    this.reconcileActiveRepo(true)
     const entries = sortEntries(this.state.repoEntries)
     return {
       repos: entries.map((e) => e.path),

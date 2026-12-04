@@ -164,6 +164,7 @@ export const ReviewView = memo(function ReviewView(props: ReviewViewProps) {
             api={api}
             cwd={effectiveCwd}
             file={previewFile}
+            onBack={() => reviewStore.clearPreviewFile(props.sessionId)}
           />
         </div>
       ) : null}

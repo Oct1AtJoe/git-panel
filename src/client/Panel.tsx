@@ -4,7 +4,7 @@
  * @module dsh-git-panel/client/Panel
  */
 
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { BranchesView, BranchRow, GraphCommit, GraphView, OpResult } from '../core/types.ts'
 import type { Envelope, GitPanelApi } from './api.ts'
@@ -13,11 +13,24 @@ import { changeBadgeOf, classifyChanges } from './change-groups.ts'
 import { DEFAULT_DIFF_SCOPE, type DiffScope } from './diff-scope.ts'
 import type { GitStatusCache } from './git-status.ts'
 import { layoutGraph, type LayoutCommit } from './graph.ts'
+import {
+  readGraphColPrefs,
+  reorderGraphCols,
+  resetGraphColPrefs,
+  resizeGraphColumnBoundary,
+  resolveGraphColumnLayout,
+  saveGraphColPrefs,
+  widthsToRatios,
+  type GraphColId,
+  type GraphColPrefs,
+  type GraphLayoutMode,
+  type ResolvedGraphCol,
+} from './graph-columns.ts'
 import { EDGE_STROKE_WIDTH, graphEdgePath, visibleRowWindow } from './graph-geometry.ts'
 import { tError, useT } from './i18n.ts'
 import { icon, type IconName } from './icons.tsx'
 import { hideTip, showTip } from './tooltip.ts'
-import { toFixedMenuPos } from './ui-zoom.ts'
+import { getUiZoom, toFixedMenuPos } from './ui-zoom.ts'
 import { FileTreeTab } from './FileTreeTab.tsx'
 import { reviewStore, useChangesFile, usePreviewFile } from './review/review-store.ts'
 
@@ -291,10 +304,22 @@ body[data-ds-custom-theme] .dsh-gp-changes-pre {
   padding:24px; text-align:center; color:var(--dsh-gp-modified); font-size:12px; line-height:1.7; }
 .dsh-gp-detail { border-top:1px solid var(--border); padding:8px 10px; font-size:11.5px;
   background:var(--panel-bg); max-height:126px; overflow:auto; word-break:break-word; line-height:1.5; }
-.dsh-gp-col-resize { position:absolute; top:0; height:28px; cursor:col-resize; touch-action:none; z-index:5; }
-.dsh-gp-col-resize::after { content:''; position:absolute; left:2.5px; top:6px; bottom:6px;
+.dsh-gp-graph-wrap { width:100%; overflow:hidden; }
+.dsh-gp-col-head-row { display:flex; align-items:center; width:100%; height:28px; font-size:12px;
+  color:var(--dsw-alias-label-tertiary,var(--muted)); user-select:none;
+  border-bottom:1px solid var(--border); box-sizing:border-box; }
+.dsh-gp-col-cell { position:relative; display:flex; align-items:center; justify-content:center;
+  height:100%; font-weight:600; flex:none; box-sizing:border-box; cursor:grab;
+  padding:0 6px; overflow:hidden; transition:background .1s ease, opacity .1s ease; }
+.dsh-gp-col-cell:hover { background:var(--hover); color:var(--fg); }
+.dsh-gp-col-cell.dragging { opacity:0.45; cursor:grabbing; }
+.dsh-gp-col-cell.drop-before { box-shadow:inset 2px 0 0 var(--accent); }
+.dsh-gp-col-cell.drop-after { box-shadow:inset -2px 0 0 var(--accent); }
+.dsh-gp-col-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; pointer-events:none; }
+.dsh-gp-col-resize { position:absolute; right:-3px; top:0; bottom:0; width:7px; cursor:col-resize; touch-action:none; z-index:5; }
+.dsh-gp-col-resize::after { content:''; position:absolute; left:3px; top:6px; bottom:6px;
   width:1px; background:var(--border); opacity:0.7; }
-.dsh-gp-col-resize:hover::after, .dsh-gp-col-resize:active::after { background:var(--accent); opacity:1; }
+.dsh-gp-col-resize:hover::after, .dsh-gp-col-resize:active::after { left:2px; width:2px; background:var(--accent); opacity:1; }
 .dsh-gp-filter-bar { display:flex; align-items:center; gap:6px; padding:5px 8px; margin:4px 8px;
   background:var(--panel-bg); border:1px solid var(--border); border-radius:6px; font-size:12px; }
 .dsh-gp-filter-ico { display:inline-flex; align-items:center; color:var(--current); }
@@ -335,30 +360,6 @@ export function ensureStyle(): void {
   tag.dataset.plugin = 'dsh-git-panel'
   tag.textContent = STYLE
   document.head.appendChild(tag)
-}
-
-/** 将排查/审查 Prompt 复制到系统剪贴板，粘贴至任意 Agent 即可使用。 */
-async function copyTextToClipboard(text: string): Promise<boolean> {
-  try {
-    if (navigator?.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text)
-      return true
-    }
-  } catch {
-    /* 退回 execCommand 兜底 */
-  }
-  try {
-    const area = document.createElement('textarea')
-    area.value = text
-    area.style.cssText = 'position:fixed;left:-9999px;top:-9999px;opacity:0'
-    document.body.appendChild(area)
-    area.select()
-    const ok = document.execCommand('copy')
-    area.remove()
-    return ok
-  } catch {
-    return false
-  }
 }
 
 /** 全局常驻操作状态字典：按工作区路径 path 保持 busy 和 message 状态 */
@@ -648,6 +649,7 @@ export function resolveBranchInfoByRow(
   tips: Record<string, string>,
   currentBranch: string,
   allCommits?: GraphCommit[],
+  localBranchNames?: Iterable<string>,
 ): Map<number, BranchRowInfo> {
   const full: readonly GraphCommit[] = allCommits && allCommits.length > 0 ? allCommits : layout
   const bySha = new Map<string, GraphCommit>()
@@ -655,13 +657,17 @@ export function resolveBranchInfoByRow(
 
   const branchBySha = new Map<string, { branch: string; isTip: boolean }>()
 
+  const localSet = localBranchNames !== undefined ? new Set(localBranchNames) : null
+  const tipKeys = Object.keys(tips)
+  const rankOf = (name: string): number => {
+    if (name === currentBranch) return 0
+    if (localSet !== null) return localSet.has(name) ? 1 : 2
+    return tipKeys.some((k) => k !== name && k.endsWith(`/${name}`)) ? 1 : 2
+  }
+
   const sorted = Object.entries(tips)
     .filter(([, sha]) => bySha.has(sha))
-    .sort(([a], [b]) => {
-      const aCur = a === currentBranch ? 0 : 1
-      const bCur = b === currentBranch ? 0 : 1
-      return aCur - bCur || a.localeCompare(b)
-    })
+    .sort(([a], [b]) => rankOf(a) - rankOf(b) || a.localeCompare(b))
 
   // 1. 优先记录所有精确 Tip
   for (const [branch, sha] of sorted) {
@@ -751,16 +757,14 @@ export function branchColumnWidth(tips: Record<string, string>, usableWidth: num
   return Math.min(need, Math.max(64, Math.floor(usableWidth * 0.3)))
 }
 
-/** 作者列最小可见宽度：低于此值列头「提交人」不可读，直接隐藏整列。 */
-const AUTHOR_MIN_WIDTH = 48
-/** 作者列最大宽度与占净宽上限，避免挤占提交列（主内容）。 */
-const AUTHOR_MAX_WIDTH = 96
+/** 作者列最小可见宽度：窄栏亦保留显示，防止「提交人」列缺失。 */
+const AUTHOR_MIN_WIDTH = 56
+/** 作者列自动推导上限与占净宽比例上限（用户手工可拖得更宽）。 */
+const AUTHOR_MAX_WIDTH = 110
 const AUTHOR_MAX_RATIO = 0.2
 
 /**
- * 由实际作者名推导作者列宽（与 branchColumnWidth 同思路）。
- *
- * 净宽太小、连最小宽度都放不下时返回 0，由调用方隐藏整列，而不是把提交列挤没。
+ * 由实际作者名推导作者列默认建议宽，保证始终 >= AUTHOR_MIN_WIDTH。
  */
 export function authorColumnWidth(authors: Iterable<string>, usableWidth: number): number {
   let need = AUTHOR_MIN_WIDTH
@@ -768,59 +772,34 @@ export function authorColumnWidth(authors: Iterable<string>, usableWidth: number
     const w = Math.ceil(labelWidth(name)) + 16
     if (w > need) need = w
   }
-  const cap = Math.min(AUTHOR_MAX_WIDTH, Math.floor(usableWidth * AUTHOR_MAX_RATIO))
-  return cap < AUTHOR_MIN_WIDTH ? 0 : Math.min(need, cap)
-}
-
-/** 图谱列宽分配结果（作者列可能被隐藏为 0）。 */
-export interface GraphColumnWidths {
-  authorWidth: number
-  commitWidth: number
-}
-
-/**
- * 分配图谱列宽，并保证提交列保底 60px。
- *
- * 提交列是主内容：先按 authorColumnWidth 给作者列；若剩余提交列不足 60px，
- * 就整列让出作者列（authorWidth = 0）继续计算，而不是压缩提交列。
- */
-export function computeGraphColumns(input: {
-  usableWidth: number
-  textX: number
-  branchWidth: number
-  dateWidth: number
-  authors: Iterable<string>
-}): GraphColumnWidths {
-  const { usableWidth, textX, branchWidth, dateWidth, authors } = input
-  const rawCommit = (authorWidth: number): number =>
-    usableWidth - textX - branchWidth - dateWidth - authorWidth
-  const suggested = authorColumnWidth(authors, usableWidth)
-  if (suggested > 0 && rawCommit(suggested) >= 60) {
-    return { authorWidth: suggested, commitWidth: Math.max(60, rawCommit(suggested)) }
-  }
-  return { authorWidth: 0, commitWidth: Math.max(60, rawCommit(0)) }
+  const cap = Math.max(AUTHOR_MIN_WIDTH, Math.min(AUTHOR_MAX_WIDTH, Math.floor(usableWidth * AUTHOR_MAX_RATIO)))
+  return Math.min(need, cap)
 }
 
 /**
  * 图谱标签页的 SVG 主体，按其几何信息做 memo：点击某个节点只更新详情条，
- * 因此 300 个提交的 DOM 在点击时不会重建。被截断的文本按每列的宽度缓存，
- * 因此重渲染时不会逐字符重新遍历每个 subject。只渲染可见视口内（±一个缓冲
- * 区）的行；SVG 保持完整高度，这样滚动条始终正确。
+ * 因此 300 个提交的 DOM 在点击时不会重建。支持任意 5 列顺序与自适应裁剪，
+ * 只渲染可见视口内（±一个缓冲区）的行；SVG 保持完整高度。
  */
 const GraphSvg = memo(function GraphSvg(props: {
   layout: LayoutCommit[]
   graph: GraphView
-  textX: number
-  commitWidth: number
-  branchWidth: number
-  authorWidth: number
-  dateWidth: number
+  localBranchNames?: readonly string[]
+  colById: Record<GraphColId, ResolvedGraphCol>
   graphWidth: number
   height: number
   onSelect: (commit: LayoutCommit) => void
   onContextMenu?: (event: React.MouseEvent, commit: LayoutCommit) => void
 }): React.ReactElement {
-  const { layout, graph, textX, commitWidth, branchWidth, authorWidth, dateWidth, graphWidth, height, onSelect, onContextMenu } = props
+  const { layout, graph, localBranchNames, colById, graphWidth, height, onSelect, onContextMenu } = props
+  const rawClipId = useId()
+  const lanesClipId = `gp-lanes-${rawClipId.replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const lanesCol = colById.lanes
+  const commitCol = colById.commit
+  const branchCol = colById.branch
+  const authorCol = colById.author
+  const dateCol = colById.date
+  const textX = commitCol.x + 8
   const rootRef = useRef<SVGSVGElement>(null)  // 可见行的窗口；Infinity = "尚未测量"（渲染全部内容，
   // 直到 layout effect 测量出真实视口）。
   const [viewport, setViewport] = useState({ first: 0, last: Infinity })
@@ -875,7 +854,7 @@ const GraphSvg = memo(function GraphSvg(props: {
     return map
   }, [layout])
 
-  const xOf = (lane: number): number => PAD_LEFT + lane * LANE_WIDTH
+  const xOf = (lane: number): number => lanesCol.x + PAD_LEFT + lane * LANE_WIDTH
   const yOf = (row: number): number => PAD_TOP + row * ROW_HEIGHT
 
   const tipBranches = useMemo(
@@ -886,27 +865,26 @@ const GraphSvg = memo(function GraphSvg(props: {
   // 必须传入未裁剪的 graph.commits：搜索结果通常不含分支 tip，
   // 只在裁剪后的 layout 上推导会让分支列整列空白。
   const branchInfoByRow = useMemo(
-    () => resolveBranchInfoByRow(layout, graph.tips, graph.current, graph.commits),
-    [layout, graph.tips, graph.current, graph.commits],
+    () => resolveBranchInfoByRow(layout, graph.tips, graph.current, graph.commits, localBranchNames),
+    [layout, graph.tips, graph.current, graph.commits, localBranchNames],
   )
 
   // 缓存截断结果：仅在列宽真正变化时重新计算。
   const subjects = useMemo(
-    () => new Map(layout.map((c) => [c.sha, fitByWidth(c.subject, commitWidth - 2)])),
-    [layout, commitWidth],
+    () => new Map(layout.map((c) => [c.sha, fitByWidth(c.subject, Math.max(16, commitCol.width - 14))])),
+    [layout, commitCol.width],
   )
   const branchTexts = useMemo(
-    () => new Map([...branchInfoByRow.entries()].map(([row, info]) => [row, fitByWidth(info.branch, branchWidth - 6)])),
-    [branchInfoByRow, branchWidth],
+    () => new Map([...branchInfoByRow.entries()].map(([row, info]) => [row, fitByWidth(info.branch, Math.max(16, branchCol.width - 8))])),
+    [branchInfoByRow, branchCol.width],
   )
   const dates = useMemo(
-    () => new Map(layout.map((c) => [c.sha, formatCommitDate(c.date)])),
-    [layout],
+    () => new Map(layout.map((c) => [c.sha, fitByWidth(formatCommitDate(c.date), Math.max(16, dateCol.width - 8))])),
+    [layout, dateCol.width],
   )
-  // 作者列文本按列宽截断缓存；authorWidth 为 0（列隐藏）时仍缓存但不渲染。
   const authors = useMemo(
-    () => new Map(layout.map((c) => [c.sha, fitByWidth(c.author, Math.max(0, authorWidth - 4))])),
-    [layout, authorWidth],
+    () => new Map(layout.map((c) => [c.sha, fitByWidth(c.author, Math.max(16, authorCol.width - 8))])),
+    [layout, authorCol.width],
   )
 
   const isTipCommit = (commit: LayoutCommit): boolean =>
@@ -920,7 +898,8 @@ const GraphSvg = memo(function GraphSvg(props: {
   const inWindow = (row: number): boolean => row >= viewport.first && row <= last
 
   const edges: React.ReactElement[] = []
-  const nodes: React.ReactElement[] = []
+  const dots: React.ReactElement[] = []
+  const rowRows: React.ReactElement[] = []
   layout.forEach((commit) => {
     const parents = commit.parents
       .map((parentSha) => bySha.get(parentSha))
@@ -945,7 +924,19 @@ const GraphSvg = memo(function GraphSvg(props: {
       )
     })
     if (!inWindow(commit.row)) return
-    nodes.push(
+    dots.push(
+      <g key={`d-${commit.sha}`} style={{ pointerEvents: 'none' }}>
+        <circle cx={x} cy={y} r={NODE_RADIUS + 2} fill="transparent" />
+        {/* 空心圆环节点：普通提交用背景色填充遮住穿过的连线，tip 实心强调。 */}
+        <circle
+          cx={x} cy={y} r={NODE_RADIUS}
+          fill={isTipCommit(commit) ? nodeFill(commit) : 'var(--bg)'}
+          stroke={isTipCommit(commit) ? 'var(--bg)' : nodeFill(commit)}
+          strokeWidth={isTipCommit(commit) ? 1.5 : EDGE_STROKE_WIDTH}
+        />
+      </g>,
+    )
+    rowRows.push(
       <g
         key={`n-${commit.sha}`}
         className="dsh-gp-graph-row"
@@ -965,14 +956,6 @@ const GraphSvg = memo(function GraphSvg(props: {
           fill="transparent"
           className="dsh-gp-graph-row-bg"
         />
-        <circle cx={x} cy={y} r={NODE_RADIUS + 2} fill="transparent" />
-        {/* 空心圆环节点：普通提交用背景色填充遮住穿过的连线，tip 实心强调。 */}
-        <circle
-          cx={x} cy={y} r={NODE_RADIUS}
-          fill={isTipCommit(commit) ? nodeFill(commit) : 'var(--bg)'}
-          stroke={isTipCommit(commit) ? 'var(--bg)' : nodeFill(commit)}
-          strokeWidth={isTipCommit(commit) ? 1.5 : EDGE_STROKE_WIDTH}
-        />
         <text x={textX} y={y + 3.5} fontSize="12" fill="var(--fg)" style={{ pointerEvents: 'none' }}>
           {subjects.get(commit.sha) ?? commit.subject}
         </text>
@@ -982,15 +965,21 @@ const GraphSvg = memo(function GraphSvg(props: {
 
   return (
     <svg ref={rootRef} width={graphWidth} height={height} style={{ display: 'block', cursor: 'default' }}>
-      {edges}
-      {nodes}
+      <defs>
+        <clipPath id={lanesClipId}>
+          <rect x={lanesCol.x} y={0} width={lanesCol.width} height={height} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${lanesClipId})`}>{edges}</g>
+      {rowRows}
+      <g clipPath={`url(#${lanesClipId})`}>{dots}</g>
       {[...branchInfoByRow.entries()]
         .filter(([row]) => inWindow(row))
         .map(([row, info]) => {
           return (
             <text
               key={`branch-${row}`}
-              x={graphWidth - dateWidth - authorWidth - branchWidth / 2}
+              x={branchCol.x + branchCol.width / 2}
               y={yOf(row) + 4}
               fontSize={info.isTip ? '11' : '10.5'}
               textAnchor="middle"
@@ -1004,32 +993,30 @@ const GraphSvg = memo(function GraphSvg(props: {
             </text>
           )
         })}
-      {authorWidth > 0
-        ? layout
-          .filter((commit) => inWindow(commit.row))
-          .map((commit) => (
-            <text
-              key={`author-${commit.sha}`}
-              x={graphWidth - dateWidth - authorWidth / 2}
-              y={yOf(commit.row) + 4}
-              fontSize="10.5"
-              textAnchor="middle"
-              fill="var(--muted)"
-              opacity={0.8}
-              style={{ cursor: 'default', pointerEvents: 'none' }}
-            >
-              <title>{commit.author}</title>
-              {authors.get(commit.sha) ?? commit.author}
-            </text>
-          ))
-        : null}
+      {layout
+        .filter((commit) => inWindow(commit.row))
+        .map((commit) => (
+          <text
+            key={`author-${commit.sha}`}
+            x={authorCol.x + authorCol.width / 2}
+            y={yOf(commit.row) + 4}
+            fontSize="10.5"
+            textAnchor="middle"
+            fill="var(--muted)"
+            opacity={0.8}
+            style={{ cursor: 'default', pointerEvents: 'none' }}
+          >
+            <title>{commit.author}</title>
+            {authors.get(commit.sha) ?? commit.author}
+          </text>
+        ))}
       {layout
         .filter((commit) => inWindow(commit.row))
         .map((commit) => {
           return (
             <text
               key={`date-${commit.sha}`}
-              x={graphWidth - dateWidth / 2}
+              x={dateCol.x + dateCol.width / 2}
               y={yOf(commit.row) + 4}
               fontSize="10.5"
               textAnchor="middle"
@@ -1080,10 +1067,19 @@ export function filterCommitsByBranch(
   return commits.filter((c) => reachable.has(c.sha))
 }
 
+const GRAPH_COL_LABEL_KEY: Record<GraphColId, string> = {
+  lanes: 'graph.col.lanes',
+  commit: 'graph.col.commit',
+  branch: 'graph.col.branch',
+  author: 'graph.col.author',
+  date: 'graph.col.date',
+}
+
 /** 提交图谱标签页（memoized：其 props 只在加载/缩放时变化）。 */
 export const GraphViewComponent = memo(function GraphViewComponent(props: {
   graph: GraphView
   width: number
+  layoutMode?: GraphLayoutMode
   branches?: BranchesView | null
   path?: string
   sessionId?: string
@@ -1093,9 +1089,18 @@ export const GraphViewComponent = memo(function GraphViewComponent(props: {
   onRevert?: (sha: string) => void
   onCopyHash?: (sha: string) => void
 }): React.ReactElement {
-  const { graph, width, branches, path, sessionId, filterBranch, onClearFilter, onCherryPick, onRevert, onCopyHash } = props
+  const { graph, width, layoutMode, branches, path, sessionId, filterBranch, onClearFilter, onCherryPick, onRevert, onCopyHash } = props
   ensureStyle()
   const t = useT()
+  const mode: GraphLayoutMode = layoutMode ?? 'compact'
+  const [colPrefs, setColPrefs] = useState<GraphColPrefs>(() => readGraphColPrefs(mode))
+  const [dragColId, setDragColId] = useState<GraphColId | null>(null)
+  const [dropHint, setDropHint] = useState<{ targetId: GraphColId; after: boolean } | null>(null)
+  const resizingRef = useRef(false)
+
+  useEffect(() => {
+    setColPrefs(readGraphColPrefs(mode))
+  }, [mode])
   const [selected, setSelected] = useState<LayoutCommit | null>(null)
   const [contextMenu, setContextMenu] = useState<{
     x: number
@@ -1144,6 +1149,10 @@ export const GraphViewComponent = memo(function GraphViewComponent(props: {
   }, [graph.commits, graph.tips, selectedBranch, filterBranch, searchQuery])
 
   const layout = useMemo(() => layoutGraph(displayCommits), [displayCommits])
+  const localBranchNames = useMemo(
+    () => branches?.local.map((b) => b.name),
+    [branches?.local],
+  )
   const onSelect = useCallback((commit: LayoutCommit) => {
     setSelected(commit)
     if (path && sessionId) {
@@ -1158,39 +1167,88 @@ export const GraphViewComponent = memo(function GraphViewComponent(props: {
     }
   }, [path, sessionId])
 
-  // 1. 泳道几何与线图列宽：由实际 DAG 泳道数紧凑决定，且保证表头“线图”居中展示宽度
+  // 1. 泳道几何与线图列默认宽：由实际 DAG 泳道数紧凑决定，且保证表头“线图”居中展示宽度
   const lanes = Math.max(1, ...layout.map((c) => c.lane + 1))
   const lanesWidth = Math.max(52, PAD_LEFT + lanes * LANE_WIDTH + 8)
   const height = PAD_TOP + layout.length * ROW_HEIGHT + 12
 
-  // 2. 视口净可用宽度与四列自适应：
-  const usableWidth = Math.max(240, width - 16)
-  const textX = lanesWidth + 6
+  // 2. 实测表头内真实可用净宽（自动扣减外层垂直滚动条宽度，防止右边被裁）：
+  const graphBoxRef = useRef<HTMLDivElement | null>(null)
+  const [innerBoxWidth, setInnerBoxWidth] = useState<number>(0)
+  useLayoutEffect(() => {
+    const box = graphBoxRef.current
+    if (!box) return
+    const sync = (): void => {
+      const w = Math.floor(box.clientWidth)
+      if (w > 0) setInnerBoxWidth((prev) => (prev === w ? prev : w))
+    }
+    sync()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(sync)
+    ro.observe(box)
+    return () => ro.disconnect()
+  }, [])
 
-  // 3. 分支列宽：由实际分支名宽度推导（原先固定 64px 会把 point-co-10-12-17:05
-  //    这类分支名截成 point-co-…）。完整规则见 branchColumnWidth。
-  //    分支列渲染的名字全部来自 graph.tips 的键（见 resolveBranchInfoByRow）。
-  const branchWidth = useMemo(
+  const usableWidth = Math.max(200, innerBoxWidth > 0 ? innerBoxWidth : width - 24)
+  const defaultBranchWidth = useMemo(
     () => branchColumnWidth(graph.tips, usableWidth),
     [graph.tips, usableWidth],
   )
-  const dateWidth = 72
-
-  // 4. 作者列宽：随实际作者名自适应；净宽不足时整列隐藏（0），保证提交列保底 60px。
-  const columns = useMemo(
-    () => computeGraphColumns({
-      usableWidth,
-      textX,
-      branchWidth,
-      dateWidth,
-      authors: layout.map((c) => c.author),
-    }),
-    [usableWidth, textX, branchWidth, dateWidth, layout],
+  const defaultAuthorWidth = useMemo(
+    () => authorColumnWidth(layout.map((c) => c.author), usableWidth),
+    [layout, usableWidth],
   )
-  const { authorWidth, commitWidth } = columns
 
-  // 5. 剩余空间灌注给提交列（computeGraphColumns 已保证 >= 60）
-  const graphWidth = usableWidth
+  const colLayout = useMemo(
+    () => resolveGraphColumnLayout({
+      order: colPrefs.order,
+      ratios: colPrefs.ratios,
+      autoWidths: {
+        lanes: lanesWidth,
+        branch: defaultBranchWidth,
+        author: defaultAuthorWidth,
+        date: 78,
+      },
+      usableWidth,
+    }),
+    [colPrefs, lanesWidth, defaultBranchWidth, defaultAuthorWidth, usableWidth],
+  )
+  const graphWidth = colLayout.totalWidth
+
+  const startResizeCol = useCallback((colIndex: number, e: React.MouseEvent): void => {
+    e.preventDefault()
+    e.stopPropagation()
+    resizingRef.current = true
+    const startX = e.clientX
+    const z = getUiZoom()
+    const snapshotCols = colLayout.columns
+    const startWidths = snapshotCols.map((c) => c.width)
+    const mins = snapshotCols.map((c) => c.minWidth)
+    const orderSnapshot = snapshotCols.map((c) => c.id)
+
+    const applyBoundary = (clientX: number, persist: boolean): void => {
+      const nextWidths = resizeGraphColumnBoundary(startWidths, mins, colIndex, (clientX - startX) / z)
+      const ratios = widthsToRatios(orderSnapshot, nextWidths)
+      setColPrefs((prev) => {
+        const next: GraphColPrefs = { order: prev.order, ratios }
+        if (persist) saveGraphColPrefs(mode, next)
+        return next
+      })
+    }
+    const onMove = (ev: MouseEvent): void => applyBoundary(ev.clientX, false)
+    const onUp = (ev: MouseEvent): void => {
+      document.removeEventListener('mousemove', onMove)
+      document.removeEventListener('mouseup', onUp)
+      applyBoundary(ev.clientX, true)
+      window.setTimeout(() => { resizingRef.current = false }, 0)
+    }
+    document.addEventListener('mousemove', onMove)
+    document.addEventListener('mouseup', onUp)
+  }, [colLayout.columns, mode])
+
+  const handleResetCols = useCallback((): void => {
+    setColPrefs(resetGraphColPrefs(mode))
+  }, [mode])
 
   // 清除历史误存的 localStorage 锁死宽度，确保拉宽侧边栏时永远全响应式自适应
   useEffect(() => {
@@ -1274,58 +1332,98 @@ export const GraphViewComponent = memo(function GraphViewComponent(props: {
           </button>
         </div>
       ) : null}
-      {/* 四列表头：每一列列名严格水平居中对应其内容区域 */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          width: graphWidth,
-          height: 28,
-          fontSize: 12,
-          /* 表头是导航性文字，不是图注：--muted 在深色实测 3.6:1（低于 AA 4.5），
-             整块区域因此读成「朦胧挡了一层」。提亮到 label-tertiary（约 5.9:1）。 */
-          color: 'var(--dsw-alias-label-tertiary, var(--muted))',
-          userSelect: 'none',
-          borderBottom: '1px solid var(--border)',
-        }}
-      >
-        <div style={{ width: lanesWidth, textAlign: 'center', fontWeight: 600, flexShrink: 0 }}>
-          {t('graph.col.lanes')}
+      {/* 5 列可拖拽表头 + SVG：总宽度恒等于容器净宽，绝不挤出表格外 */}
+      <div ref={graphBoxRef} className="dsh-gp-graph-wrap">
+        <div className="dsh-gp-col-head-row" style={{ width: graphWidth }}>
+          {colLayout.columns.map((col, idx) => {
+            const isDragging = dragColId === col.id
+            const isDropBefore = dropHint?.targetId === col.id && !dropHint.after
+            const isDropAfter = dropHint?.targetId === col.id && dropHint.after
+            const cls = `dsh-gp-col-cell${isDragging ? ' dragging' : ''}${isDropBefore ? ' drop-before' : ''}${isDropAfter ? ' drop-after' : ''}`
+            const hasRightHandle = idx < colLayout.columns.length - 1
+            return (
+              <div
+                key={col.id}
+                data-col-id={col.id}
+                className={cls}
+                style={{ width: col.width, ...(idx === colLayout.columns.length - 1 ? {} : { overflow: 'visible' }) }}
+                title={t('graph.col.dragTip')}
+                draggable
+                onDragStart={(e) => {
+                  if (resizingRef.current) {
+                    e.preventDefault()
+                    return
+                  }
+                  setDragColId(col.id)
+                  e.dataTransfer.effectAllowed = 'move'
+                  e.dataTransfer.setData('text/plain', col.id)
+                }}
+                onDragOver={(e) => {
+                  if (!dragColId || dragColId === col.id) return
+                  e.preventDefault()
+                  e.dataTransfer.dropEffect = 'move'
+                  const r = e.currentTarget.getBoundingClientRect()
+                  const after = (e.clientX - r.left) > r.width / 2
+                  setDropHint((prev) => (prev && prev.targetId === col.id && prev.after === after ? prev : { targetId: col.id, after }))
+                }}
+                onDrop={(e) => {
+                  e.preventDefault()
+                  const fromId = (dragColId || e.dataTransfer.getData('text/plain')) as GraphColId
+                  if (fromId && fromId !== col.id) {
+                    const r = e.currentTarget.getBoundingClientRect()
+                    const after = (e.clientX - r.left) > r.width / 2
+                    setColPrefs((prev) => {
+                      const next: GraphColPrefs = {
+                        ...prev,
+                        order: reorderGraphCols(prev.order, fromId, col.id, after),
+                      }
+                      saveGraphColPrefs(mode, next)
+                      return next
+                    })
+                  }
+                  setDragColId(null)
+                  setDropHint(null)
+                }}
+                onDragEnd={() => {
+                  setDragColId(null)
+                  setDropHint(null)
+                }}
+              >
+                <span className="dsh-gp-col-label">{t(GRAPH_COL_LABEL_KEY[col.id])}</span>
+                {hasRightHandle ? (
+                  <div
+                    className="dsh-gp-col-resize"
+                    data-resize-col={col.id}
+                    draggable={false}
+                    title={t('graph.col.dragTip')}
+                    onMouseDown={(e) => startResizeCol(idx, e)}
+                    onDoubleClick={(e) => {
+                      e.stopPropagation()
+                      handleResetCols()
+                    }}
+                  />
+                ) : null}
+              </div>
+            )
+          })}
         </div>
-        <div style={{ flex: 1, textAlign: 'center', fontWeight: 600, minWidth: 0 }}>
-          {t('graph.col.commit')}
-        </div>
-        <div style={{ width: branchWidth, textAlign: 'center', fontWeight: 600, flexShrink: 0 }}>
-          {t('graph.col.branch')}
-        </div>
-        {authorWidth > 0 ? (
-          <div style={{ width: authorWidth, textAlign: 'center', fontWeight: 600, flexShrink: 0 }}>
-            {t('graph.col.author')}
+        {displayCommits.length === 0 ? (
+          <div className="dsh-gp-empty" style={{ padding: '24px 8px' }}>
+            {t('graph.filter.empty')}
           </div>
-        ) : null}
-        <div style={{ width: dateWidth, textAlign: 'center', fontWeight: 600, flexShrink: 0 }}>
-          {t('graph.col.date')}
-        </div>
+        ) : (
+          <GraphSvg
+            layout={layout}
+            graph={graph}
+            localBranchNames={localBranchNames}
+            colById={colLayout.byId}
+            graphWidth={graphWidth}
+            height={height}
+            onSelect={onSelect}
+            onContextMenu={handleContextMenu}
+          />
+        )}
       </div>
-      {displayCommits.length === 0 ? (
-        <div className="dsh-gp-empty" style={{ padding: '24px 8px' }}>
-          {t('graph.filter.empty')}
-        </div>
-      ) : (
-        <GraphSvg
-          layout={layout}
-          graph={graph}
-          textX={textX}
-          commitWidth={commitWidth}
-          branchWidth={branchWidth}
-          authorWidth={authorWidth}
-          dateWidth={dateWidth}
-          graphWidth={graphWidth}
-          height={height}
-          onSelect={onSelect}
-          onContextMenu={handleContextMenu}
-        />
-      )}
       {selected ? (
         <div className="dsh-gp-detail">
           <div><b>{selected.subject}</b></div>
@@ -1715,6 +1813,13 @@ export function GitPanel(props: {
     const result = await api.diffFile(path, file, scope)
     setDiffState({ file, scope, content: result.ok ? result.value.output : tError(result.error?.code, result.error?.message ?? ''), busy: false })
   }, [path, api, onOpenDiff])
+
+  /** 跳转到右侧高亮编辑页，同时清掉可能展开的内联差异面板。 */
+  const openFileInEditor = useCallback((file: string): void => {
+    if (diffStateRef.current !== null) setDiffState(null)
+    const sid = sessionId ?? path
+    if (sid && file) reviewStore.selectPreviewFile(sid, file)
+  }, [sessionId, path])
 
   useEffect(() => {
     void (async () => {
@@ -2299,13 +2404,10 @@ export function GitPanel(props: {
                             <span className="dsh-gp-changes-file" title={c.file}>{c.file}</span>
                             <FileStats insertions={c.insertions} deletions={c.deletions} />
                             <span className="dsh-gp-changes-spacer" />
-                            <RowAction icon="chat" label={t('changes.copyConflictPrompt')}
+                            <RowAction icon="edit" label={t('changes.openInEditor')}
                               onClick={(e) => {
                                 e.stopPropagation()
-                                const prompt = t('changes.conflictPromptText', { file: c.file })
-                                void copyTextToClipboard(prompt).then((ok) => {
-                                  if (ok) setMessage({ kind: 'ok', text: t('changes.conflictPromptCopied') })
-                                })
+                                openFileInEditor(c.file)
                               }} />
                           </div>
                         ))}
@@ -2350,13 +2452,10 @@ export function GitPanel(props: {
                                   setMessage({ kind: 'ok', text: t('changes.copyPathDone') })
                                 } catch {}
                               }} />
-                            <RowAction icon="chat" label={t('changes.copyReviewPrompt')}
+                            <RowAction icon="edit" label={t('changes.openInEditor')}
                               onClick={(e) => {
                                 e.stopPropagation()
-                                const prompt = t('prompt.stagedFile', { file: c.file })
-                                void copyTextToClipboard(prompt).then((ok) => {
-                                  if (ok) setMessage({ kind: 'ok', text: t('changes.reviewPromptCopied') })
-                                })
+                                openFileInEditor(c.file)
                               }} />
                             <RowAction icon="minus" label={t('changes.unstage')}
                               onClick={(e) => { e.stopPropagation(); void runWrite('unstage', c.file) }} />
@@ -2409,13 +2508,10 @@ export function GitPanel(props: {
                                   setMessage({ kind: 'ok', text: t('changes.copyPathDone') })
                                 } catch {}
                               }} />
-                            <RowAction icon="chat" label={t('changes.copyReviewPrompt')}
+                            <RowAction icon="edit" label={t('changes.openInEditor')}
                               onClick={(e) => {
                                 e.stopPropagation()
-                                const prompt = t('prompt.fileChange', { file: c.file })
-                                void copyTextToClipboard(prompt).then((ok) => {
-                                  if (ok) setMessage({ kind: 'ok', text: t('changes.reviewPromptCopied') })
-                                })
+                                openFileInEditor(c.file)
                               }} />
                             <RowAction icon="plus" label={t('changes.stage')}
                               onClick={(e) => { e.stopPropagation(); void runWrite('stage', c.file) }} />
@@ -2649,6 +2745,7 @@ export function GitPanel(props: {
           <GraphViewComponent
             graph={graph}
             width={width}
+            layoutMode="compact"
             branches={branches}
             path={path}
             sessionId={sessionId}
@@ -2668,9 +2765,7 @@ export function GitPanel(props: {
             api={api}
             changes={changes}
             activeFile={activeChangesFile ?? activePreviewFile}
-            onSelectFile={(filePath) => {
-              if (sessionId) reviewStore.selectPreviewFile(sessionId, filePath)
-            }}
+            onSelectFile={openFileInEditor}
           />
         ) : null}
       </div>

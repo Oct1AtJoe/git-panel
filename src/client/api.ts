@@ -1,5 +1,6 @@
 /** /git-panel 与 /api/* 路由的类型化传输层。 */
 import type { AiModelConfig, AppConfigSnapshot, BranchesView, CommitDetail, CommitFileDiffResult, DiffScope, FileStatusView, FileTreeEntry, GraphView, OpResult, RepoSummary, ScannedRepo, WindowState, WorkspaceFileRead } from '../core/types.ts'
+import { getLang } from './i18n.ts'
 
 export interface GitError {
   code: string
@@ -167,7 +168,7 @@ export class GitPanelApi {
 
   /** 读取暂存区内容，由当前默认模型生成一条提交信息。传 signal 可中途取消。 */
   generateCommitMessage(path: string, signal?: AbortSignal) {
-    return post<{ message: string }>('/git-panel/generate-commit-message', { path }, signal)
+    return post<{ message: string }>('/git-panel/generate-commit-message', { path, lang: getLang() }, signal)
   }
 
   /**
@@ -189,7 +190,7 @@ export class GitPanelApi {
       response = await fetch('/git-panel/generate-commit-message', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ path }),
+        body: JSON.stringify({ path, lang: getLang() }),
         ...(signal !== undefined ? { signal } : {}),
       })
     } catch (error) {

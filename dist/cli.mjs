@@ -1106,6 +1106,12 @@ function sortEntries(entries) {
   const normal = entries.filter((e) => e.pinned !== true);
   return [...pinned, ...normal];
 }
+function resolveValidActiveRepo(entries, candidate) {
+  if (candidate !== "" && entries.some((e) => e.path === candidate) && existsSync2(candidate)) {
+    return candidate;
+  }
+  return entries.find((e) => existsSync2(e.path))?.path ?? "";
+}
 var RepoStore = class {
   stateFile;
   state;
@@ -1149,11 +1155,13 @@ var RepoStore = class {
           }
         }
       }
-      const activeRepo = typeof raw.activeRepo === "string" ? raw.activeRepo : "";
+      const orderedEntries = sortEntries(entries);
+      const rawActiveRepo = typeof raw.activeRepo === "string" ? raw.activeRepo : "";
+      const activeRepo = resolveValidActiveRepo(orderedEntries, rawActiveRepo);
       const aiModels = Array.isArray(raw.aiModels) ? raw.aiModels.filter((m) => typeof m === "object" && m !== null && typeof m.baseUrl === "string" && typeof m.model === "string") : [];
       const windowState = sanitizeWindowState(raw.windowState);
       return {
-        repoEntries: sortEntries(entries),
+        repoEntries: orderedEntries,
         activeRepo,
         aiModels,
         ...windowState ? { windowState } : {}
@@ -1189,6 +1197,15 @@ var RepoStore = class {
         this.state = this.load();
       }
     } catch {
+    }
+  }
+  /** 确保 activeRepo 仍指向存活且在列中的仓库；若已被删除则回落到兜底项并落盘。 */
+  reconcileActiveRepo(persistIfChanged = false) {
+    const ordered = sortEntries(this.state.repoEntries);
+    const next = resolveValidActiveRepo(ordered, this.state.activeRepo);
+    if (next !== this.state.activeRepo) {
+      this.state.activeRepo = next;
+      if (persistIfChanged) this.save();
     }
   }
   save() {
@@ -1275,7 +1292,7 @@ var RepoStore = class {
     const key = this.resolveStoredPath(canonical);
     this.state.repoEntries = this.state.repoEntries.filter((e) => e.path !== key);
     if (this.state.activeRepo === key) {
-      this.state.activeRepo = this.state.repoEntries[0]?.path ?? "";
+      this.state.activeRepo = resolveValidActiveRepo(sortEntries(this.state.repoEntries), "");
     }
     this.save();
   }
@@ -1283,9 +1300,7 @@ var RepoStore = class {
     this.syncIfNewer();
     const before = this.state.repoEntries.length;
     this.state.repoEntries = this.state.repoEntries.filter((e) => existsSync2(e.path));
-    if (this.state.activeRepo && !this.state.repoEntries.some((e) => e.path === this.state.activeRepo)) {
-      this.state.activeRepo = this.state.repoEntries[0]?.path ?? "";
-    }
+    this.reconcileActiveRepo(false);
     const removed = before - this.state.repoEntries.length;
     if (removed > 0) this.save();
     return removed;
@@ -1363,6 +1378,7 @@ var RepoStore = class {
   }
   getSnapshot() {
     this.syncIfNewer();
+    this.reconcileActiveRepo(true);
     const entries = sortEntries(this.state.repoEntries);
     return {
       repos: entries.map((e) => e.path),
@@ -1691,13 +1707,47 @@ var DIFF_CAP_CHARS = 24e3;
 var MESSAGE_CAP_CHARS = 2e3;
 var TIMEOUT_MS = 6e4;
 var REASON_CAP_CHARS = 160;
-var SYSTEM = [
-  "You write one git commit message for a staged change set.",
-  "Match the repository: use the same language, the same prefix convention (e.g. feat/fix/docs/refactor) and the same tone as the recent commit subjects you are given.",
+var COMMON_RULES = [
   "Describe what the change actually does, not that files were edited. Never invent work that the diff does not show.",
   "Return ONLY the commit message as plain text: no quotes, no Markdown code fences, no explanation, no trailing commentary.",
   "Use a single line unless the change genuinely needs a body; if it does, separate the subject from the body with one blank line."
-].join("\n");
+];
+function buildCommitPrompts(lang, subjects, diff) {
+  if (lang === "en") {
+    const system2 = [
+      "You write one git commit message for a staged change set.",
+      "Write the commit subject description and any body strictly in concise English.",
+      "Follow Conventional Commits prefixes (e.g. feat/fix/refactor/docs/chore/style/perf/test/build) and match only the prefix convention and granularity of the recent commit subjects you are given; always output in English even if recent commits are in another language.",
+      ...COMMON_RULES
+    ].join("\n");
+    const historyBlock2 = subjects.length > 0 ? `Recent commit subjects in this repository (match prefix style and granularity; output strictly in English):
+${subjects.map((subject) => `- ${subject}`).join("\n")}` : "This repository has no earlier commits to imitate.";
+    return {
+      system: system2,
+      user: [historyBlock2, "", "Staged changes (git diff --cached):", diff].join("\n")
+    };
+  }
+  const system = [
+    "You write one git commit message for a staged change set.",
+    "Write the commit subject description and any body strictly in Simplified Chinese (\u7B80\u4F53\u4E2D\u6587).",
+    "Keep Conventional Commits type/scope prefixes (e.g. feat/fix/refactor/docs/chore/style/perf/test/build) and technical identifiers or file paths in English as standard: `<type>(<scope>): <\u7B80\u4F53\u4E2D\u6587\u63CF\u8FF0>` or `<type>: <\u7B80\u4F53\u4E2D\u6587\u63CF\u8FF0>`.",
+    "Match only the prefix convention and granularity of the recent commit subjects you are given; DO NOT imitate their language if they are in English\u2014always write the description in Simplified Chinese.",
+    ...COMMON_RULES
+  ].join("\n");
+  const historyBlock = subjects.length > 0 ? `\u6700\u8FD1\u63D0\u4EA4\u53C2\u8003\uFF08\u4EC5\u53C2\u7167\u7C7B\u578B\u524D\u7F00\u4E0E\u7C92\u5EA6\uFF0C\u7981\u6B62\u6A21\u4EFF\u82F1\u6587\uFF0C\u63CF\u8FF0\u5FC5\u987B\u4F7F\u7528\u7B80\u4F53\u4E2D\u6587\uFF09\uFF1A
+${subjects.map((subject) => `- ${subject}`).join("\n")}` : "\u5F53\u524D\u4ED3\u5E93\u5C1A\u65E0\u5386\u53F2\u63D0\u4EA4\u8BB0\u5F55\u3002";
+  return {
+    system,
+    user: [
+      historyBlock,
+      "",
+      "Output language requirement: Simplified Chinese (\u7B80\u4F53\u4E2D\u6587), e.g. `feat(ui): \u4F18\u5316\u63D0\u4EA4\u5217\u8868\u5BBD\u5EA6\u62D6\u62FD`.",
+      "",
+      "\u5DF2\u6682\u5B58\u53D8\u66F4\uFF08git diff --cached\uFF09\uFF1A",
+      diff
+    ].join("\n")
+  };
+}
 function cleanMessage(raw) {
   let text = raw.trim();
   const fence = /^```[^\n]*\n([\s\S]*?)\n?```$/.exec(text);
@@ -1748,7 +1798,7 @@ function resolveChatEndpoint(baseUrl) {
   if (/\/v1$/i.test(trimmed)) return `${trimmed}/chat/completions`;
   return `${trimmed}/v1/chat/completions`;
 }
-async function callOpenAiCompat(candidate, effort, userPrompt, signal) {
+async function callOpenAiCompat(candidate, effort, systemPrompt, userPrompt, signal) {
   const endpoint = resolveChatEndpoint(candidate.baseUrl);
   const timeoutSignal = AbortSignal.timeout(TIMEOUT_MS);
   const combinedSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
@@ -1761,7 +1811,7 @@ async function callOpenAiCompat(candidate, effort, userPrompt, signal) {
     temperature: 0.2,
     stream: false,
     messages: [
-      { role: "system", content: SYSTEM },
+      { role: "system", content: systemPrompt },
       { role: "user", content: userPrompt }
     ]
   };
@@ -1790,11 +1840,11 @@ async function callOpenAiCompat(candidate, effort, userPrompt, signal) {
   }
 }
 async function testAiModel(candidate) {
-  const res = await callOpenAiCompat(candidate, candidate.reasoningEffort, "Reply with OK only.");
+  const res = await callOpenAiCompat(candidate, candidate.reasoningEffort, "Reply concisely.", "Reply with OK only.");
   if (res.failure !== null) return { ok: false, message: summarizeFailure(res.failure) };
   return { ok: true, message: cleanMessage(res.text) || "OK" };
 }
-async function generateCommitMessage(models, service, root, onEvent, signal) {
+async function generateCommitMessage(models, service, root, onEvent, signal, lang = "zh") {
   const emit = async (event) => {
     if (onEvent === void 0) return;
     try {
@@ -1819,13 +1869,7 @@ async function generateCommitMessage(models, service, root, onEvent, signal) {
   }
   const diff = staged.diff.length > DIFF_CAP_CHARS ? `${staged.diff.slice(0, DIFF_CAP_CHARS)}
 ... (diff truncated)` : staged.diff;
-  const input = [
-    staged.subjects.length > 0 ? `Recent commit subjects in this repository (imitate their language, prefix and tone):
-${staged.subjects.map((subject) => `- ${subject}`).join("\n")}` : "This repository has no earlier commits to imitate.",
-    "",
-    "Staged changes (git diff --cached):",
-    diff
-  ].join("\n");
+  const { system, user: input } = buildCommitPrompts(lang, staged.subjects, diff);
   const attempts = [];
   for (let i = 0; i < models.length; i += 1) {
     if (signal?.aborted) break;
@@ -1840,7 +1884,7 @@ ${staged.subjects.map((subject) => `- ${subject}`).join("\n")}` : "This reposito
       model: candidate.model,
       ...candidate.reasoningEffort ? { reasoningEffort: candidate.reasoningEffort } : {}
     });
-    let { text, failure } = await callOpenAiCompat(candidate, candidate.reasoningEffort, input, signal);
+    let { text, failure } = await callOpenAiCompat(candidate, candidate.reasoningEffort, system, input, signal);
     if (failure !== null && candidate.reasoningEffort && isEffortRejection(failure)) {
       await emit({
         type: "effort-retry",
@@ -1849,7 +1893,7 @@ ${staged.subjects.map((subject) => `- ${subject}`).join("\n")}` : "This reposito
         model: candidate.model,
         droppedEffort: candidate.reasoningEffort
       });
-      const retry = await callOpenAiCompat(candidate, void 0, input, signal);
+      const retry = await callOpenAiCompat(candidate, void 0, system, input, signal);
       if (retry.failure === null) {
         text = retry.text;
         failure = null;
@@ -2279,13 +2323,14 @@ function createApiHandler(service, store, control) {
           return true;
         }
         case "/git-panel/generate-commit-message": {
+          const lang = field(payload, "lang") === "en" ? "en" : "zh";
           const stream = ndjsonStream(res);
           const abort = new AbortController();
           req.on("close", () => abort.abort());
           try {
             const value = await generateCommitMessage(store.getAiModels(), service, root, (event) => {
               if (!stream.isClosed()) stream.write(event);
-            }, abort.signal);
+            }, abort.signal, lang);
             if (!stream.isClosed()) {
               stream.write(value.ok ? { type: "done", value: { message: value.message } } : { type: "done", error: value.error });
             }
@@ -2710,7 +2755,7 @@ async function main() {
     if (!res.ok) {
       console.warn(`[git-panel] \u65E0\u6CD5\u6253\u5F00\u6307\u5B9A\u8DEF\u5F84\uFF1A${res.error}`);
     }
-  } else {
+  } else if (!store.getSnapshot().activeRepo) {
     const cwd = process.cwd();
     if (existsSync3(join3(cwd, ".git"))) {
       await store.openRepo(cwd);

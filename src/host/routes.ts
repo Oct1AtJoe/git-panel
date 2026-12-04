@@ -380,13 +380,14 @@ export function createApiHandler(service: GitService, store: RepoStore, control?
           return true
         }
         case '/git-panel/generate-commit-message': {
+          const lang = field(payload, 'lang') === 'en' ? 'en' : 'zh'
           const stream = ndjsonStream(res)
           const abort = new AbortController()
           req.on('close', () => abort.abort())
           try {
             const value = await generateCommitMessage(store.getAiModels(), service, root, (event) => {
               if (!stream.isClosed()) stream.write(event)
-            }, abort.signal)
+            }, abort.signal, lang)
             if (!stream.isClosed()) {
               stream.write(value.ok
                 ? { type: 'done', value: { message: value.message } }

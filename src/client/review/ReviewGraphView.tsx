@@ -209,6 +209,7 @@ export const ReviewGraphView = memo(function ReviewGraphView(props: ReviewGraphV
         <GraphViewComponent
           graph={graph}
           width={width}
+          layoutMode="wide"
           branches={branches}
           path={cwd}
           sessionId={sessionId}

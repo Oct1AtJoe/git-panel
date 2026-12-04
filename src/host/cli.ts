@@ -212,8 +212,10 @@ async function main(): Promise<void> {
     if (!res.ok) {
       console.warn(`[git-panel] 无法打开指定路径：${res.error}`)
     }
-  } else {
-    // 未显式传路径时：若当前 cwd 本身是 git 仓库则自动打开它
+  } else if (!store.getSnapshot().activeRepo) {
+    // 未显式传路径（例如桌面图标启动或点击「重启」）：
+    // 若本地已记忆了一个仍有效的 activeRepo 则直接保留；
+    // 仅在首次运行或原选仓库已失效且无其它可用兜底时，才用当前工作目录 git 仓库兜底。
     const cwd = process.cwd()
     if (existsSync(join(cwd, '.git'))) {
       await store.openRepo(cwd)

@@ -3,9 +3,11 @@
  * 非折行下带同步等宽行号；保留原文件 CRLF/LF 行尾并通过 /git-panel/save-file 安全写回。
  */
 import { memo, useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react'
+import { createPortal } from 'react-dom'
 import type { GitPanelApi } from '../api.ts'
 import { tError, useT } from '../i18n.ts'
 import { icon } from '../icons.tsx'
+import { ensureStyle } from '../Panel.tsx'
 import { computeToggleComment } from './code-comment.ts'
 import { detectEol, highlightPreviewHtml } from './code-highlight.ts'
 
@@ -13,13 +15,15 @@ export interface FilePreviewPanelProps {
   api: GitPanelApi
   cwd: string
   file: string
+  onBack?: () => void
 }
 
 /** 仅内存中按「仓库::文件」暂存尚未保存的编辑草稿，防止切换文件误丢半途修改。 */
 const unsavedDrafts = new Map<string, string>()
 
 export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePreviewPanelProps) {
-  const { api, cwd, file } = props
+  const { api, cwd, file, onBack } = props
+  ensureStyle()
   const t = useT()
   const [baselineText, setBaselineText] = useState('')
   const [draft, setDraft] = useState('')
@@ -31,6 +35,7 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
   const [saving, setSaving] = useState(false)
   const [wrap, setWrap] = useState(false)
   const [fontSize, setFontSize] = useState(12.5)
+  const [confirmLeaveOpen, setConfirmLeaveOpen] = useState(false)
 
   const draftKey = `${cwd}::${file}`
 
@@ -97,6 +102,32 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
     setDraft(normalizedBaseline)
     setActionNote(null)
   }, [dirty, saving, draftKey, normalizedBaseline])
+
+  const handleBackClick = useCallback((): void => {
+    if (!onBack) return
+    if (dirty) {
+      setConfirmLeaveOpen(true)
+      return
+    }
+    onBack()
+  }, [onBack, dirty])
+
+  const confirmDiscardAndLeave = useCallback((): void => {
+    unsavedDrafts.delete(draftKey)
+    setDraft(normalizedBaseline)
+    setActionNote(null)
+    setConfirmLeaveOpen(false)
+    onBack?.()
+  }, [draftKey, normalizedBaseline, onBack])
+
+  useEffect(() => {
+    if (!confirmLeaveOpen) return
+    const onKey = (e: globalThis.KeyboardEvent): void => {
+      if (e.key === 'Escape') setConfirmLeaveOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [confirmLeaveOpen])
 
   const save = useCallback(async (): Promise<void> => {
     if (!editable || !dirty || saving) return
@@ -208,7 +239,18 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
   return (
     <div className="dsh-review-root">
       <div className="dsh-review-wt-bar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: '1 1 180px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: '1 1 240px' }}>
+          {onBack ? (
+            <button
+              type="button"
+              className="dsh-review-diff-btn"
+              style={{ flex: 'none' }}
+              onClick={handleBackClick}
+              title={t('review.backToGraph')}
+            >
+              {icon('arrowLeft', 12)} {t('review.backToGraph')}
+            </button>
+          ) : null}
           <span style={{ display: 'inline-flex', flex: 'none', color: 'var(--review-muted)' }}>{icon('file', 14)}</span>
           <span
             className="dsh-review-wt-title"
@@ -355,6 +397,51 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
           </div>
         </div>
       )}
+
+      {confirmLeaveOpen && typeof document !== 'undefined' ? createPortal(
+        <div
+          className="dsh-gp-modal-backdrop"
+          onClick={() => setConfirmLeaveOpen(false)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') confirmDiscardAndLeave()
+          }}
+        >
+          <div
+            className="dsh-gp-modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="dsh-gp-preview-leave-title"
+            aria-describedby="dsh-gp-preview-leave-desc"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div id="dsh-gp-preview-leave-title" className="dsh-gp-modal-title">
+              <span style={{ color: 'var(--danger)', display: 'inline-flex' }}>{icon('undo', 15)}</span>
+              <span>{t('review.unsavedLeaveTitle')}</span>
+            </div>
+            <div id="dsh-gp-preview-leave-desc" className="dsh-gp-modal-desc">
+              <div>{t('review.unsavedLeaveDesc', { file })}</div>
+            </div>
+            <div className="dsh-gp-modal-actions">
+              <button
+                type="button"
+                className="dsh-gp-modal-btn"
+                onClick={() => setConfirmLeaveOpen(false)}
+              >
+                {t('menu.cancel')}
+              </button>
+              <button
+                type="button"
+                className="dsh-gp-modal-btn danger"
+                autoFocus
+                onClick={confirmDiscardAndLeave}
+              >
+                {t('review.discardAndBack')}
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      ) : null}
     </div>
   )
 })

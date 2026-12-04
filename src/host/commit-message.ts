@@ -20,15 +20,59 @@ export type GenerateEvent =
   | { type: 'effort-retry'; index: number; provider: string; model: string; droppedEffort: string }
   | { type: 'result'; ok: boolean; message?: string; error?: GitError }
 
+export type CommitLang = 'zh' | 'en'
+
 export type GenerateEventListener = (event: GenerateEvent) => void | Promise<void>
 
-const SYSTEM = [
-  'You write one git commit message for a staged change set.',
-  'Match the repository: use the same language, the same prefix convention (e.g. feat/fix/docs/refactor) and the same tone as the recent commit subjects you are given.',
+const COMMON_RULES = [
   'Describe what the change actually does, not that files were edited. Never invent work that the diff does not show.',
   'Return ONLY the commit message as plain text: no quotes, no Markdown code fences, no explanation, no trailing commentary.',
   'Use a single line unless the change genuinely needs a body; if it does, separate the subject from the body with one blank line.',
-].join('\n')
+]
+
+export function buildCommitPrompts(
+  lang: CommitLang,
+  subjects: readonly string[],
+  diff: string,
+): { system: string; user: string } {
+  if (lang === 'en') {
+    const system = [
+      'You write one git commit message for a staged change set.',
+      'Write the commit subject description and any body strictly in concise English.',
+      'Follow Conventional Commits prefixes (e.g. feat/fix/refactor/docs/chore/style/perf/test/build) and match only the prefix convention and granularity of the recent commit subjects you are given; always output in English even if recent commits are in another language.',
+      ...COMMON_RULES,
+    ].join('\n')
+    const historyBlock = subjects.length > 0
+      ? `Recent commit subjects in this repository (match prefix style and granularity; output strictly in English):\n${subjects.map((subject) => `- ${subject}`).join('\n')}`
+      : 'This repository has no earlier commits to imitate.'
+    return {
+      system,
+      user: [historyBlock, '', 'Staged changes (git diff --cached):', diff].join('\n'),
+    }
+  }
+
+  const system = [
+    'You write one git commit message for a staged change set.',
+    'Write the commit subject description and any body strictly in Simplified Chinese (简体中文).',
+    'Keep Conventional Commits type/scope prefixes (e.g. feat/fix/refactor/docs/chore/style/perf/test/build) and technical identifiers or file paths in English as standard: `<type>(<scope>): <简体中文描述>` or `<type>: <简体中文描述>`.',
+    'Match only the prefix convention and granularity of the recent commit subjects you are given; DO NOT imitate their language if they are in English—always write the description in Simplified Chinese.',
+    ...COMMON_RULES,
+  ].join('\n')
+  const historyBlock = subjects.length > 0
+    ? `最近提交参考（仅参照类型前缀与粒度，禁止模仿英文，描述必须使用简体中文）：\n${subjects.map((subject) => `- ${subject}`).join('\n')}`
+    : '当前仓库尚无历史提交记录。'
+  return {
+    system,
+    user: [
+      historyBlock,
+      '',
+      'Output language requirement: Simplified Chinese (简体中文), e.g. `feat(ui): 优化提交列表宽度拖拽`.',
+      '',
+      '已暂存变更（git diff --cached）：',
+      diff,
+    ].join('\n'),
+  }
+}
 
 function cleanMessage(raw: string): string {
   let text = raw.trim()
@@ -94,6 +138,7 @@ export function resolveChatEndpoint(baseUrl: string): string {
 async function callOpenAiCompat(
   candidate: AiModelConfig,
   effort: string | undefined,
+  systemPrompt: string,
   userPrompt: string,
   signal?: AbortSignal,
 ): Promise<{ text: string; failure: string | null }> {
@@ -111,7 +156,7 @@ async function callOpenAiCompat(
     temperature: 0.2,
     stream: false,
     messages: [
-      { role: 'system', content: SYSTEM },
+      { role: 'system', content: systemPrompt },
       { role: 'user', content: userPrompt },
     ],
   }
@@ -145,7 +190,7 @@ async function callOpenAiCompat(
 }
 
 export async function testAiModel(candidate: AiModelConfig): Promise<{ ok: boolean; message: string }> {
-  const res = await callOpenAiCompat(candidate, candidate.reasoningEffort, 'Reply with OK only.')
+  const res = await callOpenAiCompat(candidate, candidate.reasoningEffort, 'Reply concisely.', 'Reply with OK only.')
   if (res.failure !== null) return { ok: false, message: summarizeFailure(res.failure) }
   return { ok: true, message: cleanMessage(res.text) || 'OK' }
 }
@@ -156,6 +201,7 @@ export async function generateCommitMessage(
   root: string,
   onEvent?: GenerateEventListener,
   signal?: AbortSignal,
+  lang: CommitLang = 'zh',
 ): Promise<GenerateCommitMessageResult> {
   const emit = async (event: GenerateEvent): Promise<void> => {
     if (onEvent === undefined) return
@@ -186,14 +232,7 @@ export async function generateCommitMessage(
   const diff = staged.diff.length > DIFF_CAP_CHARS
     ? `${staged.diff.slice(0, DIFF_CAP_CHARS)}\n... (diff truncated)`
     : staged.diff
-  const input = [
-    staged.subjects.length > 0
-      ? `Recent commit subjects in this repository (imitate their language, prefix and tone):\n${staged.subjects.map((subject) => `- ${subject}`).join('\n')}`
-      : 'This repository has no earlier commits to imitate.',
-    '',
-    'Staged changes (git diff --cached):',
-    diff,
-  ].join('\n')
+  const { system, user: input } = buildCommitPrompts(lang, staged.subjects, diff)
 
   const attempts: string[] = []
   for (let i = 0; i < models.length; i += 1) {
@@ -211,7 +250,7 @@ export async function generateCommitMessage(
       ...(candidate.reasoningEffort ? { reasoningEffort: candidate.reasoningEffort } : {}),
     })
 
-    let { text, failure } = await callOpenAiCompat(candidate, candidate.reasoningEffort, input, signal)
+    let { text, failure } = await callOpenAiCompat(candidate, candidate.reasoningEffort, system, input, signal)
 
     if (failure !== null && candidate.reasoningEffort && isEffortRejection(failure)) {
       await emit({
@@ -221,7 +260,7 @@ export async function generateCommitMessage(
         model: candidate.model,
         droppedEffort: candidate.reasoningEffort,
       })
-      const retry = await callOpenAiCompat(candidate, undefined, input, signal)
+      const retry = await callOpenAiCompat(candidate, undefined, system, input, signal)
       if (retry.failure === null) {
         text = retry.text
         failure = null

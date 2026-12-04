@@ -1133,7 +1133,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useDeferredValue(value);
         }
-        function useId() {
+        function useId2() {
           var dispatcher = resolveDispatcher();
           return dispatcher.useId();
         }
@@ -1879,7 +1879,7 @@ var require_react_development = __commonJS({
         exports.useDebugValue = useDebugValue;
         exports.useDeferredValue = useDeferredValue;
         exports.useEffect = useEffect14;
-        exports.useId = useId;
+        exports.useId = useId2;
         exports.useImperativeHandle = useImperativeHandle;
         exports.useInsertionEffect = useInsertionEffect;
         exports.useLayoutEffect = useLayoutEffect3;
@@ -22608,7 +22608,7 @@ var require_react_dom_development = __commonJS({
           return root2;
         }
         var ReactVersion = "18.3.1";
-        function createPortal4(children, containerInfo, implementation) {
+        function createPortal5(children, containerInfo, implementation) {
           var key = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : null;
           {
             checkKeyStringCoercion(key);
@@ -23465,7 +23465,7 @@ var require_react_dom_development = __commonJS({
           if (!isValidContainer(container2)) {
             throw new Error("Target container is not a DOM element.");
           }
-          return createPortal4(children, container2, null, key);
+          return createPortal5(children, container2, null, key);
         }
         function renderSubtreeIntoContainer(parentComponent, element, containerNode, callback) {
           return unstable_renderSubtreeIntoContainer(parentComponent, element, containerNode, callback);
@@ -26288,8 +26288,6 @@ var DICTS = {
     "panel.needCredential": "\u7F3A\u5C11 GitLab \u8BBF\u95EE\u51ED\u636E\u6216\u8BA4\u8BC1\u5931\u8D25\uFF0C\u8BF7\u5728\u4E0B\u65B9\u76F4\u63A5\u8F93\u5165\u8D26\u53F7\u5BC6\u7801\u5373\u53EF\u4E00\u952E\u4FDD\u5B58\uFF1A",
     "panel.running": "\u6B63\u5728\u6267\u884C {label}...",
     "panel.opFailed": "\u64CD\u4F5C\u5931\u8D25",
-    "prompt.stagedFile": "\u8BF7\u5E2E\u6211\u5206\u6790\u5DF2\u6682\u5B58\u6587\u4EF6\uFF1A`{file}`",
-    "prompt.fileChange": "\u8BF7\u5E2E\u6211\u5206\u6790\u5E76\u5904\u7406\u8BE5\u6587\u4EF6\u7684\u6539\u52A8\uFF1A`{file}`",
     "panel.cancelled": "\u5DF2\u53D6\u6D88\u5F53\u524D\u64CD\u4F5C\u7B49\u5F85",
     "auth.usernamePlaceholder": "\u7528\u6237\u540D\uFF08\u6216\u90AE\u7BB1\u524D\u7F00\uFF0C\u5982 jaden.tang\uFF09",
     "auth.passwordPlaceholder": "\u5BC6\u7801\u6216 GitLab Personal Access Token",
@@ -26379,11 +26377,7 @@ var DICTS = {
     "changes.empty": "\uFF08\u65E0\u5DEE\u5F02\uFF09",
     "changes.copyPath": "\u590D\u5236\u6587\u4EF6\u76F8\u5BF9\u8DEF\u5F84",
     "changes.copyPathDone": "\u5DF2\u590D\u5236\u6587\u4EF6\u8DEF\u5F84",
-    "changes.copyConflictPrompt": "\u590D\u5236\u51B2\u7A81\u6392\u67E5 Prompt",
-    "changes.copyReviewPrompt": "\u590D\u5236\u5BA1\u67E5 Prompt",
-    "changes.conflictPromptText": "\u8BF7\u5E2E\u6211\u6392\u67E5\u5E76\u89E3\u51B3\u5408\u5E76\u51B2\u7A81\u6587\u4EF6 `{file}`\uFF0C\u4FDD\u7559\u53CC\u65B9\u6709\u6548\u6539\u52A8\u903B\u8F91\u3002",
-    "changes.conflictPromptCopied": "\u5DF2\u590D\u5236\u51B2\u7A81\u6392\u67E5 Prompt\uFF0C\u7C98\u8D34\u5230\u4EFB\u610F Agent \u5373\u53EF",
-    "changes.reviewPromptCopied": "\u5DF2\u590D\u5236\u5BA1\u67E5 Prompt\uFF0C\u7C98\u8D34\u5230\u4EFB\u610F Agent \u5373\u53EF",
+    "changes.openInEditor": "\u5728\u7F16\u8F91\u6587\u4EF6\u4E2D\u6253\u5F00",
     "op.pulling": "\u6B63\u5728\u62C9\u53D6\u66F4\u65B0\u2026",
     "op.fetching": "\u6B63\u5728\u6293\u53D6\u8FDC\u7A0B\u2026",
     "op.pushing": "\u6B63\u5728\u63A8\u9001\u2026",
@@ -26410,6 +26404,7 @@ var DICTS = {
     "graph.col.branch": "\u5206\u652F",
     "graph.col.author": "\u63D0\u4EA4\u4EBA",
     "graph.col.date": "\u65E5\u671F",
+    "graph.col.dragTip": "\u62D6\u62FD\u8C03\u6574\u5217\u987A\u5E8F\u6216\u8FB9\u7EBF\u8C03\u5BBD \xB7 \u53CC\u51FB\u8FB9\u7EBF\u6062\u590D\u9ED8\u8BA4",
     "graph.filter.label": "\u5F53\u524D\u5206\u652F\uFF1A",
     "graph.filter.clear": "\u663E\u793A\u5168\u90E8",
     "graph.filter.empty": "\u8BE5\u5206\u652F\u6682\u65E0\u53EF\u5C55\u793A\u63D0\u4EA4",
@@ -26433,6 +26428,9 @@ var DICTS = {
     "review.refresh": "\u5237\u65B0",
     "review.treeWidth": "\u62D6\u62FD\u8C03\u8282\u5BBD\u5EA6",
     "review.backToGraph": "\u8FD4\u56DE\u56FE\u8C31",
+    "review.unsavedLeaveTitle": "\u653E\u5F03\u672A\u4FDD\u5B58\u4FEE\u6539\uFF1F",
+    "review.unsavedLeaveDesc": "\u5F53\u524D\u6587\u4EF6 {file} \u5B58\u5728\u672A\u4FDD\u5B58\u4FEE\u6539\uFF0C\u8FD4\u56DE\u56FE\u8C31\u5C06\u653E\u5F03\u8FD9\u4E9B\u66F4\u6539\u3002",
+    "review.discardAndBack": "\u653E\u5F03\u5E76\u8FD4\u56DE",
     "review.filesCount": "{count} \u4E2A\u6587\u4EF6\u66F4\u6539",
     "review.filterFiles": "\u7B5B\u9009\u6587\u4EF6\u2026",
     "review.description": "\u63CF\u8FF0",
@@ -26640,8 +26638,6 @@ var DICTS = {
     "panel.needCredential": "Missing GitLab credentials or authentication failed. Enter your account and password below to save them in one click:",
     "panel.running": "Running {label}...",
     "panel.opFailed": "Operation failed",
-    "prompt.stagedFile": "Please analyze the staged file: `{file}`",
-    "prompt.fileChange": "Please analyze and handle the changes in this file: `{file}`",
     "panel.cancelled": "Cancelled waiting for the current operation",
     "auth.usernamePlaceholder": "Username (or email prefix, e.g. jaden.tang)",
     "auth.passwordPlaceholder": "Password or GitLab Personal Access Token",
@@ -26731,11 +26727,7 @@ var DICTS = {
     "changes.empty": "(no diff)",
     "changes.copyPath": "Copy relative path",
     "changes.copyPathDone": "Path copied",
-    "changes.copyConflictPrompt": "Copy conflict prompt",
-    "changes.copyReviewPrompt": "Copy review prompt",
-    "changes.conflictPromptText": "Please help inspect and resolve the merge conflicts in `{file}`, preserving valid changes from both sides.",
-    "changes.conflictPromptCopied": "Conflict prompt copied \u2014 paste into any Agent",
-    "changes.reviewPromptCopied": "Review prompt copied \u2014 paste into any Agent",
+    "changes.openInEditor": "Open in File Editor",
     "op.pulling": "Pulling updates\u2026",
     "op.fetching": "Fetching remotes\u2026",
     "op.pushing": "Pushing\u2026",
@@ -26762,6 +26754,7 @@ var DICTS = {
     "graph.col.branch": "Branch",
     "graph.col.author": "Author",
     "graph.col.date": "Date",
+    "graph.col.dragTip": "Drag header to reorder or edge to resize \xB7 double-click edge to reset",
     "graph.filter.label": "Branch:",
     "graph.filter.clear": "Show all",
     "graph.filter.empty": "No commits found for this branch",
@@ -26785,6 +26778,9 @@ var DICTS = {
     "review.refresh": "Refresh",
     "review.treeWidth": "Drag to resize",
     "review.backToGraph": "Back to Graph",
+    "review.unsavedLeaveTitle": "Discard unsaved changes?",
+    "review.unsavedLeaveDesc": '"{file}" has unsaved changes. Returning to Graph will discard them.',
+    "review.discardAndBack": "Discard & Back",
     "review.filesCount": "{count} changed file(s)",
     "review.filterFiles": "Filter files\u2026",
     "review.description": "Description",
@@ -27372,7 +27368,7 @@ var GitPanelApi = class {
   }
   /** 读取暂存区内容，由当前默认模型生成一条提交信息。传 signal 可中途取消。 */
   generateCommitMessage(path, signal) {
-    return post("/git-panel/generate-commit-message", { path }, signal);
+    return post("/git-panel/generate-commit-message", { path, lang: getLang() }, signal);
   }
   /**
    * 流式版本：边生成边把托底链的尝试/失败事件回调出来，让「某模型报错 →
@@ -27389,7 +27385,7 @@ var GitPanelApi = class {
       response = await fetch("/git-panel/generate-commit-message", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ path }),
+        body: JSON.stringify({ path, lang: getLang() }),
         ...signal !== void 0 ? { signal } : {}
       });
     } catch (error) {
@@ -27922,6 +27918,188 @@ function layoutGraph(commits) {
     }
   }
   return placed;
+}
+
+// src/client/graph-columns.ts
+var DEFAULT_GRAPH_COL_ORDER = ["lanes", "commit", "branch", "author", "date"];
+var GRAPH_COL_MIN = {
+  lanes: 40,
+  commit: 64,
+  branch: 48,
+  author: 44,
+  date: 56
+};
+var STORAGE_PREFIX = "dsh-gp.graphCols.";
+function isGraphColId(v) {
+  return v === "lanes" || v === "commit" || v === "branch" || v === "author" || v === "date";
+}
+function normalizeGraphColOrder(raw) {
+  const out = [];
+  if (Array.isArray(raw)) {
+    for (const item of raw) {
+      if (isGraphColId(item) && !out.includes(item)) out.push(item);
+    }
+  }
+  for (const def of DEFAULT_GRAPH_COL_ORDER) {
+    if (!out.includes(def)) out.push(def);
+  }
+  return out;
+}
+function normalizeRatios(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw;
+  const out = {};
+  let sum = 0;
+  for (const id of DEFAULT_GRAPH_COL_ORDER) {
+    const val = Number(obj[id]);
+    if (!Number.isFinite(val) || val <= 0) return null;
+    out[id] = val;
+    sum += val;
+  }
+  if (sum <= 0) return null;
+  for (const id of DEFAULT_GRAPH_COL_ORDER) out[id] = out[id] / sum;
+  return out;
+}
+function readGraphColPrefs(mode) {
+  const fallback = { order: [...DEFAULT_GRAPH_COL_ORDER], ratios: null };
+  try {
+    const text = localStorage.getItem(`${STORAGE_PREFIX}${mode}`);
+    if (!text) return fallback;
+    const parsed = JSON.parse(text);
+    if (!parsed || typeof parsed !== "object") return fallback;
+    return {
+      order: normalizeGraphColOrder(parsed.order),
+      ratios: normalizeRatios(parsed.ratios)
+    };
+  } catch {
+    return fallback;
+  }
+}
+function saveGraphColPrefs(mode, prefs) {
+  try {
+    localStorage.setItem(`${STORAGE_PREFIX}${mode}`, JSON.stringify(prefs));
+  } catch {
+  }
+}
+function resetGraphColPrefs(mode) {
+  try {
+    localStorage.removeItem(`${STORAGE_PREFIX}${mode}`);
+  } catch {
+  }
+  return { order: [...DEFAULT_GRAPH_COL_ORDER], ratios: null };
+}
+function reorderGraphCols(order, fromId, toId, insertAfter) {
+  if (fromId === toId) return [...order];
+  const next = order.filter((id) => id !== fromId);
+  const targetIdx = next.indexOf(toId);
+  if (targetIdx < 0) return [...order];
+  next.splice(insertAfter ? targetIdx + 1 : targetIdx, 0, fromId);
+  return next;
+}
+function effectiveMinWidths(order, totalWidth) {
+  const rawMins = order.map((id) => GRAPH_COL_MIN[id]);
+  const minSum = rawMins.reduce((a, b) => a + b, 0);
+  if (minSum <= totalWidth) return rawMins;
+  const scale = totalWidth / minSum;
+  const scaled = rawMins.map((m) => Math.max(20, Math.floor(m * scale)));
+  let diff2 = scaled.reduce((a, b) => a + b, 0) - totalWidth;
+  for (let i = 0; i < scaled.length && diff2 > 0; i += 1) {
+    const cut = Math.min(diff2, Math.max(0, scaled[i] - 12));
+    scaled[i] = scaled[i] - cut;
+    diff2 -= cut;
+  }
+  return scaled;
+}
+function allocateToTotal(desired, mins, totalWidth) {
+  const minSum = mins.reduce((a, b) => a + b, 0);
+  const remaining = Math.max(0, totalWidth - minSum);
+  const extras = desired.map((w, i) => Math.max(0, w - mins[i]));
+  const extraSum = extras.reduce((a, b) => a + b, 0);
+  const exact = mins.map((m, i) => {
+    if (remaining === 0) return m;
+    if (extraSum <= 0) return m + remaining / mins.length;
+    return m + remaining * extras[i] / extraSum;
+  });
+  const floored = exact.map((val, i) => Math.max(mins[i], Math.floor(val)));
+  let left = totalWidth - floored.reduce((a, b) => a + b, 0);
+  const ranked = exact.map((val, idx) => ({ idx, frac: val - floored[idx] })).sort((a, b) => b.frac - a.frac);
+  let cursor = 0;
+  while (left > 0 && ranked.length > 0) {
+    const targetIdx = ranked[cursor % ranked.length].idx;
+    floored[targetIdx] = floored[targetIdx] + 1;
+    left -= 1;
+    cursor += 1;
+  }
+  while (left < 0 && ranked.length > 0) {
+    const targetIdx = ranked[ranked.length - 1 - cursor % ranked.length].idx;
+    if (floored[targetIdx] > 1) {
+      floored[targetIdx] = floored[targetIdx] - 1;
+      left += 1;
+    }
+    cursor += 1;
+  }
+  return floored;
+}
+function resolveGraphColumnLayout(input) {
+  const order = normalizeGraphColOrder(input.order);
+  const totalWidth = Math.max(120, Math.round(input.usableWidth));
+  const mins = effectiveMinWidths(order, totalWidth);
+  let desired;
+  if (input.ratios !== null) {
+    desired = order.map((id, i) => Math.max(mins[i], input.ratios[id] * totalWidth));
+  } else {
+    const fixedSum = input.autoWidths.lanes + input.autoWidths.branch + input.autoWidths.author + input.autoWidths.date;
+    const commitDesired = Math.max(GRAPH_COL_MIN.commit, totalWidth - fixedSum);
+    desired = order.map((id) => id === "commit" ? commitDesired : input.autoWidths[id]);
+  }
+  const widths = allocateToTotal(desired, mins, totalWidth);
+  let x = 0;
+  const columns = [];
+  const byId = {};
+  for (let i = 0; i < order.length; i += 1) {
+    const id = order[i];
+    const col = { id, x, width: widths[i], minWidth: mins[i] };
+    columns.push(col);
+    byId[id] = col;
+    x += col.width;
+  }
+  return { columns, byId, totalWidth };
+}
+function resizeGraphColumnBoundary(startWidths, mins, colIndex, rawDelta) {
+  const next = [...startWidths];
+  if (colIndex < 0 || colIndex >= next.length - 1 || !Number.isFinite(rawDelta)) return next;
+  const delta = Math.round(rawDelta);
+  if (delta === 0) return next;
+  if (delta > 0) {
+    let avail = 0;
+    for (let k = colIndex + 1; k < next.length; k += 1) avail += Math.max(0, next[k] - mins[k]);
+    let take = Math.min(delta, avail);
+    next[colIndex] = next[colIndex] + take;
+    for (let k = colIndex + 1; k < next.length && take > 0; k += 1) {
+      const give = Math.min(take, Math.max(0, next[k] - mins[k]));
+      next[k] = next[k] - give;
+      take -= give;
+    }
+  } else {
+    let avail = 0;
+    for (let k = colIndex; k >= 0; k -= 1) avail += Math.max(0, next[k] - mins[k]);
+    let take = Math.min(-delta, avail);
+    next[colIndex + 1] = next[colIndex + 1] + take;
+    for (let k = colIndex; k >= 0 && take > 0; k -= 1) {
+      const give = Math.min(take, Math.max(0, next[k] - mins[k]));
+      next[k] = next[k] - give;
+      take -= give;
+    }
+  }
+  return next;
+}
+function widthsToRatios(order, widths) {
+  const sum = widths.reduce((a, b) => a + b, 0) || 1;
+  const ratios = {};
+  for (let i = 0; i < order.length; i += 1) {
+    ratios[order[i]] = Math.max(0.01, widths[i] / sum);
+  }
+  return normalizeRatios(ratios) ?? { lanes: 0.16, commit: 0.34, branch: 0.2, author: 0.14, date: 0.16 };
 }
 
 // src/client/graph-geometry.ts
@@ -28547,10 +28725,22 @@ body[data-ds-custom-theme] .dsh-gp-changes-pre {
   padding:24px; text-align:center; color:var(--dsh-gp-modified); font-size:12px; line-height:1.7; }
 .dsh-gp-detail { border-top:1px solid var(--border); padding:8px 10px; font-size:11.5px;
   background:var(--panel-bg); max-height:126px; overflow:auto; word-break:break-word; line-height:1.5; }
-.dsh-gp-col-resize { position:absolute; top:0; height:28px; cursor:col-resize; touch-action:none; z-index:5; }
-.dsh-gp-col-resize::after { content:''; position:absolute; left:2.5px; top:6px; bottom:6px;
+.dsh-gp-graph-wrap { width:100%; overflow:hidden; }
+.dsh-gp-col-head-row { display:flex; align-items:center; width:100%; height:28px; font-size:12px;
+  color:var(--dsw-alias-label-tertiary,var(--muted)); user-select:none;
+  border-bottom:1px solid var(--border); box-sizing:border-box; }
+.dsh-gp-col-cell { position:relative; display:flex; align-items:center; justify-content:center;
+  height:100%; font-weight:600; flex:none; box-sizing:border-box; cursor:grab;
+  padding:0 6px; overflow:hidden; transition:background .1s ease, opacity .1s ease; }
+.dsh-gp-col-cell:hover { background:var(--hover); color:var(--fg); }
+.dsh-gp-col-cell.dragging { opacity:0.45; cursor:grabbing; }
+.dsh-gp-col-cell.drop-before { box-shadow:inset 2px 0 0 var(--accent); }
+.dsh-gp-col-cell.drop-after { box-shadow:inset -2px 0 0 var(--accent); }
+.dsh-gp-col-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; pointer-events:none; }
+.dsh-gp-col-resize { position:absolute; right:-3px; top:0; bottom:0; width:7px; cursor:col-resize; touch-action:none; z-index:5; }
+.dsh-gp-col-resize::after { content:''; position:absolute; left:3px; top:6px; bottom:6px;
   width:1px; background:var(--border); opacity:0.7; }
-.dsh-gp-col-resize:hover::after, .dsh-gp-col-resize:active::after { background:var(--accent); opacity:1; }
+.dsh-gp-col-resize:hover::after, .dsh-gp-col-resize:active::after { left:2px; width:2px; background:var(--accent); opacity:1; }
 .dsh-gp-filter-bar { display:flex; align-items:center; gap:6px; padding:5px 8px; margin:4px 8px;
   background:var(--panel-bg); border:1px solid var(--border); border-radius:6px; font-size:12px; }
 .dsh-gp-filter-ico { display:inline-flex; align-items:center; color:var(--current); }
@@ -28590,27 +28780,6 @@ function ensureStyle() {
   tag.dataset.plugin = "dsh-git-panel";
   tag.textContent = STYLE;
   document.head.appendChild(tag);
-}
-async function copyTextToClipboard(text) {
-  try {
-    if (navigator?.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-  }
-  try {
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.style.cssText = "position:fixed;left:-9999px;top:-9999px;opacity:0";
-    document.body.appendChild(area);
-    area.select();
-    const ok = document.execCommand("copy");
-    area.remove();
-    return ok;
-  } catch {
-    return false;
-  }
 }
 var GLOBAL_GIT_BUSY_MAP = /* @__PURE__ */ new Map();
 function menuIcon(name) {
@@ -28803,16 +28972,19 @@ function formatCommitDate(raw) {
   }
   return raw.slice(0, 11);
 }
-function resolveBranchInfoByRow(layout, tips, currentBranch, allCommits) {
+function resolveBranchInfoByRow(layout, tips, currentBranch, allCommits, localBranchNames) {
   const full = allCommits && allCommits.length > 0 ? allCommits : layout;
   const bySha = /* @__PURE__ */ new Map();
   for (const c2 of full) bySha.set(c2.sha, c2);
   const branchBySha = /* @__PURE__ */ new Map();
-  const sorted = Object.entries(tips).filter(([, sha]) => bySha.has(sha)).sort(([a], [b]) => {
-    const aCur = a === currentBranch ? 0 : 1;
-    const bCur = b === currentBranch ? 0 : 1;
-    return aCur - bCur || a.localeCompare(b);
-  });
+  const localSet = localBranchNames !== void 0 ? new Set(localBranchNames) : null;
+  const tipKeys = Object.keys(tips);
+  const rankOf = (name) => {
+    if (name === currentBranch) return 0;
+    if (localSet !== null) return localSet.has(name) ? 1 : 2;
+    return tipKeys.some((k) => k !== name && k.endsWith(`/${name}`)) ? 1 : 2;
+  };
+  const sorted = Object.entries(tips).filter(([, sha]) => bySha.has(sha)).sort(([a], [b]) => rankOf(a) - rankOf(b) || a.localeCompare(b));
   for (const [branch, sha] of sorted) {
     if (!branchBySha.has(sha)) {
       branchBySha.set(sha, { branch, isTip: true });
@@ -28878,8 +29050,8 @@ function branchColumnWidth(tips, usableWidth) {
   }
   return Math.min(need, Math.max(64, Math.floor(usableWidth * 0.3)));
 }
-var AUTHOR_MIN_WIDTH = 48;
-var AUTHOR_MAX_WIDTH = 96;
+var AUTHOR_MIN_WIDTH = 56;
+var AUTHOR_MAX_WIDTH = 110;
 var AUTHOR_MAX_RATIO = 0.2;
 function authorColumnWidth(authors, usableWidth) {
   let need = AUTHOR_MIN_WIDTH;
@@ -28887,20 +29059,19 @@ function authorColumnWidth(authors, usableWidth) {
     const w = Math.ceil(labelWidth(name)) + 16;
     if (w > need) need = w;
   }
-  const cap = Math.min(AUTHOR_MAX_WIDTH, Math.floor(usableWidth * AUTHOR_MAX_RATIO));
-  return cap < AUTHOR_MIN_WIDTH ? 0 : Math.min(need, cap);
-}
-function computeGraphColumns(input) {
-  const { usableWidth, textX, branchWidth, dateWidth, authors } = input;
-  const rawCommit = (authorWidth) => usableWidth - textX - branchWidth - dateWidth - authorWidth;
-  const suggested = authorColumnWidth(authors, usableWidth);
-  if (suggested > 0 && rawCommit(suggested) >= 60) {
-    return { authorWidth: suggested, commitWidth: Math.max(60, rawCommit(suggested)) };
-  }
-  return { authorWidth: 0, commitWidth: Math.max(60, rawCommit(0)) };
+  const cap = Math.max(AUTHOR_MIN_WIDTH, Math.min(AUTHOR_MAX_WIDTH, Math.floor(usableWidth * AUTHOR_MAX_RATIO)));
+  return Math.min(need, cap);
 }
 var GraphSvg = (0, import_react7.memo)(function GraphSvg2(props) {
-  const { layout, graph, textX, commitWidth, branchWidth, authorWidth, dateWidth, graphWidth, height, onSelect, onContextMenu } = props;
+  const { layout, graph, localBranchNames, colById, graphWidth, height, onSelect, onContextMenu } = props;
+  const rawClipId = (0, import_react7.useId)();
+  const lanesClipId = `gp-lanes-${rawClipId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const lanesCol = colById.lanes;
+  const commitCol = colById.commit;
+  const branchCol = colById.branch;
+  const authorCol = colById.author;
+  const dateCol = colById.date;
+  const textX = commitCol.x + 8;
   const rootRef = (0, import_react7.useRef)(null);
   const [viewport, setViewport] = (0, import_react7.useState)({ first: 0, last: Infinity });
   (0, import_react7.useLayoutEffect)(() => {
@@ -28947,31 +29118,31 @@ var GraphSvg = (0, import_react7.memo)(function GraphSvg2(props) {
     for (const c2 of layout) map.set(c2.sha, c2);
     return map;
   }, [layout]);
-  const xOf = (lane) => PAD_LEFT + lane * LANE_WIDTH;
+  const xOf = (lane) => lanesCol.x + PAD_LEFT + lane * LANE_WIDTH;
   const yOf = (row) => PAD_TOP + row * ROW_HEIGHT;
   const tipBranches = (0, import_react7.useMemo)(
     () => Object.entries(graph.tips).filter(([, sha]) => bySha.has(sha)),
     [graph.tips, bySha]
   );
   const branchInfoByRow = (0, import_react7.useMemo)(
-    () => resolveBranchInfoByRow(layout, graph.tips, graph.current, graph.commits),
-    [layout, graph.tips, graph.current, graph.commits]
+    () => resolveBranchInfoByRow(layout, graph.tips, graph.current, graph.commits, localBranchNames),
+    [layout, graph.tips, graph.current, graph.commits, localBranchNames]
   );
   const subjects = (0, import_react7.useMemo)(
-    () => new Map(layout.map((c2) => [c2.sha, fitByWidth(c2.subject, commitWidth - 2)])),
-    [layout, commitWidth]
+    () => new Map(layout.map((c2) => [c2.sha, fitByWidth(c2.subject, Math.max(16, commitCol.width - 14))])),
+    [layout, commitCol.width]
   );
   const branchTexts = (0, import_react7.useMemo)(
-    () => new Map([...branchInfoByRow.entries()].map(([row, info]) => [row, fitByWidth(info.branch, branchWidth - 6)])),
-    [branchInfoByRow, branchWidth]
+    () => new Map([...branchInfoByRow.entries()].map(([row, info]) => [row, fitByWidth(info.branch, Math.max(16, branchCol.width - 8))])),
+    [branchInfoByRow, branchCol.width]
   );
   const dates = (0, import_react7.useMemo)(
-    () => new Map(layout.map((c2) => [c2.sha, formatCommitDate(c2.date)])),
-    [layout]
+    () => new Map(layout.map((c2) => [c2.sha, fitByWidth(formatCommitDate(c2.date), Math.max(16, dateCol.width - 8))])),
+    [layout, dateCol.width]
   );
   const authors = (0, import_react7.useMemo)(
-    () => new Map(layout.map((c2) => [c2.sha, fitByWidth(c2.author, Math.max(0, authorWidth - 4))])),
-    [layout, authorWidth]
+    () => new Map(layout.map((c2) => [c2.sha, fitByWidth(c2.author, Math.max(16, authorCol.width - 8))])),
+    [layout, authorCol.width]
   );
   const isTipCommit = (commit) => tipBranches.some(([, sha]) => sha === commit.sha);
   const nodeFill = (commit) => {
@@ -28981,7 +29152,8 @@ var GraphSvg = (0, import_react7.memo)(function GraphSvg2(props) {
   const last = Math.min(viewport.last, layout.length - 1);
   const inWindow = (row) => row >= viewport.first && row <= last;
   const edges = [];
-  const nodes = [];
+  const dots = [];
+  const rowRows = [];
   layout.forEach((commit) => {
     const parents = commit.parents.map((parentSha) => bySha.get(parentSha)).filter((parent) => parent !== void 0);
     const rowLo = parents.length > 0 ? Math.min(commit.row, ...parents.map((p) => p.row)) : commit.row;
@@ -29012,7 +29184,23 @@ var GraphSvg = (0, import_react7.memo)(function GraphSvg2(props) {
       );
     });
     if (!inWindow(commit.row)) return;
-    nodes.push(
+    dots.push(
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("g", { style: { pointerEvents: "none" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: x, cy: y, r: NODE_RADIUS + 2, fill: "transparent" }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          "circle",
+          {
+            cx: x,
+            cy: y,
+            r: NODE_RADIUS,
+            fill: isTipCommit(commit) ? nodeFill(commit) : "var(--bg)",
+            stroke: isTipCommit(commit) ? "var(--bg)" : nodeFill(commit),
+            strokeWidth: isTipCommit(commit) ? 1.5 : EDGE_STROKE_WIDTH
+          }
+        )
+      ] }, `d-${commit.sha}`)
+    );
+    rowRows.push(
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "g",
         {
@@ -29040,18 +29228,6 @@ Date: ${commit.date}` }),
                 className: "dsh-gp-graph-row-bg"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: x, cy: y, r: NODE_RADIUS + 2, fill: "transparent" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-              "circle",
-              {
-                cx: x,
-                cy: y,
-                r: NODE_RADIUS,
-                fill: isTipCommit(commit) ? nodeFill(commit) : "var(--bg)",
-                stroke: isTipCommit(commit) ? "var(--bg)" : nodeFill(commit),
-                strokeWidth: isTipCommit(commit) ? 1.5 : EDGE_STROKE_WIDTH
-              }
-            ),
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("text", { x: textX, y: y + 3.5, fontSize: "12", fill: "var(--fg)", style: { pointerEvents: "none" }, children: subjects.get(commit.sha) ?? commit.subject })
           ]
         },
@@ -29060,13 +29236,15 @@ Date: ${commit.date}` }),
     );
   });
   return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("svg", { ref: rootRef, width: graphWidth, height, style: { display: "block", cursor: "default" }, children: [
-    edges,
-    nodes,
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("clipPath", { id: lanesClipId, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("rect", { x: lanesCol.x, y: 0, width: lanesCol.width, height }) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("g", { clipPath: `url(#${lanesClipId})`, children: edges }),
+    rowRows,
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("g", { clipPath: `url(#${lanesClipId})`, children: dots }),
     [...branchInfoByRow.entries()].filter(([row]) => inWindow(row)).map(([row, info]) => {
       return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "text",
         {
-          x: graphWidth - dateWidth - authorWidth - branchWidth / 2,
+          x: branchCol.x + branchCol.width / 2,
           y: yOf(row) + 4,
           fontSize: info.isTip ? "11" : "10.5",
           textAnchor: "middle",
@@ -29085,10 +29263,10 @@ Date: ${commit.date}` }),
         `branch-${row}`
       );
     }),
-    authorWidth > 0 ? layout.filter((commit) => inWindow(commit.row)).map((commit) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+    layout.filter((commit) => inWindow(commit.row)).map((commit) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
       "text",
       {
-        x: graphWidth - dateWidth - authorWidth / 2,
+        x: authorCol.x + authorCol.width / 2,
         y: yOf(commit.row) + 4,
         fontSize: "10.5",
         textAnchor: "middle",
@@ -29101,12 +29279,12 @@ Date: ${commit.date}` }),
         ]
       },
       `author-${commit.sha}`
-    )) : null,
+    )),
     layout.filter((commit) => inWindow(commit.row)).map((commit) => {
       return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "text",
         {
-          x: graphWidth - dateWidth / 2,
+          x: dateCol.x + dateCol.width / 2,
           y: yOf(commit.row) + 4,
           fontSize: "10.5",
           textAnchor: "middle",
@@ -29147,10 +29325,25 @@ function filterCommitsByBranch(commits, tips, branch) {
   }
   return commits.filter((c2) => reachable.has(c2.sha));
 }
+var GRAPH_COL_LABEL_KEY = {
+  lanes: "graph.col.lanes",
+  commit: "graph.col.commit",
+  branch: "graph.col.branch",
+  author: "graph.col.author",
+  date: "graph.col.date"
+};
 var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(props) {
-  const { graph, width, branches, path, sessionId, filterBranch, onClearFilter, onCherryPick, onRevert, onCopyHash } = props;
+  const { graph, width, layoutMode, branches, path, sessionId, filterBranch, onClearFilter, onCherryPick, onRevert, onCopyHash } = props;
   ensureStyle();
   const t2 = useT();
+  const mode = layoutMode ?? "compact";
+  const [colPrefs, setColPrefs] = (0, import_react7.useState)(() => readGraphColPrefs(mode));
+  const [dragColId, setDragColId] = (0, import_react7.useState)(null);
+  const [dropHint, setDropHint] = (0, import_react7.useState)(null);
+  const resizingRef = (0, import_react7.useRef)(false);
+  (0, import_react7.useEffect)(() => {
+    setColPrefs(readGraphColPrefs(mode));
+  }, [mode]);
   const [selected, setSelected] = (0, import_react7.useState)(null);
   const [contextMenu, setContextMenu] = (0, import_react7.useState)(null);
   const [searchQuery, setSearchQuery] = (0, import_react7.useState)("");
@@ -29189,6 +29382,10 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
     return list;
   }, [graph.commits, graph.tips, selectedBranch, filterBranch, searchQuery]);
   const layout = (0, import_react7.useMemo)(() => layoutGraph(displayCommits), [displayCommits]);
+  const localBranchNames = (0, import_react7.useMemo)(
+    () => branches?.local.map((b) => b.name),
+    [branches?.local]
+  );
   const onSelect = (0, import_react7.useCallback)((commit) => {
     setSelected(commit);
     if (path && sessionId) {
@@ -29205,25 +29402,79 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
   const lanes = Math.max(1, ...layout.map((c2) => c2.lane + 1));
   const lanesWidth = Math.max(52, PAD_LEFT + lanes * LANE_WIDTH + 8);
   const height = PAD_TOP + layout.length * ROW_HEIGHT + 12;
-  const usableWidth = Math.max(240, width - 16);
-  const textX = lanesWidth + 6;
-  const branchWidth = (0, import_react7.useMemo)(
+  const graphBoxRef = (0, import_react7.useRef)(null);
+  const [innerBoxWidth, setInnerBoxWidth] = (0, import_react7.useState)(0);
+  (0, import_react7.useLayoutEffect)(() => {
+    const box = graphBoxRef.current;
+    if (!box) return;
+    const sync = () => {
+      const w = Math.floor(box.clientWidth);
+      if (w > 0) setInnerBoxWidth((prev) => prev === w ? prev : w);
+    };
+    sync();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(sync);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, []);
+  const usableWidth = Math.max(200, innerBoxWidth > 0 ? innerBoxWidth : width - 24);
+  const defaultBranchWidth = (0, import_react7.useMemo)(
     () => branchColumnWidth(graph.tips, usableWidth),
     [graph.tips, usableWidth]
   );
-  const dateWidth = 72;
-  const columns = (0, import_react7.useMemo)(
-    () => computeGraphColumns({
-      usableWidth,
-      textX,
-      branchWidth,
-      dateWidth,
-      authors: layout.map((c2) => c2.author)
-    }),
-    [usableWidth, textX, branchWidth, dateWidth, layout]
+  const defaultAuthorWidth = (0, import_react7.useMemo)(
+    () => authorColumnWidth(layout.map((c2) => c2.author), usableWidth),
+    [layout, usableWidth]
   );
-  const { authorWidth, commitWidth } = columns;
-  const graphWidth = usableWidth;
+  const colLayout = (0, import_react7.useMemo)(
+    () => resolveGraphColumnLayout({
+      order: colPrefs.order,
+      ratios: colPrefs.ratios,
+      autoWidths: {
+        lanes: lanesWidth,
+        branch: defaultBranchWidth,
+        author: defaultAuthorWidth,
+        date: 78
+      },
+      usableWidth
+    }),
+    [colPrefs, lanesWidth, defaultBranchWidth, defaultAuthorWidth, usableWidth]
+  );
+  const graphWidth = colLayout.totalWidth;
+  const startResizeCol = (0, import_react7.useCallback)((colIndex, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    resizingRef.current = true;
+    const startX = e.clientX;
+    const z = getUiZoom();
+    const snapshotCols = colLayout.columns;
+    const startWidths = snapshotCols.map((c2) => c2.width);
+    const mins = snapshotCols.map((c2) => c2.minWidth);
+    const orderSnapshot = snapshotCols.map((c2) => c2.id);
+    const applyBoundary = (clientX, persist) => {
+      const nextWidths = resizeGraphColumnBoundary(startWidths, mins, colIndex, (clientX - startX) / z);
+      const ratios = widthsToRatios(orderSnapshot, nextWidths);
+      setColPrefs((prev) => {
+        const next = { order: prev.order, ratios };
+        if (persist) saveGraphColPrefs(mode, next);
+        return next;
+      });
+    };
+    const onMove = (ev) => applyBoundary(ev.clientX, false);
+    const onUp = (ev) => {
+      document.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseup", onUp);
+      applyBoundary(ev.clientX, true);
+      window.setTimeout(() => {
+        resizingRef.current = false;
+      }, 0);
+    };
+    document.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseup", onUp);
+  }, [colLayout.columns, mode]);
+  const handleResetCols = (0, import_react7.useCallback)(() => {
+    setColPrefs(resetGraphColPrefs(mode));
+  }, [mode]);
   (0, import_react7.useEffect)(() => {
     try {
       localStorage.removeItem("dsh-gp-graph-col-commit");
@@ -29295,46 +29546,95 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
         }
       )
     ] }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
-      "div",
-      {
-        style: {
-          display: "flex",
-          alignItems: "center",
-          width: graphWidth,
-          height: 28,
-          fontSize: 12,
-          /* 表头是导航性文字，不是图注：--muted 在深色实测 3.6:1（低于 AA 4.5），
-             整块区域因此读成「朦胧挡了一层」。提亮到 label-tertiary（约 5.9:1）。 */
-          color: "var(--dsw-alias-label-tertiary, var(--muted))",
-          userSelect: "none",
-          borderBottom: "1px solid var(--border)"
-        },
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { width: lanesWidth, textAlign: "center", fontWeight: 600, flexShrink: 0 }, children: t2("graph.col.lanes") }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { flex: 1, textAlign: "center", fontWeight: 600, minWidth: 0 }, children: t2("graph.col.commit") }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { width: branchWidth, textAlign: "center", fontWeight: 600, flexShrink: 0 }, children: t2("graph.col.branch") }),
-          authorWidth > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { width: authorWidth, textAlign: "center", fontWeight: 600, flexShrink: 0 }, children: t2("graph.col.author") }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { width: dateWidth, textAlign: "center", fontWeight: 600, flexShrink: 0 }, children: t2("graph.col.date") })
-        ]
-      }
-    ),
-    displayCommits.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-empty", style: { padding: "24px 8px" }, children: t2("graph.filter.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-      GraphSvg,
-      {
-        layout,
-        graph,
-        textX,
-        commitWidth,
-        branchWidth,
-        authorWidth,
-        dateWidth,
-        graphWidth,
-        height,
-        onSelect,
-        onContextMenu: handleContextMenu
-      }
-    ),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { ref: graphBoxRef, className: "dsh-gp-graph-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-col-head-row", style: { width: graphWidth }, children: colLayout.columns.map((col, idx) => {
+        const isDragging = dragColId === col.id;
+        const isDropBefore = dropHint?.targetId === col.id && !dropHint.after;
+        const isDropAfter = dropHint?.targetId === col.id && dropHint.after;
+        const cls = `dsh-gp-col-cell${isDragging ? " dragging" : ""}${isDropBefore ? " drop-before" : ""}${isDropAfter ? " drop-after" : ""}`;
+        const hasRightHandle = idx < colLayout.columns.length - 1;
+        return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+          "div",
+          {
+            "data-col-id": col.id,
+            className: cls,
+            style: { width: col.width, ...idx === colLayout.columns.length - 1 ? {} : { overflow: "visible" } },
+            title: t2("graph.col.dragTip"),
+            draggable: true,
+            onDragStart: (e) => {
+              if (resizingRef.current) {
+                e.preventDefault();
+                return;
+              }
+              setDragColId(col.id);
+              e.dataTransfer.effectAllowed = "move";
+              e.dataTransfer.setData("text/plain", col.id);
+            },
+            onDragOver: (e) => {
+              if (!dragColId || dragColId === col.id) return;
+              e.preventDefault();
+              e.dataTransfer.dropEffect = "move";
+              const r = e.currentTarget.getBoundingClientRect();
+              const after = e.clientX - r.left > r.width / 2;
+              setDropHint((prev) => prev && prev.targetId === col.id && prev.after === after ? prev : { targetId: col.id, after });
+            },
+            onDrop: (e) => {
+              e.preventDefault();
+              const fromId = dragColId || e.dataTransfer.getData("text/plain");
+              if (fromId && fromId !== col.id) {
+                const r = e.currentTarget.getBoundingClientRect();
+                const after = e.clientX - r.left > r.width / 2;
+                setColPrefs((prev) => {
+                  const next = {
+                    ...prev,
+                    order: reorderGraphCols(prev.order, fromId, col.id, after)
+                  };
+                  saveGraphColPrefs(mode, next);
+                  return next;
+                });
+              }
+              setDragColId(null);
+              setDropHint(null);
+            },
+            onDragEnd: () => {
+              setDragColId(null);
+              setDropHint(null);
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-col-label", children: t2(GRAPH_COL_LABEL_KEY[col.id]) }),
+              hasRightHandle ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                "div",
+                {
+                  className: "dsh-gp-col-resize",
+                  "data-resize-col": col.id,
+                  draggable: false,
+                  title: t2("graph.col.dragTip"),
+                  onMouseDown: (e) => startResizeCol(idx, e),
+                  onDoubleClick: (e) => {
+                    e.stopPropagation();
+                    handleResetCols();
+                  }
+                }
+              ) : null
+            ]
+          },
+          col.id
+        );
+      }) }),
+      displayCommits.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-empty", style: { padding: "24px 8px" }, children: t2("graph.filter.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        GraphSvg,
+        {
+          layout,
+          graph,
+          localBranchNames,
+          colById: colLayout.byId,
+          graphWidth,
+          height,
+          onSelect,
+          onContextMenu: handleContextMenu
+        }
+      )
+    ] }),
     selected ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-detail", children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: selected.subject }) }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
@@ -29604,6 +29904,11 @@ function GitPanel(props) {
     const result = await api.diffFile(path, file, scope);
     setDiffState({ file, scope, content: result.ok ? result.value.output : tError(result.error?.code, result.error?.message ?? ""), busy: false });
   }, [path, api, onOpenDiff]);
+  const openFileInEditor = (0, import_react7.useCallback)((file) => {
+    if (diffStateRef.current !== null) setDiffState(null);
+    const sid = sessionId ?? path;
+    if (sid && file) reviewStore.selectPreviewFile(sid, file);
+  }, [sessionId, path]);
   (0, import_react7.useEffect)(() => {
     void (async () => {
       await refreshStatus();
@@ -30162,14 +30467,11 @@ function GitPanel(props) {
                   /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
                     RowAction,
                     {
-                      icon: "chat",
-                      label: t2("changes.copyConflictPrompt"),
+                      icon: "edit",
+                      label: t2("changes.openInEditor"),
                       onClick: (e) => {
                         e.stopPropagation();
-                        const prompt = t2("changes.conflictPromptText", { file: c2.file });
-                        void copyTextToClipboard(prompt).then((ok) => {
-                          if (ok) setMessage({ kind: "ok", text: t2("changes.conflictPromptCopied") });
-                        });
+                        openFileInEditor(c2.file);
                       }
                     }
                   )
@@ -30228,14 +30530,11 @@ function GitPanel(props) {
                   /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
                     RowAction,
                     {
-                      icon: "chat",
-                      label: t2("changes.copyReviewPrompt"),
+                      icon: "edit",
+                      label: t2("changes.openInEditor"),
                       onClick: (e) => {
                         e.stopPropagation();
-                        const prompt = t2("prompt.stagedFile", { file: c2.file });
-                        void copyTextToClipboard(prompt).then((ok) => {
-                          if (ok) setMessage({ kind: "ok", text: t2("changes.reviewPromptCopied") });
-                        });
+                        openFileInEditor(c2.file);
                       }
                     }
                   ),
@@ -30324,14 +30623,11 @@ function GitPanel(props) {
                       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
                         RowAction,
                         {
-                          icon: "chat",
-                          label: t2("changes.copyReviewPrompt"),
+                          icon: "edit",
+                          label: t2("changes.openInEditor"),
                           onClick: (e) => {
                             e.stopPropagation();
-                            const prompt = t2("prompt.fileChange", { file: c2.file });
-                            void copyTextToClipboard(prompt).then((ok) => {
-                              if (ok) setMessage({ kind: "ok", text: t2("changes.reviewPromptCopied") });
-                            });
+                            openFileInEditor(c2.file);
                           }
                         }
                       ),
@@ -30586,6 +30882,7 @@ function GitPanel(props) {
           {
             graph,
             width,
+            layoutMode: "compact",
             branches,
             path,
             sessionId,
@@ -30605,9 +30902,7 @@ function GitPanel(props) {
             api,
             changes,
             activeFile: activeChangesFile ?? activePreviewFile,
-            onSelectFile: (filePath) => {
-              if (sessionId) reviewStore.selectPreviewFile(sessionId, filePath);
-            }
+            onSelectFile: openFileInEditor
           }
         ) : null
       ] }),
@@ -32096,6 +32391,7 @@ var CommitHeader = (0, import_react13.memo)(function CommitHeader2(props) {
 
 // src/client/review/FilePreviewPanel.tsx
 var import_react14 = __toESM(require_react(), 1);
+var import_react_dom4 = __toESM(require_react_dom(), 1);
 
 // node_modules/.pnpm/highlight.js@11.12.0/node_modules/highlight.js/es/core.js
 var import_core = __toESM(require_core(), 1);
@@ -44020,7 +44316,8 @@ function toggleBlockCommentLines(block, blockStart, blockEnd, selStart, selEnd, 
 var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
 var unsavedDrafts = /* @__PURE__ */ new Map();
 var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props) {
-  const { api, cwd, file } = props;
+  const { api, cwd, file, onBack } = props;
+  ensureStyle();
   const t2 = useT();
   const [baselineText, setBaselineText] = (0, import_react14.useState)("");
   const [draft, setDraft] = (0, import_react14.useState)("");
@@ -44032,6 +44329,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
   const [saving, setSaving] = (0, import_react14.useState)(false);
   const [wrap, setWrap] = (0, import_react14.useState)(false);
   const [fontSize, setFontSize] = (0, import_react14.useState)(12.5);
+  const [confirmLeaveOpen, setConfirmLeaveOpen] = (0, import_react14.useState)(false);
   const draftKey = `${cwd}::${file}`;
   (0, import_react14.useEffect)(() => {
     let cancelled = false;
@@ -44094,6 +44392,29 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
     setDraft(normalizedBaseline);
     setActionNote(null);
   }, [dirty, saving, draftKey, normalizedBaseline]);
+  const handleBackClick = (0, import_react14.useCallback)(() => {
+    if (!onBack) return;
+    if (dirty) {
+      setConfirmLeaveOpen(true);
+      return;
+    }
+    onBack();
+  }, [onBack, dirty]);
+  const confirmDiscardAndLeave = (0, import_react14.useCallback)(() => {
+    unsavedDrafts.delete(draftKey);
+    setDraft(normalizedBaseline);
+    setActionNote(null);
+    setConfirmLeaveOpen(false);
+    onBack?.();
+  }, [draftKey, normalizedBaseline, onBack]);
+  (0, import_react14.useEffect)(() => {
+    if (!confirmLeaveOpen) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setConfirmLeaveOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [confirmLeaveOpen]);
   const save = (0, import_react14.useCallback)(async () => {
     if (!editable || !dirty || saving) return;
     setSaving(true);
@@ -44186,7 +44507,22 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
   const plainRender = draft === "" || draft.endsWith("\n") ? `${draft}\u200B` : draft;
   return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-root", children: [
     /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-wt-bar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: "1 1 180px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: "1 1 240px" }, children: [
+        onBack ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+          "button",
+          {
+            type: "button",
+            className: "dsh-review-diff-btn",
+            style: { flex: "none" },
+            onClick: handleBackClick,
+            title: t2("review.backToGraph"),
+            children: [
+              icon("arrowLeft", 12),
+              " ",
+              t2("review.backToGraph")
+            ]
+          }
+        ) : null,
         /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { display: "inline-flex", flex: "none", color: "var(--review-muted)" }, children: icon("file", 14) }),
         /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           "span",
@@ -44346,7 +44682,59 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
           }
         )
       ] })
-    ] }) })
+    ] }) }),
+    confirmLeaveOpen && typeof document !== "undefined" ? (0, import_react_dom4.createPortal)(
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+        "div",
+        {
+          className: "dsh-gp-modal-backdrop",
+          onClick: () => setConfirmLeaveOpen(false),
+          onKeyDown: (e) => {
+            if (e.key === "Enter") confirmDiscardAndLeave();
+          },
+          children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+            "div",
+            {
+              className: "dsh-gp-modal",
+              role: "alertdialog",
+              "aria-modal": "true",
+              "aria-labelledby": "dsh-gp-preview-leave-title",
+              "aria-describedby": "dsh-gp-preview-leave-desc",
+              onClick: (e) => e.stopPropagation(),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { id: "dsh-gp-preview-leave-title", className: "dsh-gp-modal-title", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { color: "var(--danger)", display: "inline-flex" }, children: icon("undo", 15) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: t2("review.unsavedLeaveTitle") })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { id: "dsh-gp-preview-leave-desc", className: "dsh-gp-modal-desc", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { children: t2("review.unsavedLeaveDesc", { file }) }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-gp-modal-actions", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+                    "button",
+                    {
+                      type: "button",
+                      className: "dsh-gp-modal-btn",
+                      onClick: () => setConfirmLeaveOpen(false),
+                      children: t2("menu.cancel")
+                    }
+                  ),
+                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+                    "button",
+                    {
+                      type: "button",
+                      className: "dsh-gp-modal-btn danger",
+                      autoFocus: true,
+                      onClick: confirmDiscardAndLeave,
+                      children: t2("review.discardAndBack")
+                    }
+                  )
+                ] })
+              ]
+            }
+          )
+        }
+      ),
+      document.body
+    ) : null
   ] });
 });
 
@@ -45253,6 +45641,7 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
         {
           graph,
           width,
+          layoutMode: "wide",
           branches,
           path: cwd,
           sessionId
@@ -46332,7 +46721,8 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
           {
             api,
             cwd: effectiveCwd,
-            file: previewFile
+            file: previewFile,
+            onBack: () => reviewStore.clearPreviewFile(props.sessionId)
           }
         ) }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
