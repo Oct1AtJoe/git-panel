@@ -15,13 +15,15 @@ export interface ReviewGraphViewProps {
   cwd: string
   sessionId?: string
   api: GitPanelApi
+  refreshSeq?: number
+  onRefreshingChange?: (refreshing: boolean) => void
 }
 
 /** 模块级内存缓存：避免切换会话或组件重挂载时白屏转圈 */
 const graphDataCache = new Map<string, { graph: GraphView; branches: BranchesView }>()
 
 export const ReviewGraphView = memo(function ReviewGraphView(props: ReviewGraphViewProps) {
-  const { cwd, sessionId, api } = props
+  const { cwd, sessionId, api, refreshSeq = 0, onRefreshingChange } = props
   ensureStyle()
   ensureReviewStyle()
   const t = useT()
@@ -33,6 +35,15 @@ export const ReviewGraphView = memo(function ReviewGraphView(props: ReviewGraphV
   const [error, setError] = useState<string | null>(null)
   /** 工作区不是 Git 仓库：这是业务状态，不是故障，应显示空态而非报错。 */
   const [notRepo, setNotRepo] = useState(false)
+
+  const loadSeqRef = useRef(0)
+  const mountedRef = useRef(true)
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+    }
+  }, [])
 
   const containerRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState<number>(() => (typeof window !== 'undefined' ? Math.round(window.innerWidth / getUiZoom()) - 300 : 800))
@@ -62,24 +73,27 @@ export const ReviewGraphView = memo(function ReviewGraphView(props: ReviewGraphV
   }, [cwd])
 
   const loadData = useCallback(() => {
+    const seq = ++loadSeqRef.current
     if (!cwd) {
       setGraph(null)
       setBranches(null)
       setLoading(false)
+      onRefreshingChange?.(false)
       return
     }
 
-    let cancelled = false
     const hasCache = graphDataCache.has(cwd)
     if (!hasCache) {
       setLoading(true)
     }
     setError(null)
     setNotRepo(false)
+    onRefreshingChange?.(true)
 
     Promise.all([api.graph(cwd), api.branches(cwd)]).then(([gRes, bRes]) => {
-      if (cancelled) return
+      if (!mountedRef.current || seq !== loadSeqRef.current) return
       setLoading(false)
+      onRefreshingChange?.(false)
       if (gRes.ok && bRes.ok) {
         setGraph(gRes.value)
         setBranches(bRes.value)
@@ -99,21 +113,23 @@ export const ReviewGraphView = memo(function ReviewGraphView(props: ReviewGraphV
         if (!hasCache) setError(err)
       }
     }).catch((err) => {
-      if (cancelled) return
+      if (!mountedRef.current || seq !== loadSeqRef.current) return
       setLoading(false)
+      onRefreshingChange?.(false)
       if (!hasCache) setError(String(err))
     })
-
-    return () => {
-      cancelled = true
-    }
-  }, [api, cwd])
+  }, [api, cwd, onRefreshingChange])
 
   useEffect(() => {
-    const cleanup = loadData()
-    return () => {
-      cleanup?.()
+    loadData()
+  }, [loadData, refreshSeq])
+
+  useEffect(() => {
+    const onSwitched = (): void => {
+      loadData()
     }
+    window.addEventListener('dsh-git-panel:switched', onSwitched)
+    return () => window.removeEventListener('dsh-git-panel:switched', onSwitched)
   }, [loadData])
 
   if (!cwd) {

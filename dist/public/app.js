@@ -45466,7 +45466,7 @@ function ensureReviewStyle() {
 var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
 var graphDataCache = /* @__PURE__ */ new Map();
 var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) {
-  const { cwd, sessionId, api } = props;
+  const { cwd, sessionId, api, refreshSeq = 0, onRefreshingChange } = props;
   ensureStyle();
   ensureReviewStyle();
   const t2 = useT();
@@ -45476,6 +45476,14 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
   const [loading, setLoading] = (0, import_react15.useState)(() => !cached);
   const [error, setError] = (0, import_react15.useState)(null);
   const [notRepo, setNotRepo] = (0, import_react15.useState)(false);
+  const loadSeqRef = (0, import_react15.useRef)(0);
+  const mountedRef = (0, import_react15.useRef)(true);
+  (0, import_react15.useEffect)(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
   const containerRef = (0, import_react15.useRef)(null);
   const [width, setWidth] = (0, import_react15.useState)(() => typeof window !== "undefined" ? Math.round(window.innerWidth / getUiZoom()) - 300 : 800);
   (0, import_react15.useEffect)(() => {
@@ -45500,22 +45508,25 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
     }
   }, [cwd]);
   const loadData = (0, import_react15.useCallback)(() => {
+    const seq = ++loadSeqRef.current;
     if (!cwd) {
       setGraph(null);
       setBranches(null);
       setLoading(false);
+      onRefreshingChange?.(false);
       return;
     }
-    let cancelled = false;
     const hasCache = graphDataCache.has(cwd);
     if (!hasCache) {
       setLoading(true);
     }
     setError(null);
     setNotRepo(false);
+    onRefreshingChange?.(true);
     Promise.all([api.graph(cwd), api.branches(cwd)]).then(([gRes, bRes]) => {
-      if (cancelled) return;
+      if (!mountedRef.current || seq !== loadSeqRef.current) return;
       setLoading(false);
+      onRefreshingChange?.(false);
       if (gRes.ok && bRes.ok) {
         setGraph(gRes.value);
         setBranches(bRes.value);
@@ -45530,19 +45541,21 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
         if (!hasCache) setError(err);
       }
     }).catch((err) => {
-      if (cancelled) return;
+      if (!mountedRef.current || seq !== loadSeqRef.current) return;
       setLoading(false);
+      onRefreshingChange?.(false);
       if (!hasCache) setError(String(err));
     });
-    return () => {
-      cancelled = true;
-    };
-  }, [api, cwd]);
+  }, [api, cwd, onRefreshingChange]);
   (0, import_react15.useEffect)(() => {
-    const cleanup = loadData();
-    return () => {
-      cleanup?.();
+    loadData();
+  }, [loadData, refreshSeq]);
+  (0, import_react15.useEffect)(() => {
+    const onSwitched = () => {
+      loadData();
     };
+    window.addEventListener("dsh-git-panel:switched", onSwitched);
+    return () => window.removeEventListener("dsh-git-panel:switched", onSwitched);
   }, [loadData]);
   if (!cwd) {
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
@@ -46628,6 +46641,8 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
   const [detail, setDetail] = (0, import_react18.useState)(null);
   const [loading, setLoading] = (0, import_react18.useState)(false);
   const [error, setError] = (0, import_react18.useState)(null);
+  const [graphRefreshSeq, setGraphRefreshSeq] = (0, import_react18.useState)(0);
+  const [graphRefreshing, setGraphRefreshing] = (0, import_react18.useState)(false);
   const [notRepo, setNotRepo] = (0, import_react18.useState)(false);
   const [selectedFile, setSelectedFile] = (0, import_react18.useState)(null);
   const [treeWidth, setTreeWidth] = (0, import_react18.useState)(() => {
@@ -46746,6 +46761,21 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
                   {
                     type: "button",
                     className: "dsh-review-diff-btn",
+                    onClick: () => setGraphRefreshSeq((n) => n + 1),
+                    disabled: graphRefreshing,
+                    title: t2("review.refresh"),
+                    children: [
+                      icon("refresh", 12),
+                      " ",
+                      t2("review.refresh")
+                    ]
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+                  "button",
+                  {
+                    type: "button",
+                    className: "dsh-review-diff-btn",
                     onClick: () => reviewStore.openWorkspaceChanges(props.sessionId),
                     children: [
                       icon("split", 12),
@@ -46760,7 +46790,9 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
                 {
                   cwd: effectiveCwd,
                   sessionId: props.sessionId,
-                  api
+                  api,
+                  refreshSeq: graphRefreshSeq,
+                  onRefreshingChange: setGraphRefreshing
                 }
               ) })
             ]

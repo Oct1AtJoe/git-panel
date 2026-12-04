@@ -50,6 +50,8 @@ export const ReviewView = memo(function ReviewView(props: ReviewViewProps) {
   const [detail, setDetail] = useState<CommitDetail | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [graphRefreshSeq, setGraphRefreshSeq] = useState(0)
+  const [graphRefreshing, setGraphRefreshing] = useState(false)
   /** 工作区不是 Git 仓库：显示中性空态，而不是把原始 git 报错当故障展示。 */
   const [notRepo, setNotRepo] = useState(false)
   const [selectedFile, setSelectedFile] = useState<CommitFileItem | null>(null)
@@ -187,6 +189,15 @@ export const ReviewView = memo(function ReviewView(props: ReviewViewProps) {
           <button
             type="button"
             className="dsh-review-diff-btn"
+            onClick={() => setGraphRefreshSeq((n) => n + 1)}
+            disabled={graphRefreshing}
+            title={t('review.refresh')}
+          >
+            {icon('refresh', 12)} {t('review.refresh')}
+          </button>
+          <button
+            type="button"
+            className="dsh-review-diff-btn"
             onClick={() => reviewStore.openWorkspaceChanges(props.sessionId)}
           >
             {icon('split', 12)} {t('review.workspace')}
@@ -197,6 +208,8 @@ export const ReviewView = memo(function ReviewView(props: ReviewViewProps) {
             cwd={effectiveCwd}
             sessionId={props.sessionId}
             api={api}
+            refreshSeq={graphRefreshSeq}
+            onRefreshingChange={setGraphRefreshing}
           />
         </div>
       </div>
