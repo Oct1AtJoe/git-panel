@@ -163,6 +163,7 @@ export const ReviewView = memo(function ReviewView(props: ReviewViewProps) {
       {showPreview && previewFile ? (
         <div style={{ display: 'flex', flex: 1, minHeight: 0, width: '100%', overflow: 'hidden' }}>
           <FilePreviewPanel
+            sessionId={props.sessionId}
             api={api}
             cwd={effectiveCwd}
             file={previewFile}

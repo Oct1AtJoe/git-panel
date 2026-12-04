@@ -1091,7 +1091,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useReducer(reducer, initialArg, init);
         }
-        function useRef7(initialValue) {
+        function useRef8(initialValue) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
@@ -1885,7 +1885,7 @@ var require_react_development = __commonJS({
         exports.useLayoutEffect = useLayoutEffect3;
         exports.useMemo = useMemo8;
         exports.useReducer = useReducer;
-        exports.useRef = useRef7;
+        exports.useRef = useRef8;
         exports.useState = useState16;
         exports.useSyncExternalStore = useSyncExternalStore3;
         exports.useTransition = useTransition;
@@ -28301,6 +28301,10 @@ var ReviewStore = class {
   changesBySession = /* @__PURE__ */ new Map();
   /** 只读源码预览目标（供全量文件树点击未改动文件时展示）。 */
   previewBySession = /* @__PURE__ */ new Map();
+  /** 按会话隔离的右侧图谱当前筛选分支（null / 缺省表示全部分支）。 */
+  graphBranchBySession = /* @__PURE__ */ new Map();
+  /** 未保存编辑页拦截器：处于 dirty 时负责弹出确认框并接管后续动作。 */
+  previewLeaveGuardBySession = /* @__PURE__ */ new Map();
   listeners = /* @__PURE__ */ new Set();
   getPreviewFile(sessionId) {
     if (!sessionId) return null;
@@ -28381,6 +28385,56 @@ var ReviewStore = class {
     this.changesBySession.set(sessionId, { file: "", scope: DEFAULT_DIFF_SCOPE });
     this.notify();
   }
+  /** 读取当前会话在右侧图谱中的分支筛选（null 表示全部）。 */
+  getGraphBranch(sessionId) {
+    if (!sessionId) return null;
+    return this.graphBranchBySession.get(sessionId) ?? null;
+  }
+  /** 更新当前会话的右侧图谱分支筛选（支持下拉/清除按钮双向同步）。 */
+  setGraphBranch(sessionId, branch) {
+    if (!sessionId) return;
+    const next = branch && branch.trim() !== "" ? branch : null;
+    const held = this.graphBranchBySession.get(sessionId) ?? null;
+    if (held === next) return;
+    if (next === null) {
+      this.graphBranchBySession.delete(sessionId);
+    } else {
+      this.graphBranchBySession.set(sessionId, next);
+    }
+    this.notify();
+  }
+  /** 注册当前会话编辑页未保存离开拦截器，返回取消注册函数。 */
+  setPreviewLeaveGuard(sessionId, guard) {
+    if (!sessionId || !guard) return () => {
+    };
+    this.previewLeaveGuardBySession.set(sessionId, guard);
+    return () => {
+      if (this.previewLeaveGuardBySession.get(sessionId) === guard) {
+        this.previewLeaveGuardBySession.delete(sessionId);
+      }
+    };
+  }
+  /**
+   * 点击分支行时直连右侧图谱：清掉提交 Diff / 工作区变更 / 预览页并按分支筛选。
+   * 若编辑页正存在未保存修改，则拦截跳转并唤起确认框，由用户决定是否放弃后继续。
+   */
+  focusBranchInGraph(sessionId, branch) {
+    if (!sessionId || !branch) return false;
+    const apply = () => {
+      this.targetsBySession.delete(sessionId);
+      this.changesBySession.delete(sessionId);
+      this.previewBySession.delete(sessionId);
+      this.graphBranchBySession.set(sessionId, branch);
+      this.notify();
+      this.activateTab();
+    };
+    const guard = this.previewBySession.has(sessionId) ? this.previewLeaveGuardBySession.get(sessionId) : void 0;
+    if (guard && guard(apply)) {
+      return false;
+    }
+    apply();
+    return true;
+  }
   /**
    * 点击 Git 面板「变更区」的文件：绑定工作区变更视图，并切到中间主区域本插件的 Tab。
    * 同时清掉提交审查目标，让这个 Tab 落到工作区分支。
@@ -28450,6 +28504,12 @@ function usePreviewFile(sessionId) {
   return (0, import_react6.useSyncExternalStore)(
     (cb) => reviewStore.subscribe(cb),
     () => reviewStore.getPreviewFile(sessionId)
+  );
+}
+function useGraphBranch(sessionId) {
+  return (0, import_react6.useSyncExternalStore)(
+    (cb) => reviewStore.subscribe(cb),
+    () => reviewStore.getGraphBranch(sessionId)
   );
 }
 
@@ -28859,25 +28919,6 @@ function areBranchesEqual(a, b) {
   }
   return true;
 }
-function areGraphsEqual(a, b) {
-  if (a === b) return true;
-  if (!a || !b) return false;
-  if (a.repo !== b.repo || a.current !== b.current) return false;
-  if (a.commits.length !== b.commits.length) return false;
-  const aTipsKeys = Object.keys(a.tips);
-  const bTipsKeys = Object.keys(b.tips);
-  if (aTipsKeys.length !== bTipsKeys.length) return false;
-  for (const k of aTipsKeys) {
-    if (a.tips[k] !== b.tips[k]) return false;
-  }
-  const sampleCount = Math.min(a.commits.length, 10);
-  for (let i = 0; i < sampleCount; i++) {
-    const c1 = a.commits[i];
-    const c2 = b.commits[i];
-    if (c1.sha !== c2.sha || c1.subject !== c2.subject || c1.date !== c2.date) return false;
-  }
-  return true;
-}
 var BranchRowView = (0, import_react7.memo)(function BranchRowView2(props) {
   const { row, isRemote, current, busy, onSelect, onActivate, onPull, onContextMenu } = props;
   const t2 = useT();
@@ -28916,10 +28957,10 @@ var BranchRowView = (0, import_react7.memo)(function BranchRowView2(props) {
     {
       className: "dsh-gp-row",
       title: `${row.name}
-${commitFull}${!isRemote ? `
+${commitFull}${onSelect ? `
 ${t2("row.clickToGraph")}` : ""}`,
       onClick: () => {
-        if (!isRemote && onSelect) onSelect(row.name);
+        if (onSelect) onSelect(row.name);
       },
       onDoubleClick: () => {
         if (busy) return;
@@ -29333,7 +29374,7 @@ var GRAPH_COL_LABEL_KEY = {
   date: "graph.col.date"
 };
 var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(props) {
-  const { graph, width, layoutMode, branches, path, sessionId, filterBranch, onClearFilter, onCherryPick, onRevert, onCopyHash } = props;
+  const { graph, width, layoutMode, branches, path, sessionId, filterBranch, onFilterBranchChange, onClearFilter, onCherryPick, onRevert, onCopyHash } = props;
   ensureStyle();
   const t2 = useT();
   const mode = layoutMode ?? "compact";
@@ -29348,9 +29389,10 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
   const [contextMenu, setContextMenu] = (0, import_react7.useState)(null);
   const [searchQuery, setSearchQuery] = (0, import_react7.useState)("");
   const [selectedBranch, setSelectedBranch] = (0, import_react7.useState)(filterBranch ?? "");
+  const activeBranch = onFilterBranchChange ? filterBranch ?? "" : selectedBranch;
   (0, import_react7.useEffect)(() => {
-    setSelectedBranch(filterBranch ?? "");
-  }, [filterBranch]);
+    if (!onFilterBranchChange) setSelectedBranch(filterBranch ?? "");
+  }, [filterBranch, onFilterBranchChange]);
   const handleContextMenu = (0, import_react7.useCallback)((event, commit) => {
     event.preventDefault();
     event.stopPropagation();
@@ -29366,9 +29408,8 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
   }, []);
   const displayCommits = (0, import_react7.useMemo)(() => {
     let list = graph.commits;
-    const branchToFilter = selectedBranch || filterBranch;
-    if (branchToFilter) {
-      list = filterCommitsByBranch(list, graph.tips, branchToFilter);
+    if (activeBranch) {
+      list = filterCommitsByBranch(list, graph.tips, activeBranch);
     }
     const q = searchQuery.trim().toLowerCase();
     if (q) {
@@ -29380,7 +29421,7 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
       });
     }
     return list;
-  }, [graph.commits, graph.tips, selectedBranch, filterBranch, searchQuery]);
+  }, [graph.commits, graph.tips, activeBranch, searchQuery]);
   const layout = (0, import_react7.useMemo)(() => layoutGraph(displayCommits), [displayCommits]);
   const localBranchNames = (0, import_react7.useMemo)(
     () => branches?.local.map((b) => b.name),
@@ -29511,10 +29552,14 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
         "select",
         {
           className: "dsh-gp-graph-branch-select",
-          value: selectedBranch,
+          value: activeBranch,
           onChange: (e) => {
             const val = e.target.value;
-            setSelectedBranch(val);
+            if (onFilterBranchChange) {
+              onFilterBranchChange(val || null);
+            } else {
+              setSelectedBranch(val);
+            }
             if (!val && onClearFilter) onClearFilter();
           },
           children: [
@@ -29528,17 +29573,24 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
         }
       ) })
     ] }),
-    filterBranch ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-filter-bar", children: [
+    activeBranch ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-filter-bar", children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-filter-ico", children: icon("branch", 12) }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-filter-label", children: t2("graph.filter.label") }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-filter-tag", title: filterBranch, children: filterBranch }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-filter-tag", title: activeBranch, children: activeBranch }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "button",
         {
           type: "button",
           className: "dsh-gp-filter-clear",
           title: t2("graph.filter.clear"),
-          onClick: onClearFilter,
+          onClick: () => {
+            if (onFilterBranchChange) {
+              onFilterBranchChange(null);
+            } else {
+              setSelectedBranch("");
+            }
+            onClearFilter?.();
+          },
           children: [
             icon("close", 11),
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("graph.filter.clear") })
@@ -29695,11 +29747,8 @@ function GitPanel(props) {
   const activeChangesFile = useChangesFile(sessionId);
   const activePreviewFile = usePreviewFile(sessionId);
   const [branches, setBranches] = (0, import_react7.useState)(null);
-  const [graph, setGraph] = (0, import_react7.useState)(null);
   const branchesRef = (0, import_react7.useRef)(null);
   branchesRef.current = branches;
-  const graphRef = (0, import_react7.useRef)(null);
-  graphRef.current = graph;
   const [loading, setLoading] = (0, import_react7.useState)(false);
   const loadSeq = (0, import_react7.useRef)(0);
   const pathRef = (0, import_react7.useRef)(path);
@@ -29735,7 +29784,6 @@ function GitPanel(props) {
     setStagedStats({});
     setUnstagedStats({});
     setStash(null);
-    setFilterBranch(null);
     const globalState = GLOBAL_GIT_BUSY_MAP.get(path);
     if (globalState) {
       if (globalState.busy !== void 0) setBusyState(globalState.busy);
@@ -29743,9 +29791,6 @@ function GitPanel(props) {
       if (globalState.message !== void 0) setMessageState(globalState.message);
     }
   }, [path]);
-  const [width, setWidth] = (0, import_react7.useState)(300);
-  const [filterBranch, setFilterBranch] = (0, import_react7.useState)(null);
-  const rootRef = (0, import_react7.useRef)(null);
   const [menu, setMenu] = (0, import_react7.useState)(null);
   const [menuMode, setMenuMode] = (0, import_react7.useState)("main");
   const [renameValue, setRenameValue] = (0, import_react7.useState)("");
@@ -29806,26 +29851,18 @@ function GitPanel(props) {
     if (!silent) {
       setLoading(true);
       setBranches(null);
-      setGraph(null);
       setMessage(null);
     }
     try {
       const b = await api.branches(path);
-      const g = await api.graph(path);
       if (seq !== loadSeq.current) return;
       if (b.ok) {
         if (!silent || !areBranchesEqual(branchesRef.current, b.value)) {
           setBranches(b.value);
         }
       }
-      if (g.ok) {
-        if (!silent || !areGraphsEqual(graphRef.current, g.value)) {
-          setGraph(g.value);
-        }
-      }
       if (!silent) {
         if (!b.ok) setMessage({ text: tError(b.error.code, b.error.message), kind: "err" });
-        else if (!g.ok) setMessage({ text: tError(g.error.code, g.error.message), kind: "err" });
         setLoading(false);
       }
     } finally {
@@ -30178,20 +30215,8 @@ function GitPanel(props) {
     window.addEventListener("dsh-git-panel:switched", onSwitched);
     return () => window.removeEventListener("dsh-git-panel:switched", onSwitched);
   }, [load, refreshStatus, refreshStash]);
-  (0, import_react7.useEffect)(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    const measure = (entries) => {
-      const w = entries?.[0]?.contentRect?.width ?? el.clientWidth;
-      if (w > 0) setWidth(Math.floor(w));
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
   if (!path) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp", ref: rootRef, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp", children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-head", children: t2("panel.title") }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-empty", children: t2("panel.empty") })
     ] });
@@ -30283,7 +30308,7 @@ function GitPanel(props) {
     // diff 的容器只在 changes 非空时才渲染，因此判据必须同时要求 changes 非空：
     // 只看 diffState 时，任何「diff 打开、清单变空」的时序都会留下一个既没有
     // diff、也没有分支列表的白屏面板。
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `dsh-gp${diffState !== null && changes.length > 0 ? " has-diff" : ""}`, ref: rootRef, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `dsh-gp${diffState !== null && changes.length > 0 ? " has-diff" : ""}`, children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("panel.title") }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { style: { color: "var(--muted)", fontWeight: 400, fontSize: 11 }, children: repoName }),
@@ -30296,21 +30321,6 @@ function GitPanel(props) {
           setDiffState(null);
           setTab("branches");
         }, children: t2("tab.branches") }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-          "div",
-          {
-            className: `dsh-gp-tab${tab === "graph" ? " active" : ""}`,
-            onClick: () => {
-              setDiffState(null);
-              if (tab === "graph" && filterBranch) {
-                setFilterBranch(null);
-              } else {
-                setTab("graph");
-              }
-            },
-            children: t2("tab.graph")
-          }
-        ),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: `dsh-gp-tab${tab === "files" ? " active" : ""}`, onClick: () => {
           setDiffState(null);
           setTab("files");
@@ -30713,9 +30723,9 @@ function GitPanel(props) {
         })()
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-body", children: [
-        loading && !branches && !graph ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-empty", children: t2("loading") }) : null,
-        !loading && message && !branches && !graph ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-warn", children: message.text }) : null,
-        message && (branches || graph) ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `dsh-gp-msg ${message.kind}`, children: [
+        loading && !branches ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-empty", children: t2("loading") }) : null,
+        !loading && message && !branches ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-warn", children: message.text }) : null,
+        message && branches ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `dsh-gp-msg ${message.kind}`, children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-msg-row", children: [
             /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dsh-gp-msg-text", children: [
               busy ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-spinner", "aria-hidden": "true" }) : null,
@@ -30845,8 +30855,8 @@ function GitPanel(props) {
                   current: branches.current,
                   busy,
                   onSelect: (branch) => {
-                    setFilterBranch(branch);
-                    setTab("graph");
+                    const sid = sessionId ?? path;
+                    if (sid) reviewStore.focusBranchInGraph(sid, branch);
                   },
                   onActivate: activateLocal,
                   onPull: () => void runOp(t2("op.pull"), () => api.pull(path), "pull"),
@@ -30868,6 +30878,10 @@ function GitPanel(props) {
                   isRemote: true,
                   current: branches.current,
                   busy,
+                  onSelect: (branch) => {
+                    const sid = sessionId ?? path;
+                    if (sid) reviewStore.focusBranchInGraph(sid, branch);
+                  },
                   onActivate: activateRemote,
                   onContextMenu: openMenu
                 },
@@ -30877,24 +30891,6 @@ function GitPanel(props) {
           })(),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { padding: 8 }, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "dsh-gp-btn", disabled: busy, onClick: () => void runOp(t2("fetch.all"), () => api.fetchAll(path), "fetch"), children: t2("fetch.all") }) })
         ] }) : null,
-        tab === "graph" && graph ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-          GraphViewComponent,
-          {
-            graph,
-            width,
-            layoutMode: "compact",
-            branches,
-            path,
-            sessionId,
-            filterBranch,
-            onClearFilter: () => setFilterBranch(null),
-            onCherryPick: (sha) => void runOp(t2("op.cherryPick"), () => api.cherryPick(path, sha)),
-            onRevert: (sha) => void runOp(t2("op.revert"), () => api.revertCommit(path, sha)),
-            onCopyHash: (sha) => {
-              setMessage({ text: `${t2("graph.menu.copyHash.done")}: ${sha}`, kind: "ok" });
-            }
-          }
-        ) : null,
         tab === "files" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
           FileTreeTab,
           {
@@ -44316,7 +44312,7 @@ function toggleBlockCommentLines(block, blockStart, blockEnd, selStart, selEnd, 
 var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
 var unsavedDrafts = /* @__PURE__ */ new Map();
 var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props) {
-  const { api, cwd, file, onBack } = props;
+  const { sessionId, api, cwd, file, onBack } = props;
   ensureStyle();
   const t2 = useT();
   const [baselineText, setBaselineText] = (0, import_react14.useState)("");
@@ -44330,9 +44326,12 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
   const [wrap, setWrap] = (0, import_react14.useState)(false);
   const [fontSize, setFontSize] = (0, import_react14.useState)(12.5);
   const [confirmLeaveOpen, setConfirmLeaveOpen] = (0, import_react14.useState)(false);
+  const pendingLeaveActionRef = (0, import_react14.useRef)(null);
   const draftKey = `${cwd}::${file}`;
   (0, import_react14.useEffect)(() => {
     let cancelled = false;
+    pendingLeaveActionRef.current = null;
+    setConfirmLeaveOpen(false);
     setLoading(true);
     setError(null);
     setActionNote(null);
@@ -44368,6 +44367,16 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
   const originalEol = (0, import_react14.useMemo)(() => detectEol(baselineText), [baselineText]);
   const editable = !loading && error === null && !binary && !truncated;
   const dirty = editable && draft !== normalizedBaseline;
+  const dirtyRef = (0, import_react14.useRef)(dirty);
+  dirtyRef.current = dirty;
+  (0, import_react14.useEffect)(() => {
+    return reviewStore.setPreviewLeaveGuard(sessionId, (proceed) => {
+      if (!dirtyRef.current) return false;
+      pendingLeaveActionRef.current = proceed;
+      setConfirmLeaveOpen(true);
+      return true;
+    });
+  }, [sessionId]);
   (0, import_react14.useEffect)(() => {
     if (!dirty) return;
     const onBeforeUnload = (e) => {
@@ -44392,9 +44401,14 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
     setDraft(normalizedBaseline);
     setActionNote(null);
   }, [dirty, saving, draftKey, normalizedBaseline]);
+  const cancelLeaveConfirm = (0, import_react14.useCallback)(() => {
+    pendingLeaveActionRef.current = null;
+    setConfirmLeaveOpen(false);
+  }, []);
   const handleBackClick = (0, import_react14.useCallback)(() => {
     if (!onBack) return;
     if (dirty) {
+      pendingLeaveActionRef.current = null;
       setConfirmLeaveOpen(true);
       return;
     }
@@ -44405,16 +44419,22 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
     setDraft(normalizedBaseline);
     setActionNote(null);
     setConfirmLeaveOpen(false);
-    onBack?.();
+    const pending = pendingLeaveActionRef.current;
+    pendingLeaveActionRef.current = null;
+    if (pending) {
+      pending();
+    } else {
+      onBack?.();
+    }
   }, [draftKey, normalizedBaseline, onBack]);
   (0, import_react14.useEffect)(() => {
     if (!confirmLeaveOpen) return;
     const onKey = (e) => {
-      if (e.key === "Escape") setConfirmLeaveOpen(false);
+      if (e.key === "Escape") cancelLeaveConfirm();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [confirmLeaveOpen]);
+  }, [confirmLeaveOpen, cancelLeaveConfirm]);
   const save = (0, import_react14.useCallback)(async () => {
     if (!editable || !dirty || saving) return;
     setSaving(true);
@@ -44688,7 +44708,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
         "div",
         {
           className: "dsh-gp-modal-backdrop",
-          onClick: () => setConfirmLeaveOpen(false),
+          onClick: cancelLeaveConfirm,
           onKeyDown: (e) => {
             if (e.key === "Enter") confirmDiscardAndLeave();
           },
@@ -44713,7 +44733,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
                     {
                       type: "button",
                       className: "dsh-gp-modal-btn",
-                      onClick: () => setConfirmLeaveOpen(false),
+                      onClick: cancelLeaveConfirm,
                       children: t2("menu.cancel")
                     }
                   ),
@@ -45470,6 +45490,7 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
   ensureStyle();
   ensureReviewStyle();
   const t2 = useT();
+  const filterBranch = useGraphBranch(sessionId);
   const cached = cwd ? graphDataCache.get(cwd) : void 0;
   const [graph, setGraph] = (0, import_react15.useState)(() => cached?.graph ?? null);
   const [branches, setBranches] = (0, import_react15.useState)(() => cached?.branches ?? null);
@@ -45657,7 +45678,10 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
           layoutMode: "wide",
           branches,
           path: cwd,
-          sessionId
+          sessionId,
+          filterBranch,
+          onFilterBranchChange: (branch) => reviewStore.setGraphBranch(sessionId, branch),
+          onClearFilter: () => reviewStore.setGraphBranch(sessionId, null)
         }
       ) : null
     }
@@ -46734,6 +46758,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
         showPreview && previewFile ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { display: "flex", flex: 1, minHeight: 0, width: "100%", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
           FilePreviewPanel,
           {
+            sessionId: props.sessionId,
             api,
             cwd: effectiveCwd,
             file: previewFile,

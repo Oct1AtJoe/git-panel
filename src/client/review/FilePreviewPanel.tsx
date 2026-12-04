@@ -2,7 +2,7 @@
  * 文件源码预览与原地编辑一体面板：底层 highlight.js 彩色高亮 + 顶层透明 <textarea> 叠合编辑，
  * 非折行下带同步等宽行号；保留原文件 CRLF/LF 行尾并通过 /git-panel/save-file 安全写回。
  */
-import { memo, useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 import type { GitPanelApi } from '../api.ts'
 import { tError, useT } from '../i18n.ts'
@@ -10,8 +10,10 @@ import { icon } from '../icons.tsx'
 import { ensureStyle } from '../Panel.tsx'
 import { computeToggleComment } from './code-comment.ts'
 import { detectEol, highlightPreviewHtml } from './code-highlight.ts'
+import { reviewStore } from './review-store.ts'
 
 export interface FilePreviewPanelProps {
+  sessionId?: string
   api: GitPanelApi
   cwd: string
   file: string
@@ -22,7 +24,7 @@ export interface FilePreviewPanelProps {
 const unsavedDrafts = new Map<string, string>()
 
 export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePreviewPanelProps) {
-  const { api, cwd, file, onBack } = props
+  const { sessionId, api, cwd, file, onBack } = props
   ensureStyle()
   const t = useT()
   const [baselineText, setBaselineText] = useState('')
@@ -36,11 +38,14 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
   const [wrap, setWrap] = useState(false)
   const [fontSize, setFontSize] = useState(12.5)
   const [confirmLeaveOpen, setConfirmLeaveOpen] = useState(false)
+  const pendingLeaveActionRef = useRef<(() => void) | null>(null)
 
   const draftKey = `${cwd}::${file}`
 
   useEffect(() => {
     let cancelled = false
+    pendingLeaveActionRef.current = null
+    setConfirmLeaveOpen(false)
     setLoading(true)
     setError(null)
     setActionNote(null)
@@ -75,6 +80,17 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
   const originalEol = useMemo(() => detectEol(baselineText), [baselineText])
   const editable = !loading && error === null && !binary && !truncated
   const dirty = editable && draft !== normalizedBaseline
+  const dirtyRef = useRef(dirty)
+  dirtyRef.current = dirty
+
+  useEffect(() => {
+    return reviewStore.setPreviewLeaveGuard(sessionId, (proceed) => {
+      if (!dirtyRef.current) return false
+      pendingLeaveActionRef.current = proceed
+      setConfirmLeaveOpen(true)
+      return true
+    })
+  }, [sessionId])
 
   useEffect(() => {
     if (!dirty) return
@@ -103,9 +119,15 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
     setActionNote(null)
   }, [dirty, saving, draftKey, normalizedBaseline])
 
+  const cancelLeaveConfirm = useCallback((): void => {
+    pendingLeaveActionRef.current = null
+    setConfirmLeaveOpen(false)
+  }, [])
+
   const handleBackClick = useCallback((): void => {
     if (!onBack) return
     if (dirty) {
+      pendingLeaveActionRef.current = null
       setConfirmLeaveOpen(true)
       return
     }
@@ -117,17 +139,23 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
     setDraft(normalizedBaseline)
     setActionNote(null)
     setConfirmLeaveOpen(false)
-    onBack?.()
+    const pending = pendingLeaveActionRef.current
+    pendingLeaveActionRef.current = null
+    if (pending) {
+      pending()
+    } else {
+      onBack?.()
+    }
   }, [draftKey, normalizedBaseline, onBack])
 
   useEffect(() => {
     if (!confirmLeaveOpen) return
     const onKey = (e: globalThis.KeyboardEvent): void => {
-      if (e.key === 'Escape') setConfirmLeaveOpen(false)
+      if (e.key === 'Escape') cancelLeaveConfirm()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [confirmLeaveOpen])
+  }, [confirmLeaveOpen, cancelLeaveConfirm])
 
   const save = useCallback(async (): Promise<void> => {
     if (!editable || !dirty || saving) return
@@ -401,7 +429,7 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
       {confirmLeaveOpen && typeof document !== 'undefined' ? createPortal(
         <div
           className="dsh-gp-modal-backdrop"
-          onClick={() => setConfirmLeaveOpen(false)}
+          onClick={cancelLeaveConfirm}
           onKeyDown={(e) => {
             if (e.key === 'Enter') confirmDiscardAndLeave()
           }}
@@ -425,7 +453,7 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
               <button
                 type="button"
                 className="dsh-gp-modal-btn"
-                onClick={() => setConfirmLeaveOpen(false)}
+                onClick={cancelLeaveConfirm}
               >
                 {t('menu.cancel')}
               </button>

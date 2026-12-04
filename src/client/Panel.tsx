@@ -496,28 +496,7 @@ function areBranchesEqual(a: BranchesView | null, b: BranchesView | null): boole
   return true
 }
 
-/** 比较两次拉取的提交图数据是否完全一致（用于后台静默刷新防抖）。 */
-function areGraphsEqual(a: GraphView | null, b: GraphView | null): boolean {
-  if (a === b) return true
-  if (!a || !b) return false
-  if (a.repo !== b.repo || a.current !== b.current) return false
-  if (a.commits.length !== b.commits.length) return false
-  const aTipsKeys = Object.keys(a.tips)
-  const bTipsKeys = Object.keys(b.tips)
-  if (aTipsKeys.length !== bTipsKeys.length) return false
-  for (const k of aTipsKeys) {
-    if (a.tips[k] !== b.tips[k]) return false
-  }
-  const sampleCount = Math.min(a.commits.length, 10)
-  for (let i = 0; i < sampleCount; i++) {
-    const c1 = a.commits[i]!
-    const c2 = b.commits[i]!
-    if (c1.sha !== c2.sha || c1.subject !== c2.subject || c1.date !== c2.date) return false
-  }
-  return true
-}
-
-/** GitLens 风格的分支行（双行信息分层）：单击查看图谱，双击激活，右键打开菜单。 */
+/** GitLens 风格的分支行（双行信息分层）：单击查看右侧图谱，双击激活，右键打开菜单。 */
 const BranchRowView = memo(function BranchRowView(props: {
   row: BranchRow
   isRemote: boolean
@@ -560,9 +539,9 @@ const BranchRowView = memo(function BranchRowView(props: {
   return (
     <div
       className="dsh-gp-row"
-      title={`${row.name}\n${commitFull}${!isRemote ? `\n${t('row.clickToGraph')}` : ''}`}
+      title={`${row.name}\n${commitFull}${onSelect ? `\n${t('row.clickToGraph')}` : ''}`}
       onClick={() => {
-        if (!isRemote && onSelect) onSelect(row.name)
+        if (onSelect) onSelect(row.name)
       }}
       onDoubleClick={() => {
         if (busy) return
@@ -1084,12 +1063,13 @@ export const GraphViewComponent = memo(function GraphViewComponent(props: {
   path?: string
   sessionId?: string
   filterBranch?: string | null
+  onFilterBranchChange?: (branch: string | null) => void
   onClearFilter?: () => void
   onCherryPick?: (sha: string) => void
   onRevert?: (sha: string) => void
   onCopyHash?: (sha: string) => void
 }): React.ReactElement {
-  const { graph, width, layoutMode, branches, path, sessionId, filterBranch, onClearFilter, onCherryPick, onRevert, onCopyHash } = props
+  const { graph, width, layoutMode, branches, path, sessionId, filterBranch, onFilterBranchChange, onClearFilter, onCherryPick, onRevert, onCopyHash } = props
   ensureStyle()
   const t = useT()
   const mode: GraphLayoutMode = layoutMode ?? 'compact'
@@ -1110,10 +1090,11 @@ export const GraphViewComponent = memo(function GraphViewComponent(props: {
 
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedBranch, setSelectedBranch] = useState<string>(filterBranch ?? '')
+  const activeBranch = onFilterBranchChange ? (filterBranch ?? '') : selectedBranch
 
   useEffect(() => {
-    setSelectedBranch(filterBranch ?? '')
-  }, [filterBranch])
+    if (!onFilterBranchChange) setSelectedBranch(filterBranch ?? '')
+  }, [filterBranch, onFilterBranchChange])
 
   const handleContextMenu = useCallback((event: React.MouseEvent, commit: LayoutCommit) => {
     event.preventDefault()
@@ -1132,9 +1113,8 @@ export const GraphViewComponent = memo(function GraphViewComponent(props: {
 
   const displayCommits = useMemo(() => {
     let list = graph.commits
-    const branchToFilter = selectedBranch || filterBranch
-    if (branchToFilter) {
-      list = filterCommitsByBranch(list, graph.tips, branchToFilter)
+    if (activeBranch) {
+      list = filterCommitsByBranch(list, graph.tips, activeBranch)
     }
     const q = searchQuery.trim().toLowerCase()
     if (q) {
@@ -1146,7 +1126,7 @@ export const GraphViewComponent = memo(function GraphViewComponent(props: {
       })
     }
     return list
-  }, [graph.commits, graph.tips, selectedBranch, filterBranch, searchQuery])
+  }, [graph.commits, graph.tips, activeBranch, searchQuery])
 
   const layout = useMemo(() => layoutGraph(displayCommits), [displayCommits])
   const localBranchNames = useMemo(
@@ -1287,10 +1267,14 @@ export const GraphViewComponent = memo(function GraphViewComponent(props: {
         <div className="dsh-gp-graph-branch-select-wrap">
           <select
             className="dsh-gp-graph-branch-select"
-            value={selectedBranch}
+            value={activeBranch}
             onChange={(e) => {
               const val = e.target.value
-              setSelectedBranch(val)
+              if (onFilterBranchChange) {
+                onFilterBranchChange(val || null)
+              } else {
+                setSelectedBranch(val)
+              }
               if (!val && onClearFilter) onClearFilter()
             }}
           >
@@ -1316,16 +1300,23 @@ export const GraphViewComponent = memo(function GraphViewComponent(props: {
           </select>
         </div>
       </div>
-      {filterBranch ? (
+      {activeBranch ? (
         <div className="dsh-gp-filter-bar">
           <span className="dsh-gp-filter-ico">{icon('branch', 12)}</span>
           <span className="dsh-gp-filter-label">{t('graph.filter.label')}</span>
-          <span className="dsh-gp-filter-tag" title={filterBranch}>{filterBranch}</span>
+          <span className="dsh-gp-filter-tag" title={activeBranch}>{activeBranch}</span>
           <button
             type="button"
             className="dsh-gp-filter-clear"
             title={t('graph.filter.clear')}
-            onClick={onClearFilter}
+            onClick={() => {
+              if (onFilterBranchChange) {
+                onFilterBranchChange(null)
+              } else {
+                setSelectedBranch('')
+              }
+              onClearFilter?.()
+            }}
           >
             {icon('close', 11)}
             <span>{t('graph.filter.clear')}</span>
@@ -1495,15 +1486,12 @@ export function GitPanel(props: {
 }): React.ReactElement {
   const { path, api, sessionId, onOpenDiff, onRefreshStatus, statusCache, onOpenAiSettings } = props
   const t = useT()
-  const [tab, setTab] = useState<'branches' | 'graph' | 'files'>('branches')
+  const [tab, setTab] = useState<'branches' | 'files'>('branches')
   const activeChangesFile = useChangesFile(sessionId)
   const activePreviewFile = usePreviewFile(sessionId)
   const [branches, setBranches] = useState<BranchesView | null>(null)
-  const [graph, setGraph] = useState<GraphView | null>(null)
   const branchesRef = useRef<BranchesView | null>(null)
   branchesRef.current = branches
-  const graphRef = useRef<GraphView | null>(null)
-  graphRef.current = graph
   const [loading, setLoading] = useState(false)
   // 对进行中的加载做单调递增保护（见 load()）。
   const loadSeq = useRef(0)
@@ -1551,7 +1539,6 @@ export function GitPanel(props: {
     setStagedStats({})
     setUnstagedStats({})
     setStash(null)
-    setFilterBranch(null)
     const globalState = GLOBAL_GIT_BUSY_MAP.get(path)
     if (globalState) {
       if (globalState.busy !== undefined) setBusyState(globalState.busy)
@@ -1559,9 +1546,6 @@ export function GitPanel(props: {
       if (globalState.message !== undefined) setMessageState(globalState.message)
     }
   }, [path])
-  const [width, setWidth] = useState(300)
-  const [filterBranch, setFilterBranch] = useState<string | null>(null)
-  const rootRef = useRef<HTMLDivElement | null>(null)
   // 右键上下文菜单。
   const [menu, setMenu] = useState<{
     x: number
@@ -1683,28 +1667,18 @@ export function GitPanel(props: {
     if (!silent) {
       setLoading(true)
       setBranches(null)
-      setGraph(null)
       setMessage(null)
     }
     try {
-      // 串行：branches 与 graph 内部各要 fork 三四个 git，并发会让宿主在
-      // Windows 上同时 CreateProcess 十几个进程，单次耗时翻三倍以上。
       const b = await api.branches(path)
-      const g = await api.graph(path)
       if (seq !== loadSeq.current) return
       if (b.ok) {
         if (!silent || !areBranchesEqual(branchesRef.current, b.value)) {
           setBranches(b.value)
         }
       }
-      if (g.ok) {
-        if (!silent || !areGraphsEqual(graphRef.current, g.value)) {
-          setGraph(g.value)
-        }
-      }
       if (!silent) {
         if (!b.ok) setMessage({ text: tError(b.error.code, b.error.message), kind: 'err' })
-        else if (!g.ok) setMessage({ text: tError(g.error.code, g.error.message), kind: 'err' })
         setLoading(false)
       }
     } finally {
@@ -2142,22 +2116,9 @@ export function GitPanel(props: {
     return () => window.removeEventListener('dsh-git-panel:switched', onSwitched)
   }, [load, refreshStatus, refreshStash])
 
-  useEffect(() => {
-    const el = rootRef.current
-    if (!el) return
-    const measure = (entries?: ResizeObserverEntry[]): void => {
-      const w = entries?.[0]?.contentRect?.width ?? el.clientWidth
-      if (w > 0) setWidth(Math.floor(w))
-    }
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
   if (!path) {
     return (
-      <div className="dsh-gp" ref={rootRef}>
+      <div className="dsh-gp">
         <div className="dsh-gp-head">{t('panel.title')}</div>
         <div className="dsh-gp-empty">{t('panel.empty')}</div>
       </div>
@@ -2282,7 +2243,7 @@ export function GitPanel(props: {
     // diff 的容器只在 changes 非空时才渲染，因此判据必须同时要求 changes 非空：
     // 只看 diffState 时，任何「diff 打开、清单变空」的时序都会留下一个既没有
     // diff、也没有分支列表的白屏面板。
-    <div className={`dsh-gp${diffState !== null && changes.length > 0 ? ' has-diff' : ''}`} ref={rootRef}>
+    <div className={`dsh-gp${diffState !== null && changes.length > 0 ? ' has-diff' : ''}`}>
       <div className="dsh-gp-head">
         <span>{t('panel.title')}</span>
         <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 11 }}>{repoName}</span>
@@ -2299,19 +2260,6 @@ export function GitPanel(props: {
       {busy ? <div className="dsh-gp-progress" role="progressbar" aria-label={pendingOpLabel ?? t('op.refresh')} /> : null}
       <div className="dsh-gp-tabs">
         <div className={`dsh-gp-tab${tab === 'branches' ? ' active' : ''}`} onClick={() => { setDiffState(null); setTab('branches') }}>{t('tab.branches')}</div>
-        <div
-          className={`dsh-gp-tab${tab === 'graph' ? ' active' : ''}`}
-          onClick={() => {
-            setDiffState(null)
-            if (tab === 'graph' && filterBranch) {
-              setFilterBranch(null)
-            } else {
-              setTab('graph')
-            }
-          }}
-        >
-          {t('tab.graph')}
-        </div>
         <div className={`dsh-gp-tab${tab === 'files' ? ' active' : ''}`} onClick={() => { setDiffState(null); setTab('files') }}>{t('tab.files')}</div>
       </div>
       <div className="dsh-gp-write">
@@ -2584,11 +2532,11 @@ export function GitPanel(props: {
         })()}
       </div>
       <div className="dsh-gp-body">
-        {loading && !branches && !graph ? <div className="dsh-gp-empty">{t('loading')}</div> : null}
-        {!loading && message && !branches && !graph ? (
+        {loading && !branches ? <div className="dsh-gp-empty">{t('loading')}</div> : null}
+        {!loading && message && !branches ? (
           <div className="dsh-gp-warn">{message.text}</div>
         ) : null}
-        {message && (branches || graph) ? (
+        {message && branches ? (
           <div className={`dsh-gp-msg ${message.kind}`}>
             <div className="dsh-gp-msg-row">
               <span className="dsh-gp-msg-text">
@@ -2709,8 +2657,8 @@ export function GitPanel(props: {
                       current={branches.current}
                       busy={busy}
                       onSelect={(branch) => {
-                        setFilterBranch(branch)
-                        setTab('graph')
+                        const sid = sessionId ?? path
+                        if (sid) reviewStore.focusBranchInGraph(sid, branch)
                       }}
                       onActivate={activateLocal}
                       onPull={() => void runOp(t('op.pull'), () => api.pull(path), 'pull')}
@@ -2726,6 +2674,10 @@ export function GitPanel(props: {
                       isRemote
                       current={branches.current}
                       busy={busy}
+                      onSelect={(branch) => {
+                        const sid = sessionId ?? path
+                        if (sid) reviewStore.focusBranchInGraph(sid, branch)
+                      }}
                       onActivate={activateRemote}
                       onContextMenu={openMenu}
                     />
@@ -2739,24 +2691,6 @@ export function GitPanel(props: {
               </button>
             </div>
           </>
-        ) : null}
-
-        {tab === 'graph' && graph ? (
-          <GraphViewComponent
-            graph={graph}
-            width={width}
-            layoutMode="compact"
-            branches={branches}
-            path={path}
-            sessionId={sessionId}
-            filterBranch={filterBranch}
-            onClearFilter={() => setFilterBranch(null)}
-            onCherryPick={(sha) => void runOp(t('op.cherryPick'), () => api.cherryPick(path, sha))}
-            onRevert={(sha) => void runOp(t('op.revert'), () => api.revertCommit(path, sha))}
-            onCopyHash={(sha) => {
-              setMessage({ text: `${t('graph.menu.copyHash.done')}: ${sha}`, kind: 'ok' })
-            }}
-          />
         ) : null}
 
         {tab === 'files' ? (

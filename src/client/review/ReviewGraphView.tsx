@@ -10,6 +10,7 @@ import { tError, useT } from '../i18n.ts'
 import { ensureStyle, GraphViewComponent } from '../Panel.tsx'
 import { getUiZoom } from '../ui-zoom.ts'
 import { ensureReviewStyle } from './review.css.ts'
+import { reviewStore, useGraphBranch } from './review-store.ts'
 
 export interface ReviewGraphViewProps {
   cwd: string
@@ -27,6 +28,7 @@ export const ReviewGraphView = memo(function ReviewGraphView(props: ReviewGraphV
   ensureStyle()
   ensureReviewStyle()
   const t = useT()
+  const filterBranch = useGraphBranch(sessionId)
 
   const cached = cwd ? graphDataCache.get(cwd) : undefined
   const [graph, setGraph] = useState<GraphView | null>(() => cached?.graph ?? null)
@@ -229,6 +231,9 @@ export const ReviewGraphView = memo(function ReviewGraphView(props: ReviewGraphV
           branches={branches}
           path={cwd}
           sessionId={sessionId}
+          filterBranch={filterBranch}
+          onFilterBranchChange={(branch) => reviewStore.setGraphBranch(sessionId, branch)}
+          onClearFilter={() => reviewStore.setGraphBranch(sessionId, null)}
         />
       ) : null}
     </div>

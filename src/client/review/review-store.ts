@@ -26,6 +26,10 @@ class ReviewStore {
   private changesBySession = new Map<string, { file: string; scope: DiffScope }>()
   /** 只读源码预览目标（供全量文件树点击未改动文件时展示）。 */
   private previewBySession = new Map<string, string>()
+  /** 按会话隔离的右侧图谱当前筛选分支（null / 缺省表示全部分支）。 */
+  private graphBranchBySession = new Map<string, string | null>()
+  /** 未保存编辑页拦截器：处于 dirty 时负责弹出确认框并接管后续动作。 */
+  private previewLeaveGuardBySession = new Map<string, (proceed: () => void) => boolean>()
   private listeners = new Set<() => void>()
 
   getPreviewFile(sessionId?: string): string | null {
@@ -119,6 +123,64 @@ class ReviewStore {
     this.notify()
   }
 
+  /** 读取当前会话在右侧图谱中的分支筛选（null 表示全部）。 */
+  getGraphBranch(sessionId?: string): string | null {
+    if (!sessionId) return null
+    return this.graphBranchBySession.get(sessionId) ?? null
+  }
+
+  /** 更新当前会话的右侧图谱分支筛选（支持下拉/清除按钮双向同步）。 */
+  setGraphBranch(sessionId: string | undefined, branch: string | null): void {
+    if (!sessionId) return
+    const next = branch && branch.trim() !== '' ? branch : null
+    const held = this.graphBranchBySession.get(sessionId) ?? null
+    if (held === next) return
+    if (next === null) {
+      this.graphBranchBySession.delete(sessionId)
+    } else {
+      this.graphBranchBySession.set(sessionId, next)
+    }
+    this.notify()
+  }
+
+  /** 注册当前会话编辑页未保存离开拦截器，返回取消注册函数。 */
+  setPreviewLeaveGuard(
+    sessionId: string | undefined,
+    guard?: (proceed: () => void) => boolean,
+  ): () => void {
+    if (!sessionId || !guard) return () => {}
+    this.previewLeaveGuardBySession.set(sessionId, guard)
+    return () => {
+      if (this.previewLeaveGuardBySession.get(sessionId) === guard) {
+        this.previewLeaveGuardBySession.delete(sessionId)
+      }
+    }
+  }
+
+  /**
+   * 点击分支行时直连右侧图谱：清掉提交 Diff / 工作区变更 / 预览页并按分支筛选。
+   * 若编辑页正存在未保存修改，则拦截跳转并唤起确认框，由用户决定是否放弃后继续。
+   */
+  focusBranchInGraph(sessionId: string | undefined, branch: string): boolean {
+    if (!sessionId || !branch) return false
+    const apply = (): void => {
+      this.targetsBySession.delete(sessionId)
+      this.changesBySession.delete(sessionId)
+      this.previewBySession.delete(sessionId)
+      this.graphBranchBySession.set(sessionId, branch)
+      this.notify()
+      this.activateTab()
+    }
+    const guard = this.previewBySession.has(sessionId)
+      ? this.previewLeaveGuardBySession.get(sessionId)
+      : undefined
+    if (guard && guard(apply)) {
+      return false
+    }
+    apply()
+    return true
+  }
+
   /**
    * 点击 Git 面板「变更区」的文件：绑定工作区变更视图，并切到中间主区域本插件的 Tab。
    * 同时清掉提交审查目标，让这个 Tab 落到工作区分支。
@@ -205,5 +267,13 @@ export function usePreviewFile(sessionId?: string): string | null {
   return useSyncExternalStore(
     (cb) => reviewStore.subscribe(cb),
     () => reviewStore.getPreviewFile(sessionId),
+  )
+}
+
+/** React Hook：响应式获取当前会话在右侧图谱中的分支筛选。 */
+export function useGraphBranch(sessionId?: string): string | null {
+  return useSyncExternalStore(
+    (cb) => reviewStore.subscribe(cb),
+    () => reviewStore.getGraphBranch(sessionId),
   )
 }
