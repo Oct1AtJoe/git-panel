@@ -55,7 +55,7 @@ export const CommitHeader = memo(function CommitHeader(props: CommitHeaderProps)
           type="button"
           onClick={() => setExpanded(!expanded)}
           className="dsh-review-toggle"
-          title={expanded ? '收起详情' : '展开详情'}
+          title={expanded ? t('review.collapseDetails') : t('review.expandDetails')}
           aria-expanded={expanded}
         >
           <span className={`dsh-review-toggle-icon${expanded ? ' dsh-review-toggle-open' : ''}`}>

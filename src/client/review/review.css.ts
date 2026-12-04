@@ -44,7 +44,9 @@ export const REVIEW_STYLE = `
 .dsh-review-wt-bar {
   flex: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  row-gap: 6px;
   gap: 8px;
   padding: 8px 12px;
   border-bottom: 1px solid var(--review-border);

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { AppConfigSnapshot, ScannedRepo } from '../core/types.ts'
 import type { GitPanelApi } from './api.ts'
+import { tError, useT } from './i18n.ts'
 import { icon } from './icons.tsx'
 
 export interface RepoScanModalProps {
@@ -17,6 +18,7 @@ export interface RepoScanModalProps {
 
 export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | null {
   const { open, api, defaultDir, onClose, onImported } = props
+  const t = useT()
   const [dirInput, setDirInput] = useState('')
   const [scannedRoot, setScannedRoot] = useState('')
   const [repos, setRepos] = useState<ScannedRepo[]>([])
@@ -52,14 +54,14 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
   const runScan = async (customDir?: string): Promise<void> => {
     setScanning(true)
     setError(null)
-    const res = await api.scanRepos(customDir)
+    const res = await api.scanRepos(customDir, 3, t('scan.pickTitle'))
     setScanning(false)
     if (!res.ok) {
-      setError(res.error.message)
+      setError(tError(res.error.code, res.error.message))
       return
     }
     if (res.value.cancelled) {
-      if (res.value.error) setError(res.value.error)
+      if (res.value.error) setError(tError(res.value.errorCode, res.value.error))
       return
     }
     setDirInput(res.value.root)
@@ -86,7 +88,7 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
     const res = await api.batchAddRepos(targets)
     setImporting(false)
     if (!res.ok) {
-      setError(res.error.message)
+      setError(tError(res.error.code, res.error.message))
       return
     }
     onImported(res.value.snapshot)
@@ -98,7 +100,7 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
       <div className="gp-modal" onClick={(e) => e.stopPropagation()}>
         <div className="gp-modal-head">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
-            {icon('folder', 15)} 批量扫描并添加 Git 仓库
+            {icon('folder', 15)} {t('scan.title')}
           </span>
           <button type="button" className="gp-icon-btn" onClick={onClose}>{icon('close', 14)}</button>
         </div>
@@ -108,7 +110,7 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
             <input
               className="gp-path-input"
               value={dirInput}
-              placeholder="输入父目录路径，例如 E:\vibeCoding"
+              placeholder={t('scan.dirPlaceholder')}
               onChange={(e) => setDirInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && dirInput.trim()) void runScan(dirInput.trim())
@@ -120,7 +122,7 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
               disabled={scanning || !dirInput.trim()}
               onClick={() => void runScan(dirInput.trim())}
             >
-              {scanning ? '扫描中…' : '扫描'}
+              {scanning ? t('scan.scanning') : t('scan.scanBtn')}
             </button>
             <button
               type="button"
@@ -128,7 +130,7 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
               disabled={scanning}
               onClick={() => void runScan()}
             >
-              {scanning ? '等待选择…' : '选择文件夹…'}
+              {scanning ? t('scan.picking') : t('scan.pickBtn')}
             </button>
           </div>
 
@@ -138,7 +140,7 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
             <>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, fontSize: 12 }}>
                 <span style={{ color: 'var(--app-muted)' }}>
-                  在 <code>{scannedRoot}</code> 找到 {repos.length} 个仓库（已选 {selected.size} 个）
+                  {t('scan.foundPre')}<code>{scannedRoot}</code>{t('scan.foundPost', { total: String(repos.length), selected: String(selected.size) })}
                 </span>
                 <span style={{ flex: 1 }} />
                 <button
@@ -146,14 +148,14 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
                   className="gp-mini-btn"
                   onClick={() => setSelected(new Set(visible.map((r) => r.path)))}
                 >
-                  全选
+                  {t('scan.selectAll')}
                 </button>
                 <button
                   type="button"
                   className="gp-mini-btn"
                   onClick={() => setSelected(new Set())}
                 >
-                  清空
+                  {t('scan.clear')}
                 </button>
               </div>
 
@@ -162,13 +164,13 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
                   className="gp-path-input"
                   style={{ width: '100%', marginBottom: 8 }}
                   value={filter}
-                  placeholder="过滤扫描出的仓库…"
+                  placeholder={t('scan.filterPh')}
                   onChange={(e) => setFilter(e.target.value)}
                 />
               ) : null}
 
               {visible.length === 0 ? (
-                <div className="gp-modal-empty">未扫描到包含 <code>.git</code> 的目录</div>
+                <div className="gp-modal-empty">{t('scan.emptyPre')}<code>.git</code>{t('scan.emptyPost')}</div>
               ) : (
                 <div className="gp-scan-list">
                   {visible.map((item) => {
@@ -184,7 +186,7 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                             <span style={{ fontWeight: 600, fontSize: 12.5 }}>{item.name}</span>
                             {item.alreadyAdded ? (
-                              <span className="gp-tag-muted">已在列表</span>
+                              <span className="gp-tag-muted">{t('scan.alreadyAdded')}</span>
                             ) : null}
                           </div>
                           <div className="gp-scan-path" title={item.path}>{item.path}</div>
@@ -197,20 +199,20 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
             </>
           ) : (
             <div className="gp-modal-empty">
-              输入或选择一个上级目录（最多向下扫描 3 层），即可批量发现并勾选多个本地 Git 仓库加入永久列表。
+              {t('scan.hint')}
             </div>
           )}
         </div>
 
         <div className="gp-modal-foot">
-          <button type="button" className="gp-btn" onClick={onClose}>取消</button>
+          <button type="button" className="gp-btn" onClick={onClose}>{t('menu.cancel')}</button>
           <button
             type="button"
             className="gp-btn primary"
             disabled={importing || selected.size === 0}
             onClick={() => void importSelected()}
           >
-            {importing ? '导入中…' : `添加选中的 ${selected.size} 个仓库`}
+            {importing ? t('scan.importing') : t('scan.importBtn', { count: String(selected.size) })}
           </button>
         </div>
       </div>

@@ -6,8 +6,9 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import type { CommitDetail, CommitFileItem } from '../../core/types.ts'
 import { GitPanelApi } from '../api.ts'
-import { useT } from '../i18n.ts'
+import { tError, useT } from '../i18n.ts'
 import { icon } from '../icons.tsx'
+import { getUiZoom } from '../ui-zoom.ts'
 import { CommitDiffPanel } from './CommitDiffPanel.tsx'
 import { CommitFileTree } from './CommitFileTree.tsx'
 import { CommitHeader } from './CommitHeader.tsx'
@@ -76,7 +77,7 @@ export const ReviewView = memo(function ReviewView(props: ReviewViewProps) {
 
     const onMouseMove = (moveEvent: MouseEvent) => {
       if (!isDraggingRef.current || !dragStartRef.current) return
-      const delta = moveEvent.clientX - dragStartRef.current.startX
+      const delta = (moveEvent.clientX - dragStartRef.current.startX) / getUiZoom()
       const newWidth = Math.min(MAX_TREE_WIDTH, Math.max(MIN_TREE_WIDTH, dragStartRef.current.startW + delta))
       setTreeWidth(newWidth)
     }
@@ -126,7 +127,7 @@ export const ReviewView = memo(function ReviewView(props: ReviewViewProps) {
         }
       } else {
         setNotRepo(res.error.code === 'not-a-repo')
-        setError(res.error.message || '获取提交详情失败')
+        setError(tError(res.error.code, res.error.message) || t('review.loadDetailFailed'))
       }
     }).catch((err) => {
       if (cancelled) return
@@ -312,7 +313,7 @@ export const ReviewView = memo(function ReviewView(props: ReviewViewProps) {
                   marginLeft: -2,
                   marginRight: -2,
                 }}
-                title="拖拽调节宽度"
+                title={t('review.treeWidth')}
               />
 
               {/* 右栏：Diff 视图 */}

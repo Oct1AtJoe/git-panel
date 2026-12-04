@@ -26043,15 +26043,893 @@ var require_core = __commonJS({
 var import_react20 = __toESM(require_react(), 1);
 var import_client = __toESM(require_client(), 1);
 
+// src/client/ui-zoom.ts
+var UI_ZOOM_KEY = "git-panel.uiZoom";
+var DEFAULT_UI_ZOOM = 1.25;
+var UI_ZOOM_OPTIONS = [1, 1.25, 1.5];
+function normalizeUiZoom(value) {
+  if (!Number.isFinite(value)) return DEFAULT_UI_ZOOM;
+  for (const opt of UI_ZOOM_OPTIONS) {
+    if (Math.abs(value - opt) < 0.01) return opt;
+  }
+  return DEFAULT_UI_ZOOM;
+}
+function readUiZoom() {
+  try {
+    const raw = localStorage.getItem(UI_ZOOM_KEY);
+    if (raw === null) return DEFAULT_UI_ZOOM;
+    return normalizeUiZoom(Number(raw));
+  } catch {
+    return DEFAULT_UI_ZOOM;
+  }
+}
+function applyUiZoom(zoom, persist = true) {
+  const next = normalizeUiZoom(zoom);
+  if (typeof document !== "undefined") {
+    document.documentElement.style.zoom = String(next);
+  }
+  if (persist) {
+    try {
+      localStorage.setItem(UI_ZOOM_KEY, String(next));
+    } catch {
+    }
+  }
+  return next;
+}
+function getUiZoom() {
+  if (typeof document === "undefined") return 1;
+  const raw = parseFloat(
+    document.documentElement.style.zoom || getComputedStyle(document.documentElement).zoom || "1"
+  );
+  return Number.isFinite(raw) && raw > 0 ? raw : 1;
+}
+function toFixedMenuPos(clientX, clientY, menuWidth, menuHeight) {
+  const z = getUiZoom();
+  const x = Math.max(6, Math.min(clientX, window.innerWidth - menuWidth * z)) / z;
+  const y = Math.max(6, Math.min(clientY, window.innerHeight - menuHeight * z)) / z;
+  return { x: Math.round(x), y: Math.round(y) };
+}
+
 // src/client/App.tsx
 var import_react19 = __toESM(require_react(), 1);
 
 // src/client/AiConfigModal.tsx
-var import_react2 = __toESM(require_react(), 1);
+var import_react3 = __toESM(require_react(), 1);
 var import_react_dom = __toESM(require_react_dom(), 1);
 
-// src/client/icons.tsx
+// src/client/i18n.ts
 var import_react = __toESM(require_react(), 1);
+var DICTS = {
+  zh: {
+    // 顶部工作台与全局外壳
+    "app.repos": "\u4ED3\u5E93",
+    "app.reposExpand": "\u5C55\u5F00\u5DE6\u4FA7\u4ED3\u5E93\u5217\u8868",
+    "app.reposCollapse": "\u6536\u8D77\u5DE6\u4FA7\u4ED3\u5E93\u5217\u8868",
+    "app.aiModels": "AI \u6A21\u578B",
+    "app.aiModelsTitle": "\u914D\u7F6E AI \u63D0\u4EA4\u4FE1\u606F\u751F\u6210\u6A21\u578B",
+    "app.toolbarLabel": "\u5DE5\u4F5C\u53F0\u7CFB\u7EDF\u63A7\u5236",
+    "app.zoomTitle": "\u754C\u9762\u7F29\u653E\u6BD4\u4F8B\uFF08\u9ED8\u8BA4 125%\uFF09",
+    "app.zoomLabel": "\u754C\u9762\u7F29\u653E\u6BD4\u4F8B",
+    "app.langTitle": "\u754C\u9762\u8BED\u8A00",
+    "app.langLabel": "\u754C\u9762\u8BED\u8A00",
+    "app.themeLight": "\u5207\u6362\u5230\u6D45\u8272\u4E3B\u9898",
+    "app.themeDark": "\u5207\u6362\u5230\u6DF1\u8272\u4E3B\u9898",
+    "app.restart": "\u91CD\u542F",
+    "app.restarting": "\u91CD\u542F\u4E2D\u2026",
+    "app.restartTitle": "\u540C\u7AEF\u53E3\u91CD\u542F\u540E\u53F0\u670D\u52A1\u5E76\u5237\u65B0\u9875\u9762\u4EE5\u52A0\u8F7D\u6700\u65B0\u7F16\u8BD1\u4EA7\u7269",
+    "app.restartTimeout": "\u91CD\u542F\u670D\u52A1\u7B49\u5F85\u8D85\u65F6\uFF0C\u8BF7\u91CD\u8BD5\u6216\u53CC\u51FB\u684C\u9762\u5FEB\u6377\u65B9\u5F0F\u91CD\u65B0\u62C9\u8D77",
+    "app.shutdown": "\u9000\u51FA",
+    "app.shutdownTitle": "\u5F7B\u5E95\u7ED3\u675F\u540E\u53F0 Node \u670D\u52A1\u8FDB\u7A0B\u5E76\u6E05\u7406\u72B6\u6001\u9501",
+    "app.stoppedTitle": "Git Panel \u540E\u53F0\u670D\u52A1\u5DF2\u5F7B\u5E95\u9000\u51FA",
+    "app.stoppedDesc": "\u5DF2\u91CA\u653E\u672C\u5730\u7AEF\u53E3\u4E0E\u540E\u53F0\u8FDB\u7A0B\u3002\u53EF\u76F4\u63A5\u5173\u95ED\u6B64\u7A97\u53E3\uFF0C\u4E0B\u6B21\u53CC\u51FB\u684C\u9762\u300CGit Panel\u300D\u5FEB\u6377\u65B9\u5F0F\u5373\u53EF\u91CD\u65B0\u542F\u52A8\u3002",
+    "app.pathPlaceholder": "\u8F93\u5165\u672C\u5730 Git \u4ED3\u5E93\u5B8C\u6574\u8DEF\u5F84\uFF0C\u4F8B\u5982 E:\\vibeCoding\\my-project",
+    "app.addAndOpen": "\u6DFB\u52A0\u5E76\u6253\u5F00",
+    "app.splitterReposTitle": "\u62D6\u62FD\u8C03\u6574\u4ED3\u5E93\u5217\u8868\u5BBD\u5EA6",
+    "app.splitterPanelTitle": "\u62D6\u62FD\u8C03\u6574\u9762\u677F\u4E0E\u5BA1\u67E5\u533A\u5BBD\u5EA6",
+    "app.emptyTitle": "\u4ECE\u5DE6\u4FA7\u9009\u62E9\uFF0C\u6216\u6DFB\u52A0\u591A\u4E2A\u672C\u5730 Git \u4ED3\u5E93",
+    "app.emptyDescPrefix": "\u6240\u6709\u5DF2\u6DFB\u52A0\u4ED3\u5E93\u5C06\u6C38\u4E45\u4FDD\u5B58\u5728 ",
+    "app.emptyDescSuffix": "\uFF0C\u652F\u6301\u6279\u91CF\u626B\u63CF\u5BFC\u5165\u3001\u7F6E\u9876\u3001\u6539\u522B\u540D\u4E0E\u968F\u65F6\u5207\u6362\u3002",
+    "app.batchScanDir": "\u6279\u91CF\u626B\u63CF\u76EE\u5F55",
+    "app.addSingleRepo": "\u6DFB\u52A0\u5355\u4E2A\u4ED3\u5E93",
+    "app.pickingDir": "\u6B63\u5728\u6253\u5F00\u9009\u62E9\u7A97\u53E3\u2026",
+    "app.enterPath": "\u8F93\u5165\u8DEF\u5F84",
+    "app.pickRepoTitle": "\u9009\u62E9 Git \u4ED3\u5E93\u76EE\u5F55",
+    // 左侧多仓库栏
+    "repos.title": "\u4ED3\u5E93\u5217\u8868 ({count})",
+    "repos.refreshAll": "\u5237\u65B0\u5168\u90E8\u4ED3\u5E93\u5206\u652F\u4E0E\u53D8\u66F4\u8BA1\u6570",
+    "repos.manualAdd": "\u624B\u52A8\u8F93\u5165\u8DEF\u5F84\u6DFB\u52A0\u4ED3\u5E93",
+    "repos.pickSingle": "\u9009\u62E9\u6587\u4EF6\u5939\u6DFB\u52A0\u5355\u4E2A\u4ED3\u5E93",
+    "repos.pickingWait": "\u8BF7\u5728\u5F39\u51FA\u7684\u7CFB\u7EDF\u7A97\u53E3\u4E2D\u9009\u62E9\u76EE\u5F55\u2026",
+    "repos.filterPlaceholder": "\u7B5B\u9009\u5DF2\u5B58\u4ED3\u5E93\u2026",
+    "repos.batchScan": "\u6279\u91CF\u626B\u63CF",
+    "repos.batchScanTitle": "\u9009\u62E9\u4E00\u4E2A\u7236\u76EE\u5F55\u6279\u91CF\u626B\u63CF\u5E76\u6DFB\u52A0\u591A\u4E2A Git \u4ED3\u5E93",
+    "repos.missingCount": "{count} \u4E2A\u76EE\u5F55\u5DF2\u4E0D\u5B58\u5728",
+    "repos.prune": "\u4E00\u952E\u6E05\u7406",
+    "repos.emptyTitle": "\u6682\u65E0\u5DF2\u5B58\u4ED3\u5E93",
+    "repos.emptyAddPre": "\u70B9\u53F3\u4E0A\u89D2 ",
+    "repos.emptyAddMid": " \u6DFB\u52A0\u5355\u4E2A\uFF0C\u6216\u70B9 ",
+    "repos.emptyAddPost": " \u4E00\u6B21\u5BFC\u5165\u6574\u4E2A\u5DE5\u4F5C\u533A\u3002",
+    "repos.noMatch": "\u6CA1\u6709\u5339\u914D\u7684\u4ED3\u5E93",
+    "repos.pinned": "\u5DF2\u7F6E\u9876",
+    "repos.unpin": "\u53D6\u6D88\u7F6E\u9876",
+    "repos.pin": "\u7F6E\u9876\u6B64\u4ED3\u5E93",
+    "repos.renameAlias": "\u4FEE\u6539\u663E\u793A\u522B\u540D",
+    "repos.removeHint": "\u4ECE\u5217\u8868\u79FB\u9664\uFF08\u4E0D\u4F1A\u5220\u9664\u672C\u5730\u6587\u4EF6\uFF09",
+    "repos.missingPath": "\u8DEF\u5F84\u5931\u6548",
+    "repos.notGit": "\u975E Git",
+    "repos.dirtyCount": "{count} \u4E2A\u672A\u63D0\u4EA4\u6539\u52A8",
+    // AI 模型配置弹窗
+    "ai.title": "AI \u63D0\u4EA4\u4FE1\u606F\u6A21\u578B\u914D\u7F6E\uFF08\u652F\u6301\u591A\u6A21\u578B\u4F18\u5148\u7EA7 fallback\uFF09",
+    "ai.descPrefix": "\u6309\u4ECE\u4E0A\u5230\u4E0B\u987A\u5E8F\u4F9D\u6B21\u5C1D\u8BD5\u3002\u517C\u5BB9 OpenAI \u683C\u5F0F\uFF08DeepSeek / OpenAI / \u4E2D\u8F6C / \u672C\u5730 Ollama\uFF09\uFF0CKey \u4EC5\u4FDD\u5B58\u4E8E\u672C\u673A ",
+    "ai.descSuffix": "\u3002",
+    "ai.empty": "\u6682\u65E0\u6A21\u578B\u914D\u7F6E\u3002\u70B9\u51FB\u4E0B\u65B9\u9884\u8BBE\u6216\u300C\u6DFB\u52A0\u6A21\u578B\u300D\u5373\u53EF\u542F\u7528\u4E00\u952E\u751F\u6210 Commit Message\u3002",
+    "ai.candidate": "#{index} \u5019\u9009\u6A21\u578B",
+    "ai.moveUp": "\u4E0A\u79FB",
+    "ai.moveDown": "\u4E0B\u79FB",
+    "ai.testing": "\u6D4B\u8BD5\u4E2D\u2026",
+    "ai.testConn": "\u6D4B\u8BD5\u8FDE\u63A5",
+    "ai.testOk": "\u8FDE\u63A5\u6210\u529F\uFF08{model}\uFF09\uFF1A{message}",
+    "ai.testFail": "\u8FDE\u63A5\u5931\u8D25\uFF08{model}\uFF09\uFF1A{reason}",
+    "ai.fieldName": "\u663E\u793A\u540D\uFF08\u53EF\u9009\uFF09",
+    "ai.fieldNamePh": "\u4F8B\u5982 DeepSeek",
+    "ai.fieldModel": "\u6A21\u578B ID *",
+    "ai.fieldBaseUrl": "\u63A5\u53E3\u5730\u5740 (Base URL) *",
+    "ai.fieldBaseUrlPh": "https://api.deepseek.com/v1 \u6216 http://127.0.0.1:11434/v1",
+    "ai.fieldKey": "API Key\uFF08\u672C\u5730 Ollama \u53EF\u7559\u7A7A\uFF09",
+    "ai.fieldKeySaved": "\u5DF2\u4FDD\u5B58\uFF08\u7559\u7A7A\u5219\u4FDD\u6301\u4E0D\u53D8\uFF09",
+    "ai.fieldEffort": "\u63A8\u7406\u6DF1\u5EA6\uFF08\u53EF\u9009\uFF09",
+    "ai.fieldEffortPh": "\u7559\u7A7A\u6216 low / medium / high",
+    "ai.addModel": "\u6DFB\u52A0\u6A21\u578B",
+    "ai.presetDeepSeek": "DeepSeek \u9884\u8BBE",
+    "ai.presetOllama": "Ollama \u672C\u5730\u9884\u8BBE",
+    "ai.ollamaDefaultName": "Ollama \u672C\u5730",
+    "ai.saving": "\u4FDD\u5B58\u4E2D\u2026",
+    "ai.saveConfig": "\u4FDD\u5B58\u914D\u7F6E",
+    // 批量扫描仓库弹窗
+    "scan.title": "\u6279\u91CF\u626B\u63CF\u5E76\u6DFB\u52A0 Git \u4ED3\u5E93",
+    "scan.dirPlaceholder": "\u8F93\u5165\u7236\u76EE\u5F55\u8DEF\u5F84\uFF0C\u4F8B\u5982 E:\\vibeCoding",
+    "scan.scanning": "\u626B\u63CF\u4E2D\u2026",
+    "scan.scanBtn": "\u626B\u63CF",
+    "scan.picking": "\u7B49\u5F85\u9009\u62E9\u2026",
+    "scan.pickBtn": "\u9009\u62E9\u6587\u4EF6\u5939\u2026",
+    "scan.pickTitle": "\u9009\u62E9\u8981\u626B\u63CF Git \u4ED3\u5E93\u7684\u7236\u76EE\u5F55",
+    "scan.foundPre": "\u5728 ",
+    "scan.foundPost": " \u627E\u5230 {total} \u4E2A\u4ED3\u5E93\uFF08\u5DF2\u9009 {selected} \u4E2A\uFF09",
+    "scan.selectAll": "\u5168\u9009",
+    "scan.clear": "\u6E05\u7A7A",
+    "scan.filterPh": "\u8FC7\u6EE4\u626B\u63CF\u51FA\u7684\u4ED3\u5E93\u2026",
+    "scan.emptyPre": "\u672A\u626B\u63CF\u5230\u5305\u542B ",
+    "scan.emptyPost": " \u7684\u76EE\u5F55",
+    "scan.alreadyAdded": "\u5DF2\u5728\u5217\u8868",
+    "scan.hint": "\u8F93\u5165\u6216\u9009\u62E9\u4E00\u4E2A\u4E0A\u7EA7\u76EE\u5F55\uFF08\u6700\u591A\u5411\u4E0B\u626B\u63CF 3 \u5C42\uFF09\uFF0C\u5373\u53EF\u6279\u91CF\u53D1\u73B0\u5E76\u52FE\u9009\u591A\u4E2A\u672C\u5730 Git \u4ED3\u5E93\u52A0\u5165\u6C38\u4E45\u5217\u8868\u3002",
+    "scan.importing": "\u5BFC\u5165\u4E2D\u2026",
+    "scan.importBtn": "\u6DFB\u52A0\u9009\u4E2D\u7684 {count} \u4E2A\u4ED3\u5E93",
+    // 文件树 Tab
+    "tab.files": "\u6587\u4EF6",
+    "files.filterPh": "\u7B5B\u9009\u5DF2\u52A0\u8F7D\u6587\u4EF6\u2026",
+    "files.refreshTitle": "\u5237\u65B0\u76EE\u5F55",
+    // Diff 与代码编辑/预览视图
+    "panel.cancelOp": "\u53D6\u6D88\u5F53\u524D\u64CD\u4F5C",
+    "diff.tagNew": "\u65B0\u589E",
+    "diff.scope.staged": "\u5DF2\u6682\u5B58",
+    "diff.scope.unstaged": "\u672A\u6682\u5B58",
+    "diff.scope.stagedHint": "\u5F53\u524D\u5BF9\u6BD4\uFF1AHEAD \u2194 \u6682\u5B58\u533A\uFF08git diff --cached\uFF09",
+    "diff.scope.unstagedHint": "\u5F53\u524D\u5BF9\u6BD4\uFF1A\u6682\u5B58\u533A \u2194 \u5DE5\u4F5C\u533A\uFF08git diff\uFF09",
+    "diff.notInIndex": "\u6682\u5B58\u533A\u4E2D\u4E0D\u5B58\u5728",
+    "diff.notInIndexHint": "\u6682\u5B58\u533A\u4E2D\u6CA1\u6709\u8FD9\u4E2A\u6587\u4EF6\uFF08\u672A\u8DDF\u8E2A\uFF0C\u6216\u5DF2\u6682\u5B58\u5220\u9664\uFF09",
+    "diff.emptyScope": "\u5F53\u524D\u4F5C\u7528\u57DF\u5185\u6CA1\u6709\u5DEE\u5F02",
+    "diff.fontSizeGroup": "\u5B57\u53F7",
+    "diff.stage": "\u6682\u5B58",
+    "diff.unstage": "\u53D6\u6D88\u6682\u5B58",
+    "diff.unstageFile": "\u628A\u8BE5\u6587\u4EF6\u4ECE\u6682\u5B58\u533A\u64A4\u51FA\uFF08git restore --staged\uFF09",
+    "diff.unstaged": "\u5DF2\u53D6\u6D88\u6682\u5B58",
+    "diff.unstageFailed": "\u53D6\u6D88\u6682\u5B58\u5931\u8D25",
+    "diff.processing": "\u5904\u7406\u4E2D",
+    "diff.save": "\u4FDD\u5B58",
+    "diff.synced": "\u5DF2\u540C\u6B65",
+    "diff.empty": "\uFF08\u7A7A\uFF09",
+    "diff.loadFailed": "\u8BFB\u53D6\u5931\u8D25",
+    "diff.saved": "\u5DF2\u4FDD\u5B58\u5230\u5DE5\u4F5C\u533A",
+    "diff.saveFailed": "\u4FDD\u5B58\u5931\u8D25",
+    "diff.staged": "\u5DF2\u6682\u5B58\uFF08git add\uFF09",
+    "diff.stageFailed": "\u6682\u5B58\u5931\u8D25",
+    "diff.gitStatus": "git \u72B6\u6001\uFF1A{status}",
+    "diff.notInHead": "HEAD \u4E2D\u4E0D\u5B58\u5728\u8FD9\u4E2A\u6587\u4EF6",
+    "diff.linesAdded": "{count} \u884C\u65B0\u589E",
+    "diff.linesRemoved": "{count} \u884C\u5220\u9664",
+    "diff.viewSwitch": "\u89C6\u56FE\u5207\u6362",
+    "diff.split": "\u53CC\u680F\u5BF9\u6BD4",
+    "diff.unified": "\u5355\u680F\u5BF9\u6BD4",
+    "diff.edit": "\u7F16\u8F91\u6587\u4EF6\u5185\u5BB9",
+    "diff.resolveConflicts": "\u5904\u7406\u5408\u5E76\u51B2\u7A81\uFF08{count} \u5757\uFF09",
+    "diff.displayOptions": "\u663E\u793A\u9009\u9879",
+    "diff.wrap": "\u81EA\u52A8\u6362\u884C",
+    "diff.wrapShort": "\u6298\u884C",
+    "diff.unwrap": "\u53D6\u6D88\u6298\u884C",
+    "diff.fold": "\u6298\u53E0\u672A\u6539\u52A8\u533A\u57DF",
+    "diff.fontSmaller": "\u7F29\u5C0F\u5B57\u53F7",
+    "diff.fontCurrent": "\u5F53\u524D\u5B57\u53F7 {size}px",
+    "diff.fontLarger": "\u653E\u5927\u5B57\u53F7",
+    "diff.systemOpen": "\u7CFB\u7EDF\u6253\u5F00",
+    "diff.openOfficial": "\u7528\u8FD9\u53F0\u673A\u5668\u7684\u7CFB\u7EDF\u9ED8\u8BA4\u7A0B\u5E8F\u6253\u5F00\u8FD9\u4E2A\u6587\u4EF6",
+    "diff.openInFolder": "\u5728\u6587\u4EF6\u5939\u4E2D\u6253\u5F00",
+    "diff.openInFolderTitle": "\u5728\u7CFB\u7EDF\u6587\u4EF6\u7BA1\u7406\u5668\u4E2D\u6253\u5F00\u6240\u5728\u6587\u4EF6\u5939\u5E76\u9009\u4E2D\u8BE5\u6587\u4EF6",
+    "diff.highlightSkipped": "\u7EAF\u6587\u672C\uFF08\u5DF2\u8D85 {limit} \u9AD8\u4EAE\u4E0A\u9650\uFF09",
+    "diff.revertUnsaved": "\u8FD8\u539F",
+    "diff.truncatedReadonly": "\u6587\u4EF6\u8D85 2MB \u5DF2\u622A\u65AD\uFF08\u4EC5\u53EA\u8BFB\uFF09",
+    "diff.stageFile": "\u6682\u5B58\u8BE5\u6587\u4EF6\uFF08git add\uFF09",
+    "diff.saveToWorkspace": "\u4FDD\u5B58\u6539\u52A8\u5230\u5DE5\u4F5C\u533A",
+    "diff.inSync": "\u5DE5\u4F5C\u533A\u5185\u5BB9\u4E0E\u89C6\u56FE\u4E00\u81F4",
+    "diff.binary": "\u4E8C\u8FDB\u5236\u6587\u4EF6\uFF0C\u65E0\u6CD5\u663E\u793A\u6587\u672C\u5DEE\u5F02",
+    "diff.missing": "\u5DE5\u4F5C\u533A\u4E2D\u5DF2\u4E0D\u5B58\u5728\u8BE5\u6587\u4EF6\uFF08\u53EF\u80FD\u5DF2\u5220\u9664\uFF09",
+    "diff.newFile": "\u8FD9\u662F\u65B0\u589E\u6587\u4EF6\uFF1A\u5DE6\u680F\u4E3A\u7A7A\uFF0C\u5168\u90E8\u5185\u5BB9\u4E3A\u65B0\u589E",
+    "diff.loading": "\u6B63\u5728\u8BFB\u53D6 git \u6570\u636E\u2026",
+    "diff.expandLines": "\u22EF \u5C55\u5F00 {count} \u884C\u672A\u6539\u52A8",
+    "diff.allResolved": "\u672C\u6587\u4EF6\u6240\u6709\u51B2\u7A81\u5DF2\u5168\u90E8\u89E3\u51B3\uFF01\u8BF7\u70B9\u51FB\u53F3\u4E0A\u89D2\u300C\u4FDD\u5B58\u300D\u5199\u56DE\u6587\u4EF6\u3002",
+    "diff.conflictHint": "\u63D0\u793A\uFF1A\u51B2\u7A81\u6838\u5FC3\u4E0E\u7D27\u90BB\u4EE3\u7801\u5DF2\u76F4\u63A5\u7F6E\u4E8E\u9996\u5C4F\uFF01\u9010\u5757\u70B9\u51FB\u6309\u94AE\u5408\u5E76\u51B2\u7A81\uFF0C\u5904\u7406\u5B8C\u70B9\u51FB\u53F3\u4E0A\u89D2\u300C\u4FDD\u5B58\u300D\u5199\u56DE\u78C1\u76D8\u3002",
+    "diff.viewHistory": "\u70B9\u51FB\u67E5\u770B\u5B8C\u6574\u5386\u53F2\u4EE3\u7801",
+    "diff.foldedAbove": "\u5DF2\u6298\u53E0\u4E0A\u65B9\u7B2C {from}\u2013{to} \u884C\u672A\u51B2\u7A81\u4EE3\u7801 ({count} \u884C)",
+    "diff.conflictHeader": "\u51B2\u7A81 {index} / {total} \xB7 \u884C {from}\u2013{to}",
+    "diff.tookOurs": "\u5DF2\u91C7\u7528\u5F53\u524D\u66F4\u6539 (\u884C {line})",
+    "diff.takeOurs": "\u91C7\u7528\u5F53\u524D\u66F4\u6539 (HEAD)",
+    "diff.tookTheirs": "\u5DF2\u91C7\u7528\u4F20\u5165\u66F4\u6539 ({label})",
+    "diff.takeTheirs": "\u91C7\u7528\u4F20\u5165\u66F4\u6539 ({label})",
+    "diff.tookBoth": "\u5DF2\u4FDD\u7559\u53CC\u65B9\u66F4\u6539",
+    "diff.takeBoth": "\u4E24\u8005\u90FD\u4FDD\u7559",
+    "diff.oursLabel": "HEAD / \u5F53\u524D\u5206\u652F:",
+    "diff.theirsLabel": "\u4F20\u5165 / {label}:",
+    "diff.expandRest": "\u70B9\u51FB\u5C55\u5F00\u5269\u4F59\u4EE3\u7801",
+    "diff.foldedBelow": "\u5DF2\u6298\u53E0\u4E0B\u65B9\u7B2C {from}\u2013{to} \u884C\u672A\u51B2\u7A81\u4EE3\u7801 ({count} \u884C)",
+    // 凭据认证与面板状态
+    "auth.title": "\u5728\u6B64\u539F\u4F4D\u914D\u7F6E Git \u8BBF\u95EE\u51ED\u636E\uFF08\u514D\u7EC8\u7AEF\u914D\u7F6E\uFF0C\u81EA\u52A8\u4FDD\u5B58\uFF09\uFF1A",
+    "auth.saveAndRetry": "\u8BB0\u4F4F\u51ED\u636E\u5E76\u7ACB\u5373\u91CD\u8BD5",
+    "panel.pullingNow": "\u6B63\u5728\u62C9\u53D6\u66F4\u65B0\u4E2D...",
+    "panel.behindHint": "\u843D\u540E\u4E0A\u6E38 {count} \u4E2A\u63D0\u4EA4\uFF0C\u70B9\u51FB\u7ACB\u5373\u62C9\u53D6\u66F4\u65B0 (git pull)",
+    "panel.needCredential": "\u7F3A\u5C11 GitLab \u8BBF\u95EE\u51ED\u636E\u6216\u8BA4\u8BC1\u5931\u8D25\uFF0C\u8BF7\u5728\u4E0B\u65B9\u76F4\u63A5\u8F93\u5165\u8D26\u53F7\u5BC6\u7801\u5373\u53EF\u4E00\u952E\u4FDD\u5B58\uFF1A",
+    "panel.running": "\u6B63\u5728\u6267\u884C {label}...",
+    "panel.opFailed": "\u64CD\u4F5C\u5931\u8D25",
+    "prompt.stagedFile": "\u8BF7\u5E2E\u6211\u5206\u6790\u5DF2\u6682\u5B58\u6587\u4EF6\uFF1A`{file}`",
+    "prompt.fileChange": "\u8BF7\u5E2E\u6211\u5206\u6790\u5E76\u5904\u7406\u8BE5\u6587\u4EF6\u7684\u6539\u52A8\uFF1A`{file}`",
+    "panel.cancelled": "\u5DF2\u53D6\u6D88\u5F53\u524D\u64CD\u4F5C\u7B49\u5F85",
+    "auth.usernamePlaceholder": "\u7528\u6237\u540D\uFF08\u6216\u90AE\u7BB1\u524D\u7F00\uFF0C\u5982 jaden.tang\uFF09",
+    "auth.passwordPlaceholder": "\u5BC6\u7801\u6216 GitLab Personal Access Token",
+    "auth.fillBoth": "\u8BF7\u586B\u5199\u7528\u6237\u540D\u548C\u5BC6\u7801/Token",
+    "auth.saving": "\u6B63\u5728\u4FDD\u5B58\u51ED\u636E\u5E76\u81EA\u52A8\u914D\u7F6E...",
+    "auth.saved": "\u51ED\u636E\u5DF2\u6210\u529F\u4FDD\u5B58\uFF01\u6B63\u5728\u81EA\u52A8\u4E3A\u60A8\u91CD\u8BD5\u62C9\u53D6/\u540C\u6B65...",
+    "auth.saveFailed": "\u4FDD\u5B58\u5931\u8D25: {reason}",
+    "menu.busySyncing": "\u6B63\u5728\u540C\u6B65\u4E2D...",
+    "menu.pull": "\u62C9\u53D6\u66F4\u65B0 (Pull)",
+    "menu.fetchAll": "\u6293\u53D6\u5168\u90E8 (Fetch all)",
+    "panel.title": "Git \u9762\u677F",
+    "panel.empty": "\u6253\u5F00\u9879\u76EE\u4F1A\u8BDD\u540E\u663E\u793A Git \u9762\u677F",
+    "panel.notRepo": "\u5F53\u524D\u5DE5\u4F5C\u533A\u4E0D\u662F Git \u4ED3\u5E93",
+    "panel.notRepoHint": "\u5728\u9879\u76EE\u6839\u76EE\u5F55\u6267\u884C git init \u540E\u5373\u53EF\u4F7F\u7528\u56FE\u8C31\u4E0E\u5BA1\u67E5\u3002",
+    "tab.branches": "\u5206\u652F",
+    "tab.graph": "\u56FE\u8C31",
+    "loading": "\u52A0\u8F7D\u4E2D\u2026",
+    "section.local": "\u672C\u5730\u5206\u652F",
+    "section.remote": "\u8FDC\u7A0B\u5206\u652F",
+    "empty.local": "\u65E0\u672C\u5730\u5206\u652F",
+    "empty.remote": "\u65E0\u8FDC\u7A0B\u5206\u652F",
+    "branches.search": "\u641C\u7D22\u5206\u652F\u6216\u63D0\u4EA4\u2026",
+    "badge.current": "\u5F53\u524D",
+    "fetch.all": "\u5168\u90E8\u6293\u53D6",
+    "op.pull": "\u62C9\u53D6",
+    "op.switch": "\u5207\u6362",
+    "op.checkout": "\u68C0\u51FA",
+    "op.rename": "\u91CD\u547D\u540D",
+    "op.delete": "\u5220\u9664",
+    "op.deleteRemote": "\u5220\u9664\u8FDC\u7A0B\u5206\u652F",
+    "op.merge": "\u5408\u5E76 {branch}",
+    "op.done": "{label}\u5B8C\u6210",
+    // 写入与提交信息生成
+    "write.commit": "\u63D0\u4EA4",
+    "write.commit.placeholder": "\u63D0\u4EA4\u4FE1\u606F\u2026",
+    "write.commit.generate": "\u81EA\u52A8\u751F\u6210\u63D0\u4EA4\u4FE1\u606F",
+    "write.commit.generating": "\u6B63\u5728\u6839\u636E\u6682\u5B58\u533A\u53D8\u66F4\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\u2026",
+    "write.commit.generated": "\u5DF2\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\uFF0C\u8BF7\u786E\u8BA4\u540E\u63D0\u4EA4",
+    "write.commit.cancel": "\u53D6\u6D88\u751F\u6210",
+    "write.commit.cancelled": "\u5DF2\u53D6\u6D88\u751F\u6210\u63D0\u4EA4\u4FE1\u606F",
+    "write.commit.fallback": "\u26A0\uFE0F \u7B2C {index}/{total} \u4E2A\u6A21\u578B {model} \u62A5\u9519\uFF1A{reason}\u3000\u6B63\u6539\u7528\u4E0B\u4E00\u4E2A \u2192 {next}",
+    "write.commit.fallbackLast": "\u26A0\uFE0F \u7B2C {index}/{total} \u4E2A\u6A21\u578B {model} \u62A5\u9519\uFF1A{reason}\u3000\u5DF2\u65E0\u540E\u5907\u6A21\u578B",
+    "write.commit.allFailed": "\u6A21\u578B\u5747\u672A\u80FD\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\uFF0C\u5931\u8D25\u539F\u56E0\u89C1\u4E0B\u65B9\u9010\u6761\u8BB0\u5F55",
+    "write.commit.effortRetry": "\u2139\uFE0F {model} \u4E0D\u652F\u6301\u601D\u8003\u6863\u4F4D\u300C{effort}\u300D\uFF0C\u5DF2\u6539\u4E3A\u8DDF\u968F\u6A21\u578B\u9ED8\u8BA4\u540E\u91CD\u8BD5",
+    "write.commit.emptyStage": "\u6682\u5B58\u533A\u4E3A\u7A7A\uFF1A\u8BF7\u5148\u6682\u5B58\u8981\u63D0\u4EA4\u7684\u6539\u52A8\uFF0C\u518D\u81EA\u52A8\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\u3002",
+    "write.commit.emptyStageNotice": "\u6682\u5B58\u533A\u4E3A\u7A7A\uFF0C\u65E0\u6CD5\u63D0\u4EA4\uFF1A\u8BF7\u5148\u6682\u5B58\u8981\u63D0\u4EA4\u7684\u6587\u4EF6\u3002",
+    "write.commit.failed": "\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\u5931\u8D25\uFF1A{reason}",
+    "write.commit.noModel": "\u6CA1\u6709\u53EF\u7528\u7684\u9ED8\u8BA4\u6A21\u578B\uFF0C\u65E0\u6CD5\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\u3002\u8BF7\u5728\u8BBE\u7F6E\u4E2D\u9009\u62E9\u9ED8\u8BA4\u6A21\u578B\u3002",
+    "write.push": "\u63A8\u9001",
+    "write.sync": "\u540C\u6B65",
+    "write.stash": "\u50A8\u85CF\u6539\u52A8",
+    "write.stashPop": "\u6062\u590D\u50A8\u85CF",
+    "write.stash.tip": "\u628A\u5F53\u524D\u6240\u6709\u672A\u63D0\u4EA4\u7684\u6539\u52A8\uFF08\u542B\u65B0\u5EFA\u7684\u672A\u8DDF\u8E2A\u6587\u4EF6\uFF09\u4E00\u5E76\u6536\u8FDB\u50A8\u85CF\u533A\uFF08git stash push -u\uFF09\uFF0C\u5DE5\u4F5C\u533A\u56DE\u5230\u5E72\u51C0\u72B6\u6001\u3002\u8FD9\u4E0E\u300C\u6682\u5B58\u300D\uFF08git add\uFF09\u4E0D\u662F\u4E00\u56DE\u4E8B\u3002",
+    "write.stashPop.tip": "\u628A\u50A8\u85CF\u533A\u91CC\u6700\u8FD1\u4E00\u4EFD\u6539\u52A8\u5012\u56DE\u5DE5\u4F5C\u533A\uFF08git stash pop\uFF09\u3002\u6062\u590D\u540E\u8BE5\u4EFD\u50A8\u85CF\u5373\u88AB\u79FB\u9664\u3002",
+    "write.stash.drawer": "\u5DF2\u50A8\u85CF {count} \u4E2A\u6587\u4EF6",
+    "write.status": "\u72B6\u6001",
+    "write.status.tip": "\u91CD\u65B0\u8BFB\u53D6 git status \u4E0E\u50A8\u85CF\u533A\u5E76\u5237\u65B0\u663E\u793A\uFF08\u4E0D\u5F71\u54CD\u5DE5\u4F5C\u533A\u5185\u5BB9\uFF09",
+    "op.ok": "\u64CD\u4F5C\u6210\u529F",
+    "op.refresh": "\u5237\u65B0",
+    "op.cherryPick": "\u6458\u53D6\u5230\u6B64\u5206\u652F",
+    "op.revert": "\u64A4\u9500\u6B64\u63D0\u4EA4",
+    // 工作区变更分组
+    "changes.title": "\u53D8\u66F4\u6587\u4EF6",
+    "changes.staged": "\u5DF2\u6682\u5B58\u7684\u66F4\u6539",
+    "changes.unstaged": "\u66F4\u6539",
+    "changes.stage": "\u6682\u5B58\u66F4\u6539",
+    "changes.unstage": "\u53D6\u6D88\u6682\u5B58",
+    "changes.stageAll": "\u5168\u90E8\u6682\u5B58",
+    "changes.unstageAll": "\u53D6\u6D88\u5168\u90E8\u6682\u5B58",
+    "changes.stageAllDone": "\u5DF2\u6682\u5B58 {count} \u4E2A\u6587\u4EF6",
+    "changes.unstageAllDone": "\u5DF2\u53D6\u6D88\u6682\u5B58 {count} \u4E2A\u6587\u4EF6",
+    "changes.batchFailed": "\u5DF2\u5B8C\u6210 {count} \u4E2A\u6587\u4EF6\u540E\u5931\u8D25\uFF1A{reason}",
+    "changes.mark.untracked": "\u672A\u8DDF\u8E2A\uFF08\u65B0\u6587\u4EF6\uFF0C\u5C1A\u672A\u7EB3\u5165 git\uFF0C\u4E0D\u6682\u5B58\u5C31\u4E0D\u4F1A\u8FDB\u63D0\u4EA4\uFF09",
+    "changes.mark.modified": "\u5DF2\u4FEE\u6539",
+    "changes.mark.added": "\u65B0\u589E\uFF08\u5DF2\u6682\u5B58\uFF09",
+    "changes.mark.deleted": "\u5DF2\u5220\u9664",
+    "changes.mark.renamed": "\u5DF2\u91CD\u547D\u540D",
+    "changes.mark.conflict": "\u51B2\u7A81",
+    "changes.discard": "\u653E\u5F03\u66F4\u6539",
+    "changes.discardConfirm": "\u786E\u8BA4\u653E\u5F03\u5BF9 {file} \u7684\u6240\u6709\u672A\u6682\u5B58\u66F4\u6539\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u53EF\u9006\uFF01",
+    "changes.discardAll": "\u5168\u90E8\u653E\u5F03",
+    "changes.discardAllConfirm": "\u786E\u8BA4\u653E\u5F03\u6240\u6709 {count} \u4E2A\u6587\u4EF6\u7684\u672A\u6682\u5B58\u66F4\u6539\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u53EF\u9006\uFF01",
+    "changes.discardAllDone": "\u5DF2\u653E\u5F03 {count} \u4E2A\u6587\u4EF6\u7684\u66F4\u6539",
+    "changes.conflicts": "\u5B58\u5728 {count} \u4E2A\u51B2\u7A81\u6587\u4EF6\uFF0C\u8BF7\u5148\u89E3\u51B3\u51B2\u7A81",
+    "changes.conflictsGroup": "\u51B2\u7A81\u6587\u4EF6 (\u9700\u89E3\u51B3)",
+    "changes.diff": "\u5DEE\u5F02",
+    "changes.empty": "\uFF08\u65E0\u5DEE\u5F02\uFF09",
+    "changes.copyPath": "\u590D\u5236\u6587\u4EF6\u76F8\u5BF9\u8DEF\u5F84",
+    "changes.copyPathDone": "\u5DF2\u590D\u5236\u6587\u4EF6\u8DEF\u5F84",
+    "changes.copyConflictPrompt": "\u590D\u5236\u51B2\u7A81\u6392\u67E5 Prompt",
+    "changes.copyReviewPrompt": "\u590D\u5236\u5BA1\u67E5 Prompt",
+    "changes.conflictPromptText": "\u8BF7\u5E2E\u6211\u6392\u67E5\u5E76\u89E3\u51B3\u5408\u5E76\u51B2\u7A81\u6587\u4EF6 `{file}`\uFF0C\u4FDD\u7559\u53CC\u65B9\u6709\u6548\u6539\u52A8\u903B\u8F91\u3002",
+    "changes.conflictPromptCopied": "\u5DF2\u590D\u5236\u51B2\u7A81\u6392\u67E5 Prompt\uFF0C\u7C98\u8D34\u5230\u4EFB\u610F Agent \u5373\u53EF",
+    "changes.reviewPromptCopied": "\u5DF2\u590D\u5236\u5BA1\u67E5 Prompt\uFF0C\u7C98\u8D34\u5230\u4EFB\u610F Agent \u5373\u53EF",
+    "op.pulling": "\u6B63\u5728\u62C9\u53D6\u66F4\u65B0\u2026",
+    "op.fetching": "\u6B63\u5728\u6293\u53D6\u8FDC\u7A0B\u2026",
+    "op.pushing": "\u6B63\u5728\u63A8\u9001\u2026",
+    "op.syncing": "\u6B63\u5728\u540C\u6B65\u2026",
+    "op.failed": "\u64CD\u4F5C\u5931\u8D25",
+    // 分支右键菜单
+    "menu.switch": "\u5207\u6362\u5230\u6B64\u5206\u652F",
+    "menu.checkout": "\u68C0\u51FA\u5E76\u5207\u6362\u5230\u6B64\u5206\u652F",
+    "menu.copyName": "\u590D\u5236\u5206\u652F\u540D",
+    "menu.copyName.done": "\u5DF2\u590D\u5236\u5206\u652F\u540D",
+    "menu.rename": "\u91CD\u547D\u540D\u2026",
+    "menu.delete": "\u5220\u9664",
+    "menu.deleteRemote": "\u5220\u9664\u8FDC\u7A0B\u5206\u652F",
+    "menu.merge": "\u5408\u5E76\u81F3\u5F53\u524D\u5206\u652F",
+    "menu.confirm": "\u786E\u8BA4",
+    "menu.cancel": "\u53D6\u6D88",
+    "menu.title.rename": "\u91CD\u547D\u540D\u5206\u652F {name}",
+    "menu.title.delete": "\u786E\u8BA4\u5220\u9664\u5206\u652F {name}\uFF1F",
+    "menu.title.deleteRemote": "\u786E\u8BA4\u5220\u9664\u8FDC\u7A0B\u5206\u652F {name}\uFF1F",
+    "error.invalidName": "\u975E\u6CD5\u5206\u652F\u540D\uFF1A{name}",
+    // 图谱与筛选
+    "graph.col.lanes": "\u7EBF\u56FE",
+    "graph.col.commit": "\u63D0\u4EA4",
+    "graph.col.branch": "\u5206\u652F",
+    "graph.col.author": "\u63D0\u4EA4\u4EBA",
+    "graph.col.date": "\u65E5\u671F",
+    "graph.filter.label": "\u5F53\u524D\u5206\u652F\uFF1A",
+    "graph.filter.clear": "\u663E\u793A\u5168\u90E8",
+    "graph.filter.empty": "\u8BE5\u5206\u652F\u6682\u65E0\u53EF\u5C55\u793A\u63D0\u4EA4",
+    "graph.menu.copyHash": "\u590D\u5236\u63D0\u4EA4\u54C8\u5E0C",
+    "graph.menu.copyHash.done": "\u5DF2\u590D\u5236\u63D0\u4EA4\u54C8\u5E0C",
+    "graph.search.placeholder": "\u641C\u7D22\u63D0\u4EA4\uFF08\u6D88\u606F/\u54C8\u5E0C\uFF09\u2026",
+    "graph.filter.allBranches": "\u5168\u90E8\u5206\u652F",
+    "graph.filter.localBranches": "\u672C\u5730\u5206\u652F",
+    "graph.filter.remoteBranches": "\u8FDC\u7A0B\u5206\u652F",
+    "graph.loadFailed": "\u52A0\u8F7D\u56FE\u8C31\u5931\u8D25",
+    "row.clickToGraph": "\u5355\u51FB\u67E5\u770B\u56FE\u8C31\u63D0\u4EA4 \xB7 \u53F3\u952E\u5207\u6362\u5206\u652F",
+    "chip.title": "\u5207\u6362\u5206\u652F",
+    "chip.head": "\u672C\u5730\u5206\u652F",
+    "aria.loading": "\u52A0\u8F7D\u4E2D",
+    // 审查视图
+    "review.workspace": "\u5DE5\u4F5C\u533A\u53D8\u66F4",
+    "review.loadingChanges": "\u6B63\u5728\u8BFB\u53D6\u53D8\u66F4\u2026",
+    "review.workspaceClean": "\u5DE5\u4F5C\u533A\u6CA1\u6709\u672A\u63D0\u4EA4\u7684\u6539\u52A8",
+    "review.workspaceCleanHint": "\u672C\u6B21\u4F1A\u8BDD\u6539\u52A8\u6587\u4EF6\u540E\uFF0C\u8FD9\u91CC\u4F1A\u5217\u51FA\u5B83\u4EEC",
+    "review.pickFile": "\u4ECE\u5DE6\u4FA7\u9009\u62E9\u4E00\u4E2A\u6587\u4EF6\u67E5\u770B\u5DEE\u5F02",
+    "review.refresh": "\u5237\u65B0",
+    "review.treeWidth": "\u62D6\u62FD\u8C03\u8282\u5BBD\u5EA6",
+    "review.backToGraph": "\u8FD4\u56DE\u56FE\u8C31",
+    "review.filesCount": "{count} \u4E2A\u6587\u4EF6\u66F4\u6539",
+    "review.filterFiles": "\u7B5B\u9009\u6587\u4EF6\u2026",
+    "review.description": "\u63CF\u8FF0",
+    "review.expandDetails": "\u5C55\u5F00\u8BE6\u60C5",
+    "review.collapseDetails": "\u6536\u8D77\u8BE6\u60C5",
+    "review.splitDiff": "\u53CC\u5217",
+    "review.unifiedDiff": "\u5355\u5217",
+    "review.ignoreWhitespace": "\u5FFD\u7565\u7A7A\u767D",
+    "review.expandAll": "\u5C55\u5F00\u5168\u90E8\u4E0A\u4E0B\u6587",
+    "review.collapseAll": "\u6298\u53E0\u672A\u6539\u52A8\u533A\u57DF",
+    "review.loading": "\u6B63\u5728\u8BFB\u53D6\u63D0\u4EA4\u8BE6\u60C5\u2026",
+    "review.loadDetailFailed": "\u83B7\u53D6\u63D0\u4EA4\u8BE6\u60C5\u5931\u8D25",
+    "review.diffLoading": "\u6B63\u5728\u52A0\u8F7D\u6587\u4EF6\u5DEE\u5F02\u2026",
+    "review.binary": "\u4E8C\u8FDB\u5236\u6587\u4EF6\uFF0C\u65E0\u6587\u672C\u5DEE\u5F02",
+    "review.author": "\u4F5C\u8005",
+    "review.date": "\u65E5\u671F",
+    "review.commit": "\u63D0\u4EA4",
+    "review.parents": "\u7236\u63D0\u4EA4"
+  },
+  en: {
+    // Top workbench shell
+    "app.repos": "Repos",
+    "app.reposExpand": "Expand repository sidebar",
+    "app.reposCollapse": "Collapse repository sidebar",
+    "app.aiModels": "AI Models",
+    "app.aiModelsTitle": "Configure AI commit message models",
+    "app.toolbarLabel": "Workbench controls",
+    "app.zoomTitle": "UI scale (default 125%)",
+    "app.zoomLabel": "UI scale",
+    "app.langTitle": "Interface language",
+    "app.langLabel": "Interface language",
+    "app.themeLight": "Switch to light theme",
+    "app.themeDark": "Switch to dark theme",
+    "app.restart": "Restart",
+    "app.restarting": "Restarting\u2026",
+    "app.restartTitle": "Restart background server on the same port and reload UI",
+    "app.restartTimeout": "Server restart timed out; retry or relaunch from the desktop shortcut",
+    "app.shutdown": "Quit",
+    "app.shutdownTitle": "Stop background Node server process and clean up lock file",
+    "app.stoppedTitle": "Git Panel background server has stopped",
+    "app.stoppedDesc": 'Local port and background process have been released. You may close this window and relaunch anytime from the "Git Panel" desktop shortcut.',
+    "app.pathPlaceholder": "Enter full path to a local Git repository, e.g. E:\\vibeCoding\\my-project",
+    "app.addAndOpen": "Add & Open",
+    "app.splitterReposTitle": "Drag to resize repository sidebar",
+    "app.splitterPanelTitle": "Drag to resize panel and review pane",
+    "app.emptyTitle": "Select a repository on the left, or add local Git repositories",
+    "app.emptyDescPrefix": "All added repositories are stored permanently in ",
+    "app.emptyDescSuffix": " \u2014 supporting batch folder scan, pinning, aliases, and instant switching.",
+    "app.batchScanDir": "Scan Folder",
+    "app.addSingleRepo": "Add Repository",
+    "app.pickingDir": "Opening folder picker\u2026",
+    "app.enterPath": "Enter Path",
+    "app.pickRepoTitle": "Select Git Repository Folder",
+    // Repository sidebar
+    "repos.title": "Repositories ({count})",
+    "repos.refreshAll": "Refresh branch and change counts for all repositories",
+    "repos.manualAdd": "Add repository by entering path manually",
+    "repos.pickSingle": "Browse folder to add a single repository",
+    "repos.pickingWait": "Select a folder in the system dialog\u2026",
+    "repos.filterPlaceholder": "Filter repositories\u2026",
+    "repos.batchScan": "Scan",
+    "repos.batchScanTitle": "Pick a parent directory to batch scan and add Git repositories",
+    "repos.missingCount": "{count} missing folder(s)",
+    "repos.prune": "Clean up",
+    "repos.emptyTitle": "No saved repositories",
+    "repos.emptyAddPre": "Click ",
+    "repos.emptyAddMid": " above to add one, or click ",
+    "repos.emptyAddPost": " to import an entire workspace.",
+    "repos.noMatch": "No matching repositories",
+    "repos.pinned": "Pinned",
+    "repos.unpin": "Unpin",
+    "repos.pin": "Pin repository",
+    "repos.renameAlias": "Rename display alias",
+    "repos.removeHint": "Remove from list (keeps local files on disk)",
+    "repos.missingPath": "Missing",
+    "repos.notGit": "Not Git",
+    "repos.dirtyCount": "{count} uncommitted change(s)",
+    // AI model modal
+    "ai.title": "AI Commit Message Models (priority fallback supported)",
+    "ai.descPrefix": "Tried from top to bottom in order. OpenAI-compatible (DeepSeek / OpenAI / proxy / local Ollama). API keys are saved only locally in ",
+    "ai.descSuffix": ".",
+    "ai.empty": 'No models configured yet. Click a preset below or "Add Model" to enable one-click Commit Message generation.',
+    "ai.candidate": "#{index} Candidate Model",
+    "ai.moveUp": "Move up",
+    "ai.moveDown": "Move down",
+    "ai.testing": "Testing\u2026",
+    "ai.testConn": "Test",
+    "ai.testOk": "Connected ({model}): {message}",
+    "ai.testFail": "Connection failed ({model}): {reason}",
+    "ai.fieldName": "Display Name (optional)",
+    "ai.fieldNamePh": "e.g. DeepSeek",
+    "ai.fieldModel": "Model ID *",
+    "ai.fieldBaseUrl": "Base URL *",
+    "ai.fieldBaseUrlPh": "https://api.deepseek.com/v1 or http://127.0.0.1:11434/v1",
+    "ai.fieldKey": "API Key (optional for local Ollama)",
+    "ai.fieldKeySaved": "Saved (leave empty to keep unchanged)",
+    "ai.fieldEffort": "Reasoning Effort (optional)",
+    "ai.fieldEffortPh": "Empty or low / medium / high",
+    "ai.addModel": "Add Model",
+    "ai.presetDeepSeek": "DeepSeek Preset",
+    "ai.presetOllama": "Local Ollama Preset",
+    "ai.ollamaDefaultName": "Local Ollama",
+    "ai.saving": "Saving\u2026",
+    "ai.saveConfig": "Save Config",
+    // Batch repository scan modal
+    "scan.title": "Batch Scan & Add Git Repositories",
+    "scan.dirPlaceholder": "Enter parent folder path, e.g. E:\\vibeCoding",
+    "scan.scanning": "Scanning\u2026",
+    "scan.scanBtn": "Scan",
+    "scan.picking": "Choosing\u2026",
+    "scan.pickBtn": "Browse\u2026",
+    "scan.pickTitle": "Select Parent Folder to Scan Git Repositories",
+    "scan.foundPre": "In ",
+    "scan.foundPost": ": found {total} repo(s) ({selected} selected)",
+    "scan.selectAll": "Select All",
+    "scan.clear": "Clear",
+    "scan.filterPh": "Filter scanned repositories\u2026",
+    "scan.emptyPre": "No folders containing ",
+    "scan.emptyPost": " were found",
+    "scan.alreadyAdded": "Added",
+    "scan.hint": "Enter or browse a parent directory (scans up to 3 levels deep) to discover and batch-import local Git repositories.",
+    "scan.importing": "Importing\u2026",
+    "scan.importBtn": "Add {count} Selected",
+    // File tree tab
+    "tab.files": "Files",
+    "files.filterPh": "Filter loaded files\u2026",
+    "files.refreshTitle": "Refresh folder",
+    // Diff & preview editor
+    "panel.cancelOp": "Cancel the current operation",
+    "diff.tagNew": "New",
+    "diff.scope.staged": "Staged",
+    "diff.scope.unstaged": "Unstaged",
+    "diff.scope.stagedHint": "Comparing HEAD \u2194 index (git diff --cached)",
+    "diff.scope.unstagedHint": "Comparing index \u2194 working tree (git diff)",
+    "diff.notInIndex": "Not in index",
+    "diff.notInIndexHint": "This file is not in the index (untracked, or staged for deletion)",
+    "diff.emptyScope": "No differences in this scope",
+    "diff.fontSizeGroup": "Font size",
+    "diff.stage": "Stage",
+    "diff.unstage": "Unstage",
+    "diff.unstageFile": "Remove this file from the index (git restore --staged)",
+    "diff.unstaged": "Unstaged",
+    "diff.unstageFailed": "Unstage failed",
+    "diff.processing": "Processing",
+    "diff.save": "Save",
+    "diff.synced": "In sync",
+    "diff.empty": "(empty)",
+    "diff.loadFailed": "Failed to load",
+    "diff.saved": "Saved to workspace",
+    "diff.saveFailed": "Save failed",
+    "diff.staged": "Staged (git add)",
+    "diff.stageFailed": "Staging failed",
+    "diff.gitStatus": "git status: {status}",
+    "diff.notInHead": "This file does not exist in HEAD",
+    "diff.linesAdded": "{count} line(s) added",
+    "diff.linesRemoved": "{count} line(s) removed",
+    "diff.viewSwitch": "Switch view",
+    "diff.split": "Side-by-side diff",
+    "diff.unified": "Unified diff",
+    "diff.edit": "Edit file content",
+    "diff.resolveConflicts": "Resolve merge conflicts ({count} block(s))",
+    "diff.displayOptions": "Display options",
+    "diff.wrap": "Word wrap",
+    "diff.wrapShort": "Wrap",
+    "diff.unwrap": "Unwrap",
+    "diff.fold": "Collapse unchanged regions",
+    "diff.fontSmaller": "Decrease font size",
+    "diff.fontCurrent": "Current font size {size}px",
+    "diff.fontLarger": "Increase font size",
+    "diff.systemOpen": "System Open",
+    "diff.openOfficial": "Open this file with the system default app on this machine",
+    "diff.openInFolder": "Open in Folder",
+    "diff.openInFolderTitle": "Reveal and select this file in the system file manager",
+    "diff.highlightSkipped": "Plain text (highlight skipped above {limit})",
+    "diff.revertUnsaved": "Revert",
+    "diff.truncatedReadonly": "Truncated over 2MB (read-only)",
+    "diff.stageFile": "Stage this file (git add)",
+    "diff.saveToWorkspace": "Save changes to the workspace",
+    "diff.inSync": "Workspace matches the view",
+    "diff.binary": "Binary file \u2014 text diff is not available",
+    "diff.missing": "This file no longer exists in the workspace (possibly deleted)",
+    "diff.newFile": "New file: the left pane is empty and everything is an addition",
+    "diff.loading": "Reading git data\u2026",
+    "diff.expandLines": "\u22EF Expand {count} unchanged line(s)",
+    "diff.allResolved": 'All conflicts in this file are resolved! Click "Save" in the top-right to write them back.',
+    "diff.conflictHint": 'Tip: conflict cores and their adjacent code are shown first. Resolve each block with the buttons, then click "Save" in the top-right to write back.',
+    "diff.viewHistory": "Click to view the full historical code",
+    "diff.foldedAbove": "{count} unchanged line(s) above are collapsed (lines {from}\u2013{to})",
+    "diff.conflictHeader": "Conflict {index} / {total} \xB7 lines {from}\u2013{to}",
+    "diff.tookOurs": "Accepted current change (line {line})",
+    "diff.takeOurs": "Accept current change (HEAD)",
+    "diff.tookTheirs": "Accepted incoming change ({label})",
+    "diff.takeTheirs": "Accept incoming change ({label})",
+    "diff.tookBoth": "Kept both changes",
+    "diff.takeBoth": "Keep both",
+    "diff.oursLabel": "HEAD / current branch:",
+    "diff.theirsLabel": "Incoming / {label}:",
+    "diff.expandRest": "Click to expand the remaining code",
+    "diff.foldedBelow": "{count} unchanged line(s) below are collapsed (lines {from}\u2013{to})",
+    // Credentials & panel status
+    "auth.title": "Configure Git credentials in place (no terminal needed, saved automatically):",
+    "auth.saveAndRetry": "Remember and retry now",
+    "panel.pullingNow": "Pulling updates...",
+    "panel.behindHint": "{count} commit(s) behind upstream \u2014 click to pull now (git pull)",
+    "panel.needCredential": "Missing GitLab credentials or authentication failed. Enter your account and password below to save them in one click:",
+    "panel.running": "Running {label}...",
+    "panel.opFailed": "Operation failed",
+    "prompt.stagedFile": "Please analyze the staged file: `{file}`",
+    "prompt.fileChange": "Please analyze and handle the changes in this file: `{file}`",
+    "panel.cancelled": "Cancelled waiting for the current operation",
+    "auth.usernamePlaceholder": "Username (or email prefix, e.g. jaden.tang)",
+    "auth.passwordPlaceholder": "Password or GitLab Personal Access Token",
+    "auth.fillBoth": "Please fill in both username and password/token",
+    "auth.saving": "Saving credentials and configuring...",
+    "auth.saved": "Credentials saved! Retrying pull/sync automatically...",
+    "auth.saveFailed": "Save failed: {reason}",
+    "menu.busySyncing": "Syncing...",
+    "menu.pull": "Pull updates",
+    "menu.fetchAll": "Fetch all",
+    "panel.title": "Git Panel",
+    "panel.empty": "Open a project session to see the Git panel",
+    "panel.notRepo": "This workspace is not a Git repository",
+    "panel.notRepoHint": "Run git init in the project root to enable the graph and review.",
+    "tab.branches": "Branches",
+    "tab.graph": "Graph",
+    "loading": "Loading\u2026",
+    "section.local": "Local branches",
+    "section.remote": "Remote branches",
+    "empty.local": "No local branches",
+    "empty.remote": "No remote branches",
+    "branches.search": "Search branches or commits\u2026",
+    "badge.current": "current",
+    "fetch.all": "Fetch all",
+    "op.pull": "Pull",
+    "op.switch": "Switch",
+    "op.checkout": "Checkout",
+    "op.rename": "Rename",
+    "op.delete": "Delete",
+    "op.deleteRemote": "Delete remote branch",
+    "op.merge": "Merge {branch}",
+    "op.done": "{label} done",
+    // Write & commit message generation
+    "write.commit": "Commit",
+    "write.commit.placeholder": "Commit message\u2026",
+    "write.commit.generate": "Generate commit message",
+    "write.commit.generating": "Generating a commit message from the staged changes\u2026",
+    "write.commit.generated": "Commit message generated \u2014 review it before committing",
+    "write.commit.cancel": "Cancel generation",
+    "write.commit.cancelled": "Commit message generation cancelled",
+    "write.commit.fallback": "\u26A0\uFE0F Model {index}/{total} ({model}) failed: {reason} \u2014 falling back \u2192 {next}",
+    "write.commit.fallbackLast": "\u26A0\uFE0F Model {index}/{total} ({model}) failed: {reason} \u2014 no fallback model left",
+    "write.commit.allFailed": "No model could generate a commit message; see the per-model reasons below",
+    "write.commit.effortRetry": '\u2139\uFE0F {model} does not support thinking level "{effort}"; retrying with the model default',
+    "write.commit.emptyStage": "Nothing is staged: stage the changes you want to commit, then generate.",
+    "write.commit.emptyStageNotice": "Nothing is staged to commit: please stage the files you want to commit first.",
+    "write.commit.failed": "Failed to generate a commit message: {reason}",
+    "write.commit.noModel": "No default model is available, so a commit message cannot be generated. Pick one in settings.",
+    "write.push": "Push",
+    "write.sync": "Sync",
+    "write.stash": "Stash changes",
+    "write.stashPop": "Restore stash",
+    "write.stash.tip": "Park every uncommitted change, including new untracked files, in the stash (git stash push -u), leaving a clean working tree. This is NOT the same as staging (git add).",
+    "write.stashPop.tip": "Bring the most recent stash back into the working tree (git stash pop). That stash entry is removed once restored.",
+    "write.stash.drawer": "{count} file(s) in the stash",
+    "write.status": "Status",
+    "write.status.tip": "Re-read git status and the stash, then refresh the display (does not touch the working tree)",
+    "op.ok": "Done",
+    "op.refresh": "Refresh",
+    "op.cherryPick": "Cherry-pick here",
+    "op.revert": "Revert",
+    // Working tree changes groups
+    "changes.title": "Changes",
+    "changes.staged": "Staged Changes",
+    "changes.unstaged": "Changes",
+    "changes.stage": "Stage Changes",
+    "changes.unstage": "Unstage Changes",
+    "changes.stageAll": "Stage all changes",
+    "changes.unstageAll": "Unstage all changes",
+    "changes.stageAllDone": "Staged {count} file(s)",
+    "changes.unstageAllDone": "Unstaged {count} file(s)",
+    "changes.batchFailed": "Failed after {count} file(s): {reason}",
+    "changes.mark.untracked": "Untracked (new file, not yet in git \u2014 will not be committed unless staged)",
+    "changes.mark.modified": "Modified",
+    "changes.mark.added": "Added (staged)",
+    "changes.mark.deleted": "Deleted",
+    "changes.mark.renamed": "Renamed",
+    "changes.mark.conflict": "Conflict",
+    "changes.discard": "Discard Changes",
+    "changes.discardConfirm": "Are you sure you want to discard changes in {file}? This cannot be undone!",
+    "changes.discardAll": "Discard all changes",
+    "changes.discardAllConfirm": "Are you sure you want to discard unstaged changes in {count} file(s)? This cannot be undone!",
+    "changes.discardAllDone": "Discarded changes in {count} file(s)",
+    "changes.conflicts": "{count} conflicting file(s) detected, please resolve conflicts",
+    "changes.conflictsGroup": "Conflicting Files",
+    "changes.diff": "Diff",
+    "changes.empty": "(no diff)",
+    "changes.copyPath": "Copy relative path",
+    "changes.copyPathDone": "Path copied",
+    "changes.copyConflictPrompt": "Copy conflict prompt",
+    "changes.copyReviewPrompt": "Copy review prompt",
+    "changes.conflictPromptText": "Please help inspect and resolve the merge conflicts in `{file}`, preserving valid changes from both sides.",
+    "changes.conflictPromptCopied": "Conflict prompt copied \u2014 paste into any Agent",
+    "changes.reviewPromptCopied": "Review prompt copied \u2014 paste into any Agent",
+    "op.pulling": "Pulling updates\u2026",
+    "op.fetching": "Fetching remotes\u2026",
+    "op.pushing": "Pushing\u2026",
+    "op.syncing": "Syncing\u2026",
+    "op.failed": "Failed",
+    // Branch context menu
+    "menu.switch": "Switch to this branch",
+    "menu.checkout": "Checkout this branch",
+    "menu.copyName": "Copy branch name",
+    "menu.copyName.done": "Branch name copied",
+    "menu.rename": "Rename\u2026",
+    "menu.delete": "Delete",
+    "menu.deleteRemote": "Delete remote branch",
+    "menu.merge": "Merge into current branch",
+    "menu.confirm": "Confirm",
+    "menu.cancel": "Cancel",
+    "menu.title.rename": "Rename branch {name}",
+    "menu.title.delete": "Delete branch {name}?",
+    "menu.title.deleteRemote": "Delete remote branch {name}?",
+    "error.invalidName": "Invalid branch name: {name}",
+    // Graph & filtering
+    "graph.col.lanes": "Lanes",
+    "graph.col.commit": "Commit",
+    "graph.col.branch": "Branch",
+    "graph.col.author": "Author",
+    "graph.col.date": "Date",
+    "graph.filter.label": "Branch:",
+    "graph.filter.clear": "Show all",
+    "graph.filter.empty": "No commits found for this branch",
+    "graph.menu.copyHash": "Copy commit hash",
+    "graph.menu.copyHash.done": "Commit hash copied",
+    "graph.search.placeholder": "Search commits (message/hash)\u2026",
+    "graph.filter.allBranches": "All branches",
+    "graph.filter.localBranches": "Local branches",
+    "graph.filter.remoteBranches": "Remote branches",
+    "graph.loadFailed": "Failed to load commit graph",
+    "row.clickToGraph": "Click to filter in Graph \xB7 Right-click to switch branch",
+    "chip.title": "Switch branch",
+    "chip.head": "Local branches",
+    "aria.loading": "Loading",
+    // Commit review view
+    "review.workspace": "Working changes",
+    "review.loadingChanges": "Loading changes\u2026",
+    "review.workspaceClean": "No uncommitted changes",
+    "review.workspaceCleanHint": "Files changed in this session will show up here",
+    "review.pickFile": "Pick a file on the left to see its diff",
+    "review.refresh": "Refresh",
+    "review.treeWidth": "Drag to resize",
+    "review.backToGraph": "Back to Graph",
+    "review.filesCount": "{count} changed file(s)",
+    "review.filterFiles": "Filter files\u2026",
+    "review.description": "Description",
+    "review.expandDetails": "Expand details",
+    "review.collapseDetails": "Collapse details",
+    "review.splitDiff": "Side-by-side",
+    "review.unifiedDiff": "Unified",
+    "review.ignoreWhitespace": "Ignore whitespace",
+    "review.expandAll": "Expand all context",
+    "review.collapseAll": "Collapse unchanged",
+    "review.loading": "Loading commit details\u2026",
+    "review.loadDetailFailed": "Failed to load commit details",
+    "review.diffLoading": "Loading file diff\u2026",
+    "review.binary": "Binary file \u2014 no text diff",
+    "review.author": "Author",
+    "review.date": "Date",
+    "review.commit": "Commit",
+    "review.parents": "Parents"
+  }
+};
+var locale = null;
+var LANG_STORAGE_KEY = "git-panel.lang";
+function detectLang() {
+  try {
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === "zh" || saved === "en") return saved;
+  } catch {
+  }
+  const active = locale?.getLocale().active;
+  if (active === "zh" || active === "en") return active;
+  if (typeof navigator !== "undefined") {
+    const nav = (navigator.language || "").toLowerCase();
+    if (nav.startsWith("en")) return "en";
+  }
+  return "zh";
+}
+var lang = detectLang();
+var revision = 0;
+var listeners = /* @__PURE__ */ new Set();
+function notify() {
+  revision += 1;
+  for (const fn of listeners) fn();
+}
+function getLang() {
+  return lang;
+}
+function setLang(next) {
+  if (next !== "zh" && next !== "en") return;
+  lang = next;
+  try {
+    localStorage.setItem(LANG_STORAGE_KEY, next);
+  } catch {
+  }
+  notify();
+}
+var subscribe = (fn) => {
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+  };
+};
+var getSnapshot = () => revision;
+var HOST_ERRORS = {
+  "invalid-file": { zh: "\u975E\u6CD5\u6587\u4EF6\u8DEF\u5F84", en: "Invalid file path" },
+  "outside-workspace": { zh: "\u6587\u4EF6\u4F4D\u4E8E\u5DE5\u4F5C\u533A\u5916", en: "File is outside the workspace" },
+  "not-a-file": { zh: "\u8FD9\u662F\u4E00\u4E2A\u76EE\u5F55", en: "This is a directory" },
+  "read-failed": { zh: "\u8BFB\u53D6\u6587\u4EF6\u5931\u8D25", en: "Failed to read the file" },
+  "write-failed": { zh: "\u5199\u5165\u6587\u4EF6\u5931\u8D25", en: "Failed to write the file" },
+  "empty-sha": { zh: "sha \u4E0D\u80FD\u4E3A\u7A7A", en: "sha must not be empty" },
+  "empty-message": { zh: "commit message \u4E0D\u80FD\u4E3A\u7A7A", en: "commit message must not be empty" },
+  "empty-stage": { zh: "\u6682\u5B58\u533A\u4E3A\u7A7A\uFF0C\u6CA1\u6709\u8981\u63D0\u4EA4\u7684\u6539\u52A8", en: "Nothing is staged to commit" },
+  "credential-failed": { zh: "\u4FDD\u5B58\u51ED\u636E\u5931\u8D25", en: "Failed to save credentials" },
+  "not-a-repo": { zh: "\u5F53\u524D\u76EE\u5F55\u4E0D\u662F Git \u4ED3\u5E93", en: "The current directory is not a Git repository" },
+  "bad-branch": { zh: "\u975E\u6CD5\u5206\u652F\u540D", en: "Invalid branch name" },
+  "status-failed": { zh: "\u8BFB\u53D6\u5DE5\u4F5C\u533A\u72B6\u6001\u5931\u8D25", en: "Failed to read the working tree status" },
+  "empty-path": { zh: "\u8DEF\u5F84\u4E0D\u80FD\u4E3A\u7A7A", en: "Path must not be empty" },
+  "empty-scan-dir": { zh: "\u626B\u63CF\u76EE\u5F55\u4E0D\u80FD\u4E3A\u7A7A", en: "Scan directory must not be empty" },
+  "not-directory": { zh: "\u76EE\u6807\u8DEF\u5F84\u4E0D\u662F\u76EE\u5F55", en: "Target path is not a directory" },
+  "picker-unsupported": { zh: "\u5F53\u524D\u7CFB\u7EDF\u6682\u4E0D\u652F\u6301\u539F\u751F\u5F39\u7A97\uFF0C\u8BF7\u76F4\u63A5\u8F93\u5165\u8DEF\u5F84", en: "Native folder picker is unsupported on this OS; enter the path directly" },
+  "picker-timeout": { zh: "\u9009\u62E9\u6587\u4EF6\u5939\u8D85\u65F6\uFF0C\u8BF7\u91CD\u8BD5\u6216\u76F4\u63A5\u8F93\u5165\u8DEF\u5F84", en: "Folder picker timed out; retry or enter the path directly" },
+  "invalid-sha": { zh: "\u975E\u6CD5\u63D0\u4EA4\u54C8\u5E0C", en: "Invalid commit SHA" },
+  "invalid-params": { zh: "\u53C2\u6570\u975E\u6CD5", en: "Invalid parameters" },
+  "workspace-unknown": { zh: "\u4ED3\u5E93\u8DEF\u5F84\u672A\u6253\u5F00\u6216\u65E0\u6CD5\u8BBF\u95EE", en: "Repository path is not opened or inaccessible" },
+  "no-model": { zh: "\u5C1A\u672A\u914D\u7F6E AI \u6A21\u578B\uFF0C\u8BF7\u5148\u70B9\u51FB\u9876\u90E8\u300CAI \u6A21\u578B\u300D\u5B8C\u6210\u914D\u7F6E\u3002", en: 'No AI model configured yet. Click "AI Models" at the top to configure one.' },
+  "generate-failed": { zh: "\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\u5931\u8D25", en: "Failed to generate commit message" },
+  "unsupported": { zh: "\u5F53\u524D\u542F\u52A8\u6A21\u5F0F\u4E0B\u4E0D\u652F\u6301\u8BE5\u64CD\u4F5C", en: "This action is unavailable in the current launch mode" },
+  "timeout": { zh: "\u64CD\u4F5C\u8D85\u65F6\uFF08\u8D85\u8FC7 90 \u79D2\uFF09\uFF1A\u7F51\u7EDC\u7F13\u6162\u6216\u8FDC\u7A0B\u670D\u52A1\u5668\u65E0\u54CD\u5E94\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u6216\u68C0\u67E5\u4EE3\u7406\u3002", en: "Operation timed out (over 90s): slow network or unresponsive remote. Retry later or check your proxy." }
+};
+var TIMEOUT_TOKEN = "E_TIMEOUT";
+function translateParameterizedHostError(code, fallback, activeLang) {
+  if (code === "path-not-accessible") {
+    const m = fallback.match(/^目录不存在或无法访问：(.+)$/);
+    if (m) return activeLang === "zh" ? fallback : `Directory does not exist or is inaccessible: ${m[1]}`;
+    return activeLang === "zh" ? "\u76EE\u5F55\u4E0D\u5B58\u5728\u6216\u65E0\u6CD5\u8BBF\u95EE" : "Directory does not exist or is inaccessible";
+  }
+  if (code === "bad-path") {
+    const m1 = fallback.match(/^非法(?:目录)?路径：(.+)$/);
+    if (m1) return activeLang === "zh" ? fallback : `Invalid path: ${m1[1]}`;
+    const m2 = fallback.match(/^目录越界：(.+)$/);
+    if (m2) return activeLang === "zh" ? fallback : `Path is outside workspace: ${m2[1]}`;
+    return activeLang === "zh" ? "\u975E\u6CD5\u8DEF\u5F84" : "Invalid path";
+  }
+  if (code === "not-found") {
+    const m = fallback.match(/^文件不存在：(.+)$/);
+    if (m) return activeLang === "zh" ? fallback : `File does not exist: ${m[1]}`;
+    if (fallback === "\u672A\u627E\u5230\u6307\u5B9A\u63D0\u4EA4") return activeLang === "zh" ? fallback : "Commit not found";
+    return activeLang === "zh" ? "\u672A\u627E\u5230\u76EE\u6807" : "Not found";
+  }
+  if (code === "open-failed" && fallback === "\u6253\u5F00\u5931\u8D25") {
+    return activeLang === "zh" ? fallback : "Failed to open";
+  }
+  if (code === "internal") {
+    if (fallback === "git route unavailable") {
+      return activeLang === "zh" ? "\u540E\u53F0 Git \u8DEF\u7531\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u72B6\u6001" : "Git route unavailable; check the background server";
+    }
+    if (fallback === "malformed request" || fallback === "method not allowed" || fallback === "" || fallback === "\u5185\u90E8\u9519\u8BEF") {
+      return activeLang === "zh" ? "\u5185\u90E8\u9519\u8BEF" : "Internal error";
+    }
+    return fallback;
+  }
+  return null;
+}
+function tError(code, fallback) {
+  if (fallback.includes(TIMEOUT_TOKEN) || fallback.includes("\u8D85\u65F6") || fallback.includes("timed out")) {
+    return HOST_ERRORS.timeout[lang];
+  }
+  if (code !== void 0) {
+    const paramText = translateParameterizedHostError(code, fallback, lang);
+    if (paramText !== null) return paramText;
+    if (HOST_ERRORS[code] !== void 0) return HOST_ERRORS[code][lang];
+  }
+  return fallback;
+}
+function t(key, params) {
+  const text = DICTS[lang][key] ?? DICTS.zh[key] ?? key;
+  if (params === void 0) return text;
+  return text.replace(/\{(\w+)\}/g, (match, name) => params[name] ?? match);
+}
+function useT() {
+  (0, import_react.useSyncExternalStore)(subscribe, getSnapshot);
+  return t;
+}
+
+// src/client/icons.tsx
+var import_react2 = __toESM(require_react(), 1);
 var SHAPES = {
   refresh: [
     { d: "M13.2 8a5.2 5.2 0 1 1-1.5-3.7" },
@@ -26167,11 +27045,11 @@ var SHAPES = {
 };
 function icon(name, size = 14) {
   const children = (SHAPES[name] ?? []).map((shape, i) => {
-    if (shape.rect !== void 0) return (0, import_react.createElement)("rect", { key: i, ...shape.rect });
-    if (shape.circle !== void 0) return (0, import_react.createElement)("circle", { key: i, ...shape.circle });
-    return (0, import_react.createElement)("path", { key: i, d: shape.d });
+    if (shape.rect !== void 0) return (0, import_react2.createElement)("rect", { key: i, ...shape.rect });
+    if (shape.circle !== void 0) return (0, import_react2.createElement)("circle", { key: i, ...shape.circle });
+    return (0, import_react2.createElement)("path", { key: i, d: shape.d });
   });
-  return (0, import_react.createElement)(
+  return (0, import_react2.createElement)(
     "svg",
     {
       className: "dsh-icon",
@@ -26205,11 +27083,12 @@ function toEditable(list) {
 }
 function AiConfigModal(props) {
   const { open, api, initialModels, onClose, onSaved } = props;
-  const [rows, setRows] = (0, import_react2.useState)(() => toEditable(initialModels));
-  const [saving, setSaving] = (0, import_react2.useState)(false);
-  const [testingId, setTestingId] = (0, import_react2.useState)(null);
-  const [statusMsg, setStatusMsg] = (0, import_react2.useState)(null);
-  (0, import_react2.useEffect)(() => {
+  const t2 = useT();
+  const [rows, setRows] = (0, import_react3.useState)(() => toEditable(initialModels));
+  const [saving, setSaving] = (0, import_react3.useState)(false);
+  const [testingId, setTestingId] = (0, import_react3.useState)(null);
+  const [statusMsg, setStatusMsg] = (0, import_react3.useState)(null);
+  (0, import_react3.useEffect)(() => {
     if (!open) return;
     setRows(toEditable(initialModels));
     setStatusMsg(null);
@@ -26262,9 +27141,9 @@ function AiConfigModal(props) {
     });
     setTestingId(null);
     if (res.ok) {
-      setStatusMsg({ kind: "ok", text: `\u8FDE\u63A5\u6210\u529F\uFF08${row.model}\uFF09\uFF1A${res.value.message}` });
+      setStatusMsg({ kind: "ok", text: t2("ai.testOk", { model: row.model, message: res.value.message }) });
     } else {
-      setStatusMsg({ kind: "err", text: `\u8FDE\u63A5\u5931\u8D25\uFF08${row.model}\uFF09\uFF1A${res.error.message}` });
+      setStatusMsg({ kind: "err", text: t2("ai.testFail", { model: row.model, reason: tError(res.error.code, res.error.message) }) });
     }
   };
   const save = async () => {
@@ -26285,7 +27164,7 @@ function AiConfigModal(props) {
       onSaved(res.value);
       onClose();
     } else {
-      setStatusMsg({ kind: "err", text: res.error.message });
+      setStatusMsg({ kind: "err", text: tError(res.error.code, res.error.message) });
     }
   };
   return (0, import_react_dom.createPortal)(
@@ -26293,27 +27172,24 @@ function AiConfigModal(props) {
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "gp-modal-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 600 }, children: [
           icon("sparkles", 15),
-          " AI \u63D0\u4EA4\u4FE1\u606F\u6A21\u578B\u914D\u7F6E\uFF08\u652F\u6301\u591A\u6A21\u578B\u4F18\u5148\u7EA7 fallback\uFF09"
+          " ",
+          t2("ai.title")
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "gp-icon-btn", onClick: onClose, children: icon("close", 14) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "gp-modal-body", children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { fontSize: 12, color: "var(--app-muted)", marginBottom: 10 }, children: [
-          "\u6309\u4ECE\u4E0A\u5230\u4E0B\u987A\u5E8F\u4F9D\u6B21\u5C1D\u8BD5\u3002\u517C\u5BB9 OpenAI \u683C\u5F0F\uFF08DeepSeek / OpenAI / \u4E2D\u8F6C / \u672C\u5730 Ollama\uFF09\uFF0CKey \u4EC5\u4FDD\u5B58\u4E8E\u672C\u673A ",
+          t2("ai.descPrefix"),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: "~/.git-panel/state.json" }),
-          "\u3002"
+          t2("ai.descSuffix")
         ] }),
-        rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "gp-modal-empty", children: "\u6682\u65E0\u6A21\u578B\u914D\u7F6E\u3002\u70B9\u51FB\u4E0B\u65B9\u9884\u8BBE\u6216\u300C\u6DFB\u52A0\u6A21\u578B\u300D\u5373\u53EF\u542F\u7528\u4E00\u952E\u751F\u6210 Commit Message\u3002" }) : null,
+        rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "gp-modal-empty", children: t2("ai.empty") }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: rows.map((row, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "gp-model-card", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "gp-model-card-head", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { style: { fontWeight: 600, fontSize: 12 }, children: [
-              "#",
-              idx + 1,
-              " \u5019\u9009\u6A21\u578B"
-            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { fontWeight: 600, fontSize: 12 }, children: t2("ai.candidate", { index: String(idx + 1) }) }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", gap: 4 }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "gp-mini-btn", disabled: idx === 0, onClick: () => moveRow(idx, -1), title: "\u4E0A\u79FB", "aria-label": "\u4E0A\u79FB", children: icon("arrowUp", 12) }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "gp-mini-btn", disabled: idx === rows.length - 1, onClick: () => moveRow(idx, 1), title: "\u4E0B\u79FB", "aria-label": "\u4E0B\u79FB", children: icon("arrowDown", 12) }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "gp-mini-btn", disabled: idx === 0, onClick: () => moveRow(idx, -1), title: t2("ai.moveUp"), "aria-label": t2("ai.moveUp"), children: icon("arrowUp", 12) }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "gp-mini-btn", disabled: idx === rows.length - 1, onClick: () => moveRow(idx, 1), title: t2("ai.moveDown"), "aria-label": t2("ai.moveDown"), children: icon("arrowDown", 12) }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
                 "button",
                 {
@@ -26321,62 +27197,62 @@ function AiConfigModal(props) {
                   className: "gp-mini-btn",
                   disabled: testingId === row.id || !row.baseUrl || !row.model,
                   onClick: () => void testRow(row),
-                  children: testingId === row.id ? "\u6D4B\u8BD5\u4E2D\u2026" : "\u6D4B\u8BD5\u8FDE\u63A5"
+                  children: testingId === row.id ? t2("ai.testing") : t2("ai.testConn")
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "gp-mini-btn danger", onClick: () => removeRow(row.id), children: "\u5220\u9664" })
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "gp-mini-btn danger", onClick: () => removeRow(row.id), children: t2("op.delete") })
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "gp-model-grid", children: [
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "\u663E\u793A\u540D\uFF08\u53EF\u9009\uFF09" }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { value: row.name, placeholder: "\u4F8B\u5982 DeepSeek", onChange: (e) => updateRow(row.id, { name: e.target.value }) })
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t2("ai.fieldName") }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { value: row.name, placeholder: t2("ai.fieldNamePh"), onChange: (e) => updateRow(row.id, { name: e.target.value }) })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Model ID *" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t2("ai.fieldModel") }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { value: row.model, placeholder: "deepseek-chat / gpt-4o-mini / qwen2.5", onChange: (e) => updateRow(row.id, { model: e.target.value }) })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { style: { gridColumn: "1 / -1" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Base URL *" }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { value: row.baseUrl, placeholder: "https://api.deepseek.com/v1 \u6216 http://127.0.0.1:11434/v1", onChange: (e) => updateRow(row.id, { baseUrl: e.target.value }) })
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t2("ai.fieldBaseUrl") }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { value: row.baseUrl, placeholder: t2("ai.fieldBaseUrlPh"), onChange: (e) => updateRow(row.id, { baseUrl: e.target.value }) })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "API Key\uFF08\u672C\u5730 Ollama \u53EF\u7559\u7A7A\uFF09" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t2("ai.fieldKey") }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
                 "input",
                 {
                   type: "password",
                   value: row.apiKey,
-                  placeholder: row.hasApiKey ? "\u5DF2\u4FDD\u5B58\uFF08\u7559\u7A7A\u5219\u4FDD\u6301\u4E0D\u53D8\uFF09" : "sk-...",
+                  placeholder: row.hasApiKey ? t2("ai.fieldKeySaved") : "sk-...",
                   onChange: (e) => updateRow(row.id, { apiKey: e.target.value })
                 }
               )
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Reasoning Effort\uFF08\u53EF\u9009\uFF09" }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { value: row.reasoningEffort, placeholder: "\u7559\u7A7A\u6216 low / medium / high", onChange: (e) => updateRow(row.id, { reasoningEffort: e.target.value }) })
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t2("ai.fieldEffort") }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { value: row.reasoningEffort, placeholder: t2("ai.fieldEffortPh"), onChange: (e) => updateRow(row.id, { reasoningEffort: e.target.value }) })
             ] })
           ] })
         ] }, row.id)) }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", gap: 6, flexWrap: "wrap", marginTop: 10 }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "gp-btn", onClick: () => addRow(), children: [
             icon("plus", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "\u6DFB\u52A0\u6A21\u578B" })
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t2("ai.addModel") })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "gp-btn", onClick: () => addRow({ name: "DeepSeek", baseUrl: "https://api.deepseek.com/v1", model: "deepseek-chat" }), children: [
             icon("sparkles", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "DeepSeek \u9884\u8BBE" })
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t2("ai.presetDeepSeek") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "gp-btn", onClick: () => addRow({ name: "Ollama \u672C\u5730", baseUrl: "http://127.0.0.1:11434/v1", model: "qwen2.5-coder:7b" }), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "gp-btn", onClick: () => addRow({ name: t2("ai.ollamaDefaultName"), baseUrl: "http://127.0.0.1:11434/v1", model: "qwen2.5-coder:7b" }), children: [
             icon("sparkles", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ollama \u672C\u5730\u9884\u8BBE" })
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t2("ai.presetOllama") })
           ] })
         ] }),
         statusMsg ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `gp-modal-msg ${statusMsg.kind}`, children: statusMsg.text }) : null
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "gp-modal-foot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "gp-btn", onClick: onClose, children: "\u53D6\u6D88" }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "gp-btn primary", disabled: saving, onClick: () => void save(), children: saving ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58\u914D\u7F6E" })
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "gp-btn", onClick: onClose, children: t2("menu.cancel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "gp-btn primary", disabled: saving, onClick: () => void save(), children: saving ? t2("ai.saving") : t2("ai.saveConfig") })
       ] })
     ] }) }),
     document.body
@@ -26616,13 +27492,17 @@ var GitPanelApi = class {
   removeRepo(path) {
     return post("/api/repos/remove", { path });
   }
-  pickRepo(initialDir) {
-    return post("/api/repos/pick", { initialDir: initialDir ?? "" });
+  pickRepo(initialDir, title) {
+    return post("/api/repos/pick", {
+      initialDir: initialDir ?? "",
+      ...title ? { title } : {}
+    });
   }
-  scanRepos(dir, maxDepth = 3) {
+  scanRepos(dir, maxDepth = 3, title) {
     return post("/api/repos/scan", {
       ...dir ? { dir } : {},
-      maxDepth
+      maxDepth,
+      ...title ? { title } : {}
     });
   }
   batchAddRepos(paths) {
@@ -26659,835 +27539,6 @@ var GitPanelApi = class {
 
 // src/client/BranchChip.tsx
 var import_react4 = __toESM(require_react(), 1);
-
-// src/client/i18n.ts
-var import_react3 = __toESM(require_react(), 1);
-var DICTS = {
-  zh: {
-    "guide.gitDescription": "\u7BA1\u7406\u5206\u652F\u4E0E\u63D0\u4EA4\uFF0C\u5904\u7406\u4EE3\u7801\u51B2\u7A81",
-    "panel.cancelOp": "\u53D6\u6D88\u5F53\u524D\u64CD\u4F5C",
-    "diff.tagNew": "\u65B0\u589E",
-    "diff.scope.staged": "\u5DF2\u6682\u5B58",
-    "diff.scope.unstaged": "\u672A\u6682\u5B58",
-    "diff.scope.stagedHint": "\u5F53\u524D\u5BF9\u6BD4\uFF1AHEAD \u2194 \u6682\u5B58\u533A\uFF08git diff --cached\uFF09",
-    "diff.scope.unstagedHint": "\u5F53\u524D\u5BF9\u6BD4\uFF1A\u6682\u5B58\u533A \u2194 \u5DE5\u4F5C\u533A\uFF08git diff\uFF09",
-    "diff.notInIndex": "\u6682\u5B58\u533A\u4E2D\u4E0D\u5B58\u5728",
-    "diff.notInIndexHint": "\u6682\u5B58\u533A\u4E2D\u6CA1\u6709\u8FD9\u4E2A\u6587\u4EF6\uFF08\u672A\u8DDF\u8E2A\uFF0C\u6216\u5DF2\u6682\u5B58\u5220\u9664\uFF09",
-    "diff.emptyScope": "\u5F53\u524D\u4F5C\u7528\u57DF\u5185\u6CA1\u6709\u5DEE\u5F02",
-    "diff.fontSizeGroup": "\u5B57\u53F7",
-    "diff.stage": "\u6682\u5B58",
-    "diff.unstage": "\u53D6\u6D88\u6682\u5B58",
-    "diff.unstageFile": "\u628A\u8BE5\u6587\u4EF6\u4ECE\u6682\u5B58\u533A\u64A4\u51FA\uFF08git restore --staged\uFF09",
-    "diff.unstaged": "\u5DF2\u53D6\u6D88\u6682\u5B58",
-    "diff.unstageFailed": "\u53D6\u6D88\u6682\u5B58\u5931\u8D25",
-    "diff.opened": "\u5DF2\u7528\u7CFB\u7EDF\u9ED8\u8BA4\u7A0B\u5E8F\u6253\u5F00",
-    "diff.processing": "\u5904\u7406\u4E2D",
-    "diff.save": "\u4FDD\u5B58",
-    "diff.synced": "\u5DF2\u540C\u6B65",
-    "diff.empty": "\uFF08\u7A7A\uFF09",
-    "tab.gitTitle": "Git \u7248\u672C\u63A7\u5236\u4E0E\u63D0\u4EA4\u56FE\u8C31",
-    "diff.loadFailed": "\u8BFB\u53D6\u5931\u8D25",
-    "diff.saved": "\u5DF2\u4FDD\u5B58\u5230\u5DE5\u4F5C\u533A",
-    "diff.saveFailed": "\u4FDD\u5B58\u5931\u8D25",
-    "diff.staged": "\u5DF2\u6682\u5B58\uFF08git add\uFF09",
-    "diff.stageFailed": "\u6682\u5B58\u5931\u8D25",
-    "diff.openFailed": "\u65E0\u6CD5\u6253\u5F00\u6E90\u7801\u89C6\u56FE",
-    "diff.gitStatus": "git \u72B6\u6001\uFF1A{status}",
-    "diff.notInHead": "HEAD \u4E2D\u4E0D\u5B58\u5728\u8FD9\u4E2A\u6587\u4EF6",
-    "diff.linesAdded": "{count} \u884C\u65B0\u589E",
-    "diff.linesRemoved": "{count} \u884C\u5220\u9664",
-    "diff.viewSwitch": "\u89C6\u56FE\u5207\u6362",
-    "diff.split": "\u53CC\u680F\u5BF9\u6BD4",
-    "diff.unified": "\u5355\u680F\u5BF9\u6BD4",
-    "diff.edit": "\u7F16\u8F91\u6587\u4EF6\u5185\u5BB9",
-    "diff.resolveConflicts": "\u5904\u7406\u5408\u5E76\u51B2\u7A81\uFF08{count} \u5757\uFF09",
-    "diff.displayOptions": "\u663E\u793A\u9009\u9879",
-    "diff.wrap": "\u81EA\u52A8\u6362\u884C",
-    "diff.fold": "\u6298\u53E0\u672A\u6539\u52A8\u533A\u57DF",
-    "diff.fontSmaller": "\u7F29\u5C0F\u5B57\u53F7",
-    "diff.fontCurrent": "\u5F53\u524D\u5B57\u53F7 {size}px",
-    "diff.fontLarger": "\u653E\u5927\u5B57\u53F7",
-    "diff.openOfficial": "\u7528\u8FD9\u53F0\u673A\u5668\u7684\u7CFB\u7EDF\u9ED8\u8BA4\u7A0B\u5E8F\u6253\u5F00\u8FD9\u4E2A\u6587\u4EF6",
-    "diff.openInFolder": "\u5728\u6587\u4EF6\u5939\u4E2D\u6253\u5F00",
-    "diff.openInFolderTitle": "\u5728\u7CFB\u7EDF\u6587\u4EF6\u7BA1\u7406\u5668\u4E2D\u6253\u5F00\u6240\u5728\u6587\u4EF6\u5939\u5E76\u9009\u4E2D\u8BE5\u6587\u4EF6",
-    "diff.highlightSkipped": "\u7EAF\u6587\u672C\uFF08\u5DF2\u8D85 {limit} \u9AD8\u4EAE\u4E0A\u9650\uFF09",
-    "diff.revertUnsaved": "\u8FD8\u539F",
-    "diff.truncatedReadonly": "\u6587\u4EF6\u8D85 2MB \u5DF2\u622A\u65AD\uFF08\u4EC5\u53EA\u8BFB\uFF09",
-    "diff.officialPreview": "\u5B98\u65B9\u9884\u89C8",
-    "diff.stageFile": "\u6682\u5B58\u8BE5\u6587\u4EF6\uFF08git add\uFF09",
-    "diff.saveToWorkspace": "\u4FDD\u5B58\u6539\u52A8\u5230\u5DE5\u4F5C\u533A",
-    "diff.inSync": "\u5DE5\u4F5C\u533A\u5185\u5BB9\u4E0E\u89C6\u56FE\u4E00\u81F4",
-    "diff.binary": "\u4E8C\u8FDB\u5236\u6587\u4EF6\uFF0C\u65E0\u6CD5\u663E\u793A\u6587\u672C\u5DEE\u5F02",
-    "diff.missing": "\u5DE5\u4F5C\u533A\u4E2D\u5DF2\u4E0D\u5B58\u5728\u8BE5\u6587\u4EF6\uFF08\u53EF\u80FD\u5DF2\u5220\u9664\uFF09",
-    "diff.newFile": "\u8FD9\u662F\u65B0\u589E\u6587\u4EF6\uFF1A\u5DE6\u680F\u4E3A\u7A7A\uFF0C\u5168\u90E8\u5185\u5BB9\u4E3A\u65B0\u589E",
-    "diff.loading": "\u6B63\u5728\u8BFB\u53D6 git \u6570\u636E\u2026",
-    "diff.expandBlock": "\u5C55\u5F00\u8FD9\u6BB5\u672A\u6539\u52A8\u7684\u4EE3\u7801",
-    "diff.expandLines": "\u22EF \u5C55\u5F00 {count} \u884C\u672A\u6539\u52A8",
-    "diff.allResolved": "\u672C\u6587\u4EF6\u6240\u6709\u51B2\u7A81\u5DF2\u5168\u90E8\u89E3\u51B3\uFF01\u8BF7\u70B9\u51FB\u53F3\u4E0A\u89D2\u300C\u4FDD\u5B58\u300D\u5199\u56DE\u6587\u4EF6\u3002",
-    "diff.conflictHint": "\u63D0\u793A\uFF1A\u51B2\u7A81\u6838\u5FC3\u4E0E\u7D27\u90BB\u4EE3\u7801\u5DF2\u76F4\u63A5\u7F6E\u4E8E\u9996\u5C4F\uFF01\u9010\u5757\u70B9\u51FB\u6309\u94AE\u5408\u5E76\u51B2\u7A81\uFF0C\u5904\u7406\u5B8C\u70B9\u51FB\u53F3\u4E0A\u89D2\u300C\u4FDD\u5B58\u300D\u5199\u56DE\u78C1\u76D8\u3002",
-    "diff.viewHistory": "\u70B9\u51FB\u67E5\u770B\u5B8C\u6574\u5386\u53F2\u4EE3\u7801",
-    "diff.foldedAbove": "\u5DF2\u6298\u53E0\u4E0A\u65B9\u7B2C {from}\u2013{to} \u884C\u672A\u51B2\u7A81\u4EE3\u7801 ({count} \u884C)",
-    "diff.conflictHeader": "\u51B2\u7A81 {index} / {total} \xB7 \u884C {from}\u2013{to}",
-    "diff.tookOurs": "\u5DF2\u91C7\u7528\u5F53\u524D\u66F4\u6539 (\u884C {line})",
-    "diff.takeOurs": "\u91C7\u7528\u5F53\u524D\u66F4\u6539 (HEAD)",
-    "diff.tookTheirs": "\u5DF2\u91C7\u7528\u4F20\u5165\u66F4\u6539 ({label})",
-    "diff.takeTheirs": "\u91C7\u7528\u4F20\u5165\u66F4\u6539 ({label})",
-    "diff.tookBoth": "\u5DF2\u4FDD\u7559\u53CC\u65B9\u66F4\u6539",
-    "diff.takeBoth": "\u4E24\u8005\u90FD\u4FDD\u7559",
-    "diff.oursLabel": "HEAD / \u5F53\u524D\u5206\u652F:",
-    "diff.theirsLabel": "\u4F20\u5165 / {label}:",
-    "diff.expandRest": "\u70B9\u51FB\u5C55\u5F00\u5269\u4F59\u4EE3\u7801",
-    "diff.foldedBelow": "\u5DF2\u6298\u53E0\u4E0B\u65B9\u7B2C {from}\u2013{to} \u884C\u672A\u51B2\u7A81\u4EE3\u7801 ({count} \u884C)",
-    "auth.title": "\u5728\u6B64\u539F\u4F4D\u914D\u7F6E Git \u8BBF\u95EE\u51ED\u636E\uFF08\u514D\u7EC8\u7AEF\u914D\u7F6E\uFF0C\u81EA\u52A8\u4FDD\u5B58\uFF09\uFF1A",
-    "auth.saveAndRetry": "\u8BB0\u4F4F\u51ED\u636E\u5E76\u7ACB\u5373\u91CD\u8BD5",
-    "panel.pullingNow": "\u6B63\u5728\u62C9\u53D6\u66F4\u65B0\u4E2D...",
-    "panel.behindHint": "\u843D\u540E\u4E0A\u6E38 {count} \u4E2A\u63D0\u4EA4\uFF0C\u70B9\u51FB\u7ACB\u5373\u62C9\u53D6\u66F4\u65B0 (git pull)",
-    "panel.needCredential": "\u7F3A\u5C11 GitLab \u8BBF\u95EE\u51ED\u636E\u6216\u8BA4\u8BC1\u5931\u8D25\uFF0C\u8BF7\u5728\u4E0B\u65B9\u76F4\u63A5\u8F93\u5165\u8D26\u53F7\u5BC6\u7801\u5373\u53EF\u4E00\u952E\u4FDD\u5B58\uFF1A",
-    "panel.running": "\u6B63\u5728\u6267\u884C {label}...",
-    "panel.opFailed": "\u64CD\u4F5C\u5931\u8D25",
-    "panel.timeout": "\u64CD\u4F5C\u8D85\u65F6\uFF1A\u7F51\u7EDC\u8FDE\u63A5\u5931\u8D25\u6216\u8FDC\u7A0B\u670D\u52A1\u5668\u65E0\u54CD\u5E94\u3002",
-    "prompt.stagedFile": "\u8BF7\u5E2E\u6211\u5206\u6790\u5DF2\u6682\u5B58\u6587\u4EF6\uFF1A`{file}`",
-    "changes.openFullDiff": "\u70B9\u51FB\u5728\u53F3\u4FA7\u680F\u6253\u5F00\u5B8C\u6574 Git \u5BF9\u6BD4\uFF08VS Code \u98CE\u683C\uFF09",
-    "changes.inlineDiff": "\u5185\u5D4C\u67E5\u770B diff",
-    "prompt.fileChange": "\u8BF7\u5E2E\u6211\u5206\u6790\u5E76\u5904\u7406\u8BE5\u6587\u4EF6\u7684\u6539\u52A8\uFF1A`{file}`",
-    "prompt.reviewDiff": "\u8BF7\u5E2E\u6211 Review \u6587\u4EF6 `{file}` \u7684\u4EE5\u4E0B Diff \u6539\u52A8\uFF1A\n```diff\n{diff}\n```",
-    "panel.cancelled": "\u5DF2\u53D6\u6D88\u5F53\u524D\u64CD\u4F5C\u7B49\u5F85",
-    "auth.usernamePlaceholder": "\u7528\u6237\u540D\uFF08\u6216\u90AE\u7BB1\u524D\u7F00\uFF0C\u5982 jaden.tang\uFF09",
-    "auth.passwordPlaceholder": "\u5BC6\u7801\u6216 GitLab Personal Access Token",
-    "auth.fillBoth": "\u8BF7\u586B\u5199\u7528\u6237\u540D\u548C\u5BC6\u7801/Token",
-    "auth.saving": "\u6B63\u5728\u4FDD\u5B58\u51ED\u636E\u5E76\u81EA\u52A8\u914D\u7F6E...",
-    "auth.saved": "\u51ED\u636E\u5DF2\u6210\u529F\u4FDD\u5B58\uFF01\u6B63\u5728\u81EA\u52A8\u4E3A\u60A8\u91CD\u8BD5\u62C9\u53D6/\u540C\u6B65...",
-    "auth.saveFailed": "\u4FDD\u5B58\u5931\u8D25: {reason}",
-    "menu.busySyncing": "\u6B63\u5728\u540C\u6B65\u4E2D...",
-    "menu.pull": "\u62C9\u53D6\u66F4\u65B0 (Pull)",
-    "menu.fetchAll": "\u6293\u53D6\u5168\u90E8 (Fetch all)",
-    "panel.title": "Git \u9762\u677F",
-    "panel.empty": "\u6253\u5F00\u9879\u76EE\u4F1A\u8BDD\u540E\u663E\u793A Git \u9762\u677F",
-    "panel.notRepo": "\u5F53\u524D\u5DE5\u4F5C\u533A\u4E0D\u662F Git \u4ED3\u5E93",
-    "panel.notRepoHint": "\u5728\u9879\u76EE\u6839\u76EE\u5F55\u6267\u884C git init \u540E\u5373\u53EF\u4F7F\u7528\u56FE\u8C31\u4E0E\u5BA1\u67E5\u3002",
-    "tab.branches": "\u5206\u652F",
-    "tab.graph": "\u56FE\u8C31",
-    "loading": "\u52A0\u8F7D\u4E2D\u2026",
-    "section.local": "\u672C\u5730\u5206\u652F",
-    "section.remote": "\u8FDC\u7A0B\u5206\u652F",
-    "empty.local": "\u65E0\u672C\u5730\u5206\u652F",
-    "empty.remote": "\u65E0\u8FDC\u7A0B\u5206\u652F",
-    "branches.search": "\u641C\u7D22\u5206\u652F\u6216\u63D0\u4EA4\u2026",
-    "badge.current": "\u5F53\u524D",
-    "fetch.all": "\u5168\u90E8\u6293\u53D6",
-    "op.pull": "\u62C9\u53D6",
-    "op.switch": "\u5207\u6362",
-    "op.checkout": "\u68C0\u51FA",
-    "op.rename": "\u91CD\u547D\u540D",
-    "op.delete": "\u5220\u9664",
-    "op.deleteRemote": "\u5220\u9664\u8FDC\u7A0B\u5206\u652F",
-    "op.merge": "\u5408\u5E76 {branch}",
-    "op.done": "{label}\u5B8C\u6210",
-    "write.commit": "\u63D0\u4EA4",
-    "write.commit.placeholder": "\u63D0\u4EA4\u4FE1\u606F\u2026",
-    "write.commit.generate": "\u81EA\u52A8\u751F\u6210\u63D0\u4EA4\u4FE1\u606F",
-    "write.commit.generating": "\u6B63\u5728\u6839\u636E\u6682\u5B58\u533A\u53D8\u66F4\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\u2026",
-    "write.commit.generated": "\u5DF2\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\uFF0C\u8BF7\u786E\u8BA4\u540E\u63D0\u4EA4",
-    "write.commit.cancel": "\u53D6\u6D88\u751F\u6210",
-    "write.commit.cancelled": "\u5DF2\u53D6\u6D88\u751F\u6210\u63D0\u4EA4\u4FE1\u606F",
-    "write.commit.fallback": "\u26A0\uFE0F \u7B2C {index}/{total} \u4E2A\u6A21\u578B {model} \u62A5\u9519\uFF1A{reason}\u3000\u6B63\u6539\u7528\u4E0B\u4E00\u4E2A \u2192 {next}",
-    "write.commit.fallbackLast": "\u26A0\uFE0F \u7B2C {index}/{total} \u4E2A\u6A21\u578B {model} \u62A5\u9519\uFF1A{reason}\u3000\u5DF2\u65E0\u540E\u5907\u6A21\u578B",
-    "write.commit.allFailed": "\u6A21\u578B\u5747\u672A\u80FD\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\uFF0C\u5931\u8D25\u539F\u56E0\u89C1\u4E0B\u65B9\u9010\u6761\u8BB0\u5F55",
-    "write.commit.effortRetry": "\u2139\uFE0F {model} \u4E0D\u652F\u6301\u601D\u8003\u6863\u4F4D\u300C{effort}\u300D\uFF0C\u5DF2\u6539\u4E3A\u8DDF\u968F\u6A21\u578B\u9ED8\u8BA4\u540E\u91CD\u8BD5",
-    "write.commit.emptyStage": "\u6682\u5B58\u533A\u4E3A\u7A7A\uFF1A\u8BF7\u5148\u6682\u5B58\u8981\u63D0\u4EA4\u7684\u6539\u52A8\uFF0C\u518D\u81EA\u52A8\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\u3002",
-    "write.commit.emptyStageNotice": "\u6682\u5B58\u533A\u4E3A\u7A7A\uFF0C\u65E0\u6CD5\u63D0\u4EA4\uFF1A\u8BF7\u5148\u6682\u5B58\u8981\u63D0\u4EA4\u7684\u6587\u4EF6\u3002",
-    "write.commit.failed": "\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\u5931\u8D25\uFF1A{reason}",
-    "write.commit.noModel": "\u6CA1\u6709\u53EF\u7528\u7684\u9ED8\u8BA4\u6A21\u578B\uFF0C\u65E0\u6CD5\u751F\u6210\u63D0\u4EA4\u4FE1\u606F\u3002\u8BF7\u5728\u8BBE\u7F6E\u4E2D\u9009\u62E9\u9ED8\u8BA4\u6A21\u578B\u3002",
-    "write.push": "\u63A8\u9001",
-    "write.sync": "\u540C\u6B65",
-    "write.stash": "\u50A8\u85CF\u6539\u52A8",
-    "write.stashPop": "\u6062\u590D\u50A8\u85CF",
-    "write.stash.tip": "\u628A\u5F53\u524D\u6240\u6709\u672A\u63D0\u4EA4\u7684\u6539\u52A8\uFF08\u542B\u65B0\u5EFA\u7684\u672A\u8DDF\u8E2A\u6587\u4EF6\uFF09\u4E00\u5E76\u6536\u8FDB\u50A8\u85CF\u533A\uFF08git stash push -u\uFF09\uFF0C\u5DE5\u4F5C\u533A\u56DE\u5230\u5E72\u51C0\u72B6\u6001\u3002\u8FD9\u4E0E\u300C\u6682\u5B58\u300D\uFF08git add\uFF09\u4E0D\u662F\u4E00\u56DE\u4E8B\u3002",
-    "write.stashPop.tip": "\u628A\u50A8\u85CF\u533A\u91CC\u6700\u8FD1\u4E00\u4EFD\u6539\u52A8\u5012\u56DE\u5DE5\u4F5C\u533A\uFF08git stash pop\uFF09\u3002\u6062\u590D\u540E\u8BE5\u4EFD\u50A8\u85CF\u5373\u88AB\u79FB\u9664\u3002",
-    "write.stash.drawer": "\u5DF2\u50A8\u85CF {count} \u4E2A\u6587\u4EF6",
-    "write.stash.drawerEntries": "\u5DF2\u50A8\u85CF {count} \u4E2A\u6587\u4EF6\uFF08{entries} \u4EFD\u50A8\u85CF\uFF09",
-    "write.status": "\u72B6\u6001",
-    "write.status.tip": "\u91CD\u65B0\u8BFB\u53D6 git status \u4E0E\u50A8\u85CF\u533A\u5E76\u5237\u65B0\u663E\u793A\uFF08\u4E0D\u5F71\u54CD\u5DE5\u4F5C\u533A\u5185\u5BB9\uFF09",
-    "op.ok": "\u64CD\u4F5C\u6210\u529F",
-    "op.refresh": "\u5237\u65B0",
-    "op.cherryPick": "\u6458\u53D6\u5230\u6B64\u5206\u652F",
-    "op.revert": "\u64A4\u9500\u6B64\u63D0\u4EA4",
-    "changes.title": "\u53D8\u66F4\u6587\u4EF6",
-    "changes.staged": "\u5DF2\u6682\u5B58\u7684\u66F4\u6539",
-    "changes.unstaged": "\u66F4\u6539",
-    "changes.stage": "\u6682\u5B58\u66F4\u6539",
-    "changes.unstage": "\u53D6\u6D88\u6682\u5B58",
-    "changes.stageAll": "\u5168\u90E8\u6682\u5B58",
-    "changes.unstageAll": "\u53D6\u6D88\u5168\u90E8\u6682\u5B58",
-    "changes.stageAllDone": "\u5DF2\u6682\u5B58 {count} \u4E2A\u6587\u4EF6",
-    "changes.unstageAllDone": "\u5DF2\u53D6\u6D88\u6682\u5B58 {count} \u4E2A\u6587\u4EF6",
-    "changes.batchFailed": "\u5DF2\u5B8C\u6210 {count} \u4E2A\u6587\u4EF6\u540E\u5931\u8D25\uFF1A{reason}",
-    "changes.mark.untracked": "\u672A\u8DDF\u8E2A\uFF08\u65B0\u6587\u4EF6\uFF0C\u5C1A\u672A\u7EB3\u5165 git\uFF0C\u4E0D\u6682\u5B58\u5C31\u4E0D\u4F1A\u8FDB\u63D0\u4EA4\uFF09",
-    "changes.mark.modified": "\u5DF2\u4FEE\u6539",
-    "changes.mark.added": "\u65B0\u589E\uFF08\u5DF2\u6682\u5B58\uFF09",
-    "changes.mark.deleted": "\u5DF2\u5220\u9664",
-    "changes.mark.renamed": "\u5DF2\u91CD\u547D\u540D",
-    "changes.mark.conflict": "\u51B2\u7A81",
-    "changes.discard": "\u653E\u5F03\u66F4\u6539",
-    "changes.discardConfirm": "\u786E\u8BA4\u653E\u5F03\u5BF9 {file} \u7684\u6240\u6709\u672A\u6682\u5B58\u66F4\u6539\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u53EF\u9006\uFF01",
-    "changes.discardAll": "\u5168\u90E8\u653E\u5F03",
-    "changes.discardAllConfirm": "\u786E\u8BA4\u653E\u5F03\u6240\u6709 {count} \u4E2A\u6587\u4EF6\u7684\u672A\u6682\u5B58\u66F4\u6539\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u53EF\u9006\uFF01",
-    "changes.discardAllDone": "\u5DF2\u653E\u5F03 {count} \u4E2A\u6587\u4EF6\u7684\u66F4\u6539",
-    "changes.conflicts": "\u5B58\u5728 {count} \u4E2A\u51B2\u7A81\u6587\u4EF6\uFF0C\u8BF7\u5148\u89E3\u51B3\u51B2\u7A81",
-    "changes.conflictsGroup": "\u51B2\u7A81\u6587\u4EF6 (\u9700\u89E3\u51B3)",
-    "changes.diff": "\u5DEE\u5F02",
-    "changes.empty": "\uFF08\u65E0\u5DEE\u5F02\uFF09",
-    "changes.copyPath": "\u590D\u5236\u6587\u4EF6\u76F8\u5BF9\u8DEF\u5F84",
-    "changes.copyPathDone": "\u5DF2\u590D\u5236\u6587\u4EF6\u8DEF\u5F84",
-    "changes.fileToChat": "\u5411 Agent \u63D0\u95EE\u6B64\u6587\u4EF6",
-    "changes.sendToChat": "\u5C06\u6539\u52A8\u5E26\u5165\u5BF9\u8BDD\u8F93\u5165\u6846",
-    "changes.sendConflictsToChat": "\u5C06\u51B2\u7A81\u5206\u6790\u5E26\u5165\u5BF9\u8BDD",
-    "prompt.conflicts": "\u26A0\uFE0F \u5F53\u524D Git \u5DE5\u4F5C\u533A\u5408\u5E76\u65F6\u68C0\u6D4B\u5230\u4EE5\u4E0B {count} \u4E2A\u4EE3\u7801\u51B2\u7A81\u6587\u4EF6\uFF1A\n{conflictList}\n\n\u53E6\u5916\u8FD8\u6709 {otherCount} \u4E2A\u5DF2\u6682\u5B58/\u672A\u6682\u5B58\u7684\u66F4\u6539\u6587\u4EF6\u3002\n\u8BF7\u5E2E\u6211\u6DF1\u5165\u5206\u6790\u4E0A\u8FF0\u51B2\u7A81\u6587\u4EF6\u7684\u51B2\u7A81\u539F\u56E0\uFF0C\u5E76\u6307\u5BFC\u6211\u5982\u4F55\u6B63\u786E\u4FDD\u7559\u5F53\u524D\u5206\u652F\u6216\u5408\u5E76\u4F20\u5165\u5206\u652F\u7684\u4EE3\u7801\u4EE5\u5B89\u5168\u89E3\u51B3\u51B2\u7A81\u3002",
-    "prompt.normal": "\u5F53\u524D Git \u5DE5\u4F5C\u533A\u6709\u4EE5\u4E0B {count} \u5904\u53D8\u66F4\uFF1A\n{fileList}\n\n\u8BF7\u5E2E\u6211\u68C0\u67E5\u8FD9\u4E9B\u66F4\u6539\u5E76\u6839\u636E\u89C4\u8303\u751F\u6210\u6E05\u6670\u7684 Git Commit Message\u3002",
-    "op.running": "\u6B63\u5728{label}\u2026",
-    "op.pulling": "\u6B63\u5728\u62C9\u53D6\u66F4\u65B0\u2026",
-    "op.fetching": "\u6B63\u5728\u6293\u53D6\u8FDC\u7A0B\u2026",
-    "op.pushing": "\u6B63\u5728\u63A8\u9001\u2026",
-    "op.syncing": "\u6B63\u5728\u540C\u6B65\u2026",
-    "changes.diffToChat": "\u5C06 Diff \u5E26\u5165\u5BF9\u8BDD\u8F93\u5165\u6846",
-    "changes.sentSuccess": "\u5DF2\u586B\u5165\u8F93\u5165\u6846",
-    "op.failed": "\u64CD\u4F5C\u5931\u8D25",
-    "menu.switch": "\u5207\u6362\u5230\u6B64\u5206\u652F",
-    "menu.checkout": "\u68C0\u51FA\u5E76\u5207\u6362\u5230\u6B64\u5206\u652F",
-    "menu.copyName": "\u590D\u5236\u5206\u652F\u540D",
-    "menu.copyName.done": "\u5DF2\u590D\u5236\u5206\u652F\u540D",
-    "menu.rename": "\u91CD\u547D\u540D\u2026",
-    "menu.delete": "\u5220\u9664",
-    "menu.deleteRemote": "\u5220\u9664\u8FDC\u7A0B\u5206\u652F",
-    "menu.merge": "\u5408\u5E76\u81F3\u5F53\u524D\u5206\u652F",
-    "menu.push": "\u63A8\u9001 (Push)",
-    "menu.sync": "\u540C\u6B65 (Pull --rebase + Push)",
-    "menu.confirm": "\u786E\u8BA4",
-    "menu.cancel": "\u53D6\u6D88",
-    "menu.title.rename": "\u91CD\u547D\u540D\u5206\u652F {name}",
-    "menu.title.delete": "\u786E\u8BA4\u5220\u9664\u5206\u652F {name}\uFF1F",
-    "menu.title.deleteRemote": "\u786E\u8BA4\u5220\u9664\u8FDC\u7A0B\u5206\u652F {name}\uFF1F",
-    "error.invalidName": "\u975E\u6CD5\u5206\u652F\u540D\uFF1A{name}",
-    "row.title.switch": "\u53CC\u51FB\u5207\u6362\u5230\u6B64\u5206\u652F",
-    "row.title.pull": "\u53CC\u51FB\u62C9\u53D6\u5F53\u524D\u5206\u652F",
-    "row.title.checkout": "\u53CC\u51FB\u68C0\u51FA\u6B64\u8FDC\u7A0B\u5206\u652F",
-    "graph.col.lanes": "\u7EBF\u56FE",
-    "graph.col.commit": "\u63D0\u4EA4",
-    "graph.col.branch": "\u5206\u652F",
-    "graph.col.author": "\u63D0\u4EA4\u4EBA",
-    "graph.col.date": "\u65E5\u671F",
-    "graph.col.resize": "\u8C03\u6574\u63D0\u4EA4\u5217\u5BBD \xB7 \u53CC\u51FB\u8FD8\u539F",
-    "graph.filter.label": "\u5F53\u524D\u5206\u652F\uFF1A",
-    "graph.filter.clear": "\u663E\u793A\u5168\u90E8",
-    "graph.filter.empty": "\u8BE5\u5206\u652F\u6682\u65E0\u53EF\u5C55\u793A\u63D0\u4EA4",
-    "graph.menu.copyHash": "\u590D\u5236\u63D0\u4EA4\u54C8\u5E0C",
-    "graph.menu.copyHash.done": "\u5DF2\u590D\u5236\u63D0\u4EA4\u54C8\u5E0C",
-    "row.clickToGraph": "\u5355\u51FB\u67E5\u770B\u56FE\u8C31\u63D0\u4EA4 \xB7 \u53F3\u952E\u5207\u6362\u5206\u652F",
-    "chip.title": "\u5207\u6362\u5206\u652F",
-    "chip.head": "\u672C\u5730\u5206\u652F",
-    "aria.loading": "\u52A0\u8F7D\u4E2D",
-    "tab.review": "\u5BA1\u67E5",
-    "review.title": "\u63D0\u4EA4\u5BA1\u67E5",
-    "review.workspace": "\u5DE5\u4F5C\u533A\u53D8\u66F4",
-    "review.loadingChanges": "\u6B63\u5728\u8BFB\u53D6\u53D8\u66F4\u2026",
-    "review.workspaceClean": "\u5DE5\u4F5C\u533A\u6CA1\u6709\u672A\u63D0\u4EA4\u7684\u6539\u52A8",
-    "review.workspaceCleanHint": "\u672C\u6B21\u4F1A\u8BDD\u6539\u52A8\u6587\u4EF6\u540E\uFF0C\u8FD9\u91CC\u4F1A\u5217\u51FA\u5B83\u4EEC",
-    "review.pickFile": "\u4ECE\u5DE6\u4FA7\u9009\u62E9\u4E00\u4E2A\u6587\u4EF6\u67E5\u770B\u5DEE\u5F02",
-    "review.refresh": "\u5237\u65B0",
-    "review.treeWidth": "\u62D6\u62FD\u8C03\u8282\u5BBD\u5EA6",
-    "review.backToGraph": "\u8FD4\u56DE\u56FE\u8C31",
-    "review.noCommit": "\u8BF7\u5728\u53F3\u4FA7\u680F\u300C\u56FE\u8C31\u300D\u4E2D\u9009\u62E9\u4E00\u6B21\u63D0\u4EA4\u4EE5\u67E5\u770B\u5BA1\u67E5",
-    "review.filesCount": "{count} \u4E2A\u6587\u4EF6\u66F4\u6539",
-    "review.filterFiles": "\u7B5B\u9009\u6587\u4EF6\u2026",
-    "review.description": "\u63CF\u8FF0",
-    "review.splitDiff": "\u53CC\u5217",
-    "review.unifiedDiff": "\u5355\u5217",
-    "review.ignoreWhitespace": "\u5FFD\u7565\u7A7A\u767D",
-    "review.expandAll": "\u5C55\u5F00\u5168\u90E8\u4E0A\u4E0B\u6587",
-    "review.collapseAll": "\u6298\u53E0\u672A\u6539\u52A8\u533A\u57DF",
-    "review.loading": "\u6B63\u5728\u8BFB\u53D6\u63D0\u4EA4\u8BE6\u60C5\u2026",
-    "review.diffLoading": "\u6B63\u5728\u52A0\u8F7D\u6587\u4EF6\u5DEE\u5F02\u2026",
-    "review.binary": "\u4E8C\u8FDB\u5236\u6587\u4EF6\uFF0C\u65E0\u6587\u672C\u5DEE\u5F02",
-    "review.author": "\u4F5C\u8005",
-    "review.date": "\u65E5\u671F",
-    "review.commit": "\u63D0\u4EA4",
-    "review.parents": "\u7236\u63D0\u4EA4",
-    "graph.search.placeholder": "\u641C\u7D22\u63D0\u4EA4\uFF08\u6D88\u606F/\u54C8\u5E0C\uFF09\u2026",
-    "graph.filter.allBranches": "\u5168\u90E8\u5206\u652F",
-    "graph.filter.localBranches": "\u672C\u5730\u5206\u652F",
-    "graph.filter.remoteBranches": "\u8FDC\u7A0B\u5206\u652F"
-  },
-  en: {
-    "guide.gitDescription": "Manage branches, commits and conflicts",
-    "panel.cancelOp": "Cancel the current operation",
-    "diff.tagNew": "New",
-    "diff.scope.staged": "Staged",
-    "diff.scope.unstaged": "Unstaged",
-    "diff.scope.stagedHint": "Comparing HEAD \u2194 index (git diff --cached)",
-    "diff.scope.unstagedHint": "Comparing index \u2194 working tree (git diff)",
-    "diff.notInIndex": "Not in index",
-    "diff.notInIndexHint": "This file is not in the index (untracked, or staged for deletion)",
-    "diff.emptyScope": "No differences in this scope",
-    "diff.fontSizeGroup": "Font size",
-    "diff.stage": "Stage",
-    "diff.unstage": "Unstage",
-    "diff.unstageFile": "Remove this file from the index (git restore --staged)",
-    "diff.unstaged": "Unstaged",
-    "diff.unstageFailed": "Unstage failed",
-    "diff.opened": "Opened with the system default app",
-    "diff.processing": "Processing",
-    "diff.save": "Save",
-    "diff.synced": "In sync",
-    "diff.empty": "(empty)",
-    "tab.gitTitle": "Git version control and commit graph",
-    "diff.loadFailed": "Failed to load",
-    "diff.saved": "Saved to workspace",
-    "diff.saveFailed": "Save failed",
-    "diff.staged": "Staged (git add)",
-    "diff.stageFailed": "Staging failed",
-    "diff.openFailed": "Could not open the source view",
-    "diff.gitStatus": "git status: {status}",
-    "diff.notInHead": "This file does not exist in HEAD",
-    "diff.linesAdded": "{count} line(s) added",
-    "diff.linesRemoved": "{count} line(s) removed",
-    "diff.viewSwitch": "Switch view",
-    "diff.split": "Side-by-side diff",
-    "diff.unified": "Unified diff",
-    "diff.edit": "Edit file content",
-    "diff.resolveConflicts": "Resolve merge conflicts ({count} block(s))",
-    "diff.displayOptions": "Display options",
-    "diff.wrap": "Word wrap",
-    "diff.fold": "Collapse unchanged regions",
-    "diff.fontSmaller": "Decrease font size",
-    "diff.fontCurrent": "Current font size {size}px",
-    "diff.fontLarger": "Increase font size",
-    "diff.openOfficial": "Open this file with the system default app on this machine",
-    "diff.openInFolder": "Open in Folder",
-    "diff.openInFolderTitle": "Reveal and select this file in the system file manager",
-    "diff.highlightSkipped": "Plain text (highlight skipped above {limit})",
-    "diff.revertUnsaved": "Revert",
-    "diff.truncatedReadonly": "Truncated over 2MB (read-only)",
-    "diff.officialPreview": "Official preview",
-    "diff.stageFile": "Stage this file (git add)",
-    "diff.saveToWorkspace": "Save changes to the workspace",
-    "diff.inSync": "Workspace matches the view",
-    "diff.binary": "Binary file \u2014 text diff is not available",
-    "diff.missing": "This file no longer exists in the workspace (possibly deleted)",
-    "diff.newFile": "New file: the left pane is empty and everything is an addition",
-    "diff.loading": "Reading git data\u2026",
-    "diff.expandBlock": "Expand this unchanged code",
-    "diff.expandLines": "\u22EF Expand {count} unchanged line(s)",
-    "diff.allResolved": 'All conflicts in this file are resolved! Click "Save" in the top-right to write them back.',
-    "diff.conflictHint": 'Tip: conflict cores and their adjacent code are shown first. Resolve each block with the buttons, then click "Save" in the top-right to write back.',
-    "diff.viewHistory": "Click to view the full historical code",
-    "diff.foldedAbove": "{count} unchanged line(s) above are collapsed (lines {from}\u2013{to})",
-    "diff.conflictHeader": "Conflict {index} / {total} \xB7 lines {from}\u2013{to}",
-    "diff.tookOurs": "Accepted current change (line {line})",
-    "diff.takeOurs": "Accept current change (HEAD)",
-    "diff.tookTheirs": "Accepted incoming change ({label})",
-    "diff.takeTheirs": "Accept incoming change ({label})",
-    "diff.tookBoth": "Kept both changes",
-    "diff.takeBoth": "Keep both",
-    "diff.oursLabel": "HEAD / current branch:",
-    "diff.theirsLabel": "Incoming / {label}:",
-    "diff.expandRest": "Click to expand the remaining code",
-    "diff.foldedBelow": "{count} unchanged line(s) below are collapsed (lines {from}\u2013{to})",
-    "auth.title": "Configure Git credentials in place (no terminal needed, saved automatically):",
-    "auth.saveAndRetry": "Remember and retry now",
-    "panel.pullingNow": "Pulling updates...",
-    "panel.behindHint": "{count} commit(s) behind upstream \u2014 click to pull now (git pull)",
-    "panel.needCredential": "Missing GitLab credentials or authentication failed. Enter your account and password below to save them in one click:",
-    "panel.running": "Running {label}...",
-    "panel.opFailed": "Operation failed",
-    "panel.timeout": "Operation timed out: network failure or the remote server is not responding.",
-    "prompt.stagedFile": "Please analyze the staged file: `{file}`",
-    "changes.openFullDiff": "Click to open the full Git diff in the right sidebar (VS Code style)",
-    "changes.inlineDiff": "View inline diff",
-    "prompt.fileChange": "Please analyze and handle the changes in this file: `{file}`",
-    "prompt.reviewDiff": "Please review the following diff for `{file}`:\n```diff\n{diff}\n```",
-    "panel.cancelled": "Cancelled waiting for the current operation",
-    "auth.usernamePlaceholder": "Username (or email prefix, e.g. jaden.tang)",
-    "auth.passwordPlaceholder": "Password or GitLab Personal Access Token",
-    "auth.fillBoth": "Please fill in both username and password/token",
-    "auth.saving": "Saving credentials and configuring...",
-    "auth.saved": "Credentials saved! Retrying pull/sync automatically...",
-    "auth.saveFailed": "Save failed: {reason}",
-    "menu.busySyncing": "Syncing...",
-    "menu.pull": "Pull updates",
-    "menu.fetchAll": "Fetch all",
-    "panel.title": "Git Panel",
-    "panel.empty": "Open a project session to see the Git panel",
-    "panel.notRepo": "This workspace is not a Git repository",
-    "panel.notRepoHint": "Run git init in the project root to enable the graph and review.",
-    "tab.branches": "Branches",
-    "tab.graph": "Graph",
-    "loading": "Loading\u2026",
-    "section.local": "Local branches",
-    "section.remote": "Remote branches",
-    "empty.local": "No local branches",
-    "empty.remote": "No remote branches",
-    "branches.search": "Search branches or commits\u2026",
-    "badge.current": "current",
-    "fetch.all": "Fetch all",
-    "op.pull": "Pull",
-    "op.switch": "Switch",
-    "op.checkout": "Checkout",
-    "op.rename": "Rename",
-    "op.delete": "Delete",
-    "op.deleteRemote": "Delete remote branch",
-    "op.merge": "Merge {branch}",
-    "op.done": "{label} done",
-    "write.commit": "Commit",
-    "write.commit.placeholder": "Commit message\u2026",
-    "write.commit.generate": "Generate commit message",
-    "write.commit.generating": "Generating a commit message from the staged changes\u2026",
-    "write.commit.generated": "Commit message generated \u2014 review it before committing",
-    "write.commit.cancel": "Cancel generation",
-    "write.commit.cancelled": "Commit message generation cancelled",
-    "write.commit.fallback": "\u26A0\uFE0F Model {index}/{total} ({model}) failed: {reason} \u2014 falling back \u2192 {next}",
-    "write.commit.fallbackLast": "\u26A0\uFE0F Model {index}/{total} ({model}) failed: {reason} \u2014 no fallback model left",
-    "write.commit.allFailed": "No model could generate a commit message; see the per-model reasons below",
-    "write.commit.effortRetry": '\u2139\uFE0F {model} does not support thinking level "{effort}"; retrying with the model default',
-    "write.commit.emptyStage": "Nothing is staged: stage the changes you want to commit, then generate.",
-    "write.commit.emptyStageNotice": "Nothing is staged to commit: please stage the files you want to commit first.",
-    "write.commit.failed": "Failed to generate a commit message: {reason}",
-    "write.commit.noModel": "No default model is available, so a commit message cannot be generated. Pick one in settings.",
-    "write.push": "Push",
-    "write.sync": "Sync",
-    "write.stash": "Stash changes",
-    "write.stashPop": "Restore stash",
-    "write.stash.tip": "Park every uncommitted change, including new untracked files, in the stash (git stash push -u), leaving a clean working tree. This is NOT the same as staging (git add).",
-    "write.stashPop.tip": "Bring the most recent stash back into the working tree (git stash pop). That stash entry is removed once restored.",
-    "write.stash.drawer": "{count} file(s) in the stash",
-    "write.stash.drawerEntries": "{count} file(s) in the stash ({entries} entries)",
-    "write.status": "Status",
-    "write.status.tip": "Re-read git status and the stash, then refresh the display (does not touch the working tree)",
-    "op.ok": "Done",
-    "op.refresh": "Refresh",
-    "op.cherryPick": "Cherry-pick here",
-    "op.revert": "Revert",
-    "changes.title": "Changes",
-    "changes.staged": "Staged Changes",
-    "changes.unstaged": "Changes",
-    "changes.stage": "Stage Changes",
-    "changes.unstage": "Unstage Changes",
-    "changes.stageAll": "Stage all changes",
-    "changes.unstageAll": "Unstage all changes",
-    "changes.stageAllDone": "Staged {count} file(s)",
-    "changes.unstageAllDone": "Unstaged {count} file(s)",
-    "changes.batchFailed": "Failed after {count} file(s): {reason}",
-    "changes.mark.untracked": "Untracked (new file, not yet in git \u2014 will not be committed unless staged)",
-    "changes.mark.modified": "Modified",
-    "changes.mark.added": "Added (staged)",
-    "changes.mark.deleted": "Deleted",
-    "changes.mark.renamed": "Renamed",
-    "changes.mark.conflict": "Conflict",
-    "changes.discard": "Discard Changes",
-    "changes.discardConfirm": "Are you sure you want to discard changes in {file}? This cannot be undone!",
-    "changes.discardAll": "Discard all changes",
-    "changes.discardAllConfirm": "Are you sure you want to discard unstaged changes in {count} file(s)? This cannot be undone!",
-    "changes.discardAllDone": "Discarded changes in {count} file(s)",
-    "changes.conflicts": "{count} conflicting file(s) detected, please resolve conflicts",
-    "changes.conflictsGroup": "Conflicting Files",
-    "changes.diff": "Diff",
-    "changes.empty": "(no diff)",
-    "changes.copyPath": "Copy relative path",
-    "changes.copyPathDone": "Path copied",
-    "changes.fileToChat": "Ask Agent about this file",
-    "changes.sendToChat": "Send changes to chat input",
-    "changes.sendConflictsToChat": "Send conflict analysis to chat",
-    "prompt.conflicts": "\u26A0\uFE0F Git merge conflicts detected in the following {count} file(s):\n{conflictList}\n\nAdditionally, there are {otherCount} other changed file(s).\nPlease analyze the root causes of these conflicts and guide me on how to safely resolve them (e.g. accepting current vs incoming changes).",
-    "prompt.normal": "The current Git workspace has the following {count} change(s):\n{fileList}\n\nPlease inspect these changes and generate a clear, conventional Git Commit Message according to best practices.",
-    "op.running": "{label} in progress\u2026",
-    "op.pulling": "Pulling updates\u2026",
-    "op.fetching": "Fetching remotes\u2026",
-    "op.pushing": "Pushing\u2026",
-    "op.syncing": "Syncing\u2026",
-    "changes.diffToChat": "Send diff to chat input",
-    "changes.sentSuccess": "Added to input",
-    "op.failed": "Failed",
-    "menu.switch": "Switch to this branch",
-    "menu.checkout": "Checkout this branch",
-    "menu.copyName": "Copy branch name",
-    "menu.copyName.done": "Branch name copied",
-    "menu.rename": "Rename\u2026",
-    "menu.delete": "Delete",
-    "menu.deleteRemote": "Delete remote branch",
-    "menu.merge": "Merge into current branch",
-    "menu.push": "Push",
-    "menu.sync": "Sync (pull --rebase + push)",
-    "menu.confirm": "Confirm",
-    "menu.cancel": "Cancel",
-    "menu.title.rename": "Rename branch {name}",
-    "menu.title.delete": "Delete branch {name}?",
-    "menu.title.deleteRemote": "Delete remote branch {name}?",
-    "error.invalidName": "Invalid branch name: {name}",
-    "row.title.switch": "Double-click to switch",
-    "row.title.pull": "Double-click to pull",
-    "row.title.checkout": "Double-click to check out",
-    "graph.col.lanes": "Lanes",
-    "graph.col.commit": "Commit",
-    "graph.col.branch": "Branch",
-    "graph.col.author": "Author",
-    "graph.col.date": "Date",
-    "graph.col.resize": "Drag to resize \xB7 double-click to reset",
-    "graph.filter.label": "Branch:",
-    "graph.filter.clear": "Show all",
-    "graph.filter.empty": "No commits found for this branch",
-    "graph.menu.copyHash": "Copy commit hash",
-    "graph.menu.copyHash.done": "Commit hash copied",
-    "row.clickToGraph": "Click to filter in Graph \xB7 Right-click to switch branch",
-    "chip.title": "Switch branch",
-    "chip.head": "Local branches",
-    "aria.loading": "Loading",
-    "tab.review": "Review",
-    "review.title": "Commit Review",
-    "review.workspace": "Working changes",
-    "review.loadingChanges": "Loading changes\u2026",
-    "review.workspaceClean": "No uncommitted changes",
-    "review.workspaceCleanHint": "Files changed in this session will show up here",
-    "review.pickFile": "Pick a file on the left to see its diff",
-    "review.refresh": "Refresh",
-    "review.treeWidth": "Drag to resize",
-    "review.backToGraph": "Back to Graph",
-    "review.noCommit": "Select a commit in the right sidebar Graph to review",
-    "review.filesCount": "{count} changed file(s)",
-    "review.filterFiles": "Filter files\u2026",
-    "review.description": "Description",
-    "review.splitDiff": "Side-by-side",
-    "review.unifiedDiff": "Unified",
-    "review.ignoreWhitespace": "Ignore whitespace",
-    "review.expandAll": "Expand all context",
-    "review.collapseAll": "Collapse unchanged",
-    "review.loading": "Loading commit details\u2026",
-    "review.diffLoading": "Loading file diff\u2026",
-    "review.binary": "Binary file \u2014 no text diff",
-    "review.author": "Author",
-    "review.date": "Date",
-    "review.commit": "Commit",
-    "review.parents": "Parents",
-    "graph.search.placeholder": "Search commits (message/hash)\u2026",
-    "graph.filter.allBranches": "All branches",
-    "graph.filter.localBranches": "Local branches",
-    "graph.filter.remoteBranches": "Remote branches"
-  },
-  es: {
-    "guide.gitDescription": "Gestiona ramas, commits y conflictos",
-    "panel.cancelOp": "Cancelar la operaci\xF3n actual",
-    "diff.tagNew": "Nuevo",
-    "diff.scope.staged": "Preparado",
-    "diff.scope.unstaged": "Sin preparar",
-    "diff.scope.stagedHint": "Comparando HEAD \u2194 \xEDndice (git diff --cached)",
-    "diff.scope.unstagedHint": "Comparando \xEDndice \u2194 \xE1rbol de trabajo (git diff)",
-    "diff.notInIndex": "No est\xE1 en el \xEDndice",
-    "diff.notInIndexHint": "Este archivo no est\xE1 en el \xEDndice (sin seguimiento o preparado para eliminar)",
-    "diff.emptyScope": "No hay diferencias en este \xE1mbito",
-    "diff.fontSizeGroup": "Tama\xF1o de fuente",
-    "diff.stage": "Preparar",
-    "diff.unstage": "Quitar del \xEDndice",
-    "diff.unstageFile": "Quitar este archivo del \xEDndice (git restore --staged)",
-    "diff.unstaged": "Quitado del \xEDndice",
-    "diff.unstageFailed": "No se pudo quitar del \xEDndice",
-    "diff.opened": "Abierto con la aplicaci\xF3n predeterminada",
-    "diff.processing": "Procesando",
-    "diff.save": "Guardar",
-    "diff.synced": "Sincronizado",
-    "diff.empty": "(vac\xEDo)",
-    "tab.gitTitle": "Control de versiones Git y grafo de commits",
-    "diff.loadFailed": "Error al cargar",
-    "diff.saved": "Guardado en el espacio de trabajo",
-    "diff.saveFailed": "Error al guardar",
-    "diff.staged": "Preparado (git add)",
-    "diff.stageFailed": "Error al preparar",
-    "diff.openFailed": "No se pudo abrir la vista de c\xF3digo",
-    "diff.gitStatus": "estado de git: {status}",
-    "diff.notInHead": "Este archivo no existe en HEAD",
-    "diff.linesAdded": "{count} l\xEDnea(s) a\xF1adida(s)",
-    "diff.linesRemoved": "{count} l\xEDnea(s) eliminada(s)",
-    "diff.viewSwitch": "Cambiar vista",
-    "diff.split": "Diff en dos columnas",
-    "diff.unified": "Diff unificado",
-    "diff.edit": "Editar el contenido",
-    "diff.resolveConflicts": "Resolver conflictos ({count} bloque(s))",
-    "diff.displayOptions": "Opciones de visualizaci\xF3n",
-    "diff.wrap": "Ajuste de l\xEDnea",
-    "diff.fold": "Contraer zonas sin cambios",
-    "diff.fontSmaller": "Reducir el tama\xF1o de fuente",
-    "diff.fontCurrent": "Tama\xF1o actual {size}px",
-    "diff.fontLarger": "Aumentar el tama\xF1o de fuente",
-    "diff.openOfficial": "Abrir este archivo con la aplicaci\xF3n predeterminada del sistema",
-    "diff.openInFolder": "Abrir en carpeta",
-    "diff.openInFolderTitle": "Mostrar y seleccionar este archivo en el explorador del sistema",
-    "diff.highlightSkipped": "Texto plano (resaltado omitido > {limit})",
-    "diff.revertUnsaved": "Deshacer",
-    "diff.truncatedReadonly": "Truncado > 2MB (solo lectura)",
-    "diff.officialPreview": "Vista previa oficial",
-    "diff.stageFile": "Preparar este archivo (git add)",
-    "diff.saveToWorkspace": "Guardar los cambios en el espacio de trabajo",
-    "diff.inSync": "El espacio de trabajo coincide con la vista",
-    "diff.binary": "Archivo binario: no se puede mostrar el diff de texto",
-    "diff.missing": "Este archivo ya no existe en el espacio de trabajo (quiz\xE1 eliminado)",
-    "diff.newFile": "Archivo nuevo: el panel izquierdo est\xE1 vac\xEDo y todo son adiciones",
-    "diff.loading": "Leyendo datos de git\u2026",
-    "diff.expandBlock": "Expandir este c\xF3digo sin cambios",
-    "diff.expandLines": "\u22EF Expandir {count} l\xEDnea(s) sin cambios",
-    "diff.allResolved": '\xA1Todos los conflictos de este archivo est\xE1n resueltos! Pulsa "Guardar" arriba a la derecha para escribirlos.',
-    "diff.conflictHint": 'Consejo: los n\xFAcleos de conflicto y su c\xF3digo adyacente se muestran primero. Resuelve cada bloque con los botones y pulsa "Guardar" arriba a la derecha.',
-    "diff.viewHistory": "Clic para ver el c\xF3digo hist\xF3rico completo",
-    "diff.foldedAbove": "{count} l\xEDnea(s) sin conflictos arriba est\xE1n contra\xEDdas ({from}\u2013{to})",
-    "diff.conflictHeader": "Conflicto {index} / {total} \xB7 l\xEDneas {from}\u2013{to}",
-    "diff.tookOurs": "Cambio actual aceptado (l\xEDnea {line})",
-    "diff.takeOurs": "Aceptar el cambio actual (HEAD)",
-    "diff.tookTheirs": "Cambio entrante aceptado ({label})",
-    "diff.takeTheirs": "Aceptar el cambio entrante ({label})",
-    "diff.tookBoth": "Se conservaron ambos cambios",
-    "diff.takeBoth": "Conservar ambos",
-    "diff.oursLabel": "HEAD / rama actual:",
-    "diff.theirsLabel": "Entrante / {label}:",
-    "diff.expandRest": "Clic para expandir el c\xF3digo restante",
-    "diff.foldedBelow": "{count} l\xEDnea(s) sin conflictos abajo est\xE1n contra\xEDdas ({from}\u2013{to})",
-    "auth.title": "Configura las credenciales de Git aqu\xED (sin terminal, se guardan autom\xE1ticamente):",
-    "auth.saveAndRetry": "Recordar y reintentar ahora",
-    "panel.pullingNow": "Extrayendo actualizaciones...",
-    "panel.behindHint": "{count} confirmaci\xF3n(es) por detr\xE1s del remoto \u2014 clic para extraer (git pull)",
-    "panel.needCredential": "Faltan credenciales de GitLab o la autenticaci\xF3n fall\xF3. Introduce tu cuenta y contrase\xF1a abajo para guardarlas con un clic:",
-    "panel.running": "Ejecutando {label}...",
-    "panel.opFailed": "La operaci\xF3n fall\xF3",
-    "panel.timeout": "La operaci\xF3n agot\xF3 el tiempo: fallo de red o el servidor remoto no responde.",
-    "prompt.stagedFile": "Analiza el archivo preparado (staged): `{file}`",
-    "changes.openFullDiff": "Clic para abrir el diff completo de Git en la barra lateral (estilo VS Code)",
-    "changes.inlineDiff": "Ver diff integrado",
-    "prompt.fileChange": "Analiza y gestiona los cambios de este archivo: `{file}`",
-    "prompt.reviewDiff": "Revisa el siguiente diff de `{file}`:\n```diff\n{diff}\n```",
-    "panel.cancelled": "Se cancel\xF3 la espera de la operaci\xF3n actual",
-    "auth.usernamePlaceholder": "Usuario (o prefijo de correo, p. ej. jaden.tang)",
-    "auth.passwordPlaceholder": "Contrase\xF1a o GitLab Personal Access Token",
-    "auth.fillBoth": "Rellena el usuario y la contrase\xF1a/token",
-    "auth.saving": "Guardando credenciales y configurando...",
-    "auth.saved": "\xA1Credenciales guardadas! Reintentando pull/sync autom\xE1ticamente...",
-    "auth.saveFailed": "Error al guardar: {reason}",
-    "menu.busySyncing": "Sincronizando...",
-    "menu.pull": "Extraer actualizaciones (Pull)",
-    "menu.fetchAll": "Obtener todo (Fetch all)",
-    "panel.title": "Panel de Git",
-    "panel.empty": "Abre una sesi\xF3n de proyecto para ver el panel de Git",
-    "panel.notRepo": "Este espacio de trabajo no es un repositorio Git",
-    "panel.notRepoHint": "Ejecuta git init en la ra\xEDz del proyecto para habilitar el gr\xE1fico y la revisi\xF3n.",
-    "tab.branches": "Ramas",
-    "tab.graph": "Gr\xE1fico",
-    "loading": "Cargando\u2026",
-    "section.local": "Ramas locales",
-    "section.remote": "Ramas remotas",
-    "empty.local": "No hay ramas locales",
-    "empty.remote": "No hay ramas remotas",
-    "branches.search": "Buscar ramas o commits\u2026",
-    "badge.current": "actual",
-    "fetch.all": "Obtener todo",
-    "op.pull": "Traer cambios",
-    "op.switch": "Cambiar",
-    "op.checkout": "Cambiar a",
-    "op.rename": "Renombrar",
-    "op.delete": "Eliminar",
-    "op.deleteRemote": "Eliminar rama remota",
-    "op.merge": "Fusionar {branch}",
-    "op.done": "{label} completado",
-    "write.commit": "Confirmar",
-    "write.commit.placeholder": "Mensaje de commit\u2026",
-    "write.commit.generate": "Generar mensaje de commit",
-    "write.commit.generating": "Generando el mensaje a partir de los cambios preparados\u2026",
-    "write.commit.generated": "Mensaje generado: rev\xEDsalo antes de confirmar",
-    "write.commit.cancel": "Cancelar generaci\xF3n",
-    "write.commit.cancelled": "Generaci\xF3n del mensaje cancelada",
-    "write.commit.fallback": "\u26A0\uFE0F El modelo {index}/{total} ({model}) fall\xF3: {reason} \u2014 cambiando al siguiente \u2192 {next}",
-    "write.commit.fallbackLast": "\u26A0\uFE0F El modelo {index}/{total} ({model}) fall\xF3: {reason} \u2014 no queda modelo de respaldo",
-    "write.commit.allFailed": "Ning\xFAn modelo pudo generar el mensaje; mira los motivos abajo",
-    "write.commit.effortRetry": "\u2139\uFE0F {model} no admite el nivel de razonamiento \xAB{effort}\xBB; se reintenta con el predeterminado",
-    "write.commit.emptyStage": "No hay nada preparado: prepara los cambios que quieras confirmar y vuelve a generar.",
-    "write.commit.emptyStageNotice": "No hay nada preparado para confirmar: prepara primero los archivos que quieras confirmar.",
-    "write.commit.failed": "No se pudo generar el mensaje de commit: {reason}",
-    "write.commit.noModel": "No hay un modelo predeterminado disponible, as\xED que no se puede generar el mensaje. Elige uno en ajustes.",
-    "write.push": "Empujar",
-    "write.sync": "Sincronizar",
-    "write.stash": "Guardar cambios",
-    "write.stashPop": "Restaurar guardado",
-    "write.stash.tip": "Guarda todos los cambios sin confirmar, incluidos los archivos nuevos sin seguimiento, en el stash (git stash push -u) y deja el \xE1rbol de trabajo limpio. NO es lo mismo que preparar (git add).",
-    "write.stashPop.tip": "Devuelve al \xE1rbol de trabajo el guardado m\xE1s reciente (git stash pop). Esa entrada se elimina al restaurarla.",
-    "write.stash.drawer": "{count} archivo(s) en el guardado",
-    "write.stash.drawerEntries": "{count} archivo(s) en el guardado ({entries} entradas)",
-    "write.status": "Estado",
-    "write.status.tip": "Vuelve a leer git status y el guardado, y actualiza la pantalla (no toca el \xE1rbol de trabajo)",
-    "op.ok": "Hecho",
-    "op.refresh": "Actualizar",
-    "op.cherryPick": "Cherry-pick aqu\xED",
-    "op.revert": "Revertir",
-    "changes.title": "Cambios",
-    "changes.staged": "Cambios preparados",
-    "changes.unstaged": "Cambios",
-    "changes.stage": "Preparar cambios",
-    "changes.unstage": "Despreparar cambios",
-    "changes.stageAll": "Preparar todo",
-    "changes.unstageAll": "Despreparar todo",
-    "changes.stageAllDone": "{count} archivo(s) preparado(s)",
-    "changes.unstageAllDone": "{count} archivo(s) despreparado(s)",
-    "changes.batchFailed": "Fall\xF3 tras {count} archivo(s): {reason}",
-    "changes.mark.untracked": "Sin seguimiento (archivo nuevo, a\xFAn no en git \u2014 no se confirma si no se prepara)",
-    "changes.mark.modified": "Modificado",
-    "changes.mark.added": "A\xF1adido (preparado)",
-    "changes.mark.deleted": "Eliminado",
-    "changes.mark.renamed": "Renombrado",
-    "changes.mark.conflict": "Conflicto",
-    "changes.discard": "Descartar cambios",
-    "changes.discardConfirm": "\xBFSeguro que desea descartar los cambios en {file}? \xA1No se puede deshacer!",
-    "changes.discardAll": "Descartar todos los cambios",
-    "changes.discardAllConfirm": "\xBFSeguro que desea descartar los cambios sin preparar en {count} archivo(s)? \xA1No se puede deshacer!",
-    "changes.discardAllDone": "Se descartaron los cambios en {count} archivo(s)",
-    "changes.conflicts": "{count} archivo(s) en conflicto detectado(s)",
-    "changes.conflictsGroup": "Archivos en conflicto",
-    "changes.diff": "Diff",
-    "changes.empty": "(sin diff)",
-    "changes.copyPath": "Copiar ruta relativa",
-    "changes.copyPathDone": "Ruta copiada",
-    "changes.fileToChat": "Preguntar al Agente sobre este archivo",
-    "changes.sendToChat": "Enviar cambios al chat",
-    "changes.sendConflictsToChat": "Enviar an\xE1lisis de conflictos al chat",
-    "prompt.conflicts": "\u26A0\uFE0F Se detectaron conflictos de fusi\xF3n de Git en los siguientes {count} archivo(s):\n{conflictList}\n\nAdem\xE1s, hay otros {otherCount} archivo(s) modificados.\nPor favor, analiza la causa de estos conflictos y ori\xE9ntame sobre c\xF3mo resolverlos de forma segura (conservando cambios entrantes o locales).",
-    "prompt.normal": "El espacio de trabajo Git actual tiene los siguientes {count} cambio(s):\n{fileList}\n\nPor favor, revisa estos cambios y genera un mensaje de confirmaci\xF3n (Commit Message) claro y convencional.",
-    "op.running": "{label} en curso\u2026",
-    "op.pulling": "Extrayendo actualizaciones\u2026",
-    "op.fetching": "Obteniendo remotos\u2026",
-    "op.pushing": "Empujando\u2026",
-    "op.syncing": "Sincronizando\u2026",
-    "changes.diffToChat": "Enviar diff al chat",
-    "changes.sentSuccess": "A\xF1adido al campo de texto",
-    "op.failed": "Fall\xF3",
-    "menu.switch": "Cambiar a esta rama",
-    "menu.checkout": "Descargar y cambiar a esta rama",
-    "menu.copyName": "Copiar nombre de rama",
-    "menu.copyName.done": "Nombre de rama copiado",
-    "menu.rename": "Renombrar\u2026",
-    "menu.delete": "Eliminar",
-    "menu.deleteRemote": "Eliminar rama remota",
-    "menu.merge": "Fusionar en la rama actual",
-    "menu.push": "Empujar (Push)",
-    "menu.sync": "Sincronizar (pull --rebase + push)",
-    "menu.confirm": "Confirmar",
-    "menu.cancel": "Cancelar",
-    "menu.title.rename": "Renombrar rama {name}",
-    "menu.title.delete": "\xBFEliminar la rama {name}?",
-    "menu.title.deleteRemote": "\xBFEliminar la rama remota {name}?",
-    "error.invalidName": "Nombre de rama no v\xE1lido: {name}",
-    "row.title.switch": "Doble clic para cambiar",
-    "row.title.pull": "Doble clic para traer cambios",
-    "row.title.checkout": "Doble clic para cambiar a esta rama",
-    "graph.col.lanes": "Carriles",
-    "graph.col.commit": "Commit",
-    "graph.col.branch": "Rama",
-    "graph.col.author": "Autor",
-    "graph.col.date": "Fecha",
-    "graph.col.resize": "Arrastrar para ajustar \xB7 doble clic para restablecer",
-    "graph.filter.label": "Rama:",
-    "graph.filter.clear": "Mostrar todo",
-    "graph.filter.empty": "No hay commits para esta rama",
-    "graph.menu.copyHash": "Copiar hash del commit",
-    "graph.menu.copyHash.done": "Hash del commit copiado",
-    "row.clickToGraph": "Clic para filtrar en Gr\xE1fico \xB7 Clic derecho para cambiar rama",
-    "chip.title": "Cambiar rama",
-    "chip.head": "Ramas locales",
-    "aria.loading": "Cargando",
-    "tab.review": "Revisi\xF3n",
-    "review.title": "Revisi\xF3n de commit",
-    "review.workspace": "Cambios del \xE1rea de trabajo",
-    "review.loadingChanges": "Cargando cambios\u2026",
-    "review.workspaceClean": "Sin cambios pendientes",
-    "review.workspaceCleanHint": "Los archivos modificados en esta sesi\xF3n aparecer\xE1n aqu\xED",
-    "review.pickFile": "Elige un archivo a la izquierda para ver el diff",
-    "review.refresh": "Actualizar",
-    "review.treeWidth": "Arrastra para ajustar",
-    "review.backToGraph": "Volver al gr\xE1fico",
-    "review.noCommit": "Selecciona un commit en el Gr\xE1fico para revisarlo",
-    "review.filesCount": "{count} archivo(s) modificado(s)",
-    "review.filterFiles": "Filtrar archivos\u2026",
-    "review.description": "Descripci\xF3n",
-    "review.splitDiff": "Dos columnas",
-    "review.unifiedDiff": "Unificado",
-    "review.ignoreWhitespace": "Ignorar espacios",
-    "review.expandAll": "Expandir todo el contexto",
-    "review.collapseAll": "Contraer sin cambios",
-    "review.loading": "Cargando detalles del commit\u2026",
-    "review.diffLoading": "Cargando diff del archivo\u2026",
-    "review.binary": "Archivo binario \u2014 sin diff de texto",
-    "review.author": "Autor",
-    "review.date": "Fecha",
-    "review.commit": "Commit",
-    "review.parents": "Padres",
-    "graph.search.placeholder": "Buscar commits (mensaje/hash)\u2026",
-    "graph.filter.allBranches": "Todas las ramas",
-    "graph.filter.localBranches": "Ramas locales",
-    "graph.filter.remoteBranches": "Ramas remotas"
-  }
-};
-var lang = "zh";
-var revision = 0;
-var listeners = /* @__PURE__ */ new Set();
-function notify() {
-  revision += 1;
-  for (const fn of listeners) fn();
-}
-var LANG_STORAGE_KEY = "git-panel.lang";
-function getLang() {
-  return lang;
-}
-function setLang(next) {
-  if (next !== "zh" && next !== "en" && next !== "es") return;
-  lang = next;
-  try {
-    localStorage.setItem(LANG_STORAGE_KEY, next);
-  } catch {
-  }
-  notify();
-}
-var subscribe = (fn) => {
-  listeners.add(fn);
-  return () => {
-    listeners.delete(fn);
-  };
-};
-var getSnapshot = () => revision;
-var HOST_ERRORS = {
-  "invalid-file": { zh: "\u975E\u6CD5\u6587\u4EF6\u8DEF\u5F84", en: "Invalid file path", es: "Ruta de archivo no v\xE1lida" },
-  "outside-workspace": { zh: "\u6587\u4EF6\u4F4D\u4E8E\u5DE5\u4F5C\u533A\u5916", en: "File is outside the workspace", es: "El archivo est\xE1 fuera del espacio de trabajo" },
-  "not-a-file": { zh: "\u8FD9\u662F\u4E00\u4E2A\u76EE\u5F55", en: "This is a directory", es: "Esto es un directorio" },
-  "read-failed": { zh: "\u8BFB\u53D6\u6587\u4EF6\u5931\u8D25", en: "Failed to read the file", es: "Error al leer el archivo" },
-  "write-failed": { zh: "\u5199\u5165\u6587\u4EF6\u5931\u8D25", en: "Failed to write the file", es: "Error al escribir el archivo" },
-  "empty-sha": { zh: "sha \u4E0D\u80FD\u4E3A\u7A7A", en: "sha must not be empty", es: "sha no puede estar vac\xEDo" },
-  "empty-message": { zh: "commit message \u4E0D\u80FD\u4E3A\u7A7A", en: "commit message must not be empty", es: "El mensaje de commit no puede estar vac\xEDo" },
-  "empty-stage": { zh: "\u6682\u5B58\u533A\u4E3A\u7A7A\uFF0C\u6CA1\u6709\u8981\u63D0\u4EA4\u7684\u6539\u52A8", en: "Nothing is staged to commit", es: "No hay nada preparado para confirmar" },
-  "credential-failed": { zh: "\u4FDD\u5B58\u51ED\u636E\u5931\u8D25", en: "Failed to save credentials", es: "Error al guardar las credenciales" },
-  "not-a-repo": { zh: "\u5F53\u524D\u76EE\u5F55\u4E0D\u662F Git \u4ED3\u5E93", en: "The current directory is not a Git repository", es: "El directorio actual no es un repositorio Git" },
-  "bad-branch": { zh: "\u975E\u6CD5\u5206\u652F\u540D", en: "Invalid branch name", es: "Nombre de rama no v\xE1lido" },
-  "status-failed": { zh: "\u8BFB\u53D6\u5DE5\u4F5C\u533A\u72B6\u6001\u5931\u8D25", en: "Failed to read the working tree status", es: "Error al leer el estado del \xE1rbol de trabajo" },
-  "internal": { zh: "\u5185\u90E8\u9519\u8BEF", en: "Internal error", es: "Error interno" },
-  "timeout": { zh: "\u64CD\u4F5C\u8D85\u65F6\uFF08\u8D85\u8FC7 90 \u79D2\uFF09\uFF1A\u7F51\u7EDC\u7F13\u6162\u6216\u8FDC\u7A0B\u670D\u52A1\u5668\u65E0\u54CD\u5E94\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u6216\u68C0\u67E5\u4EE3\u7406\u3002", en: "Operation timed out (over 90s): slow network or unresponsive remote. Retry later or check your proxy.", es: "La operaci\xF3n agot\xF3 el tiempo (m\xE1s de 90 s): red lenta o remoto sin respuesta. Reintenta o revisa el proxy." }
-};
-var TIMEOUT_TOKEN = "E_TIMEOUT";
-function tError(code, fallback) {
-  if (code !== void 0 && HOST_ERRORS[code] !== void 0) return HOST_ERRORS[code][lang];
-  if (fallback.includes(TIMEOUT_TOKEN) || fallback.includes("\u8D85\u65F6") || fallback.includes("timed out")) {
-    return HOST_ERRORS.timeout[lang];
-  }
-  return fallback;
-}
-function t(key, params) {
-  const text = DICTS[lang][key] ?? DICTS.zh[key] ?? key;
-  if (params === void 0) return text;
-  return text.replace(/\{(\w+)\}/g, (match, name) => params[name] ?? match);
-}
-function useT() {
-  (0, import_react3.useSyncExternalStore)(subscribe, getSnapshot);
-  return t;
-}
-
-// src/client/BranchChip.tsx
 var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
 var CHIP_STYLE = `
 .dsh-gpc-host {
@@ -27579,15 +27630,16 @@ function BranchChip(props) {
   const updateDirection = (0, import_react4.useCallback)(() => {
     const chip = chipRef.current;
     if (chip === null) return;
+    const z = getUiZoom();
     const chipRect = chip.getBoundingClientRect();
     const spaceBelow = window.innerHeight - chipRect.bottom;
     const spaceAbove = chipRect.top;
-    const height = popRef.current?.getBoundingClientRect().height ?? 240;
-    const opensUp = spaceBelow < height + 10;
+    const height = popRef.current?.getBoundingClientRect().height ?? 240 * z;
+    const opensUp = spaceBelow < height + 10 * z;
     setOpenUp(opensUp);
     const pop = popRef.current;
     if (pop === null) return;
-    const max = opensUp ? Math.max(160, spaceAbove - 12) : Math.max(120, spaceBelow - 12);
+    const max = opensUp ? Math.max(160, (spaceAbove - 12) / z) : Math.max(120, (spaceBelow - 12) / z);
     pop.style.maxHeight = `${Math.min(max, 340)}px`;
   }, []);
   (0, import_react4.useLayoutEffect)(() => {
@@ -27610,7 +27662,7 @@ function BranchChip(props) {
       setError(null);
     } else {
       setCurrent(null);
-      setError(result.error.message);
+      setError(tError(result.error.code, result.error.message));
     }
   }, [cwd, api]);
   (0, import_react4.useEffect)(() => {
@@ -27635,7 +27687,7 @@ function BranchChip(props) {
       setView(result.value);
       setError(null);
     } else {
-      setError(result.error.message);
+      setError(tError(result.error.code, result.error.message));
     }
   }, [cwd, api]);
   (0, import_react4.useEffect)(() => {
@@ -27662,7 +27714,7 @@ function BranchChip(props) {
       await refetchCurrent();
       window.dispatchEvent(new CustomEvent("dsh-git-panel:switched"));
     } else {
-      setError(result.error.message);
+      setError(tError(result.error.code, result.error.message));
     }
   };
   return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dsh-gpc-host", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dsh-gpc", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "dsh-gpc-anchor", children: [
@@ -27904,14 +27956,15 @@ function showTip(target, text) {
   el.setAttribute("role", "tooltip");
   document.body.appendChild(el);
   node = el;
+  const z = getUiZoom();
   const rect = target.getBoundingClientRect();
   const own = el.getBoundingClientRect();
-  let top = rect.top - own.height - 6;
-  if (top < 4) top = rect.bottom + 6;
+  let top = rect.top - own.height - 6 * z;
+  if (top < 4) top = rect.bottom + 6 * z;
   let left = rect.left + rect.width / 2 - own.width / 2;
   left = Math.max(6, Math.min(left, window.innerWidth - own.width - 6));
-  el.style.top = `${Math.round(top)}px`;
-  el.style.left = `${Math.round(left)}px`;
+  el.style.top = `${Math.round(top / z)}px`;
+  el.style.left = `${Math.round(left / z)}px`;
 }
 function hideTip() {
   node?.remove();
@@ -28037,7 +28090,7 @@ var FileTreeTab = (0, import_react5.memo)(function FileTreeTab2(props) {
           className: "dsh-gp-branch-search",
           style: { width: "100%", margin: 0 },
           value: filter,
-          placeholder: "\u7B5B\u9009\u5DF2\u52A0\u8F7D\u6587\u4EF6\u2026",
+          placeholder: t2("files.filterPh"),
           onChange: (e) => setFilter(e.target.value)
         }
       ),
@@ -28046,7 +28099,7 @@ var FileTreeTab = (0, import_react5.memo)(function FileTreeTab2(props) {
         {
           type: "button",
           className: "dsh-gp-btn",
-          title: "\u5237\u65B0\u76EE\u5F55",
+          title: t2("files.refreshTitle"),
           onClick: () => {
             for (const dir of expanded) void loadDir(dir);
           },
@@ -29109,9 +29162,9 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
     event.preventDefault();
     event.stopPropagation();
     setSelected(commit);
+    const pos = toFixedMenuPos(event.clientX, event.clientY, 180, 80);
     setContextMenu({
-      x: Math.min(event.clientX, window.innerWidth - 180),
-      y: Math.min(event.clientY, window.innerHeight - 80),
+      ...pos,
       commit
     });
   }, []);
@@ -29868,9 +29921,9 @@ function GitPanel(props) {
   })();
   const pendingOpLabel = pendingOp === "pull" ? t2("op.pulling") : pendingOp === "push" ? t2("op.pushing") : pendingOp === "sync" ? t2("op.syncing") : pendingOp === "fetch" ? t2("op.fetching") : pendingOp !== null ? t2("panel.running", { label: pendingOp }) : null;
   const openMenu = (0, import_react7.useCallback)((event, row, isRemote) => {
+    const pos = toFixedMenuPos(event.clientX, event.clientY, 190, 240);
     setMenu({
-      x: Math.min(event.clientX, window.innerWidth - 190),
-      y: Math.min(event.clientY, window.innerHeight - 240),
+      ...pos,
       row,
       isRemote,
       isCurrent: !isRemote && row.name === branches?.current
@@ -29956,7 +30009,7 @@ function GitPanel(props) {
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: `dsh-gp-tab${tab === "files" ? " active" : ""}`, onClick: () => {
           setDiffState(null);
           setTab("files");
-        }, children: "\u6587\u4EF6" })
+        }, children: t2("tab.files") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-write", children: [
         /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-write-row", children: [
@@ -30110,12 +30163,12 @@ function GitPanel(props) {
                     RowAction,
                     {
                       icon: "chat",
-                      label: "\u590D\u5236\u51B2\u7A81\u6392\u67E5 Prompt",
+                      label: t2("changes.copyConflictPrompt"),
                       onClick: (e) => {
                         e.stopPropagation();
-                        const prompt = `\u8BF7\u5E2E\u6211\u6392\u67E5\u5E76\u89E3\u51B3\u5408\u5E76\u51B2\u7A81\u6587\u4EF6 \`${c2.file}\`\uFF0C\u4FDD\u7559\u53CC\u65B9\u6709\u6548\u6539\u52A8\u903B\u8F91\u3002`;
+                        const prompt = t2("changes.conflictPromptText", { file: c2.file });
                         void copyTextToClipboard(prompt).then((ok) => {
-                          if (ok) setMessage({ kind: "ok", text: "\u5DF2\u590D\u5236\u51B2\u7A81\u6392\u67E5 Prompt\uFF0C\u7C98\u8D34\u5230\u4EFB\u610F Agent \u5373\u53EF" });
+                          if (ok) setMessage({ kind: "ok", text: t2("changes.conflictPromptCopied") });
                         });
                       }
                     }
@@ -30176,12 +30229,12 @@ function GitPanel(props) {
                     RowAction,
                     {
                       icon: "chat",
-                      label: "\u590D\u5236\u5BA1\u67E5 Prompt",
+                      label: t2("changes.copyReviewPrompt"),
                       onClick: (e) => {
                         e.stopPropagation();
                         const prompt = t2("prompt.stagedFile", { file: c2.file });
                         void copyTextToClipboard(prompt).then((ok) => {
-                          if (ok) setMessage({ kind: "ok", text: "\u5DF2\u590D\u5236\u5BA1\u67E5 Prompt\uFF0C\u7C98\u8D34\u5230\u4EFB\u610F Agent \u5373\u53EF" });
+                          if (ok) setMessage({ kind: "ok", text: t2("changes.reviewPromptCopied") });
                         });
                       }
                     }
@@ -30272,12 +30325,12 @@ function GitPanel(props) {
                         RowAction,
                         {
                           icon: "chat",
-                          label: "\u590D\u5236\u5BA1\u67E5 Prompt",
+                          label: t2("changes.copyReviewPrompt"),
                           onClick: (e) => {
                             e.stopPropagation();
                             const prompt = t2("prompt.fileChange", { file: c2.file });
                             void copyTextToClipboard(prompt).then((ok) => {
-                              if (ok) setMessage({ kind: "ok", text: "\u5DF2\u590D\u5236\u5BA1\u67E5 Prompt\uFF0C\u7C98\u8D34\u5230\u4EFB\u610F Agent \u5373\u53EF" });
+                              if (ok) setMessage({ kind: "ok", text: t2("changes.reviewPromptCopied") });
                             });
                           }
                         }
@@ -30797,6 +30850,7 @@ var import_react_dom3 = __toESM(require_react_dom(), 1);
 var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
 function RepoScanModal(props) {
   const { open, api, defaultDir, onClose, onImported } = props;
+  const t2 = useT();
   const [dirInput, setDirInput] = (0, import_react8.useState)("");
   const [scannedRoot, setScannedRoot] = (0, import_react8.useState)("");
   const [repos, setRepos] = (0, import_react8.useState)([]);
@@ -30828,14 +30882,14 @@ function RepoScanModal(props) {
   const runScan = async (customDir) => {
     setScanning(true);
     setError(null);
-    const res = await api.scanRepos(customDir);
+    const res = await api.scanRepos(customDir, 3, t2("scan.pickTitle"));
     setScanning(false);
     if (!res.ok) {
-      setError(res.error.message);
+      setError(tError(res.error.code, res.error.message));
       return;
     }
     if (res.value.cancelled) {
-      if (res.value.error) setError(res.value.error);
+      if (res.value.error) setError(tError(res.value.errorCode, res.value.error));
       return;
     }
     setDirInput(res.value.root);
@@ -30859,7 +30913,7 @@ function RepoScanModal(props) {
     const res = await api.batchAddRepos(targets);
     setImporting(false);
     if (!res.ok) {
-      setError(res.error.message);
+      setError(tError(res.error.code, res.error.message));
       return;
     }
     onImported(res.value.snapshot);
@@ -30870,7 +30924,8 @@ function RepoScanModal(props) {
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "gp-modal-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 600 }, children: [
           icon("folder", 15),
-          " \u6279\u91CF\u626B\u63CF\u5E76\u6DFB\u52A0 Git \u4ED3\u5E93"
+          " ",
+          t2("scan.title")
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "gp-icon-btn", onClick: onClose, children: icon("close", 14) })
       ] }),
@@ -30881,7 +30936,7 @@ function RepoScanModal(props) {
             {
               className: "gp-path-input",
               value: dirInput,
-              placeholder: "\u8F93\u5165\u7236\u76EE\u5F55\u8DEF\u5F84\uFF0C\u4F8B\u5982 E:\\vibeCoding",
+              placeholder: t2("scan.dirPlaceholder"),
               onChange: (e) => setDirInput(e.target.value),
               onKeyDown: (e) => {
                 if (e.key === "Enter" && dirInput.trim()) void runScan(dirInput.trim());
@@ -30895,7 +30950,7 @@ function RepoScanModal(props) {
               className: "gp-btn",
               disabled: scanning || !dirInput.trim(),
               onClick: () => void runScan(dirInput.trim()),
-              children: scanning ? "\u626B\u63CF\u4E2D\u2026" : "\u626B\u63CF"
+              children: scanning ? t2("scan.scanning") : t2("scan.scanBtn")
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
@@ -30905,7 +30960,7 @@ function RepoScanModal(props) {
               className: "gp-btn",
               disabled: scanning,
               onClick: () => void runScan(),
-              children: scanning ? "\u7B49\u5F85\u9009\u62E9\u2026" : "\u9009\u62E9\u6587\u4EF6\u5939\u2026"
+              children: scanning ? t2("scan.picking") : t2("scan.pickBtn")
             }
           )
         ] }),
@@ -30913,13 +30968,9 @@ function RepoScanModal(props) {
         scannedRoot ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 8, fontSize: 12 }, children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { style: { color: "var(--app-muted)" }, children: [
-              "\u5728 ",
+              t2("scan.foundPre"),
               /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("code", { children: scannedRoot }),
-              " \u627E\u5230 ",
-              repos.length,
-              " \u4E2A\u4ED3\u5E93\uFF08\u5DF2\u9009 ",
-              selected.size,
-              " \u4E2A\uFF09"
+              t2("scan.foundPost", { total: String(repos.length), selected: String(selected.size) })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: { flex: 1 } }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
@@ -30928,7 +30979,7 @@ function RepoScanModal(props) {
                 type: "button",
                 className: "gp-mini-btn",
                 onClick: () => setSelected(new Set(visible.map((r) => r.path))),
-                children: "\u5168\u9009"
+                children: t2("scan.selectAll")
               }
             ),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
@@ -30937,7 +30988,7 @@ function RepoScanModal(props) {
                 type: "button",
                 className: "gp-mini-btn",
                 onClick: () => setSelected(/* @__PURE__ */ new Set()),
-                children: "\u6E05\u7A7A"
+                children: t2("scan.clear")
               }
             )
           ] }),
@@ -30947,14 +30998,14 @@ function RepoScanModal(props) {
               className: "gp-path-input",
               style: { width: "100%", marginBottom: 8 },
               value: filter,
-              placeholder: "\u8FC7\u6EE4\u626B\u63CF\u51FA\u7684\u4ED3\u5E93\u2026",
+              placeholder: t2("scan.filterPh"),
               onChange: (e) => setFilter(e.target.value)
             }
           ) : null,
           visible.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "gp-modal-empty", children: [
-            "\u672A\u626B\u63CF\u5230\u5305\u542B ",
+            t2("scan.emptyPre"),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("code", { children: ".git" }),
-            " \u7684\u76EE\u5F55"
+            t2("scan.emptyPost")
           ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "gp-scan-list", children: visible.map((item) => {
             const checked = selected.has(item.path);
             return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: `gp-scan-item${checked ? " checked" : ""}`, children: [
@@ -30969,16 +31020,16 @@ function RepoScanModal(props) {
               /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { minWidth: 0, flex: 1 }, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: { fontWeight: 600, fontSize: 12.5 }, children: item.name }),
-                  item.alreadyAdded ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "gp-tag-muted", children: "\u5DF2\u5728\u5217\u8868" }) : null
+                  item.alreadyAdded ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "gp-tag-muted", children: t2("scan.alreadyAdded") }) : null
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "gp-scan-path", title: item.path, children: item.path })
               ] })
             ] }, item.path);
           }) })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "gp-modal-empty", children: "\u8F93\u5165\u6216\u9009\u62E9\u4E00\u4E2A\u4E0A\u7EA7\u76EE\u5F55\uFF08\u6700\u591A\u5411\u4E0B\u626B\u63CF 3 \u5C42\uFF09\uFF0C\u5373\u53EF\u6279\u91CF\u53D1\u73B0\u5E76\u52FE\u9009\u591A\u4E2A\u672C\u5730 Git \u4ED3\u5E93\u52A0\u5165\u6C38\u4E45\u5217\u8868\u3002" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "gp-modal-empty", children: t2("scan.hint") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "gp-modal-foot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "gp-btn", onClick: onClose, children: "\u53D6\u6D88" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "gp-btn", onClick: onClose, children: t2("menu.cancel") }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
           "button",
           {
@@ -30986,7 +31037,7 @@ function RepoScanModal(props) {
             className: "gp-btn primary",
             disabled: importing || selected.size === 0,
             onClick: () => void importSelected(),
-            children: importing ? "\u5BFC\u5165\u4E2D\u2026" : `\u6DFB\u52A0\u9009\u4E2D\u7684 ${selected.size} \u4E2A\u4ED3\u5E93`
+            children: importing ? t2("scan.importing") : t2("scan.importBtn", { count: String(selected.size) })
           }
         )
       ] })
@@ -31013,6 +31064,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
     onOpenScanModal,
     onSnapshotChange
   } = props;
+  const t2 = useT();
   const [filter, setFilter] = (0, import_react9.useState)("");
   const [summaries, setSummaries] = (0, import_react9.useState)({});
   const [refreshing, setRefreshing] = (0, import_react9.useState)(false);
@@ -31090,11 +31142,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
   });
   return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repos", children: [
     /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repos-head", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "gp-repos-title", children: [
-        "\u4ED3\u5E93\u5217\u8868 (",
-        entries.length,
-        ")"
-      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repos-title", children: t2("repos.title", { count: String(entries.length) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { style: { flex: 1 } }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
         "button",
@@ -31103,7 +31151,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
           className: "gp-icon-btn",
           disabled: refreshing || entries.length === 0,
           onClick: () => void refreshSummaries(),
-          title: "\u5237\u65B0\u5168\u90E8\u4ED3\u5E93\u5206\u652F\u4E0E\u53D8\u66F4\u8BA1\u6570",
+          title: t2("repos.refreshAll"),
           children: refreshing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-gp-spinner" }) : icon("refresh", 13)
         }
       ),
@@ -31113,7 +31161,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
           type: "button",
           className: "gp-icon-btn",
           onClick: onOpenManualInput,
-          title: "\u624B\u52A8\u8F93\u5165\u8DEF\u5F84\u6DFB\u52A0\u4ED3\u5E93",
+          title: t2("repos.manualAdd"),
           children: icon("edit", 13)
         }
       ),
@@ -31124,7 +31172,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
           className: "gp-icon-btn",
           disabled: picking,
           onClick: onPickRepo,
-          title: picking ? "\u8BF7\u5728\u5F39\u51FA\u7684\u7CFB\u7EDF\u7A97\u53E3\u4E2D\u9009\u62E9\u76EE\u5F55\u2026" : "\u9009\u62E9\u6587\u4EF6\u5939\u6DFB\u52A0\u5355\u4E2A\u4ED3\u5E93",
+          title: picking ? t2("repos.pickingWait") : t2("repos.pickSingle"),
           children: picking ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-gp-spinner" }) : icon("plus", 13)
         }
       )
@@ -31135,7 +31183,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
         {
           className: "gp-repos-search",
           value: filter,
-          placeholder: "\u7B5B\u9009\u5DF2\u5B58\u4ED3\u5E93\u2026",
+          placeholder: t2("repos.filterPlaceholder"),
           onChange: (e) => setFilter(e.target.value)
         }
       ),
@@ -31145,28 +31193,25 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
           type: "button",
           className: "gp-mini-btn",
           onClick: onOpenScanModal,
-          title: "\u9009\u62E9\u4E00\u4E2A\u7236\u76EE\u5F55\u6279\u91CF\u626B\u63CF\u5E76\u6DFB\u52A0\u591A\u4E2A Git \u4ED3\u5E93",
-          children: "\u6279\u91CF\u626B\u63CF"
+          title: t2("repos.batchScanTitle"),
+          children: t2("repos.batchScan")
         }
       )
     ] }),
     missingCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repos-prune", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
-        missingCount,
-        " \u4E2A\u76EE\u5F55\u5DF2\u4E0D\u5B58\u5728"
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "gp-mini-btn danger", onClick: () => void pruneMissing(), children: "\u4E00\u952E\u6E05\u7406" })
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t2("repos.missingCount", { count: String(missingCount) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "gp-mini-btn danger", onClick: () => void pruneMissing(), children: t2("repos.prune") })
     ] }) : null,
     /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gp-repos-list", children: entries.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repos-empty", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: "\u6682\u65E0\u5DF2\u5B58\u4ED3\u5E93" }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t2("repos.emptyTitle") }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { fontSize: 11.5, marginTop: 4 }, children: [
-        "\u70B9\u53F3\u4E0A\u89D2 ",
+        t2("repos.emptyAddPre"),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: "+" }),
-        " \u6DFB\u52A0\u5355\u4E2A\uFF0C\u6216\u70B9 ",
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: "\u6279\u91CF\u626B\u63CF" }),
-        " \u4E00\u6B21\u5BFC\u5165\u6574\u4E2A\u5DE5\u4F5C\u533A\u3002"
+        t2("repos.emptyAddMid"),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: t2("repos.batchScan") }),
+        t2("repos.emptyAddPost")
       ] })
-    ] }) : filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gp-repos-empty", children: "\u6CA1\u6709\u5339\u914D\u7684\u4ED3\u5E93" }) : filtered.map((entry) => {
+    ] }) : filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gp-repos-empty", children: t2("repos.noMatch") }) : filtered.map((entry) => {
       const active = entry.path === activeRepo;
       const summary = summaries[entry.path];
       const missing = summary?.exists === false;
@@ -31190,7 +31235,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
           title: entry.path,
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repo-card-top", children: [
-              entry.pinned ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-pin", title: "\u5DF2\u7F6E\u9876", children: icon("pin", 11) }) : null,
+              entry.pinned ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-pin", title: t2("repos.pinned"), children: icon("pin", 11) }) : null,
               isEditing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                 "input",
                 {
@@ -31212,7 +31257,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
                   {
                     type: "button",
                     className: "gp-repo-act-btn",
-                    title: entry.pinned ? "\u53D6\u6D88\u7F6E\u9876" : "\u7F6E\u9876\u6B64\u4ED3\u5E93",
+                    title: entry.pinned ? t2("repos.unpin") : t2("repos.pin"),
                     onClick: () => void togglePin(entry),
                     children: icon("pin", 11)
                   }
@@ -31222,7 +31267,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
                   {
                     type: "button",
                     className: "gp-repo-act-btn",
-                    title: "\u4FEE\u6539\u663E\u793A\u522B\u540D",
+                    title: t2("repos.renameAlias"),
                     onClick: () => startRename(entry),
                     children: icon("edit", 11)
                   }
@@ -31232,7 +31277,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
                   {
                     type: "button",
                     className: "gp-repo-act-btn danger",
-                    title: "\u4ECE\u5217\u8868\u79FB\u9664\uFF08\u4E0D\u4F1A\u5220\u9664\u672C\u5730\u6587\u4EF6\uFF09",
+                    title: t2("repos.removeHint"),
                     onClick: () => void removeOne(entry.path),
                     children: icon("close", 11)
                   }
@@ -31240,12 +31285,12 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
               ] }) : null
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repo-card-sub", children: [
-              missing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-badge err", children: "\u8DEF\u5F84\u5931\u6548" }) : summary && !summary.isGit ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-badge", children: "\u975E Git" }) : summary?.branch ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "gp-repo-badge branch", children: [
+              missing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-badge err", children: t2("repos.missingPath") }) : summary && !summary.isGit ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-badge", children: t2("repos.notGit") }) : summary?.branch ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "gp-repo-badge branch", children: [
                 icon("branch", 10),
                 " ",
                 summary.branch
               ] }) : null,
-              summary && summary.changedCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-badge dirty", title: `${summary.changedCount} \u4E2A\u672A\u63D0\u4EA4\u6539\u52A8`, children: summary.changedCount }) : null,
+              summary && summary.changedCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-badge dirty", title: t2("repos.dirtyCount", { count: String(summary.changedCount) }), children: summary.changedCount }) : null,
               /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-path", children: entry.path })
             ] })
           ]
@@ -31517,7 +31562,7 @@ function fetchFileDiff(api, cwd, sha, file) {
   const hit = fileDiffCache.get(key);
   if (hit !== void 0) return Promise.resolve(hit);
   return api.commitFileDiff(cwd, sha, file.path, file.oldPath).then((res) => {
-    if (!res.ok) throw new Error(res.error.message || "\u52A0\u8F7D diff \u5931\u8D25");
+    if (!res.ok) throw new Error(tError(res.error.code, res.error.message) || t("diff.loadFailed"));
     if (fileDiffCache.size >= FILE_DIFF_CACHE_LIMIT) fileDiffCache.clear();
     fileDiffCache.set(key, res.value);
     return res.value;
@@ -31970,7 +32015,7 @@ var CommitHeader = (0, import_react13.memo)(function CommitHeader2(props) {
           type: "button",
           onClick: () => setExpanded(!expanded),
           className: "dsh-review-toggle",
-          title: expanded ? "\u6536\u8D77\u8BE6\u60C5" : "\u5C55\u5F00\u8BE6\u60C5",
+          title: expanded ? t2("review.collapseDetails") : t2("review.expandDetails"),
           "aria-expanded": expanded,
           children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: `dsh-review-toggle-icon${expanded ? " dsh-review-toggle-open" : ""}`, children: icon("arrowRight", 11) })
         }
@@ -43997,11 +44042,11 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
       if (cancelled) return;
       setLoading(false);
       if (!res.ok) {
-        setError(res.error.message || t2("diff.loadFailed"));
+        setError(tError(res.error.code, res.error.message) || t2("diff.loadFailed"));
         return;
       }
       if (!res.value.ok) {
-        setError(res.value.error?.message || t2("diff.loadFailed"));
+        setError(tError(res.value.error?.code, res.value.error?.message ?? "") || t2("diff.loadFailed"));
         return;
       }
       const raw = res.value.text;
@@ -44062,7 +44107,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
         setActionNote({ text: t2("diff.saved"), kind: "ok" });
         window.dispatchEvent(new CustomEvent("dsh-git-panel:switched"));
       } else {
-        const msg = res.ok ? res.value.error?.message || t2("diff.saveFailed") : res.error.message || t2("diff.saveFailed");
+        const msg = res.ok ? tError(res.value.error?.code, res.value.error?.message ?? "") || t2("diff.saveFailed") : tError(res.error.code, res.error.message) || t2("diff.saveFailed");
         setActionNote({ text: msg, kind: "err" });
       }
     } catch (err) {
@@ -44141,120 +44186,124 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
   const plainRender = draft === "" || draft.endsWith("\n") ? `${draft}\u200B` : draft;
   return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-root", children: [
     /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-wt-bar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { display: "inline-flex", color: "var(--review-muted)" }, children: icon("file", 14) }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-        "span",
-        {
-          className: "dsh-review-wt-title",
-          title: file,
-          style: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
-          children: file
-        }
-      ),
-      highlighted?.languageLabel ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-lang-badge", children: highlighted.languageLabel }) : null,
-      highlighted?.skippedTooLarge ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.highlightSkipped", { limit: "200KB / 5000L" }) }) : null,
-      truncated ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.truncatedReadonly") }) : null,
-      actionNote ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-        "span",
-        {
-          className: "dsh-review-wt-meta",
-          style: { color: actionNote.kind === "err" ? "var(--review-del-color)" : "var(--review-add-color)" },
-          title: actionNote.text,
-          children: actionNote.text
-        }
-      ) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { flex: 1 } }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
-        "button",
-        {
-          type: "button",
-          className: "dsh-review-diff-btn",
-          onClick: () => setWrap((v) => !v),
-          title: t2("diff.wrap"),
-          children: [
-            icon("wrap", 12),
-            " ",
-            wrap ? "\u53D6\u6D88\u6298\u884C" : "\u6298\u884C"
-          ]
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-        "button",
-        {
-          type: "button",
-          className: "dsh-review-diff-btn",
-          onClick: () => setFontSize((v) => Math.max(10, v - 1)),
-          title: t2("diff.fontSmaller"),
-          children: "A-"
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-        "button",
-        {
-          type: "button",
-          className: "dsh-review-diff-btn",
-          onClick: () => setFontSize((v) => Math.min(20, v + 1)),
-          title: t2("diff.fontLarger"),
-          children: "A+"
-        }
-      ),
-      dirty ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
-        "button",
-        {
-          type: "button",
-          className: "dsh-review-diff-btn",
-          onClick: handleRevert,
-          disabled: saving,
-          title: t2("diff.revertUnsaved"),
-          children: [
-            icon("undo", 12),
-            " ",
-            t2("diff.revertUnsaved")
-          ]
-        }
-      ) : null,
-      !truncated && !binary && error === null ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
-        "button",
-        {
-          type: "button",
-          className: `dsh-review-diff-btn${dirty ? " dirty" : ""}`,
-          onClick: () => void save(),
-          disabled: !editable || !dirty || saving,
-          title: dirty ? `${t2("diff.saveToWorkspace")} (Ctrl+S)` : t2("diff.inSync"),
-          children: [
-            icon(dirty ? "save" : "check", 12),
-            " ",
-            saving ? "..." : dirty ? t2("diff.save") : t2("diff.synced")
-          ]
-        }
-      ) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
-        "button",
-        {
-          type: "button",
-          className: "dsh-review-diff-btn",
-          onClick: () => void api.openPath(cwd, file).then((r) => setActionNote(r.ok ? null : { text: r.error.message, kind: "err" })),
-          title: t2("diff.openOfficial"),
-          children: [
-            icon("external", 12),
-            " \u7CFB\u7EDF\u6253\u5F00"
-          ]
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
-        "button",
-        {
-          type: "button",
-          className: "dsh-review-diff-btn",
-          onClick: () => void api.openPath(cwd, file, true).then((r) => setActionNote(r.ok ? null : { text: r.error.message, kind: "err" })),
-          title: t2("diff.openInFolderTitle"),
-          children: [
-            icon("folder", 12),
-            " ",
-            t2("diff.openInFolder")
-          ]
-        }
-      )
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: "1 1 180px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { display: "inline-flex", flex: "none", color: "var(--review-muted)" }, children: icon("file", 14) }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+          "span",
+          {
+            className: "dsh-review-wt-title",
+            title: file,
+            style: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+            children: file
+          }
+        ),
+        highlighted?.languageLabel ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-lang-badge", children: highlighted.languageLabel }) : null,
+        highlighted?.skippedTooLarge ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.highlightSkipped", { limit: "200KB / 5000L" }) }) : null,
+        truncated ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.truncatedReadonly") }) : null,
+        actionNote ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+          "span",
+          {
+            className: "dsh-review-wt-meta",
+            style: { color: actionNote.kind === "err" ? "var(--review-del-color)" : "var(--review-add-color)" },
+            title: actionNote.text,
+            children: actionNote.text
+          }
+        ) : null
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", maxWidth: "100%" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+          "button",
+          {
+            type: "button",
+            className: "dsh-review-diff-btn",
+            onClick: () => setWrap((v) => !v),
+            title: t2("diff.wrap"),
+            children: [
+              icon("wrap", 12),
+              " ",
+              wrap ? t2("diff.unwrap") : t2("diff.wrapShort")
+            ]
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+          "button",
+          {
+            type: "button",
+            className: "dsh-review-diff-btn",
+            onClick: () => setFontSize((v) => Math.max(10, v - 1)),
+            title: t2("diff.fontSmaller"),
+            children: "A-"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+          "button",
+          {
+            type: "button",
+            className: "dsh-review-diff-btn",
+            onClick: () => setFontSize((v) => Math.min(20, v + 1)),
+            title: t2("diff.fontLarger"),
+            children: "A+"
+          }
+        ),
+        dirty ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+          "button",
+          {
+            type: "button",
+            className: "dsh-review-diff-btn",
+            onClick: handleRevert,
+            disabled: saving,
+            title: t2("diff.revertUnsaved"),
+            children: [
+              icon("undo", 12),
+              " ",
+              t2("diff.revertUnsaved")
+            ]
+          }
+        ) : null,
+        !truncated && !binary && error === null ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+          "button",
+          {
+            type: "button",
+            className: `dsh-review-diff-btn${dirty ? " dirty" : ""}`,
+            onClick: () => void save(),
+            disabled: !editable || !dirty || saving,
+            title: dirty ? `${t2("diff.saveToWorkspace")} (Ctrl+S)` : t2("diff.inSync"),
+            children: [
+              icon(dirty ? "save" : "check", 12),
+              " ",
+              saving ? "..." : dirty ? t2("diff.save") : t2("diff.synced")
+            ]
+          }
+        ) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+          "button",
+          {
+            type: "button",
+            className: "dsh-review-diff-btn",
+            onClick: () => void api.openPath(cwd, file).then((r) => setActionNote(r.ok ? null : { text: tError(r.error.code, r.error.message), kind: "err" })),
+            title: t2("diff.openOfficial"),
+            children: [
+              icon("external", 12),
+              " ",
+              t2("diff.systemOpen")
+            ]
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+          "button",
+          {
+            type: "button",
+            className: "dsh-review-diff-btn",
+            onClick: () => void api.openPath(cwd, file, true).then((r) => setActionNote(r.ok ? null : { text: tError(r.error.code, r.error.message), kind: "err" })),
+            title: t2("diff.openInFolderTitle"),
+            children: [
+              icon("folder", 12),
+              " ",
+              t2("diff.openInFolder")
+            ]
+          }
+        )
+      ] })
     ] }),
     loading ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-wt-empty", children: [
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-gp-spinner lg" }),
@@ -44346,7 +44395,9 @@ var REVIEW_STYLE = `
 .dsh-review-wt-bar {
   flex: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  row-gap: 6px;
   gap: 8px;
   padding: 8px 12px;
   border-bottom: 1px solid var(--review-border);
@@ -45038,7 +45089,7 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
   const [error, setError] = (0, import_react15.useState)(null);
   const [notRepo, setNotRepo] = (0, import_react15.useState)(false);
   const containerRef = (0, import_react15.useRef)(null);
-  const [width, setWidth] = (0, import_react15.useState)(() => typeof window !== "undefined" ? window.innerWidth - 300 : 800);
+  const [width, setWidth] = (0, import_react15.useState)(() => typeof window !== "undefined" ? Math.round(window.innerWidth / getUiZoom()) - 300 : 800);
   (0, import_react15.useEffect)(() => {
     if (!containerRef.current || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver((entries) => {
@@ -45087,7 +45138,7 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
           if (!hasCache) setNotRepo(true);
           return;
         }
-        const err = (!gRes.ok ? gRes.error.message : "") || (!bRes.ok ? bRes.error.message : "") || "\u52A0\u8F7D\u56FE\u8C31\u5931\u8D25";
+        const err = (!gRes.ok ? tError(gRes.error.code, gRes.error.message) : "") || (!bRes.ok ? tError(bRes.error.code, bRes.error.message) : "") || t2("graph.loadFailed");
         if (!hasCache) setError(err);
       }
     }).catch((err) => {
@@ -46041,7 +46092,7 @@ var WorkingChangesView = (0, import_react17.memo)(function WorkingChangesView2(p
     ]);
     setLoading(false);
     if (!result.ok) {
-      setError(result.error.message || "git status failed");
+      setError(tError(result.error.code, result.error.message) || t2("panel.opFailed"));
       setFiles([]);
       return;
     }
@@ -46094,7 +46145,8 @@ var WorkingChangesView = (0, import_react17.memo)(function WorkingChangesView2(p
     const startX = event.clientX;
     const startWidth = treeWidth;
     const onMove = (moveEvent) => {
-      setTreeWidth(Math.min(MAX_TREE_WIDTH, Math.max(MIN_TREE_WIDTH, startWidth + moveEvent.clientX - startX)));
+      const delta = (moveEvent.clientX - startX) / getUiZoom();
+      setTreeWidth(Math.min(MAX_TREE_WIDTH, Math.max(MIN_TREE_WIDTH, startWidth + delta)));
     };
     const onUp = () => {
       document.removeEventListener("mousemove", onMove);
@@ -46207,7 +46259,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
     dragStartRef.current = { startX: e.clientX, startW: treeWidth };
     const onMouseMove = (moveEvent) => {
       if (!isDraggingRef.current || !dragStartRef.current) return;
-      const delta = moveEvent.clientX - dragStartRef.current.startX;
+      const delta = (moveEvent.clientX - dragStartRef.current.startX) / getUiZoom();
       const newWidth = Math.min(MAX_TREE_WIDTH2, Math.max(MIN_TREE_WIDTH2, dragStartRef.current.startW + delta));
       setTreeWidth(newWidth);
     };
@@ -46249,7 +46301,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
         }
       } else {
         setNotRepo(res.error.code === "not-a-repo");
-        setError(res.error.message || "\u83B7\u53D6\u63D0\u4EA4\u8BE6\u60C5\u5931\u8D25");
+        setError(tError(res.error.code, res.error.message) || t2("review.loadDetailFailed"));
       }
     }).catch((err) => {
       if (cancelled) return;
@@ -46456,7 +46508,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
                       marginLeft: -2,
                       marginRight: -2
                     },
-                    title: "\u62D6\u62FD\u8C03\u8282\u5BBD\u5EA6"
+                    title: t2("review.treeWidth")
                   }
                 ),
                 /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
@@ -46526,6 +46578,7 @@ function App() {
   const [aiModalOpen, setAiModalOpen] = (0, import_react19.useState)(false);
   const [lang2, setLangState] = (0, import_react19.useState)(() => getLang());
   const [theme, setTheme] = (0, import_react19.useState)(initialTheme);
+  const [uiZoom, setUiZoom] = (0, import_react19.useState)(readUiZoom);
   const [picking, setPicking] = (0, import_react19.useState)(false);
   const [serverPhase, setServerPhase] = (0, import_react19.useState)("idle");
   const [reposCollapsed, setReposCollapsed] = (0, import_react19.useState)(() => {
@@ -46555,6 +46608,10 @@ function App() {
     } catch {
     }
   }, [theme]);
+  (0, import_react19.useEffect)(() => {
+    applyUiZoom(uiZoom);
+    window.dispatchEvent(new Event("resize"));
+  }, [uiZoom]);
   const loadState = (0, import_react19.useCallback)(async () => {
     const res = await api.getAppState();
     setLoadingState(false);
@@ -46660,7 +46717,7 @@ function App() {
     if (res.ok) {
       setSnapshot(res.value);
     } else {
-      setRepoError(res.error.message);
+      setRepoError(tError(res.error.code, res.error.message));
     }
   }, [api, activeRepo]);
   const handleOpenManual = async () => {
@@ -46673,26 +46730,26 @@ function App() {
       setManualPath("");
       setPathInputOpen(false);
     } else {
-      setRepoError(res.error.message);
+      setRepoError(tError(res.error.code, res.error.message));
     }
   };
   const handlePickDirectory = (0, import_react19.useCallback)(async () => {
     if (picking) return;
     setPicking(true);
     setRepoError(null);
-    const res = await api.pickRepo(activeRepo);
+    const res = await api.pickRepo(activeRepo, t2("app.pickRepoTitle"));
     setPicking(false);
     if (!res.ok) {
-      setRepoError(res.error.message);
+      setRepoError(tError(res.error.code, res.error.message));
       return;
     }
     if (!res.value.cancelled) {
       setSnapshot(res.value.snapshot);
     } else if (res.value.error) {
-      setRepoError(res.value.error);
+      setRepoError(tError(res.value.errorCode, res.value.error));
       setPathInputOpen(true);
     }
-  }, [api, picking, activeRepo]);
+  }, [api, picking, activeRepo, t2]);
   const toggleReposCollapsed = () => {
     setReposCollapsed((prev) => {
       const next = !prev;
@@ -46709,7 +46766,8 @@ function App() {
     dragReposRef.current = { startX: e.clientX, startW: reposWidth };
     const onMove = (ev) => {
       if (!dragReposRef.current) return;
-      const next = Math.min(MAX_REPOS_WIDTH, Math.max(MIN_REPOS_WIDTH, dragReposRef.current.startW + ev.clientX - dragReposRef.current.startX));
+      const delta = (ev.clientX - dragReposRef.current.startX) / getUiZoom();
+      const next = Math.min(MAX_REPOS_WIDTH, Math.max(MIN_REPOS_WIDTH, dragReposRef.current.startW + delta));
       setReposWidth(next);
     };
     const onUp = () => {
@@ -46733,7 +46791,8 @@ function App() {
     dragPanelRef.current = { startX: e.clientX, startW: panelWidth };
     const onMove = (ev) => {
       if (!dragPanelRef.current) return;
-      const next = Math.min(MAX_PANEL_WIDTH, Math.max(MIN_PANEL_WIDTH, dragPanelRef.current.startW + ev.clientX - dragPanelRef.current.startX));
+      const delta = (ev.clientX - dragPanelRef.current.startX) / getUiZoom();
+      const next = Math.min(MAX_PANEL_WIDTH, Math.max(MIN_PANEL_WIDTH, dragPanelRef.current.startW + delta));
       setPanelWidth(next);
     };
     const onUp = () => {
@@ -46767,7 +46826,7 @@ function App() {
     const res = await api.restartServer();
     if (!res.ok) {
       setServerPhase("idle");
-      setRepoError(res.error.message);
+      setRepoError(tError(res.error.code, res.error.message));
       return;
     }
     const deadline = Date.now() + 7e3;
@@ -46783,7 +46842,7 @@ function App() {
       }
     }
     setServerPhase("idle");
-    setRepoError("\u91CD\u542F\u670D\u52A1\u7B49\u5F85\u8D85\u65F6\uFF0C\u8BF7\u91CD\u8BD5\u6216\u53CC\u51FB\u684C\u9762\u5FEB\u6377\u65B9\u5F0F\u91CD\u65B0\u62C9\u8D77");
+    setRepoError(t2("app.restartTimeout"));
   };
   const handleShutdownServer = async () => {
     if (serverPhase !== "idle") return;
@@ -46792,7 +46851,7 @@ function App() {
     const res = await api.shutdownServer();
     if (!res.ok) {
       setServerPhase("idle");
-      setRepoError(res.error.message);
+      setRepoError(tError(res.error.code, res.error.message));
       return;
     }
     window.setTimeout(() => {
@@ -46805,8 +46864,8 @@ function App() {
   if (serverPhase === "stopped") {
     return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "gp-shell", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "gp-empty-stage", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-empty-card", children: [
       /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("img", { src: "/icon.svg", alt: "", width: 28, height: 28 }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: "Git Panel \u540E\u53F0\u670D\u52A1\u5DF2\u5F7B\u5E95\u9000\u51FA" }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 12.5, color: "var(--app-muted)", lineHeight: 1.6 }, children: "\u5DF2\u91CA\u653E\u672C\u5730\u7AEF\u53E3\u4E0E\u540E\u53F0\u8FDB\u7A0B\u3002\u53EF\u76F4\u63A5\u5173\u95ED\u6B64\u7A97\u53E3\uFF0C\u4E0B\u6B21\u53CC\u51FB\u684C\u9762\u300CGit Panel\u300D\u5FEB\u6377\u65B9\u5F0F\u5373\u53EF\u91CD\u65B0\u542F\u52A8\u3002" })
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: t2("app.stoppedTitle") }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 12.5, color: "var(--app-muted)", lineHeight: 1.6 }, children: t2("app.stoppedDesc") })
     ] }) }) });
   }
   return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-shell", children: [
@@ -46817,10 +46876,10 @@ function App() {
           type: "button",
           className: `gp-btn${!reposCollapsed ? " active-soft" : ""}`,
           onClick: toggleReposCollapsed,
-          title: reposCollapsed ? "\u5C55\u5F00\u5DE6\u4FA7\u4ED3\u5E93\u5217\u8868" : "\u6536\u8D77\u5DE6\u4FA7\u4ED3\u5E93\u5217\u8868",
+          title: reposCollapsed ? t2("app.reposExpand") : t2("app.reposCollapse"),
           children: [
             icon("list", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "\u4ED3\u5E93" }),
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("app.repos") }),
             /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "gp-badge-count", children: entries.length })
           ]
         }
@@ -46842,27 +46901,38 @@ function App() {
             type: "button",
             className: "gp-btn",
             onClick: () => setAiModalOpen(true),
-            title: "\u914D\u7F6E AI \u63D0\u4EA4\u4FE1\u606F\u751F\u6210\u6A21\u578B",
+            title: t2("app.aiModelsTitle"),
             children: [
               icon("sparkles", 13),
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "AI \u6A21\u578B" }),
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("app.aiModels") }),
               /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "gp-badge-count", children: snapshot.aiModels.length })
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-tool-cluster", role: "toolbar", "aria-label": "\u5DE5\u4F5C\u53F0\u7CFB\u7EDF\u63A7\u5236", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-tool-cluster", role: "toolbar", "aria-label": t2("app.toolbarLabel"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+            "select",
+            {
+              className: "gp-select compact",
+              value: String(uiZoom),
+              onChange: (e) => setUiZoom(normalizeUiZoom(Number(e.target.value))),
+              title: t2("app.zoomTitle"),
+              "aria-label": t2("app.zoomLabel"),
+              children: UI_ZOOM_OPTIONS.map((z) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("option", { value: String(z), children: `${Math.round(z * 100)}%` }, z))
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "gp-cluster-sep", "aria-hidden": "true" }),
           /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
             "select",
             {
               className: "gp-select compact",
               value: lang2,
               onChange: (e) => changeLang(e.target.value),
-              title: "\u754C\u9762\u8BED\u8A00",
-              "aria-label": "\u754C\u9762\u8BED\u8A00",
+              title: t2("app.langTitle"),
+              "aria-label": t2("app.langLabel"),
               children: [
                 /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("option", { value: "zh", children: "\u4E2D\u6587" }),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("option", { value: "en", children: "EN" }),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("option", { value: "es", children: "ES" })
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("option", { value: "en", children: "EN" })
               ]
             }
           ),
@@ -46873,8 +46943,8 @@ function App() {
               type: "button",
               className: "gp-cluster-btn icon-only",
               onClick: () => setTheme((prev) => prev === "dark" ? "light" : "dark"),
-              title: theme === "dark" ? "\u5207\u6362\u5230\u6D45\u8272\u4E3B\u9898" : "\u5207\u6362\u5230\u6DF1\u8272\u4E3B\u9898",
-              "aria-label": theme === "dark" ? "\u5207\u6362\u5230\u6D45\u8272\u4E3B\u9898" : "\u5207\u6362\u5230\u6DF1\u8272\u4E3B\u9898",
+              title: theme === "dark" ? t2("app.themeLight") : t2("app.themeDark"),
+              "aria-label": theme === "dark" ? t2("app.themeLight") : t2("app.themeDark"),
               children: icon(theme === "dark" ? "sun" : "moon", 13)
             }
           ),
@@ -46886,10 +46956,10 @@ function App() {
               className: "gp-cluster-btn",
               disabled: serverPhase !== "idle",
               onClick: () => void handleRestartServer(),
-              title: "\u540C\u7AEF\u53E3\u91CD\u542F\u540E\u53F0\u670D\u52A1\u5E76\u5237\u65B0\u9875\u9762\u4EE5\u52A0\u8F7D\u6700\u65B0\u7F16\u8BD1\u4EA7\u7269",
+              title: t2("app.restartTitle"),
               children: [
                 serverPhase === "restarting" ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsh-gp-spinner" }) : icon("refresh", 13),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: serverPhase === "restarting" ? "\u91CD\u542F\u4E2D\u2026" : "\u91CD\u542F" })
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: serverPhase === "restarting" ? t2("app.restarting") : t2("app.restart") })
               ]
             }
           ),
@@ -46900,10 +46970,10 @@ function App() {
               className: "gp-cluster-btn danger",
               disabled: serverPhase !== "idle",
               onClick: () => void handleShutdownServer(),
-              title: "\u5F7B\u5E95\u7ED3\u675F\u540E\u53F0 Node \u670D\u52A1\u8FDB\u7A0B\u5E76\u6E05\u7406\u72B6\u6001\u9501",
+              title: t2("app.shutdownTitle"),
               children: [
                 icon("power", 13),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "\u9000\u51FA" })
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("app.shutdown") })
               ]
             }
           )
@@ -46916,7 +46986,7 @@ function App() {
         {
           className: "gp-path-input",
           value: manualPath,
-          placeholder: "\u8F93\u5165\u672C\u5730 Git \u4ED3\u5E93\u5B8C\u6574\u8DEF\u5F84\uFF0C\u4F8B\u5982 E:\\vibeCoding\\my-project",
+          placeholder: t2("app.pathPlaceholder"),
           autoFocus: true,
           onChange: (e) => setManualPath(e.target.value),
           onKeyDown: (e) => {
@@ -46925,8 +46995,8 @@ function App() {
           }
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", className: "gp-btn primary", onClick: () => void handleOpenManual(), children: "\u6DFB\u52A0\u5E76\u6253\u5F00" }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", className: "gp-btn", onClick: () => setPathInputOpen(false), children: "\u53D6\u6D88" })
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", className: "gp-btn primary", onClick: () => void handleOpenManual(), children: t2("app.addAndOpen") }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", className: "gp-btn", onClick: () => setPathInputOpen(false), children: t2("menu.cancel") })
     ] }) : null,
     repoError ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-error-banner", children: [
       /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: repoError }),
@@ -46956,30 +47026,30 @@ function App() {
           {
             className: "gp-splitter",
             onMouseDown: startResizeRepos,
-            title: "\u62D6\u62FD\u8C03\u6574\u4ED3\u5E93\u5217\u8868\u5BBD\u5EA6"
+            title: t2("app.splitterReposTitle")
           }
         )
       ] }) : null,
       !activeRepo ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "gp-empty-stage", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-empty-card", children: [
         /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("img", { src: "/icon.svg", alt: "", width: 32, height: 32 }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: "\u4ECE\u5DE6\u4FA7\u9009\u62E9\uFF0C\u6216\u6DFB\u52A0\u591A\u4E2A\u672C\u5730 Git \u4ED3\u5E93" }),
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: t2("app.emptyTitle") }),
         /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { style: { fontSize: 12.5, color: "var(--app-muted)", lineHeight: 1.6 }, children: [
-          "\u6240\u6709\u5DF2\u6DFB\u52A0\u4ED3\u5E93\u5C06\u6C38\u4E45\u4FDD\u5B58\u5728 ",
+          t2("app.emptyDescPrefix"),
           /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("code", { children: "~/.git-panel/state.json" }),
-          "\uFF0C\u652F\u6301\u6279\u91CF\u626B\u63CF\u5BFC\u5165\u3001\u7F6E\u9876\u3001\u6539\u522B\u540D\u4E0E\u968F\u65F6\u5207\u6362\u3002"
+          t2("app.emptyDescSuffix")
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { style: { display: "flex", gap: 8, marginTop: 6, flexWrap: "wrap", justifyContent: "center" }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("button", { type: "button", className: "gp-btn primary", onClick: () => setScanModalOpen(true), children: [
             icon("folder", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "\u6279\u91CF\u626B\u63CF\u76EE\u5F55" })
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("app.batchScanDir") })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("button", { type: "button", className: "gp-btn", disabled: picking, onClick: () => void handlePickDirectory(), children: [
             picking ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsh-gp-spinner" }) : icon("plus", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: picking ? "\u6B63\u5728\u6253\u5F00\u9009\u62E9\u7A97\u53E3\u2026" : "\u6DFB\u52A0\u5355\u4E2A\u4ED3\u5E93" })
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: picking ? t2("app.pickingDir") : t2("app.addSingleRepo") })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("button", { type: "button", className: "gp-btn", onClick: () => setPathInputOpen(true), children: [
             icon("edit", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "\u8F93\u5165\u8DEF\u5F84" })
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("app.enterPath") })
           ] })
         ] })
       ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
@@ -46999,7 +47069,7 @@ function App() {
           {
             className: "gp-splitter",
             onMouseDown: startResizePanel,
-            title: "\u62D6\u62FD\u8C03\u6574\u9762\u677F\u4E0E\u5BA1\u67E5\u533A\u5BBD\u5EA6"
+            title: t2("app.splitterPanelTitle")
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("section", { className: "gp-right", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
@@ -47038,6 +47108,7 @@ function App() {
 
 // src/client/main.tsx
 var import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
+applyUiZoom(readUiZoom(), false);
 var container = document.getElementById("root");
 if (container) {
   (0, import_client.createRoot)(container).render(

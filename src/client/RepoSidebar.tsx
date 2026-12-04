@@ -5,6 +5,7 @@
 import { memo, useCallback, useEffect, useState } from 'react'
 import type { AppConfigSnapshot, RepoEntry, RepoSummary } from '../core/types.ts'
 import type { GitPanelApi } from './api.ts'
+import { useT } from './i18n.ts'
 import { icon } from './icons.tsx'
 
 export interface RepoSidebarProps {
@@ -35,6 +36,7 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
     onOpenScanModal,
     onSnapshotChange,
   } = props
+  const t = useT()
 
   const [filter, setFilter] = useState('')
   const [summaries, setSummaries] = useState<Record<string, RepoSummary>>({})
@@ -125,14 +127,14 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
   return (
     <div className="gp-repos">
       <div className="gp-repos-head">
-        <span className="gp-repos-title">仓库列表 ({entries.length})</span>
+        <span className="gp-repos-title">{t('repos.title', { count: String(entries.length) })}</span>
         <span style={{ flex: 1 }} />
         <button
           type="button"
           className="gp-icon-btn"
           disabled={refreshing || entries.length === 0}
           onClick={() => void refreshSummaries()}
-          title="刷新全部仓库分支与变更计数"
+          title={t('repos.refreshAll')}
         >
           {refreshing ? <span className="dsh-gp-spinner" /> : icon('refresh', 13)}
         </button>
@@ -140,7 +142,7 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
           type="button"
           className="gp-icon-btn"
           onClick={onOpenManualInput}
-          title="手动输入路径添加仓库"
+          title={t('repos.manualAdd')}
         >
           {icon('edit', 13)}
         </button>
@@ -149,7 +151,7 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
           className="gp-icon-btn"
           disabled={picking}
           onClick={onPickRepo}
-          title={picking ? '请在弹出的系统窗口中选择目录…' : '选择文件夹添加单个仓库'}
+          title={picking ? t('repos.pickingWait') : t('repos.pickSingle')}
         >
           {picking ? <span className="dsh-gp-spinner" /> : icon('plus', 13)}
         </button>
@@ -159,24 +161,24 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
         <input
           className="gp-repos-search"
           value={filter}
-          placeholder="筛选已存仓库…"
+          placeholder={t('repos.filterPlaceholder')}
           onChange={(e) => setFilter(e.target.value)}
         />
         <button
           type="button"
           className="gp-mini-btn"
           onClick={onOpenScanModal}
-          title="选择一个父目录批量扫描并添加多个 Git 仓库"
+          title={t('repos.batchScanTitle')}
         >
-          批量扫描
+          {t('repos.batchScan')}
         </button>
       </div>
 
       {missingCount > 0 ? (
         <div className="gp-repos-prune">
-          <span>{missingCount} 个目录已不存在</span>
+          <span>{t('repos.missingCount', { count: String(missingCount) })}</span>
           <button type="button" className="gp-mini-btn danger" onClick={() => void pruneMissing()}>
-            一键清理
+            {t('repos.prune')}
           </button>
         </div>
       ) : null}
@@ -184,13 +186,13 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
       <div className="gp-repos-list">
         {entries.length === 0 ? (
           <div className="gp-repos-empty">
-            <div>暂无已存仓库</div>
+            <div>{t('repos.emptyTitle')}</div>
             <div style={{ fontSize: 11.5, marginTop: 4 }}>
-              点右上角 <strong>+</strong> 添加单个，或点 <strong>批量扫描</strong> 一次导入整个工作区。
+              {t('repos.emptyAddPre')}<strong>+</strong>{t('repos.emptyAddMid')}<strong>{t('repos.batchScan')}</strong>{t('repos.emptyAddPost')}
             </div>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="gp-repos-empty">没有匹配的仓库</div>
+          <div className="gp-repos-empty">{t('repos.noMatch')}</div>
         ) : (
           filtered.map((entry) => {
             const active = entry.path === activeRepo
@@ -218,7 +220,7 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
               >
                 <div className="gp-repo-card-top">
                   {entry.pinned ? (
-                    <span className="gp-repo-pin" title="已置顶">{icon('pin', 11)}</span>
+                    <span className="gp-repo-pin" title={t('repos.pinned')}>{icon('pin', 11)}</span>
                   ) : null}
                   {isEditing ? (
                     <input
@@ -242,7 +244,7 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
                       <button
                         type="button"
                         className="gp-repo-act-btn"
-                        title={entry.pinned ? '取消置顶' : '置顶此仓库'}
+                        title={entry.pinned ? t('repos.unpin') : t('repos.pin')}
                         onClick={() => void togglePin(entry)}
                       >
                         {icon('pin', 11)}
@@ -250,7 +252,7 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
                       <button
                         type="button"
                         className="gp-repo-act-btn"
-                        title="修改显示别名"
+                        title={t('repos.renameAlias')}
                         onClick={() => startRename(entry)}
                       >
                         {icon('edit', 11)}
@@ -258,7 +260,7 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
                       <button
                         type="button"
                         className="gp-repo-act-btn danger"
-                        title="从列表移除（不会删除本地文件）"
+                        title={t('repos.removeHint')}
                         onClick={() => void removeOne(entry.path)}
                       >
                         {icon('close', 11)}
@@ -269,9 +271,9 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
 
                 <div className="gp-repo-card-sub">
                   {missing ? (
-                    <span className="gp-repo-badge err">路径失效</span>
+                    <span className="gp-repo-badge err">{t('repos.missingPath')}</span>
                   ) : summary && !summary.isGit ? (
-                    <span className="gp-repo-badge">非 Git</span>
+                    <span className="gp-repo-badge">{t('repos.notGit')}</span>
                   ) : summary?.branch ? (
                     <span className="gp-repo-badge branch">
                       {icon('branch', 10)} {summary.branch}
@@ -279,7 +281,7 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
                   ) : null}
 
                   {summary && summary.changedCount > 0 ? (
-                    <span className="gp-repo-badge dirty" title={`${summary.changedCount} 个未提交改动`}>
+                    <span className="gp-repo-badge dirty" title={t('repos.dirtyCount', { count: String(summary.changedCount) })}>
                       {summary.changedCount}
                     </span>
                   ) : null}

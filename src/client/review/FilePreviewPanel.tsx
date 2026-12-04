@@ -4,7 +4,7 @@
  */
 import { memo, useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react'
 import type { GitPanelApi } from '../api.ts'
-import { useT } from '../i18n.ts'
+import { tError, useT } from '../i18n.ts'
 import { icon } from '../icons.tsx'
 import { computeToggleComment } from './code-comment.ts'
 import { detectEol, highlightPreviewHtml } from './code-highlight.ts'
@@ -43,11 +43,11 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
       if (cancelled) return
       setLoading(false)
       if (!res.ok) {
-        setError(res.error.message || t('diff.loadFailed'))
+        setError(tError(res.error.code, res.error.message) || t('diff.loadFailed'))
         return
       }
       if (!res.value.ok) {
-        setError(res.value.error?.message || t('diff.loadFailed'))
+        setError(tError(res.value.error?.code, res.value.error?.message ?? '') || t('diff.loadFailed'))
         return
       }
       const raw = res.value.text
@@ -111,7 +111,9 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
         setActionNote({ text: t('diff.saved'), kind: 'ok' })
         window.dispatchEvent(new CustomEvent('dsh-git-panel:switched'))
       } else {
-        const msg = res.ok ? (res.value.error?.message || t('diff.saveFailed')) : (res.error.message || t('diff.saveFailed'))
+        const msg = res.ok
+          ? (tError(res.value.error?.code, res.value.error?.message ?? '') || t('diff.saveFailed'))
+          : (tError(res.error.code, res.error.message) || t('diff.saveFailed'))
         setActionNote({ text: msg, kind: 'err' })
       }
     } catch (err) {
@@ -206,93 +208,96 @@ export const FilePreviewPanel = memo(function FilePreviewPanel(props: FilePrevie
   return (
     <div className="dsh-review-root">
       <div className="dsh-review-wt-bar">
-        <span style={{ display: 'inline-flex', color: 'var(--review-muted)' }}>{icon('file', 14)}</span>
-        <span
-          className="dsh-review-wt-title"
-          title={file}
-          style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-        >
-          {file}
-        </span>
-        {highlighted?.languageLabel ? <span className="dsh-review-lang-badge">{highlighted.languageLabel}</span> : null}
-        {highlighted?.skippedTooLarge ? (
-          <span className="dsh-review-wt-meta">{t('diff.highlightSkipped', { limit: '200KB / 5000L' })}</span>
-        ) : null}
-        {truncated ? (
-          <span className="dsh-review-wt-meta">{t('diff.truncatedReadonly')}</span>
-        ) : null}
-        {actionNote ? (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: '1 1 180px' }}>
+          <span style={{ display: 'inline-flex', flex: 'none', color: 'var(--review-muted)' }}>{icon('file', 14)}</span>
           <span
-            className="dsh-review-wt-meta"
-            style={{ color: actionNote.kind === 'err' ? 'var(--review-del-color)' : 'var(--review-add-color)' }}
-            title={actionNote.text}
+            className="dsh-review-wt-title"
+            title={file}
+            style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
           >
-            {actionNote.text}
+            {file}
           </span>
-        ) : null}
-        <span style={{ flex: 1 }} />
-        <button
-          type="button"
-          className="dsh-review-diff-btn"
-          onClick={() => setWrap((v) => !v)}
-          title={t('diff.wrap')}
-        >
-          {icon('wrap', 12)} {wrap ? '取消折行' : '折行'}
-        </button>
-        <button
-          type="button"
-          className="dsh-review-diff-btn"
-          onClick={() => setFontSize((v) => Math.max(10, v - 1))}
-          title={t('diff.fontSmaller')}
-        >
-          A-
-        </button>
-        <button
-          type="button"
-          className="dsh-review-diff-btn"
-          onClick={() => setFontSize((v) => Math.min(20, v + 1))}
-          title={t('diff.fontLarger')}
-        >
-          A+
-        </button>
-        {dirty ? (
+          {highlighted?.languageLabel ? <span className="dsh-review-lang-badge">{highlighted.languageLabel}</span> : null}
+          {highlighted?.skippedTooLarge ? (
+            <span className="dsh-review-wt-meta">{t('diff.highlightSkipped', { limit: '200KB / 5000L' })}</span>
+          ) : null}
+          {truncated ? (
+            <span className="dsh-review-wt-meta">{t('diff.truncatedReadonly')}</span>
+          ) : null}
+          {actionNote ? (
+            <span
+              className="dsh-review-wt-meta"
+              style={{ color: actionNote.kind === 'err' ? 'var(--review-del-color)' : 'var(--review-add-color)' }}
+              title={actionNote.text}
+            >
+              {actionNote.text}
+            </span>
+          ) : null}
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', maxWidth: '100%' }}>
           <button
             type="button"
             className="dsh-review-diff-btn"
-            onClick={handleRevert}
-            disabled={saving}
-            title={t('diff.revertUnsaved')}
+            onClick={() => setWrap((v) => !v)}
+            title={t('diff.wrap')}
           >
-            {icon('undo', 12)} {t('diff.revertUnsaved')}
+            {icon('wrap', 12)} {wrap ? t('diff.unwrap') : t('diff.wrapShort')}
           </button>
-        ) : null}
-        {!truncated && !binary && error === null ? (
           <button
             type="button"
-            className={`dsh-review-diff-btn${dirty ? ' dirty' : ''}`}
-            onClick={() => void save()}
-            disabled={!editable || !dirty || saving}
-            title={dirty ? `${t('diff.saveToWorkspace')} (Ctrl+S)` : t('diff.inSync')}
+            className="dsh-review-diff-btn"
+            onClick={() => setFontSize((v) => Math.max(10, v - 1))}
+            title={t('diff.fontSmaller')}
           >
-            {icon(dirty ? 'save' : 'check', 12)} {saving ? '...' : dirty ? t('diff.save') : t('diff.synced')}
+            A-
           </button>
-        ) : null}
-        <button
-          type="button"
-          className="dsh-review-diff-btn"
-          onClick={() => void api.openPath(cwd, file).then((r) => setActionNote(r.ok ? null : { text: r.error.message, kind: 'err' }))}
-          title={t('diff.openOfficial')}
-        >
-          {icon('external', 12)} 系统打开
-        </button>
-        <button
-          type="button"
-          className="dsh-review-diff-btn"
-          onClick={() => void api.openPath(cwd, file, true).then((r) => setActionNote(r.ok ? null : { text: r.error.message, kind: 'err' }))}
-          title={t('diff.openInFolderTitle')}
-        >
-          {icon('folder', 12)} {t('diff.openInFolder')}
-        </button>
+          <button
+            type="button"
+            className="dsh-review-diff-btn"
+            onClick={() => setFontSize((v) => Math.min(20, v + 1))}
+            title={t('diff.fontLarger')}
+          >
+            A+
+          </button>
+          {dirty ? (
+            <button
+              type="button"
+              className="dsh-review-diff-btn"
+              onClick={handleRevert}
+              disabled={saving}
+              title={t('diff.revertUnsaved')}
+            >
+              {icon('undo', 12)} {t('diff.revertUnsaved')}
+            </button>
+          ) : null}
+          {!truncated && !binary && error === null ? (
+            <button
+              type="button"
+              className={`dsh-review-diff-btn${dirty ? ' dirty' : ''}`}
+              onClick={() => void save()}
+              disabled={!editable || !dirty || saving}
+              title={dirty ? `${t('diff.saveToWorkspace')} (Ctrl+S)` : t('diff.inSync')}
+            >
+              {icon(dirty ? 'save' : 'check', 12)} {saving ? '...' : dirty ? t('diff.save') : t('diff.synced')}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="dsh-review-diff-btn"
+            onClick={() => void api.openPath(cwd, file).then((r) => setActionNote(r.ok ? null : { text: tError(r.error.code, r.error.message), kind: 'err' }))}
+            title={t('diff.openOfficial')}
+          >
+            {icon('external', 12)} {t('diff.systemOpen')}
+          </button>
+          <button
+            type="button"
+            className="dsh-review-diff-btn"
+            onClick={() => void api.openPath(cwd, file, true).then((r) => setActionNote(r.ok ? null : { text: tError(r.error.code, r.error.message), kind: 'err' }))}
+            title={t('diff.openInFolderTitle')}
+          >
+            {icon('folder', 12)} {t('diff.openInFolder')}
+          </button>
+        </div>
       </div>
 
       {loading ? (

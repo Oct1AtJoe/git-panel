@@ -6,8 +6,9 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import type { BranchesView, GraphView } from '../../core/types.ts'
 import type { GitPanelApi } from '../api.ts'
-import { useT } from '../i18n.ts'
+import { tError, useT } from '../i18n.ts'
 import { ensureStyle, GraphViewComponent } from '../Panel.tsx'
+import { getUiZoom } from '../ui-zoom.ts'
 import { ensureReviewStyle } from './review.css.ts'
 
 export interface ReviewGraphViewProps {
@@ -34,7 +35,7 @@ export const ReviewGraphView = memo(function ReviewGraphView(props: ReviewGraphV
   const [notRepo, setNotRepo] = useState(false)
 
   const containerRef = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState<number>(() => (typeof window !== 'undefined' ? window.innerWidth - 300 : 800))
+  const [width, setWidth] = useState<number>(() => (typeof window !== 'undefined' ? Math.round(window.innerWidth / getUiZoom()) - 300 : 800))
 
   useEffect(() => {
     if (!containerRef.current || typeof ResizeObserver === 'undefined') return
@@ -92,7 +93,9 @@ export const ReviewGraphView = memo(function ReviewGraphView(props: ReviewGraphV
           if (!hasCache) setNotRepo(true)
           return
         }
-        const err = (!gRes.ok ? gRes.error.message : '') || (!bRes.ok ? bRes.error.message : '') || '加载图谱失败'
+        const err = (!gRes.ok ? tError(gRes.error.code, gRes.error.message) : '')
+          || (!bRes.ok ? tError(bRes.error.code, bRes.error.message) : '')
+          || t('graph.loadFailed')
         if (!hasCache) setError(err)
       }
     }).catch((err) => {

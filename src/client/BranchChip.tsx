@@ -5,7 +5,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { BranchesView } from '../core/types.ts'
 import { GitPanelApi } from './api.ts'
 import { icon } from './icons.tsx'
-import { useT } from './i18n.ts'
+import { tError, useT } from './i18n.ts'
+import { getUiZoom } from './ui-zoom.ts'
 
 const CHIP_STYLE = `
 .dsh-gpc-host {
@@ -105,15 +106,16 @@ export function BranchChip(props: BranchChipProps): React.ReactElement | null {
   const updateDirection = useCallback(() => {
     const chip = chipRef.current
     if (chip === null) return
+    const z = getUiZoom()
     const chipRect = chip.getBoundingClientRect()
     const spaceBelow = window.innerHeight - chipRect.bottom
     const spaceAbove = chipRect.top
-    const height = popRef.current?.getBoundingClientRect().height ?? 240
-    const opensUp = spaceBelow < height + 10
+    const height = popRef.current?.getBoundingClientRect().height ?? 240 * z
+    const opensUp = spaceBelow < height + 10 * z
     setOpenUp(opensUp)
     const pop = popRef.current
     if (pop === null) return
-    const max = opensUp ? Math.max(160, spaceAbove - 12) : Math.max(120, spaceBelow - 12)
+    const max = opensUp ? Math.max(160, (spaceAbove - 12) / z) : Math.max(120, (spaceBelow - 12) / z)
     pop.style.maxHeight = `${Math.min(max, 340)}px`
   }, [])
 
@@ -139,7 +141,7 @@ export function BranchChip(props: BranchChipProps): React.ReactElement | null {
       setError(null)
     } else {
       setCurrent(null)
-      setError(result.error.message)
+      setError(tError(result.error.code, result.error.message))
     }
   }, [cwd, api])
 
@@ -167,7 +169,7 @@ export function BranchChip(props: BranchChipProps): React.ReactElement | null {
       setView(result.value)
       setError(null)
     } else {
-      setError(result.error.message)
+      setError(tError(result.error.code, result.error.message))
     }
   }, [cwd, api])
 
@@ -197,7 +199,7 @@ export function BranchChip(props: BranchChipProps): React.ReactElement | null {
       await refetchCurrent()
       window.dispatchEvent(new CustomEvent('dsh-git-panel:switched'))
     } else {
-      setError(result.error.message)
+      setError(tError(result.error.code, result.error.message))
     }
   }
 

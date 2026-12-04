@@ -15,9 +15,10 @@ import type { CommitFileItem, DiffScope } from '../../core/types.ts'
 import { GitPanelApi } from '../api.ts'
 import { GitDiffView } from '../GitDiffView.tsx'
 import { statusLetter } from '../git-status.ts'
-import { useT } from '../i18n.ts'
+import { tError, useT } from '../i18n.ts'
 import { icon } from '../icons.tsx'
 import { addressOf } from '../refs.ts'
+import { getUiZoom } from '../ui-zoom.ts'
 import { CommitFileTree } from './CommitFileTree.tsx'
 import { reviewStore, useChangesFile, useChangesScope } from './review-store.ts'
 
@@ -72,7 +73,7 @@ export const WorkingChangesView = memo(function WorkingChangesView(props: Workin
     ])
     setLoading(false)
     if (!result.ok) {
-      setError(result.error.message || 'git status failed')
+      setError(tError(result.error.code, result.error.message) || t('panel.opFailed'))
       setFiles([])
       return
     }
@@ -138,7 +139,8 @@ export const WorkingChangesView = memo(function WorkingChangesView(props: Workin
     const startX = event.clientX
     const startWidth = treeWidth
     const onMove = (moveEvent: MouseEvent): void => {
-      setTreeWidth(Math.min(MAX_TREE_WIDTH, Math.max(MIN_TREE_WIDTH, startWidth + moveEvent.clientX - startX)))
+      const delta = (moveEvent.clientX - startX) / getUiZoom()
+      setTreeWidth(Math.min(MAX_TREE_WIDTH, Math.max(MIN_TREE_WIDTH, startWidth + delta)))
     }
     const onUp = (): void => {
       document.removeEventListener('mousemove', onMove)

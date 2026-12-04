@@ -1213,11 +1213,11 @@ var RepoStore = class {
   async openRepo(inputPath, activate = true) {
     this.syncIfNewer();
     const trimmed = inputPath.trim().replace(/^["']+|["']+$/g, "");
-    if (!trimmed) return { ok: false, error: "\u8DEF\u5F84\u4E0D\u80FD\u4E3A\u7A7A" };
+    if (!trimmed) return { ok: false, code: "empty-path", error: "\u8DEF\u5F84\u4E0D\u80FD\u4E3A\u7A7A" };
     try {
       const canonical = await realpath2(trimmed);
       const info = await stat2(canonical);
-      if (!info.isDirectory()) return { ok: false, error: "\u76EE\u6807\u8DEF\u5F84\u4E0D\u662F\u76EE\u5F55" };
+      if (!info.isDirectory()) return { ok: false, code: "not-directory", error: "\u76EE\u6807\u8DEF\u5F84\u4E0D\u662F\u76EE\u5F55" };
       const existing = this.state.repoEntries.find((e) => e.path === canonical);
       if (!existing) {
         this.state.repoEntries.push({ path: canonical, addedAt: Date.now() });
@@ -1228,7 +1228,7 @@ var RepoStore = class {
       this.save();
       return { ok: true, canonical };
     } catch {
-      return { ok: false, error: `\u76EE\u5F55\u4E0D\u5B58\u5728\u6216\u65E0\u6CD5\u8BBF\u95EE\uFF1A${trimmed}` };
+      return { ok: false, code: "path-not-accessible", error: `\u76EE\u5F55\u4E0D\u5B58\u5728\u6216\u65E0\u6CD5\u8BBF\u95EE\uFF1A${trimmed}` };
     }
   }
   async batchAddRepos(paths) {
@@ -1292,14 +1292,14 @@ var RepoStore = class {
   }
   async scanGitRepos(rootDir, maxDepth = 3) {
     const trimmed = rootDir.trim().replace(/^["']+|["']+$/g, "");
-    if (!trimmed) return { ok: false, error: "\u626B\u63CF\u76EE\u5F55\u4E0D\u80FD\u4E3A\u7A7A" };
+    if (!trimmed) return { ok: false, code: "empty-scan-dir", error: "\u626B\u63CF\u76EE\u5F55\u4E0D\u80FD\u4E3A\u7A7A" };
     let root;
     try {
       root = await realpath2(trimmed);
       const st = await stat2(root);
-      if (!st.isDirectory()) return { ok: false, error: "\u6240\u9009\u8DEF\u5F84\u4E0D\u662F\u76EE\u5F55" };
+      if (!st.isDirectory()) return { ok: false, code: "not-directory", error: "\u6240\u9009\u8DEF\u5F84\u4E0D\u662F\u76EE\u5F55" };
     } catch {
-      return { ok: false, error: `\u76EE\u5F55\u4E0D\u5B58\u5728\u6216\u65E0\u6CD5\u8BBF\u95EE\uFF1A${trimmed}` };
+      return { ok: false, code: "path-not-accessible", error: `\u76EE\u5F55\u4E0D\u5B58\u5728\u6216\u65E0\u6CD5\u8BBF\u95EE\uFF1A${trimmed}` };
     }
     const existingSet = new Set(this.state.repoEntries.map((e) => e.path));
     const found = [];
@@ -1633,7 +1633,7 @@ function rescueOffscreenWindow(x = 80, y = 60, matchX = 0, matchY = 0, titleSub 
 }
 function pickDirectoryDialog(initialDir, title = "\u9009\u62E9 Git \u4ED3\u5E93\u76EE\u5F55") {
   if (process.platform !== "win32") {
-    return Promise.resolve({ cancelled: true, error: "\u5F53\u524D\u7CFB\u7EDF\u6682\u4E0D\u652F\u6301\u539F\u751F\u5F39\u7A97\uFF0C\u8BF7\u76F4\u63A5\u8F93\u5165\u8DEF\u5F84" });
+    return Promise.resolve({ cancelled: true, errorCode: "picker-unsupported", error: "\u5F53\u524D\u7CFB\u7EDF\u6682\u4E0D\u652F\u6301\u539F\u751F\u5F39\u7A97\uFF0C\u8BF7\u76F4\u63A5\u8F93\u5165\u8DEF\u5F84" });
   }
   if (activePicker) {
     return activePicker.promise;
@@ -1665,7 +1665,7 @@ function pickDirectoryDialog(initialDir, title = "\u9009\u62E9 Git \u4ED3\u5E93\
         child.kill();
       } catch {
       }
-      finish({ cancelled: true, error: "\u9009\u62E9\u6587\u4EF6\u5939\u8D85\u65F6\uFF0C\u8BF7\u91CD\u8BD5\u6216\u76F4\u63A5\u8F93\u5165\u8DEF\u5F84" });
+      finish({ cancelled: true, errorCode: "picker-timeout", error: "\u9009\u62E9\u6587\u4EF6\u5939\u8D85\u65F6\uFF0C\u8BF7\u91CD\u8BD5\u6216\u76F4\u63A5\u8F93\u5165\u8DEF\u5F84" });
     }, 10 * 6e4);
     child.stdout?.setEncoding("utf8");
     child.stderr?.setEncoding("utf8");
@@ -1988,7 +1988,7 @@ function createApiHandler(service, store, control) {
             }
             const opened = await store.openRepo(inputPath);
             if (!opened.ok) {
-              json(res, { ok: false, error: { code: "open-failed", message: opened.error } });
+              json(res, { ok: false, error: { code: opened.code, message: opened.error } });
               return true;
             }
             json(res, { ok: true, value: store.getSnapshot() });
@@ -2003,7 +2003,7 @@ function createApiHandler(service, store, control) {
             if (!store.selectRepo(inputPath)) {
               const opened = await store.openRepo(inputPath);
               if (!opened.ok) {
-                json(res, { ok: false, error: { code: "open-failed", message: opened.error } });
+                json(res, { ok: false, error: { code: opened.code, message: opened.error } });
                 return true;
               }
             }
@@ -2022,14 +2022,15 @@ function createApiHandler(service, store, control) {
           }
           case "/api/repos/pick": {
             const initialDir = field(payload, "initialDir") ?? store.getSnapshot().activeRepo;
-            const picked = await pickDirectoryDialog(initialDir);
+            const title = field(payload, "title") ?? void 0;
+            const picked = await pickDirectoryDialog(initialDir, title);
             if (picked.cancelled) {
-              json(res, { ok: true, value: { cancelled: true, snapshot: store.getSnapshot(), error: picked.error } });
+              json(res, { ok: true, value: { cancelled: true, snapshot: store.getSnapshot(), error: picked.error, ...picked.errorCode ? { errorCode: picked.errorCode } : {} } });
               return true;
             }
             const opened = await store.openRepo(picked.path);
             if (!opened.ok) {
-              json(res, { ok: false, error: { code: "open-failed", message: opened.error } });
+              json(res, { ok: false, error: { code: opened.code, message: opened.error } });
               return true;
             }
             json(res, { ok: true, value: { cancelled: false, path: opened.canonical, snapshot: store.getSnapshot() } });
@@ -2037,11 +2038,12 @@ function createApiHandler(service, store, control) {
           }
           case "/api/repos/scan": {
             const dirInput = field(payload, "dir");
+            const title = field(payload, "title") ?? "\u9009\u62E9\u8981\u626B\u63CF Git \u4ED3\u5E93\u7684\u7236\u76EE\u5F55";
             let targetDir = dirInput;
             if (targetDir === null) {
-              const picked = await pickDirectoryDialog(store.getSnapshot().activeRepo, "\u9009\u62E9\u8981\u626B\u63CF Git \u4ED3\u5E93\u7684\u7236\u76EE\u5F55");
+              const picked = await pickDirectoryDialog(store.getSnapshot().activeRepo, title);
               if (picked.cancelled) {
-                json(res, { ok: true, value: { cancelled: true, root: "", repos: [], error: picked.error } });
+                json(res, { ok: true, value: { cancelled: true, root: "", repos: [], error: picked.error, ...picked.errorCode ? { errorCode: picked.errorCode } : {} } });
                 return true;
               }
               targetDir = picked.path;
@@ -2050,7 +2052,7 @@ function createApiHandler(service, store, control) {
             const maxDepth = Number.isInteger(rawDepth) && rawDepth >= 1 && rawDepth <= 5 ? rawDepth : 3;
             const scanned = await store.scanGitRepos(targetDir, maxDepth);
             if (!scanned.ok) {
-              json(res, { ok: false, error: { code: "scan-failed", message: scanned.error } });
+              json(res, { ok: false, error: { code: scanned.code, message: scanned.error } });
               return true;
             }
             json(res, { ok: true, value: { cancelled: false, root: scanned.root, repos: scanned.repos } });

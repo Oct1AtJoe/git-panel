@@ -116,7 +116,7 @@ export function createApiHandler(service: GitService, store: RepoStore, control?
             if (inputPath === null) { json(res, { ok: false, error: BAD_REQUEST }, 400); return true }
             const opened = await store.openRepo(inputPath)
             if (!opened.ok) {
-              json(res, { ok: false, error: { code: 'open-failed', message: opened.error } })
+              json(res, { ok: false, error: { code: opened.code, message: opened.error } })
               return true
             }
             json(res, { ok: true, value: store.getSnapshot() })
@@ -128,7 +128,7 @@ export function createApiHandler(service: GitService, store: RepoStore, control?
             if (!store.selectRepo(inputPath)) {
               const opened = await store.openRepo(inputPath)
               if (!opened.ok) {
-                json(res, { ok: false, error: { code: 'open-failed', message: opened.error } })
+                json(res, { ok: false, error: { code: opened.code, message: opened.error } })
                 return true
               }
             }
@@ -144,14 +144,15 @@ export function createApiHandler(service: GitService, store: RepoStore, control?
           }
           case '/api/repos/pick': {
             const initialDir = field(payload, 'initialDir') ?? store.getSnapshot().activeRepo
-            const picked = await pickDirectoryDialog(initialDir)
+            const title = field(payload, 'title') ?? undefined
+            const picked = await pickDirectoryDialog(initialDir, title)
             if (picked.cancelled) {
-              json(res, { ok: true, value: { cancelled: true, snapshot: store.getSnapshot(), error: picked.error } })
+              json(res, { ok: true, value: { cancelled: true, snapshot: store.getSnapshot(), error: picked.error, ...(picked.errorCode ? { errorCode: picked.errorCode } : {}) } })
               return true
             }
             const opened = await store.openRepo(picked.path!)
             if (!opened.ok) {
-              json(res, { ok: false, error: { code: 'open-failed', message: opened.error } })
+              json(res, { ok: false, error: { code: opened.code, message: opened.error } })
               return true
             }
             json(res, { ok: true, value: { cancelled: false, path: opened.canonical, snapshot: store.getSnapshot() } })
@@ -159,11 +160,12 @@ export function createApiHandler(service: GitService, store: RepoStore, control?
           }
           case '/api/repos/scan': {
             const dirInput = field(payload, 'dir')
+            const title = field(payload, 'title') ?? '选择要扫描 Git 仓库的父目录'
             let targetDir = dirInput
             if (targetDir === null) {
-              const picked = await pickDirectoryDialog(store.getSnapshot().activeRepo, '选择要扫描 Git 仓库的父目录')
+              const picked = await pickDirectoryDialog(store.getSnapshot().activeRepo, title)
               if (picked.cancelled) {
-                json(res, { ok: true, value: { cancelled: true, root: '', repos: [], error: picked.error } })
+                json(res, { ok: true, value: { cancelled: true, root: '', repos: [], error: picked.error, ...(picked.errorCode ? { errorCode: picked.errorCode } : {}) } })
                 return true
               }
               targetDir = picked.path!
@@ -172,7 +174,7 @@ export function createApiHandler(service: GitService, store: RepoStore, control?
             const maxDepth = Number.isInteger(rawDepth) && rawDepth >= 1 && rawDepth <= 5 ? rawDepth : 3
             const scanned = await store.scanGitRepos(targetDir, maxDepth)
             if (!scanned.ok) {
-              json(res, { ok: false, error: { code: 'scan-failed', message: scanned.error } })
+              json(res, { ok: false, error: { code: scanned.code, message: scanned.error } })
               return true
             }
             json(res, { ok: true, value: { cancelled: false, root: scanned.root, repos: scanned.repos } })

@@ -160,14 +160,14 @@ export class RepoStore {
     try { this.lastMtimeMs = statSync(this.stateFile).mtimeMs } catch { this.lastMtimeMs = Date.now() }
   }
 
-  async openRepo(inputPath: string, activate = true): Promise<{ ok: true; canonical: string } | { ok: false; error: string }> {
+  async openRepo(inputPath: string, activate = true): Promise<{ ok: true; canonical: string } | { ok: false; code: string; error: string }> {
     this.syncIfNewer()
     const trimmed = inputPath.trim().replace(/^["']+|["']+$/g, '')
-    if (!trimmed) return { ok: false, error: '路径不能为空' }
+    if (!trimmed) return { ok: false, code: 'empty-path', error: '路径不能为空' }
     try {
       const canonical = await realpath(trimmed)
       const info = await stat(canonical)
-      if (!info.isDirectory()) return { ok: false, error: '目标路径不是目录' }
+      if (!info.isDirectory()) return { ok: false, code: 'not-directory', error: '目标路径不是目录' }
       const existing = this.state.repoEntries.find((e) => e.path === canonical)
       if (!existing) {
         this.state.repoEntries.push({ path: canonical, addedAt: Date.now() })
@@ -178,7 +178,7 @@ export class RepoStore {
       this.save()
       return { ok: true, canonical }
     } catch {
-      return { ok: false, error: `目录不存在或无法访问：${trimmed}` }
+      return { ok: false, code: 'path-not-accessible', error: `目录不存在或无法访问：${trimmed}` }
     }
   }
 
@@ -246,16 +246,16 @@ export class RepoStore {
     return removed
   }
 
-  async scanGitRepos(rootDir: string, maxDepth = 3): Promise<{ ok: true; root: string; repos: ScannedRepo[] } | { ok: false; error: string }> {
+  async scanGitRepos(rootDir: string, maxDepth = 3): Promise<{ ok: true; root: string; repos: ScannedRepo[] } | { ok: false; code: string; error: string }> {
     const trimmed = rootDir.trim().replace(/^["']+|["']+$/g, '')
-    if (!trimmed) return { ok: false, error: '扫描目录不能为空' }
+    if (!trimmed) return { ok: false, code: 'empty-scan-dir', error: '扫描目录不能为空' }
     let root: string
     try {
       root = await realpath(trimmed)
       const st = await stat(root)
-      if (!st.isDirectory()) return { ok: false, error: '所选路径不是目录' }
+      if (!st.isDirectory()) return { ok: false, code: 'not-directory', error: '所选路径不是目录' }
     } catch {
-      return { ok: false, error: `目录不存在或无法访问：${trimmed}` }
+      return { ok: false, code: 'path-not-accessible', error: `目录不存在或无法访问：${trimmed}` }
     }
 
     const existingSet = new Set(this.state.repoEntries.map((e) => e.path))
@@ -611,16 +611,16 @@ export function rescueOffscreenWindow(x = 80, y = 60, matchX = 0, matchY = 0, ti
 }
 
 /** 唤起 Windows 原生现代文件夹选择框（单实例互斥防重入；非 Windows 返回 unsupported）。 */
-export function pickDirectoryDialog(initialDir?: string, title = '选择 Git 仓库目录'): Promise<{ cancelled: boolean; path?: string; error?: string }> {
+export function pickDirectoryDialog(initialDir?: string, title = '选择 Git 仓库目录'): Promise<{ cancelled: boolean; path?: string; error?: string; errorCode?: string }> {
   if (process.platform !== 'win32') {
-    return Promise.resolve({ cancelled: true, error: '当前系统暂不支持原生弹窗，请直接输入路径' })
+    return Promise.resolve({ cancelled: true, errorCode: 'picker-unsupported', error: '当前系统暂不支持原生弹窗，请直接输入路径' })
   }
   if (activePicker) {
     return activePicker.promise
   }
 
   let childRef!: ChildProcess
-  const promise = new Promise<{ cancelled: boolean; path?: string; error?: string }>((resolve) => {
+  const promise = new Promise<{ cancelled: boolean; path?: string; error?: string; errorCode?: string }>((resolve) => {
     const child = spawn('powershell.exe', ['-NoProfile', '-Sta', '-EncodedCommand', WIN_FOLDER_PICKER_B64], {
       windowsHide: true,
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -635,7 +635,7 @@ export function pickDirectoryDialog(initialDir?: string, title = '选择 Git 仓
     let out = ''
     let err = ''
     let settled = false
-    const finish = (res: { cancelled: boolean; path?: string; error?: string }): void => {
+    const finish = (res: { cancelled: boolean; path?: string; error?: string; errorCode?: string }): void => {
       if (settled) return
       settled = true
       clearTimeout(timer)
@@ -646,7 +646,7 @@ export function pickDirectoryDialog(initialDir?: string, title = '选择 Git 仓
     // 安全兜底（10 分钟），防止异常进程永久挂起
     const timer = setTimeout(() => {
       try { child.kill() } catch {}
-      finish({ cancelled: true, error: '选择文件夹超时，请重试或直接输入路径' })
+      finish({ cancelled: true, errorCode: 'picker-timeout', error: '选择文件夹超时，请重试或直接输入路径' })
     }, 10 * 60_000)
 
     child.stdout?.setEncoding('utf8')

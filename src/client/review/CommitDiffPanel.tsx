@@ -7,7 +7,7 @@ import { memo, useEffect, useMemo, useState } from 'react'
 import type { CommitFileDiffResult, CommitFileItem } from '../../core/types.ts'
 import type { GitPanelApi } from '../api.ts'
 import { diffRows } from '../diff.ts'
-import { useT } from '../i18n.ts'
+import { t as translate, tError, useT } from '../i18n.ts'
 import { icon } from '../icons.tsx'
 import { buildDiffDisplay, DiffTable, DIFF_CONTEXT_LINES } from './DiffTable.tsx'
 
@@ -49,7 +49,7 @@ function fetchFileDiff(
   const hit = fileDiffCache.get(key)
   if (hit !== undefined) return Promise.resolve(hit)
   return api.commitFileDiff(cwd, sha, file.path, file.oldPath).then((res) => {
-    if (!res.ok) throw new Error(res.error.message || '加载 diff 失败')
+    if (!res.ok) throw new Error(tError(res.error.code, res.error.message) || translate('diff.loadFailed'))
     if (fileDiffCache.size >= FILE_DIFF_CACHE_LIMIT) fileDiffCache.clear()
     fileDiffCache.set(key, res.value)
     return res.value

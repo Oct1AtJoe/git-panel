@@ -17,6 +17,7 @@ import { EDGE_STROKE_WIDTH, graphEdgePath, visibleRowWindow } from './graph-geom
 import { tError, useT } from './i18n.ts'
 import { icon, type IconName } from './icons.tsx'
 import { hideTip, showTip } from './tooltip.ts'
+import { toFixedMenuPos } from './ui-zoom.ts'
 import { FileTreeTab } from './FileTreeTab.tsx'
 import { reviewStore, useChangesFile, usePreviewFile } from './review/review-store.ts'
 
@@ -1113,9 +1114,9 @@ export const GraphViewComponent = memo(function GraphViewComponent(props: {
     event.preventDefault()
     event.stopPropagation()
     setSelected(commit)
+    const pos = toFixedMenuPos(event.clientX, event.clientY, 180, 80)
     setContextMenu({
-      x: Math.min(event.clientX, window.innerWidth - 180),
-      y: Math.min(event.clientY, window.innerHeight - 80),
+      ...pos,
       commit,
     })
   }, [])
@@ -2111,9 +2112,9 @@ export function GitPanel(props: {
   // 稳定的引用，使被 memo 化的 BranchRowView 不会因无关状态变化（message、
   // menu、tab…）而重渲染。
   const openMenu = useCallback((event: React.MouseEvent, row: BranchRow, isRemote: boolean): void => {
+    const pos = toFixedMenuPos(event.clientX, event.clientY, 190, 240)
     setMenu({
-      x: Math.min(event.clientX, window.innerWidth - 190),
-      y: Math.min(event.clientY, window.innerHeight - 240),
+      ...pos,
       row,
       isRemote,
       isCurrent: !isRemote && row.name === branches?.current,
@@ -2206,7 +2207,7 @@ export function GitPanel(props: {
         >
           {t('tab.graph')}
         </div>
-        <div className={`dsh-gp-tab${tab === 'files' ? ' active' : ''}`} onClick={() => { setDiffState(null); setTab('files') }}>文件</div>
+        <div className={`dsh-gp-tab${tab === 'files' ? ' active' : ''}`} onClick={() => { setDiffState(null); setTab('files') }}>{t('tab.files')}</div>
       </div>
       <div className="dsh-gp-write">
         <div className="dsh-gp-write-row">
@@ -2298,12 +2299,12 @@ export function GitPanel(props: {
                             <span className="dsh-gp-changes-file" title={c.file}>{c.file}</span>
                             <FileStats insertions={c.insertions} deletions={c.deletions} />
                             <span className="dsh-gp-changes-spacer" />
-                            <RowAction icon="chat" label="复制冲突排查 Prompt"
+                            <RowAction icon="chat" label={t('changes.copyConflictPrompt')}
                               onClick={(e) => {
                                 e.stopPropagation()
-                                const prompt = `请帮我排查并解决合并冲突文件 \`${c.file}\`，保留双方有效改动逻辑。`
+                                const prompt = t('changes.conflictPromptText', { file: c.file })
                                 void copyTextToClipboard(prompt).then((ok) => {
-                                  if (ok) setMessage({ kind: 'ok', text: '已复制冲突排查 Prompt，粘贴到任意 Agent 即可' })
+                                  if (ok) setMessage({ kind: 'ok', text: t('changes.conflictPromptCopied') })
                                 })
                               }} />
                           </div>
@@ -2349,12 +2350,12 @@ export function GitPanel(props: {
                                   setMessage({ kind: 'ok', text: t('changes.copyPathDone') })
                                 } catch {}
                               }} />
-                            <RowAction icon="chat" label="复制审查 Prompt"
+                            <RowAction icon="chat" label={t('changes.copyReviewPrompt')}
                               onClick={(e) => {
                                 e.stopPropagation()
                                 const prompt = t('prompt.stagedFile', { file: c.file })
                                 void copyTextToClipboard(prompt).then((ok) => {
-                                  if (ok) setMessage({ kind: 'ok', text: '已复制审查 Prompt，粘贴到任意 Agent 即可' })
+                                  if (ok) setMessage({ kind: 'ok', text: t('changes.reviewPromptCopied') })
                                 })
                               }} />
                             <RowAction icon="minus" label={t('changes.unstage')}
@@ -2408,12 +2409,12 @@ export function GitPanel(props: {
                                   setMessage({ kind: 'ok', text: t('changes.copyPathDone') })
                                 } catch {}
                               }} />
-                            <RowAction icon="chat" label="复制审查 Prompt"
+                            <RowAction icon="chat" label={t('changes.copyReviewPrompt')}
                               onClick={(e) => {
                                 e.stopPropagation()
                                 const prompt = t('prompt.fileChange', { file: c.file })
                                 void copyTextToClipboard(prompt).then((ok) => {
-                                  if (ok) setMessage({ kind: 'ok', text: '已复制审查 Prompt，粘贴到任意 Agent 即可' })
+                                  if (ok) setMessage({ kind: 'ok', text: t('changes.reviewPromptCopied') })
                                 })
                               }} />
                             <RowAction icon="plus" label={t('changes.stage')}

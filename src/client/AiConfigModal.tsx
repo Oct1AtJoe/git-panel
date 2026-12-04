@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { AppConfigSnapshot } from '../core/types.ts'
 import type { GitPanelApi } from './api.ts'
+import { tError, useT } from './i18n.ts'
 import { icon } from './icons.tsx'
 
 interface EditableModel {
@@ -39,6 +40,7 @@ function toEditable(list: AppConfigSnapshot['aiModels']): EditableModel[] {
 
 export function AiConfigModal(props: AiConfigModalProps): React.ReactElement | null {
   const { open, api, initialModels, onClose, onSaved } = props
+  const t = useT()
   const [rows, setRows] = useState<EditableModel[]>(() => toEditable(initialModels))
   const [saving, setSaving] = useState(false)
   const [testingId, setTestingId] = useState<string | null>(null)
@@ -103,9 +105,9 @@ export function AiConfigModal(props: AiConfigModalProps): React.ReactElement | n
     })
     setTestingId(null)
     if (res.ok) {
-      setStatusMsg({ kind: 'ok', text: `连接成功（${row.model}）：${res.value.message}` })
+      setStatusMsg({ kind: 'ok', text: t('ai.testOk', { model: row.model, message: res.value.message }) })
     } else {
-      setStatusMsg({ kind: 'err', text: `连接失败（${row.model}）：${res.error.message}` })
+      setStatusMsg({ kind: 'err', text: t('ai.testFail', { model: row.model, reason: tError(res.error.code, res.error.message) }) })
     }
   }
 
@@ -127,7 +129,7 @@ export function AiConfigModal(props: AiConfigModalProps): React.ReactElement | n
       onSaved(res.value)
       onClose()
     } else {
-      setStatusMsg({ kind: 'err', text: res.error.message })
+      setStatusMsg({ kind: 'err', text: tError(res.error.code, res.error.message) })
     }
   }
 
@@ -136,19 +138,19 @@ export function AiConfigModal(props: AiConfigModalProps): React.ReactElement | n
       <div className="gp-modal" onClick={(e) => e.stopPropagation()}>
         <div className="gp-modal-head">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
-            {icon('sparkles', 15)} AI 提交信息模型配置（支持多模型优先级 fallback）
+            {icon('sparkles', 15)} {t('ai.title')}
           </span>
           <button type="button" className="gp-icon-btn" onClick={onClose}>{icon('close', 14)}</button>
         </div>
 
         <div className="gp-modal-body">
           <div style={{ fontSize: 12, color: 'var(--app-muted)', marginBottom: 10 }}>
-            按从上到下顺序依次尝试。兼容 OpenAI 格式（DeepSeek / OpenAI / 中转 / 本地 Ollama），Key 仅保存于本机 <code>~/.git-panel/state.json</code>。
+            {t('ai.descPrefix')}<code>~/.git-panel/state.json</code>{t('ai.descSuffix')}
           </div>
 
           {rows.length === 0 ? (
             <div className="gp-modal-empty">
-              暂无模型配置。点击下方预设或「添加模型」即可启用一键生成 Commit Message。
+              {t('ai.empty')}
             </div>
           ) : null}
 
@@ -156,46 +158,46 @@ export function AiConfigModal(props: AiConfigModalProps): React.ReactElement | n
             {rows.map((row, idx) => (
               <div key={row.id} className="gp-model-card">
                 <div className="gp-model-card-head">
-                  <span style={{ fontWeight: 600, fontSize: 12 }}>#{idx + 1} 候选模型</span>
+                  <span style={{ fontWeight: 600, fontSize: 12 }}>{t('ai.candidate', { index: String(idx + 1) })}</span>
                   <div style={{ display: 'flex', gap: 4 }}>
-                    <button type="button" className="gp-mini-btn" disabled={idx === 0} onClick={() => moveRow(idx, -1)} title="上移" aria-label="上移">{icon('arrowUp', 12)}</button>
-                    <button type="button" className="gp-mini-btn" disabled={idx === rows.length - 1} onClick={() => moveRow(idx, 1)} title="下移" aria-label="下移">{icon('arrowDown', 12)}</button>
+                    <button type="button" className="gp-mini-btn" disabled={idx === 0} onClick={() => moveRow(idx, -1)} title={t('ai.moveUp')} aria-label={t('ai.moveUp')}>{icon('arrowUp', 12)}</button>
+                    <button type="button" className="gp-mini-btn" disabled={idx === rows.length - 1} onClick={() => moveRow(idx, 1)} title={t('ai.moveDown')} aria-label={t('ai.moveDown')}>{icon('arrowDown', 12)}</button>
                     <button
                       type="button"
                       className="gp-mini-btn"
                       disabled={testingId === row.id || !row.baseUrl || !row.model}
                       onClick={() => void testRow(row)}
                     >
-                      {testingId === row.id ? '测试中…' : '测试连接'}
+                      {testingId === row.id ? t('ai.testing') : t('ai.testConn')}
                     </button>
-                    <button type="button" className="gp-mini-btn danger" onClick={() => removeRow(row.id)}>删除</button>
+                    <button type="button" className="gp-mini-btn danger" onClick={() => removeRow(row.id)}>{t('op.delete')}</button>
                   </div>
                 </div>
                 <div className="gp-model-grid">
                   <label>
-                    <span>显示名（可选）</span>
-                    <input value={row.name} placeholder="例如 DeepSeek" onChange={(e) => updateRow(row.id, { name: e.target.value })} />
+                    <span>{t('ai.fieldName')}</span>
+                    <input value={row.name} placeholder={t('ai.fieldNamePh')} onChange={(e) => updateRow(row.id, { name: e.target.value })} />
                   </label>
                   <label>
-                    <span>Model ID *</span>
+                    <span>{t('ai.fieldModel')}</span>
                     <input value={row.model} placeholder="deepseek-chat / gpt-4o-mini / qwen2.5" onChange={(e) => updateRow(row.id, { model: e.target.value })} />
                   </label>
                   <label style={{ gridColumn: '1 / -1' }}>
-                    <span>Base URL *</span>
-                    <input value={row.baseUrl} placeholder="https://api.deepseek.com/v1 或 http://127.0.0.1:11434/v1" onChange={(e) => updateRow(row.id, { baseUrl: e.target.value })} />
+                    <span>{t('ai.fieldBaseUrl')}</span>
+                    <input value={row.baseUrl} placeholder={t('ai.fieldBaseUrlPh')} onChange={(e) => updateRow(row.id, { baseUrl: e.target.value })} />
                   </label>
                   <label>
-                    <span>API Key（本地 Ollama 可留空）</span>
+                    <span>{t('ai.fieldKey')}</span>
                     <input
                       type="password"
                       value={row.apiKey}
-                      placeholder={row.hasApiKey ? '已保存（留空则保持不变）' : 'sk-...'}
+                      placeholder={row.hasApiKey ? t('ai.fieldKeySaved') : 'sk-...'}
                       onChange={(e) => updateRow(row.id, { apiKey: e.target.value })}
                     />
                   </label>
                   <label>
-                    <span>Reasoning Effort（可选）</span>
-                    <input value={row.reasoningEffort} placeholder="留空或 low / medium / high" onChange={(e) => updateRow(row.id, { reasoningEffort: e.target.value })} />
+                    <span>{t('ai.fieldEffort')}</span>
+                    <input value={row.reasoningEffort} placeholder={t('ai.fieldEffortPh')} onChange={(e) => updateRow(row.id, { reasoningEffort: e.target.value })} />
                   </label>
                 </div>
               </div>
@@ -205,15 +207,15 @@ export function AiConfigModal(props: AiConfigModalProps): React.ReactElement | n
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
             <button type="button" className="gp-btn" onClick={() => addRow()}>
               {icon('plus', 13)}
-              <span>添加模型</span>
+              <span>{t('ai.addModel')}</span>
             </button>
             <button type="button" className="gp-btn" onClick={() => addRow({ name: 'DeepSeek', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' })}>
               {icon('sparkles', 13)}
-              <span>DeepSeek 预设</span>
+              <span>{t('ai.presetDeepSeek')}</span>
             </button>
-            <button type="button" className="gp-btn" onClick={() => addRow({ name: 'Ollama 本地', baseUrl: 'http://127.0.0.1:11434/v1', model: 'qwen2.5-coder:7b' })}>
+            <button type="button" className="gp-btn" onClick={() => addRow({ name: t('ai.ollamaDefaultName'), baseUrl: 'http://127.0.0.1:11434/v1', model: 'qwen2.5-coder:7b' })}>
               {icon('sparkles', 13)}
-              <span>Ollama 本地预设</span>
+              <span>{t('ai.presetOllama')}</span>
             </button>
           </div>
 
@@ -223,9 +225,9 @@ export function AiConfigModal(props: AiConfigModalProps): React.ReactElement | n
         </div>
 
         <div className="gp-modal-foot">
-          <button type="button" className="gp-btn" onClick={onClose}>取消</button>
+          <button type="button" className="gp-btn" onClick={onClose}>{t('menu.cancel')}</button>
           <button type="button" className="gp-btn primary" disabled={saving} onClick={() => void save()}>
-            {saving ? '保存中…' : '保存配置'}
+            {saving ? t('ai.saving') : t('ai.saveConfig')}
           </button>
         </div>
       </div>

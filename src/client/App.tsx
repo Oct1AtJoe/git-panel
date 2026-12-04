@@ -9,13 +9,14 @@ import { AiConfigModal } from './AiConfigModal.tsx'
 import { GitPanelApi } from './api.ts'
 import { BranchChip } from './BranchChip.tsx'
 import type { DiffScope } from './diff-scope.ts'
-import { getLang, setLang, useT, type Lang } from './i18n.ts'
+import { getLang, setLang, tError, useT, type Lang } from './i18n.ts'
 import { icon } from './icons.tsx'
 import { GitPanel } from './Panel.tsx'
 import { RepoScanModal } from './RepoScanModal.tsx'
 import { RepoSidebar } from './RepoSidebar.tsx'
 import { reviewStore } from './review/review-store.ts'
 import { ReviewView } from './review/ReviewView.tsx'
+import { applyUiZoom, getUiZoom, normalizeUiZoom, readUiZoom, UI_ZOOM_OPTIONS } from './ui-zoom.ts'
 
 const REPOS_WIDTH_KEY = 'git-panel.reposWidth'
 const REPOS_COLLAPSED_KEY = 'git-panel.reposCollapsed'
@@ -68,6 +69,7 @@ export function App(): React.ReactElement {
   const [aiModalOpen, setAiModalOpen] = useState(false)
   const [lang, setLangState] = useState<Lang>(() => getLang())
   const [theme, setTheme] = useState<ThemeMode>(initialTheme)
+  const [uiZoom, setUiZoom] = useState<number>(readUiZoom)
   const [picking, setPicking] = useState(false)
   const [serverPhase, setServerPhase] = useState<'idle' | 'restarting' | 'stopped'>('idle')
 
@@ -98,6 +100,11 @@ export function App(): React.ReactElement {
       localStorage.setItem(THEME_STORAGE_KEY, theme)
     } catch {}
   }, [theme])
+
+  useEffect(() => {
+    applyUiZoom(uiZoom)
+    window.dispatchEvent(new Event('resize'))
+  }, [uiZoom])
 
   const loadState = useCallback(async () => {
     const res = await api.getAppState()
@@ -236,7 +243,7 @@ export function App(): React.ReactElement {
     if (res.ok) {
       setSnapshot(res.value)
     } else {
-      setRepoError(res.error.message)
+      setRepoError(tError(res.error.code, res.error.message))
     }
   }, [api, activeRepo])
 
@@ -250,7 +257,7 @@ export function App(): React.ReactElement {
       setManualPath('')
       setPathInputOpen(false)
     } else {
-      setRepoError(res.error.message)
+      setRepoError(tError(res.error.code, res.error.message))
     }
   }
 
@@ -258,19 +265,19 @@ export function App(): React.ReactElement {
     if (picking) return
     setPicking(true)
     setRepoError(null)
-    const res = await api.pickRepo(activeRepo)
+    const res = await api.pickRepo(activeRepo, t('app.pickRepoTitle'))
     setPicking(false)
     if (!res.ok) {
-      setRepoError(res.error.message)
+      setRepoError(tError(res.error.code, res.error.message))
       return
     }
     if (!res.value.cancelled) {
       setSnapshot(res.value.snapshot)
     } else if (res.value.error) {
-      setRepoError(res.value.error)
+      setRepoError(tError(res.value.errorCode, res.value.error))
       setPathInputOpen(true)
     }
-  }, [api, picking, activeRepo])
+  }, [api, picking, activeRepo, t])
 
   const toggleReposCollapsed = (): void => {
     setReposCollapsed((prev) => {
@@ -286,7 +293,8 @@ export function App(): React.ReactElement {
     dragReposRef.current = { startX: e.clientX, startW: reposWidth }
     const onMove = (ev: MouseEvent): void => {
       if (!dragReposRef.current) return
-      const next = Math.min(MAX_REPOS_WIDTH, Math.max(MIN_REPOS_WIDTH, dragReposRef.current.startW + ev.clientX - dragReposRef.current.startX))
+      const delta = (ev.clientX - dragReposRef.current.startX) / getUiZoom()
+      const next = Math.min(MAX_REPOS_WIDTH, Math.max(MIN_REPOS_WIDTH, dragReposRef.current.startW + delta))
       setReposWidth(next)
     }
     const onUp = (): void => {
@@ -308,7 +316,8 @@ export function App(): React.ReactElement {
     dragPanelRef.current = { startX: e.clientX, startW: panelWidth }
     const onMove = (ev: MouseEvent): void => {
       if (!dragPanelRef.current) return
-      const next = Math.min(MAX_PANEL_WIDTH, Math.max(MIN_PANEL_WIDTH, dragPanelRef.current.startW + ev.clientX - dragPanelRef.current.startX))
+      const delta = (ev.clientX - dragPanelRef.current.startX) / getUiZoom()
+      const next = Math.min(MAX_PANEL_WIDTH, Math.max(MIN_PANEL_WIDTH, dragPanelRef.current.startW + delta))
       setPanelWidth(next)
     }
     const onUp = (): void => {
@@ -342,7 +351,7 @@ export function App(): React.ReactElement {
     const res = await api.restartServer()
     if (!res.ok) {
       setServerPhase('idle')
-      setRepoError(res.error.message)
+      setRepoError(tError(res.error.code, res.error.message))
       return
     }
     const deadline = Date.now() + 7000
@@ -359,7 +368,7 @@ export function App(): React.ReactElement {
       }
     }
     setServerPhase('idle')
-    setRepoError('重启服务等待超时，请重试或双击桌面快捷方式重新拉起')
+    setRepoError(t('app.restartTimeout'))
   }
 
   const handleShutdownServer = async (): Promise<void> => {
@@ -369,7 +378,7 @@ export function App(): React.ReactElement {
     const res = await api.shutdownServer()
     if (!res.ok) {
       setServerPhase('idle')
-      setRepoError(res.error.message)
+      setRepoError(tError(res.error.code, res.error.message))
       return
     }
     window.setTimeout(() => {
@@ -383,9 +392,9 @@ export function App(): React.ReactElement {
         <div className="gp-empty-stage">
           <div className="gp-empty-card">
             <img src="/icon.svg" alt="" width={28} height={28} />
-            <div style={{ fontSize: 15.5, fontWeight: 600 }}>Git Panel 后台服务已彻底退出</div>
+            <div style={{ fontSize: 15.5, fontWeight: 600 }}>{t('app.stoppedTitle')}</div>
             <div style={{ fontSize: 12.5, color: 'var(--app-muted)', lineHeight: 1.6 }}>
-              已释放本地端口与后台进程。可直接关闭此窗口，下次双击桌面「Git Panel」快捷方式即可重新启动。
+              {t('app.stoppedDesc')}
             </div>
           </div>
         </div>
@@ -400,10 +409,10 @@ export function App(): React.ReactElement {
           type="button"
           className={`gp-btn${!reposCollapsed ? ' active-soft' : ''}`}
           onClick={toggleReposCollapsed}
-          title={reposCollapsed ? '展开左侧仓库列表' : '收起左侧仓库列表'}
+          title={reposCollapsed ? t('app.reposExpand') : t('app.reposCollapse')}
         >
           {icon('list', 13)}
-          <span>仓库</span>
+          <span>{t('app.repos')}</span>
           <span className="gp-badge-count">{entries.length}</span>
         </button>
 
@@ -428,24 +437,37 @@ export function App(): React.ReactElement {
             type="button"
             className="gp-btn"
             onClick={() => setAiModalOpen(true)}
-            title="配置 AI 提交信息生成模型"
+            title={t('app.aiModelsTitle')}
           >
             {icon('sparkles', 13)}
-            <span>AI 模型</span>
+            <span>{t('app.aiModels')}</span>
             <span className="gp-badge-count">{snapshot.aiModels.length}</span>
           </button>
 
-          <div className="gp-tool-cluster" role="toolbar" aria-label="工作台系统控制">
+          <div className="gp-tool-cluster" role="toolbar" aria-label={t('app.toolbarLabel')}>
+            <select
+              className="gp-select compact"
+              value={String(uiZoom)}
+              onChange={(e) => setUiZoom(normalizeUiZoom(Number(e.target.value)))}
+              title={t('app.zoomTitle')}
+              aria-label={t('app.zoomLabel')}
+            >
+              {UI_ZOOM_OPTIONS.map((z) => (
+                <option key={z} value={String(z)}>{`${Math.round(z * 100)}%`}</option>
+              ))}
+            </select>
+
+            <span className="gp-cluster-sep" aria-hidden="true" />
+
             <select
               className="gp-select compact"
               value={lang}
               onChange={(e) => changeLang(e.target.value as Lang)}
-              title="界面语言"
-              aria-label="界面语言"
+              title={t('app.langTitle')}
+              aria-label={t('app.langLabel')}
             >
               <option value="zh">中文</option>
               <option value="en">EN</option>
-              <option value="es">ES</option>
             </select>
 
             <span className="gp-cluster-sep" aria-hidden="true" />
@@ -454,8 +476,8 @@ export function App(): React.ReactElement {
               type="button"
               className="gp-cluster-btn icon-only"
               onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-              title={theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
-              aria-label={theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
+              title={theme === 'dark' ? t('app.themeLight') : t('app.themeDark')}
+              aria-label={theme === 'dark' ? t('app.themeLight') : t('app.themeDark')}
             >
               {icon(theme === 'dark' ? 'sun' : 'moon', 13)}
             </button>
@@ -467,10 +489,10 @@ export function App(): React.ReactElement {
               className="gp-cluster-btn"
               disabled={serverPhase !== 'idle'}
               onClick={() => void handleRestartServer()}
-              title="同端口重启后台服务并刷新页面以加载最新编译产物"
+              title={t('app.restartTitle')}
             >
               {serverPhase === 'restarting' ? <span className="dsh-gp-spinner" /> : icon('refresh', 13)}
-              <span>{serverPhase === 'restarting' ? '重启中…' : '重启'}</span>
+              <span>{serverPhase === 'restarting' ? t('app.restarting') : t('app.restart')}</span>
             </button>
 
             <button
@@ -478,10 +500,10 @@ export function App(): React.ReactElement {
               className="gp-cluster-btn danger"
               disabled={serverPhase !== 'idle'}
               onClick={() => void handleShutdownServer()}
-              title="彻底结束后台 Node 服务进程并清理状态锁"
+              title={t('app.shutdownTitle')}
             >
               {icon('power', 13)}
-              <span>退出</span>
+              <span>{t('app.shutdown')}</span>
             </button>
           </div>
         </div>
@@ -492,7 +514,7 @@ export function App(): React.ReactElement {
           <input
             className="gp-path-input"
             value={manualPath}
-            placeholder="输入本地 Git 仓库完整路径，例如 E:\vibeCoding\my-project"
+            placeholder={t('app.pathPlaceholder')}
             autoFocus
             onChange={(e) => setManualPath(e.target.value)}
             onKeyDown={(e) => {
@@ -500,8 +522,8 @@ export function App(): React.ReactElement {
               if (e.key === 'Escape') setPathInputOpen(false)
             }}
           />
-          <button type="button" className="gp-btn primary" onClick={() => void handleOpenManual()}>添加并打开</button>
-          <button type="button" className="gp-btn" onClick={() => setPathInputOpen(false)}>取消</button>
+          <button type="button" className="gp-btn primary" onClick={() => void handleOpenManual()}>{t('app.addAndOpen')}</button>
+          <button type="button" className="gp-btn" onClick={() => setPathInputOpen(false)}>{t('menu.cancel')}</button>
         </div>
       ) : null}
 
@@ -537,7 +559,7 @@ export function App(): React.ReactElement {
               <div
                 className="gp-splitter"
                 onMouseDown={startResizeRepos}
-                title="拖拽调整仓库列表宽度"
+                title={t('app.splitterReposTitle')}
               />
             </>
           ) : null}
@@ -546,22 +568,22 @@ export function App(): React.ReactElement {
             <div className="gp-empty-stage">
               <div className="gp-empty-card">
                 <img src="/icon.svg" alt="" width={32} height={32} />
-                <div style={{ fontSize: 15.5, fontWeight: 600 }}>从左侧选择，或添加多个本地 Git 仓库</div>
+                <div style={{ fontSize: 15.5, fontWeight: 600 }}>{t('app.emptyTitle')}</div>
                 <div style={{ fontSize: 12.5, color: 'var(--app-muted)', lineHeight: 1.6 }}>
-                  所有已添加仓库将永久保存在 <code>~/.git-panel/state.json</code>，支持批量扫描导入、置顶、改别名与随时切换。
+                  {t('app.emptyDescPrefix')}<code>~/.git-panel/state.json</code>{t('app.emptyDescSuffix')}
                 </div>
                 <div style={{ display: 'flex', gap: 8, marginTop: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
                   <button type="button" className="gp-btn primary" onClick={() => setScanModalOpen(true)}>
                     {icon('folder', 13)}
-                    <span>批量扫描目录</span>
+                    <span>{t('app.batchScanDir')}</span>
                   </button>
                   <button type="button" className="gp-btn" disabled={picking} onClick={() => void handlePickDirectory()}>
                     {picking ? <span className="dsh-gp-spinner" /> : icon('plus', 13)}
-                    <span>{picking ? '正在打开选择窗口…' : '添加单个仓库'}</span>
+                    <span>{picking ? t('app.pickingDir') : t('app.addSingleRepo')}</span>
                   </button>
                   <button type="button" className="gp-btn" onClick={() => setPathInputOpen(true)}>
                     {icon('edit', 13)}
-                    <span>输入路径</span>
+                    <span>{t('app.enterPath')}</span>
                   </button>
                 </div>
               </div>
@@ -582,7 +604,7 @@ export function App(): React.ReactElement {
               <div
                 className="gp-splitter"
                 onMouseDown={startResizePanel}
-                title="拖拽调整面板与审查区宽度"
+                title={t('app.splitterPanelTitle')}
               />
 
               <section className="gp-right">

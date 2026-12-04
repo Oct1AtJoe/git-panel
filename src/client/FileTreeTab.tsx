@@ -139,13 +139,13 @@ export const FileTreeTab = memo(function FileTreeTab(props: FileTreeTabProps) {
           className="dsh-gp-branch-search"
           style={{ width: '100%', margin: 0 }}
           value={filter}
-          placeholder="筛选已加载文件…"
+          placeholder={t('files.filterPh')}
           onChange={(e) => setFilter(e.target.value)}
         />
         <button
           type="button"
           className="dsh-gp-btn"
-          title="刷新目录"
+          title={t('files.refreshTitle')}
           onClick={() => {
             for (const dir of expanded) void loadDir(dir)
           }}

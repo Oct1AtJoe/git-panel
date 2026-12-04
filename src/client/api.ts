@@ -317,14 +317,18 @@ export class GitPanelApi {
     return post<AppConfigSnapshot>('/api/repos/remove', { path })
   }
 
-  pickRepo(initialDir?: string) {
-    return post<{ cancelled: boolean; path?: string; snapshot: AppConfigSnapshot; error?: string }>('/api/repos/pick', { initialDir: initialDir ?? '' })
+  pickRepo(initialDir?: string, title?: string) {
+    return post<{ cancelled: boolean; path?: string; snapshot: AppConfigSnapshot; error?: string; errorCode?: string }>('/api/repos/pick', {
+      initialDir: initialDir ?? '',
+      ...(title ? { title } : {}),
+    })
   }
 
-  scanRepos(dir?: string, maxDepth = 3) {
-    return post<{ cancelled: boolean; root: string; repos: ScannedRepo[]; error?: string }>('/api/repos/scan', {
+  scanRepos(dir?: string, maxDepth = 3, title?: string) {
+    return post<{ cancelled: boolean; root: string; repos: ScannedRepo[]; error?: string; errorCode?: string }>('/api/repos/scan', {
       ...(dir ? { dir } : {}),
       maxDepth,
+      ...(title ? { title } : {}),
     })
   }
 
