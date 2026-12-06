@@ -4,6 +4,10 @@
  */
 
 import { useSyncExternalStore } from 'react'
+import type { GitError } from '../core/types.ts'
+import { analyzeGitError, type AnalyzedGitError, type GitQuickFix } from './git-error-i18n.ts'
+
+export type { AnalyzedGitError, GitQuickFix }
 
 export type Lang = 'zh' | 'en'
 
@@ -370,6 +374,21 @@ const DICTS: Record<Lang, Dict> = {
     'review.date': '日期',
     'review.commit': '提交',
     'review.parents': '父提交',
+
+    // 报错展示与一键自愈
+    'err.showRaw': '查看原始报错',
+    'err.hideRaw': '收起原始报错',
+    'err.copyRaw': '复制',
+    'err.copiedRaw': '已复制',
+    'err.dismiss': '关闭提示',
+    'err.targetRemote': '目标远端',
+    'err.fixPushUpstream': '推送并绑定上游',
+    'err.fixPushUpstreamTo': '推送并绑定到 {remote}',
+    'err.fixSyncBeforePush': '先同步再推送',
+    'err.fixStashChanges': '先储藏改动',
+    'err.fixStashedDone': '已将本地改动安全收进储藏区，请重新执行刚才的操作（完成后点「恢复储藏」即可取回）',
+    'err.fixViewConflicts': '前往解决冲突',
+    'err.pushUpstreamDone': '已成功推送并关联上游 {target}',
   },
   en: {
     // Top workbench shell
@@ -731,6 +750,21 @@ const DICTS: Record<Lang, Dict> = {
     'review.date': 'Date',
     'review.commit': 'Commit',
     'review.parents': 'Parents',
+
+    // Error details & quick fixes
+    'err.showRaw': 'Show raw error',
+    'err.hideRaw': 'Hide raw error',
+    'err.copyRaw': 'Copy',
+    'err.copiedRaw': 'Copied',
+    'err.dismiss': 'Dismiss',
+    'err.targetRemote': 'Remote',
+    'err.fixPushUpstream': 'Push & set upstream',
+    'err.fixPushUpstreamTo': 'Push & bind to {remote}',
+    'err.fixSyncBeforePush': 'Sync & push',
+    'err.fixStashChanges': 'Stash changes',
+    'err.fixStashedDone': 'Local changes stashed safely. Retry your action now (use "Restore stash" later).',
+    'err.fixViewConflicts': 'Resolve conflicts',
+    'err.pushUpstreamDone': 'Pushed and set upstream to {target}',
   },
 }
 
@@ -870,19 +904,47 @@ function translateParameterizedHostError(code: string, fallback: string, activeL
 }
 
 /**
- * 把宿主的错误对象翻译成当前语言；收录不到的 code 回退到宿主原文。
- * 同时兼容宿主历史上的中文/英文超时文案，避免旧构建下丢失提示。
+ * 把宿主或 Git CLI 的错误对象解析为结构化本地化结果：
+ * 先匹配宿主稳定错误码，再走 Git CLI 英文 stderr 规则解析与一键修复识别。
  */
-export function tError(code: string | undefined, fallback: string): string {
-  if (fallback.includes(TIMEOUT_TOKEN) || fallback.includes('超时') || fallback.includes('timed out')) {
-    return HOST_ERRORS.timeout![lang]
+export function analyzeError(
+  error: Partial<GitError> | string | undefined,
+  fallback: string,
+): AnalyzedGitError {
+  const errObj: Partial<GitError> = typeof error === 'string'
+    ? { message: error }
+    : (error ?? {})
+  const raw = (errObj.message ?? fallback ?? '').trim()
+  const code = errObj.code
+
+  if (code === 'timeout' || raw.includes(TIMEOUT_TOKEN) || raw.includes('超时')) {
+    return {
+      text: HOST_ERRORS.timeout![lang],
+      ...(raw && !raw.includes('超时') ? { raw } : {}),
+      matchedRule: true,
+    }
   }
   if (code !== undefined) {
-    const paramText = translateParameterizedHostError(code, fallback, lang)
-    if (paramText !== null) return paramText
-    if (HOST_ERRORS[code] !== undefined) return HOST_ERRORS[code][lang]
+    const paramText = translateParameterizedHostError(code, raw || fallback, lang)
+    if (paramText !== null) return { text: paramText, matchedRule: true }
+    if (HOST_ERRORS[code] !== undefined) return { text: HOST_ERRORS[code][lang], matchedRule: true }
   }
-  return fallback
+  const analyzed = analyzeGitError(errObj, raw || fallback, lang)
+  if (!analyzed.matchedRule && (raw.includes('timed out') || fallback.includes('timed out'))) {
+    return {
+      text: HOST_ERRORS.timeout![lang],
+      ...(raw ? { raw } : {}),
+      matchedRule: true,
+    }
+  }
+  return analyzed
+}
+
+/**
+ * 把宿主的错误对象翻译成当前语言；收录不到的 code 回退到 Git CLI 规则译文或宿主原文。
+ */
+export function tError(code: string | undefined, fallback: string): string {
+  return analyzeError(code !== undefined ? { code, message: fallback } : fallback, fallback).text
 }
 
 export function t(key: string, params?: Record<string, string>): string {

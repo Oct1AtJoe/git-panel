@@ -1,11 +1,8 @@
 /** /git-panel 与 /api/* 路由的类型化传输层。 */
-import type { AiModelConfig, AppConfigSnapshot, BranchesView, CommitDetail, CommitFileDiffResult, DiffScope, FileStatusView, FileTreeEntry, GraphView, OpResult, RepoSummary, ScannedRepo, WindowState, WorkspaceFileRead } from '../core/types.ts'
+import type { AiModelConfig, AppConfigSnapshot, BranchesView, CommitDetail, CommitFileDiffResult, DiffScope, FileStatusView, FileTreeEntry, GitError, GraphView, OpResult, RepoSummary, ScannedRepo, WindowState, WorkspaceFileRead } from '../core/types.ts'
 import { getLang } from './i18n.ts'
 
-export interface GitError {
-  code: string
-  message: string
-}
+export type { GitError }
 
 export type Envelope<T> = { ok: true; value: T } | { ok: false; error: GitError }
 
@@ -261,8 +258,12 @@ export class GitPanelApi {
     return { ok: false, error: { code: 'internal', message: 'stream ended without a result' } }
   }
 
-  push(path: string) {
-    return post<OpResult>('/git-panel/push', { path })
+  push(path: string, opts?: { remote?: string; setUpstream?: boolean }) {
+    return post<OpResult>('/git-panel/push', {
+      path,
+      ...(opts?.remote !== undefined && opts.remote !== '' ? { remote: opts.remote } : {}),
+      ...(opts?.setUpstream ? { setUpstream: true } : {}),
+    })
   }
 
   sync(path: string) {

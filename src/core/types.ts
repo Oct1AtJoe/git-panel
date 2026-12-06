@@ -4,6 +4,12 @@
 export interface GitError {
   code: string
   message: string
+  /** 涉及当前分支名（如推送未关联上游分支时携带）。 */
+  branch?: string
+  /** 实时探测到的全部远程仓库名列表（供多远端选择绑定上游）。 */
+  remotes?: string[]
+  /** 按仓库配置与跟踪统计推断的推荐远端名。 */
+  defaultRemote?: string
 }
 
 /**

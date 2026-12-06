@@ -6,7 +6,7 @@
 
 import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import type { BranchesView, BranchRow, GraphCommit, GraphView, OpResult } from '../core/types.ts'
+import type { BranchesView, BranchRow, GitError, GraphCommit, GraphView, OpResult } from '../core/types.ts'
 import type { Envelope, GitPanelApi } from './api.ts'
 import { runBatch } from './batch-stage.ts'
 import { changeBadgeOf, classifyChanges } from './change-groups.ts'
@@ -27,7 +27,7 @@ import {
   type ResolvedGraphCol,
 } from './graph-columns.ts'
 import { EDGE_STROKE_WIDTH, graphEdgePath, visibleRowWindow } from './graph-geometry.ts'
-import { tError, useT } from './i18n.ts'
+import { analyzeError, tError, useT, type GitQuickFix } from './i18n.ts'
 import { icon, type IconName } from './icons.tsx'
 import { hideTip, showTip } from './tooltip.ts'
 import { getUiZoom, toFixedMenuPos } from './ui-zoom.ts'
@@ -119,8 +119,8 @@ body[data-ds-custom-theme] .dsh-gp-changes-pre {
 .dsh-gp-badge.current { background:var(--current); color:#fff; font-weight:600; }
 .dsh-gp-badge.ahead { color:var(--current); background:color-mix(in srgb, var(--current) 11%, transparent); font-weight:600; }
 .dsh-gp-badge.behind { color:var(--accent); background:color-mix(in srgb, var(--accent) 11%, transparent); font-weight:600; }
-.dsh-gp-msg { margin:6px 10px; padding:7px 9px; border-radius:6px; font-size:11.5px;
-  background:var(--panel-bg); white-space:pre-wrap; word-break:break-all; }
+.dsh-gp-msg { margin:6px 10px; padding:8px 10px; border-radius:6px; font-size:11.5px; line-height:1.5;
+  background:var(--panel-bg); white-space:normal; word-break:break-word; }
 .dsh-gp-msg.err { border:1px solid color-mix(in srgb, var(--danger) 45%, transparent); background:color-mix(in srgb, var(--danger) 8%, var(--panel-bg)); color:var(--danger); }
 .dsh-gp-msg.ok { border:1px solid color-mix(in srgb, var(--current) 45%, transparent); background:color-mix(in srgb, var(--current) 8%, var(--panel-bg)); color:var(--current); }
 .dsh-gp-menu-backdrop { position:fixed; inset:0; z-index:950; }
@@ -261,9 +261,34 @@ body[data-ds-custom-theme] .dsh-gp-changes-pre {
 .dsh-gp-changes-item:hover .dsh-gp-act, .dsh-gp-act:focus-visible { opacity:1; }
 .dsh-gp-act:hover { background:var(--panel-bg); border-color:var(--control-border); color:var(--fg); }
 .dsh-gp-act.danger:hover { color:var(--danger); border-color:color-mix(in srgb, var(--danger) 45%, transparent); }
-.dsh-gp-msg-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-.dsh-gp-msg-text { display:inline-flex; align-items:center; gap:6px; min-width:0; }
-.dsh-gp-msg-text .dsh-gp-spinner { color:var(--accent); }
+.dsh-gp-msg-row { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.dsh-gp-msg-text { display:inline-flex; align-items:flex-start; gap:6px; min-width:0; flex:1; white-space:pre-wrap; word-break:break-word; }
+.dsh-gp-msg-text .dsh-gp-spinner { color:var(--accent); margin-top:2px; flex:none; }
+.dsh-gp-msg-dismiss { flex:none; width:18px; height:18px; padding:0; display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid transparent; border-radius:4px; background:transparent; color:var(--muted); cursor:pointer;
+  transition:background .12s ease, color .12s ease; }
+.dsh-gp-msg-dismiss:hover { background:color-mix(in srgb, var(--fg) 8%, transparent); color:var(--fg); }
+.dsh-gp-msg-dismiss:focus-visible, .dsh-gp-msg-toggle:focus-visible, .dsh-gp-msg-select:focus-visible {
+  outline:1.5px solid var(--accent); outline-offset:1px; }
+.dsh-gp-msg-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:7px; }
+.dsh-gp-msg-remote-label { font-size:11px; color:var(--muted); }
+.dsh-gp-msg-select { height:24px; max-width:140px; padding:0 6px; font-size:11px; color:var(--fg);
+  background:var(--panel-bg); border:1px solid var(--control-border); border-radius:5px; cursor:pointer; }
+.dsh-gp-msg-fix { border-color:color-mix(in srgb, var(--accent) 45%, transparent);
+  background:color-mix(in srgb, var(--accent) 12%, var(--panel-bg)); color:var(--accent); font-weight:600; }
+.dsh-gp-msg-fix:hover:not(:disabled) { border-color:var(--accent);
+  background:color-mix(in srgb, var(--accent) 18%, var(--panel-bg)); }
+.dsh-gp-msg-toggle { display:inline-flex; align-items:center; gap:3px; padding:2px 6px; height:22px;
+  font-size:11px; color:var(--muted); background:transparent; border:1px solid transparent;
+  border-radius:4px; cursor:pointer; transition:background .12s ease, color .12s ease; }
+.dsh-gp-msg-toggle:hover { background:color-mix(in srgb, var(--fg) 7%, transparent); color:var(--fg); }
+.dsh-gp-msg-raw-wrap { margin-top:6px; border:1px solid color-mix(in srgb, var(--danger) 24%, var(--border));
+  border-radius:5px; background:color-mix(in srgb, var(--bg) 72%, var(--panel-bg)); overflow:hidden; }
+.dsh-gp-msg-raw-head { display:flex; align-items:center; justify-content:space-between; padding:3px 7px;
+  border-bottom:1px solid color-mix(in srgb, var(--danger) 16%, var(--border)); font-size:10.5px; color:var(--muted); }
+.dsh-gp-msg-raw { margin:0; padding:6px 8px; max-height:140px; overflow:auto; font-size:10.5px; line-height:1.45;
+  font-family:var(--ds-font-family-code,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);
+  color:var(--fg); opacity:0.88; white-space:pre-wrap; word-break:break-word; user-select:text; }
 .dsh-gp-cancel { display:inline-flex; align-items:center; gap:4px; flex:none; cursor:pointer;
   font-size:10.5px; line-height:1; padding:3px 7px; border-radius:5px;
   color:var(--danger); background:transparent; border:1px solid color-mix(in srgb, var(--danger) 40%, transparent);
@@ -362,8 +387,16 @@ export function ensureStyle(): void {
   document.head.appendChild(tag)
 }
 
+export interface PanelMessage {
+  text: string
+  kind: 'ok' | 'err'
+  raw?: string
+  showAuthForm?: boolean
+  quickFix?: GitQuickFix
+}
+
 /** 全局常驻操作状态字典：按工作区路径 path 保持 busy 和 message 状态 */
-export const GLOBAL_GIT_BUSY_MAP = new Map<string, { busy?: boolean; pendingOp?: string | null; message?: { text: string; kind: 'ok' | 'err'; showAuthForm?: boolean } | null }>()
+export const GLOBAL_GIT_BUSY_MAP = new Map<string, { busy?: boolean; pendingOp?: string | null; message?: PanelMessage | null }>()
 
 /** 右键菜单项的统一图标前缀（与全插件同一套图标）。 */
 function menuIcon(name: IconName): React.ReactElement {
@@ -1499,7 +1532,13 @@ export function GitPanel(props: {
   const pathRef = useRef(path)
   pathRef.current = path
   const [busy, setBusyState] = useState(() => GLOBAL_GIT_BUSY_MAP.get(path)?.busy ?? false)
-  const [message, setMessageState] = useState<{ text: string; kind: 'ok' | 'err'; showAuthForm?: boolean } | null>(() => GLOBAL_GIT_BUSY_MAP.get(path)?.message ?? null)
+  const [message, setMessageState] = useState<PanelMessage | null>(() => GLOBAL_GIT_BUSY_MAP.get(path)?.message ?? null)
+  const [rawErrorOpen, setRawErrorOpen] = useState(false)
+  const [rawCopied, setRawCopied] = useState(false)
+  const [selectedPushRemote, setSelectedPushRemote] = useState(() => {
+    const qf = GLOBAL_GIT_BUSY_MAP.get(path)?.message?.quickFix
+    return qf?.kind === 'push-upstream' ? (qf.defaultRemote || qf.remotes[0] || '') : ''
+  })
   // 当前正在执行的操作种类（pull / push / sync / fetch / commit …），用于只在
   // 真正被触发的那个入口上转 loading，而不是让整面板所有按钮一起转。
   const [pendingOp, setPendingOpState] = useState<string | null>(() => GLOBAL_GIT_BUSY_MAP.get(path)?.pendingOp ?? null)
@@ -1514,11 +1553,47 @@ export function GitPanel(props: {
     const cur = GLOBAL_GIT_BUSY_MAP.get(path) || {}
     GLOBAL_GIT_BUSY_MAP.set(path, { ...cur, pendingOp: op })
   }
-  const setMessage = (msg: { text: string; kind: 'ok' | 'err'; showAuthForm?: boolean } | null): void => {
+  const setMessage = (msg: PanelMessage | null): void => {
     setMessageState(msg)
+    setRawErrorOpen(false)
+    setRawCopied(false)
+    if (msg?.quickFix?.kind === 'push-upstream') {
+      setSelectedPushRemote(msg.quickFix.defaultRemote || msg.quickFix.remotes[0] || '')
+    }
     const cur = GLOBAL_GIT_BUSY_MAP.get(path) || {}
     GLOBAL_GIT_BUSY_MAP.set(path, { ...cur, message: msg })
   }
+
+  /** 将宿主或 Git 报错解析为面向用户的本地化消息、可折叠原文与安全修复按钮。 */
+  const buildErrorMessage = useCallback((error: Partial<GitError> | undefined, fallback: string): PanelMessage => {
+    const analyzed = analyzeError(error, fallback)
+    let quickFix = analyzed.quickFix
+    if (quickFix?.kind === 'push-upstream' && quickFix.remotes.length === 0) {
+      // 兜底：若未带实时 remotes（如旧途径触发），从当前已加载远程分支前缀推导候选远端。
+      const inferred: string[] = []
+      for (const row of branchesRef.current?.remote ?? []) {
+        const slash = row.name.indexOf('/')
+        if (slash > 0) {
+          const r = row.name.slice(0, slash)
+          if (!inferred.includes(r)) inferred.push(r)
+        }
+      }
+      if (inferred.length > 0) {
+        quickFix = {
+          ...quickFix,
+          remotes: inferred,
+          defaultRemote: quickFix.defaultRemote || (inferred.includes('origin') ? 'origin' : inferred[0]),
+        }
+      }
+    }
+    return {
+      text: analyzed.text,
+      kind: 'err',
+      ...(analyzed.raw ? { raw: analyzed.raw } : {}),
+      ...(analyzed.showAuthForm ? { showAuthForm: true } : {}),
+      ...(quickFix ? { quickFix } : {}),
+    }
+  }, [])
 
   // 成功类型（kind: 'ok'）的非阻塞提示，3 秒后自动消失
   useEffect(() => {
@@ -1539,11 +1614,19 @@ export function GitPanel(props: {
     setStagedStats({})
     setUnstagedStats({})
     setStash(null)
+    setRawErrorOpen(false)
+    setRawCopied(false)
     const globalState = GLOBAL_GIT_BUSY_MAP.get(path)
     if (globalState) {
       if (globalState.busy !== undefined) setBusyState(globalState.busy)
       if (globalState.pendingOp !== undefined) setPendingOpState(globalState.pendingOp)
-      if (globalState.message !== undefined) setMessageState(globalState.message)
+      if (globalState.message !== undefined) {
+        setMessageState(globalState.message ?? null)
+        const qf = globalState.message?.quickFix
+        if (qf?.kind === 'push-upstream') {
+          setSelectedPushRemote(qf.defaultRemote || qf.remotes[0] || '')
+        }
+      }
     }
   }, [path])
   // 右键上下文菜单。
@@ -1678,7 +1761,7 @@ export function GitPanel(props: {
         }
       }
       if (!silent) {
-        if (!b.ok) setMessage({ text: tError(b.error.code, b.error.message), kind: 'err' })
+        if (!b.ok) setMessage(buildErrorMessage(b.error, b.error.message))
         setLoading(false)
       }
     } finally {
@@ -1856,7 +1939,7 @@ export function GitPanel(props: {
     setBusy(true)
     setPendingOp(action)
     setMessage(null)
-    let result: { ok: boolean; output?: string; error?: { code: string; message: string } }
+    let result: Envelope<OpResult>
     try {
       if (action === 'commit') {
         if (staged.length === 0) {
@@ -1887,7 +1970,7 @@ export function GitPanel(props: {
       result = { ok: false, error: { code: 'internal', message: error instanceof Error ? error.message : String(error) } }
     }
     if (result.ok) {
-      setMessage({ text: result.output ?? t('op.ok'), kind: 'ok' })
+      setMessage({ text: result.value.output || t('op.ok'), kind: 'ok' })
       if (action === 'commit' || action === 'stash-pop') setCommitMsg('')
       void refreshStatus()
       // 储藏/恢复会改变抽屉内容，状态行上的「已储藏 N 个文件」必须跟着更新。
@@ -1896,17 +1979,66 @@ export function GitPanel(props: {
       onRefreshStatus?.()
       window.dispatchEvent(new CustomEvent('dsh-git-panel:switched'))
     } else {
-      let errMsg = tError(result.error?.code, result.error?.message ?? t('op.failed'))
-      let showAuthForm = false
-      if (errMsg.includes('OAuth') || errMsg.includes('Authentication') || errMsg.includes('fatal: could not read Username') || errMsg.includes('terminal prompts disabled')) {
-        errMsg = t('panel.needCredential')
-        showAuthForm = true
-      }
-      setMessage({ text: errMsg, kind: 'err', showAuthForm })
+      setMessage(buildErrorMessage(result.error, result.error.message || t('op.failed')))
     }
     setPendingOp(null)
     setBusy(false)
-  }, [path, api, busy, commitMsg, t, refreshStatus, refreshStash, load, onRefreshStatus, staged.length])
+  }, [path, api, busy, commitMsg, t, refreshStatus, refreshStash, load, onRefreshStatus, staged.length, buildErrorMessage])
+
+  /** 一键推送当前分支并绑定选定的远程上游（git push --set-upstream）。 */
+  const handleQuickPushUpstream = useCallback(async (remote: string, branch?: string): Promise<void> => {
+    if (!path || busy || !remote) return
+    setBusy(true)
+    setPendingOp('push')
+    setMessage({ text: t('op.pushing'), kind: 'ok' })
+    let result: Envelope<OpResult>
+    try {
+      result = await api.push(path, { remote, setUpstream: true })
+    } catch (error) {
+      result = { ok: false, error: { code: 'internal', message: error instanceof Error ? error.message : String(error) } }
+    }
+    if (result.ok) {
+      const target = result.value.output && result.value.output.includes('/')
+        ? result.value.output
+        : `${remote}${branch ? `/${branch}` : ''}`
+      setMessage({ text: t('err.pushUpstreamDone', { target }), kind: 'ok' })
+      void refreshStatus()
+      void refreshStash()
+      await load(true)
+      onRefreshStatus?.()
+      window.dispatchEvent(new CustomEvent('dsh-git-panel:switched'))
+    } else {
+      setMessage(buildErrorMessage(result.error, result.error.message || t('op.failed')))
+    }
+    setPendingOp(null)
+    setBusy(false)
+  }, [path, api, busy, t, refreshStatus, refreshStash, load, onRefreshStatus, buildErrorMessage])
+
+  /** 改动阻塞切换/拉取时，一键安全储藏改动（含未跟踪文件）并提醒重试。 */
+  const handleQuickStash = useCallback(async (): Promise<void> => {
+    if (!path || busy) return
+    setBusy(true)
+    setPendingOp('stash-push')
+    setMessage({ text: t('panel.running', { label: t('write.stash') }), kind: 'ok' })
+    let result: Envelope<OpResult>
+    try {
+      result = await api.stashPush(path)
+    } catch (error) {
+      result = { ok: false, error: { code: 'internal', message: error instanceof Error ? error.message : String(error) } }
+    }
+    if (result.ok) {
+      setMessage({ text: t('err.fixStashedDone'), kind: 'ok' })
+      void refreshStatus()
+      void refreshStash()
+      void load(true)
+      onRefreshStatus?.()
+      window.dispatchEvent(new CustomEvent('dsh-git-panel:switched'))
+    } else {
+      setMessage(buildErrorMessage(result.error, result.error.message || t('op.failed')))
+    }
+    setPendingOp(null)
+    setBusy(false)
+  }, [path, api, busy, t, refreshStatus, refreshStash, load, onRefreshStatus, buildErrorMessage])
 
   const confirmDiscard = useCallback(async (): Promise<void> => {
     if (!discardTarget) return
@@ -2092,7 +2224,11 @@ export function GitPanel(props: {
       // 不再复述 host 那串原始报错（界面噪音翻倍，且无新增信息）。
       setMessage({ text: t('write.commit.allFailed'), kind: 'err' })
     } else {
-      setMessage({ text: t('write.commit.failed', { reason: tError(result.error.code, result.error.message) }), kind: 'err' })
+      const analyzed = buildErrorMessage(result.error, result.error.message)
+      setMessage({
+        ...analyzed,
+        text: t('write.commit.failed', { reason: analyzed.text }),
+      })
     }
     setGenerating(false)
   }, [path, api, generating, busy, t])
@@ -2137,17 +2273,11 @@ export function GitPanel(props: {
       await load(true)
       window.dispatchEvent(new CustomEvent('dsh-git-panel:switched'))
     } else {
-      let errMsg = tError(result.error.code, result.error.message || t('panel.opFailed'))
-      let showAuthForm = false
-      if (errMsg.includes('OAuth') || errMsg.includes('Authentication') || errMsg.includes('fatal: could not read Username') || errMsg.includes('terminal prompts disabled')) {
-        errMsg = t('panel.needCredential')
-        showAuthForm = true
-      }
-      setMessage({ text: errMsg, kind: 'err', showAuthForm })
+      setMessage(buildErrorMessage(result.error, result.error.message || t('panel.opFailed')))
     }
     setPendingOp(null)
     setBusy(false)
-  }, [load, t, refreshStatus, refreshStash])
+  }, [load, t, refreshStatus, refreshStash, buildErrorMessage])
 
   const repoName = branches?.repo ?? ''
 
@@ -2541,7 +2671,7 @@ export function GitPanel(props: {
             <div className="dsh-gp-msg-row">
               <span className="dsh-gp-msg-text">
                 {busy ? <span className="dsh-gp-spinner" aria-hidden="true" /> : null}
-                {message.text}
+                <span>{message.text}</span>
               </span>
               {busy ? (
                 <button
@@ -2560,8 +2690,132 @@ export function GitPanel(props: {
                   {icon('close', 12)}
                   <span>{t('menu.cancel')}</span>
                 </button>
+              ) : message.kind === 'err' ? (
+                <button
+                  type="button"
+                  className="dsh-gp-msg-dismiss"
+                  title={t('err.dismiss')}
+                  aria-label={t('err.dismiss')}
+                  onClick={() => setMessage(null)}
+                >
+                  {icon('close', 12)}
+                </button>
               ) : null}
             </div>
+            {!busy && message.kind === 'err' && (message.quickFix || message.raw) ? (
+              <div className="dsh-gp-msg-actions">
+                {message.quickFix?.kind === 'push-upstream' && message.quickFix.remotes.length > 0 ? (() => {
+                  const qf = message.quickFix
+                  const chosen = qf.remotes.includes(selectedPushRemote)
+                    ? selectedPushRemote
+                    : (qf.defaultRemote || qf.remotes[0] || '')
+                  return (
+                    <>
+                      {qf.remotes.length >= 2 ? (
+                        <>
+                          <span className="dsh-gp-msg-remote-label">{t('err.targetRemote')}</span>
+                          <select
+                            className="dsh-gp-msg-select"
+                            aria-label={t('err.targetRemote')}
+                            value={chosen}
+                            onChange={(e) => setSelectedPushRemote(e.target.value)}
+                          >
+                            {qf.remotes.map((r) => (
+                              <option key={r} value={r}>{r}</option>
+                            ))}
+                          </select>
+                        </>
+                      ) : null}
+                      <button
+                        type="button"
+                        className="dsh-gp-btn dsh-gp-msg-fix"
+                        onClick={() => void handleQuickPushUpstream(chosen, qf.branch)}
+                      >
+                        {icon('arrowUp', 12)}
+                        <span>
+                          {qf.remotes.length === 1
+                            ? t('err.fixPushUpstreamTo', { remote: chosen })
+                            : t('err.fixPushUpstream')}
+                        </span>
+                      </button>
+                    </>
+                  )
+                })() : null}
+                {message.quickFix?.kind === 'sync-before-push' ? (
+                  <button
+                    type="button"
+                    className="dsh-gp-btn dsh-gp-msg-fix"
+                    onClick={() => void runWrite('sync')}
+                  >
+                    {icon('sync', 12)}
+                    <span>{t('err.fixSyncBeforePush')}</span>
+                  </button>
+                ) : null}
+                {message.quickFix?.kind === 'stash-changes' ? (
+                  <button
+                    type="button"
+                    className="dsh-gp-btn dsh-gp-msg-fix"
+                    onClick={() => void handleQuickStash()}
+                  >
+                    {icon('save', 12)}
+                    <span>{t('err.fixStashChanges')}</span>
+                  </button>
+                ) : null}
+                {message.quickFix?.kind === 'view-conflicts' ? (
+                  <button
+                    type="button"
+                    className="dsh-gp-btn dsh-gp-msg-fix"
+                    onClick={() => {
+                      const sid = sessionId ?? path
+                      const targetFile = message.quickFix?.kind === 'view-conflicts'
+                        ? (message.quickFix.files?.[0] ?? conflicts[0]?.file)
+                        : conflicts[0]?.file
+                      if (sid) {
+                        reviewStore.openWorkspaceChanges(sid)
+                        if (targetFile) reviewStore.setChangesFile(sid, targetFile, 'worktree')
+                      }
+                      void refreshStatus()
+                    }}
+                  >
+                    {icon('conflict', 12)}
+                    <span>{t('err.fixViewConflicts')}</span>
+                  </button>
+                ) : null}
+                {message.raw ? (
+                  <button
+                    type="button"
+                    className="dsh-gp-msg-toggle"
+                    aria-expanded={rawErrorOpen}
+                    onClick={() => setRawErrorOpen((prev) => !prev)}
+                  >
+                    {icon(rawErrorOpen ? 'chevronDown' : 'chevronRight', 11)}
+                    <span>{t(rawErrorOpen ? 'err.hideRaw' : 'err.showRaw')}</span>
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+            {!busy && message.kind === 'err' && message.raw && rawErrorOpen ? (
+              <div className="dsh-gp-msg-raw-wrap">
+                <div className="dsh-gp-msg-raw-head">
+                  <span>Git stderr</span>
+                  <button
+                    type="button"
+                    className="dsh-gp-msg-toggle"
+                    onClick={() => {
+                      if (navigator?.clipboard?.writeText && message.raw) {
+                        void navigator.clipboard.writeText(message.raw)
+                        setRawCopied(true)
+                        setTimeout(() => setRawCopied(false), 1500)
+                      }
+                    }}
+                  >
+                    {icon(rawCopied ? 'check' : 'copy', 11)}
+                    <span>{t(rawCopied ? 'err.copiedRaw' : 'err.copyRaw')}</span>
+                  </button>
+                </div>
+                <pre className="dsh-gp-msg-raw">{message.raw}</pre>
+              </div>
+            ) : null}
             {/* 模型降级记录：生成结束后保留，让用户知道哪个模型出过错。
                 原始报错很长，放进 tooltip（title）而不是铺在界面上。 */}
             {fallbackNotes.length > 0 ? (

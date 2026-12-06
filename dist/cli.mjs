@@ -16,6 +16,16 @@ var OUTPUT_CAP_BYTES = 1 << 20;
 var DIFF_TEXT_CAP_BYTES = 1 << 21;
 var EMPTY_TREE_SHA = "4b825dc642cb6eb9a060e54bf8d69288fbee4904";
 var COMMIT_CACHE_LIMIT = 400;
+function combineGitFailure(run, fallback) {
+  const err = run.stderr.trim();
+  const out = run.stdout.trim();
+  if (err === "") return out || fallback;
+  if (out !== "" && /CONFLICT|Automatic merge failed|fix conflicts|unmerged|Patch failed/iu.test(out) && !/CONFLICT|Automatic merge failed/iu.test(err)) {
+    return `${err}
+${out}`;
+  }
+  return err;
+}
 function safeRelative(name) {
   if (name === "" || name.startsWith("/") || name.startsWith("\\")) return false;
   if (/^[a-zA-Z]:/u.test(name)) return false;
@@ -333,7 +343,7 @@ var GitService = class {
     const argv = branch.startsWith("origin/") ? ["switch", "-c", branch.slice("origin/".length), "--track", branch] : ["switch", branch];
     const run = await this.runner.run(argv, canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "switch-failed", message: run.stderr.trim() || `git switch ${branch} failed` } };
+      return { ok: false, output: run.stdout, error: { code: "switch-failed", message: combineGitFailure(run, `git switch ${branch} failed`) } };
     }
     this.branchCache.delete(canonical);
     return { ok: true, output: run.stdout.trim() };
@@ -343,7 +353,7 @@ var GitService = class {
     const canonical = await this.requireWorkspace(path);
     const run = await this.runner.run(["pull"], canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "pull-failed", message: run.stderr.trim() || "git pull failed" } };
+      return { ok: false, output: run.stdout, error: { code: "pull-failed", message: combineGitFailure(run, "git pull failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -352,7 +362,7 @@ var GitService = class {
     const canonical = await this.requireWorkspace(path);
     const run = await this.runner.run(["fetch", "--all", "--prune"], canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "fetch-failed", message: run.stderr.trim() || "git fetch failed" } };
+      return { ok: false, output: run.stdout, error: { code: "fetch-failed", message: combineGitFailure(run, "git fetch failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -361,7 +371,7 @@ var GitService = class {
     const canonical = await this.requireWorkspace(path);
     const run = await this.runner.run(["branch", "-m", from, to], canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "rename-failed", message: run.stderr.trim() || "git branch -m failed" } };
+      return { ok: false, output: run.stdout, error: { code: "rename-failed", message: combineGitFailure(run, "git branch -m failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -370,7 +380,7 @@ var GitService = class {
     const canonical = await this.requireWorkspace(path);
     const run = await this.runner.run(["branch", "-D", branch], canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "delete-failed", message: run.stderr.trim() || "git branch -D failed" } };
+      return { ok: false, output: run.stdout, error: { code: "delete-failed", message: combineGitFailure(run, "git branch -D failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -385,7 +395,7 @@ var GitService = class {
     const name = branch.slice(slash + 1);
     const run = await this.runner.run(["push", remote, "--delete", name], canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "delete-failed", message: run.stderr.trim() || "git push --delete failed" } };
+      return { ok: false, output: run.stdout, error: { code: "delete-failed", message: combineGitFailure(run, "git push --delete failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -394,7 +404,7 @@ var GitService = class {
     const canonical = await this.requireWorkspace(path);
     const run = await this.runner.run(["merge", "--no-edit", branch], canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "merge-failed", message: run.stderr.trim() || "git merge failed" } };
+      return { ok: false, output: run.stdout, error: { code: "merge-failed", message: combineGitFailure(run, "git merge failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -451,7 +461,7 @@ var GitService = class {
     }
     const run = await this.runner.run(["add", "--", name], canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "stage-failed", message: run.stderr.trim() || "git add failed" } };
+      return { ok: false, output: run.stdout, error: { code: "stage-failed", message: combineGitFailure(run, "git add failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -464,7 +474,7 @@ var GitService = class {
     }
     const run = await this.runner.run(["reset", "HEAD", "--", name], canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "unstage-failed", message: run.stderr.trim() || "git reset failed" } };
+      return { ok: false, output: run.stdout, error: { code: "unstage-failed", message: combineGitFailure(run, "git reset failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -478,7 +488,7 @@ var GitService = class {
     const argv = untracked ? ["clean", "-fd", "--", name] : ["checkout", "--", name];
     const run = await this.runner.run(argv, canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "discard-failed", message: run.stderr.trim() || "discard failed" } };
+      return { ok: false, output: run.stdout, error: { code: "discard-failed", message: combineGitFailure(run, "discard failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -742,7 +752,7 @@ var GitService = class {
     if (clean === "") return { ok: false, output: "", error: { code: "empty-sha", message: "sha \u4E0D\u80FD\u4E3A\u7A7A" } };
     const run = await this.runner.run(["cherry-pick", clean], canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "cherry-pick-failed", message: run.stderr.trim() || "git cherry-pick failed" } };
+      return { ok: false, output: run.stdout, error: { code: "cherry-pick-failed", message: combineGitFailure(run, "git cherry-pick failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -753,20 +763,89 @@ var GitService = class {
     if (clean === "") return { ok: false, output: "", error: { code: "empty-sha", message: "sha \u4E0D\u80FD\u4E3A\u7A7A" } };
     const run = await this.runner.run(["revert", "--no-edit", clean], canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "revert-failed", message: run.stderr.trim() || "git revert failed" } };
+      return { ok: false, output: run.stdout, error: { code: "revert-failed", message: combineGitFailure(run, "git revert failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
+  }
+  /**
+   * 探测可用于推送绑定的全部真实远端列表与推荐默认远端（仅在无上游分支等场景按需调用，
+   * 正常路径零额外 git 进程）。
+   */
+  async inspectPushTargets(canonical, branchHint) {
+    const [remoteRun, pushDefaultRun, upstreamRun, detectedBranch] = await Promise.all([
+      this.runner.run(["remote"], canonical),
+      this.runner.run(["config", "--get", "remote.pushDefault"], canonical),
+      this.runner.run(["for-each-ref", "--format=%(upstream:remotename)", "refs/heads"], canonical),
+      branchHint && branchHint.trim() !== "" ? Promise.resolve(branchHint.trim()) : this.currentBranch(canonical)
+    ]);
+    const seen = /* @__PURE__ */ new Set();
+    const remotes = [];
+    if (remoteRun.exitCode === 0) {
+      for (const line of remoteRun.stdout.split("\n")) {
+        const name = line.trim();
+        if (name && !seen.has(name)) {
+          seen.add(name);
+          remotes.push(name);
+        }
+      }
+    }
+    const pushDefault = pushDefaultRun.exitCode === 0 ? pushDefaultRun.stdout.trim() : "";
+    let defaultRemote;
+    if (pushDefault && seen.has(pushDefault)) {
+      defaultRemote = pushDefault;
+    } else if (remotes.length > 0) {
+      const counts = /* @__PURE__ */ new Map();
+      if (upstreamRun.exitCode === 0) {
+        for (const line of upstreamRun.stdout.split("\n")) {
+          const r = line.trim();
+          if (r && seen.has(r)) counts.set(r, (counts.get(r) ?? 0) + 1);
+        }
+      }
+      let best = "";
+      let bestCount = 0;
+      for (const [r, c] of counts) {
+        if (c > bestCount) {
+          best = r;
+          bestCount = c;
+        }
+      }
+      if (best) defaultRemote = best;
+      else if (seen.has("origin")) defaultRemote = "origin";
+      else defaultRemote = remotes[0];
+    }
+    return { remotes, defaultRemote, branch: detectedBranch };
+  }
+  /** 为 push / sync 构造结构化失败结果；遇到无上游/无跟踪信息时附带真实远端列表。 */
+  async buildPushOrSyncError(canonical, code, stdout, stderr, fallback) {
+    const rawMsg = stderr.trim() || fallback;
+    const noUpstreamMatch = /current branch\s+(\S+)\s+has no upstream branch/iu.exec(rawMsg);
+    const isNoTracking = noUpstreamMatch !== null || /no configured push destination/iu.test(rawMsg) || /There is no tracking information for the current branch/iu.test(rawMsg) || /no configured pull destination/iu.test(rawMsg);
+    if (isNoTracking) {
+      const targets = await this.inspectPushTargets(canonical, noUpstreamMatch?.[1]);
+      return {
+        ok: false,
+        output: stdout,
+        error: {
+          code,
+          message: rawMsg,
+          remotes: targets.remotes,
+          ...targets.defaultRemote !== void 0 ? { defaultRemote: targets.defaultRemote } : {},
+          ...targets.branch !== "" ? { branch: targets.branch } : {}
+        }
+      };
+    }
+    return { ok: false, output: stdout, error: { code, message: rawMsg } };
   }
   /** 一键同步（git pull --rebase + 有超前则 git push）。 */
   async sync(path) {
     const canonical = await this.requireWorkspace(path);
     const pullRun = await this.runner.run(["pull", "--rebase"], canonical);
     if (pullRun.exitCode !== 0) {
-      return { ok: false, output: pullRun.stdout, error: { code: "sync-pull-failed", message: pullRun.stderr.trim() || "git pull --rebase failed" } };
+      return this.buildPushOrSyncError(canonical, "sync-pull-failed", pullRun.stdout, combineGitFailure(pullRun, "git pull --rebase failed"), "git pull --rebase failed");
     }
     const pushRun = await this.runner.run(["push"], canonical);
     if (pushRun.exitCode !== 0) {
-      return { ok: false, output: pushRun.stdout, error: { code: "sync-push-failed", message: pushRun.stderr.trim() || "git push failed" } };
+      return this.buildPushOrSyncError(canonical, "sync-push-failed", pushRun.stdout, combineGitFailure(pushRun, "git push failed"), "git push failed");
     }
     const out = [pullRun.stdout.trim(), pushRun.stdout.trim()].filter(Boolean).join("\n");
     return { ok: true, output: out || "Sync successful" };
@@ -785,7 +864,7 @@ var GitService = class {
     }
     const commitRun = await this.runner.run(["commit", "-m", clean], canonical);
     if (commitRun.exitCode !== 0) {
-      const msg = commitRun.stderr.trim() || commitRun.stdout.trim() || "git commit failed";
+      const msg = combineGitFailure(commitRun, "git commit failed");
       const isNothingStaged = msg.includes("nothing to commit") || msg.includes("no changes added to commit");
       return {
         ok: false,
@@ -798,14 +877,56 @@ var GitService = class {
     }
     return { ok: true, output: commitRun.stdout.trim() };
   }
-  /** 推送当前分支到上游（git push）。 */
-  async push(path) {
+  /**
+   * 推送当前分支到上游；可选指定目标远端并建立上游跟踪关系（git push --set-upstream）。
+   */
+  async push(path, remote, setUpstream = false) {
     const canonical = await this.requireWorkspace(path);
-    const run = await this.runner.run(["push"], canonical);
-    if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "push-failed", message: run.stderr.trim() || "git push failed" } };
+    if (!setUpstream) {
+      const run2 = await this.runner.run(["push"], canonical);
+      if (run2.exitCode !== 0) {
+        return this.buildPushOrSyncError(canonical, "push-failed", run2.stdout, run2.stderr, "git push failed");
+      }
+      return { ok: true, output: run2.stdout.trim() };
     }
-    return { ok: true, output: run.stdout.trim() };
+    const targets = await this.inspectPushTargets(canonical);
+    if (targets.branch === "") {
+      return { ok: false, output: "", error: { code: "detached-head", message: "You are not currently on a branch (detached HEAD)" } };
+    }
+    if (targets.remotes.length === 0) {
+      return { ok: false, output: "", error: { code: "no-remotes", message: "no configured push destination", remotes: [] } };
+    }
+    const cleanRemote = remote?.trim();
+    let targetRemote;
+    if (cleanRemote !== void 0 && cleanRemote !== "") {
+      if (cleanRemote.startsWith("-") || /\s/u.test(cleanRemote) || !targets.remotes.includes(cleanRemote)) {
+        return { ok: false, output: "", error: { code: "invalid-params", message: `\u672A\u77E5\u6216\u975E\u6CD5\u7684\u8FDC\u7A0B\u4ED3\u5E93\uFF1A${cleanRemote}` } };
+      }
+      targetRemote = cleanRemote;
+    } else if (targets.remotes.length === 1) {
+      targetRemote = targets.remotes[0];
+    } else {
+      return {
+        ok: false,
+        output: "",
+        error: {
+          code: "push-failed",
+          message: `The current branch ${targets.branch} has no upstream branch.`,
+          remotes: targets.remotes,
+          ...targets.defaultRemote !== void 0 ? { defaultRemote: targets.defaultRemote } : {},
+          branch: targets.branch
+        }
+      };
+    }
+    const run = await this.runner.run(["push", "--set-upstream", targetRemote, targets.branch], canonical);
+    if (run.exitCode !== 0) {
+      return this.buildPushOrSyncError(canonical, "push-failed", run.stdout, combineGitFailure(run, "git push failed"), "git push failed");
+    }
+    this.branchCache.delete(canonical);
+    return {
+      ok: true,
+      output: `${targetRemote}/${targets.branch}`
+    };
   }
   /** 暂存列表（git stash list）。 */
   async stashList(path) {
@@ -856,7 +977,7 @@ var GitService = class {
     if (message !== void 0 && message.trim() !== "") argv.push("-m", message.trim());
     const run = await this.runner.run(argv, canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "stash-failed", message: run.stderr.trim() || "git stash push failed" } };
+      return { ok: false, output: run.stdout, error: { code: "stash-failed", message: combineGitFailure(run, "git stash push failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -865,7 +986,7 @@ var GitService = class {
     const canonical = await this.requireWorkspace(path);
     const run = await this.runner.run(["stash", "pop"], canonical);
     if (run.exitCode !== 0) {
-      return { ok: false, output: run.stdout, error: { code: "stash-pop-failed", message: run.stderr.trim() || "git stash pop failed" } };
+      return { ok: false, output: run.stdout, error: { code: "stash-pop-failed", message: combineGitFailure(run, "git stash pop failed") } };
     }
     return { ok: true, output: run.stdout.trim() };
   }
@@ -2340,7 +2461,9 @@ function createApiHandler(service, store, control) {
           return true;
         }
         case "/git-panel/push": {
-          const value = await service.push(root);
+          const remote = field(payload, "remote");
+          const setUpstream = payload?.setUpstream === true;
+          const value = await service.push(root, remote ?? void 0, setUpstream);
           json(res, value.ok ? { ok: true, value } : { ok: false, error: value.error ?? BAD_REQUEST });
           return true;
         }

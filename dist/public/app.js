@@ -26099,6 +26099,315 @@ var import_react_dom = __toESM(require_react_dom(), 1);
 
 // src/client/i18n.ts
 var import_react = __toESM(require_react(), 1);
+
+// src/client/git-error-i18n.ts
+var OP_LABEL = {
+  "push-failed": { zh: "\u63A8\u9001\u5931\u8D25", en: "Push failed" },
+  "pull-failed": { zh: "\u62C9\u53D6\u5931\u8D25", en: "Pull failed" },
+  "fetch-failed": { zh: "\u6293\u53D6\u8FDC\u7A0B\u5931\u8D25", en: "Fetch failed" },
+  "sync-pull-failed": { zh: "\u540C\u6B65\uFF08\u62C9\u53D6\u9636\u6BB5\uFF09\u5931\u8D25", en: "Sync (pull) failed" },
+  "sync-push-failed": { zh: "\u540C\u6B65\uFF08\u63A8\u9001\u9636\u6BB5\uFF09\u5931\u8D25", en: "Sync (push) failed" },
+  "switch-failed": { zh: "\u5207\u6362\u5206\u652F\u5931\u8D25", en: "Branch switch failed" },
+  "merge-failed": { zh: "\u5408\u5E76\u5206\u652F\u5931\u8D25", en: "Merge failed" },
+  "commit-failed": { zh: "\u63D0\u4EA4\u5931\u8D25", en: "Commit failed" },
+  "cherry-pick-failed": { zh: "\u6458\u53D6\u63D0\u4EA4\u5931\u8D25", en: "Cherry-pick failed" },
+  "revert-failed": { zh: "\u64A4\u9500\u63D0\u4EA4\u5931\u8D25", en: "Revert failed" },
+  "rename-failed": { zh: "\u91CD\u547D\u540D\u5206\u652F\u5931\u8D25", en: "Rename branch failed" },
+  "delete-failed": { zh: "\u5220\u9664\u5206\u652F\u5931\u8D25", en: "Delete branch failed" },
+  "stage-failed": { zh: "\u6682\u5B58\u6587\u4EF6\u5931\u8D25", en: "Stage failed" },
+  "unstage-failed": { zh: "\u53D6\u6D88\u6682\u5B58\u5931\u8D25", en: "Unstage failed" },
+  "discard-failed": { zh: "\u653E\u5F03\u66F4\u6539\u5931\u8D25", en: "Discard failed" },
+  "stash-failed": { zh: "\u50A8\u85CF\u6539\u52A8\u5931\u8D25", en: "Stash failed" },
+  "stash-pop-failed": { zh: "\u6062\u590D\u50A8\u85CF\u5931\u8D25", en: "Stash pop failed" },
+  "stash-list-failed": { zh: "\u8BFB\u53D6\u50A8\u85CF\u5217\u8868\u5931\u8D25", en: "Failed to list stash" },
+  "diff-failed": { zh: "\u8BFB\u53D6\u5DEE\u5F02\u5931\u8D25", en: "Failed to read diff" },
+  "show-failed": { zh: "\u8BFB\u53D6\u6587\u4EF6\u5185\u5BB9\u5931\u8D25", en: "Failed to read file from history" }
+};
+var HAS_CJK_RE = /[\u4e00-\u9fff]/u;
+function extractOverwrittenFiles(raw) {
+  const lines = raw.split(/\r?\n/u);
+  const files = [];
+  let collecting = false;
+  for (const line of lines) {
+    if (/would be overwritten by\b/iu.test(line)) {
+      collecting = true;
+      continue;
+    }
+    if (!collecting) continue;
+    if (/^Please\s+(commit|move|remove)/iu.test(line.trim()) || /^Aborting/iu.test(line.trim()) || line.trim() === "") {
+      if (files.length > 0) break;
+      continue;
+    }
+    if (/^\s+\S/u.test(line)) {
+      const clean = line.trim();
+      if (clean) files.push(clean);
+    } else if (files.length > 0) {
+      break;
+    }
+  }
+  return files;
+}
+function extractConflictFiles(raw) {
+  const files = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const line of raw.split(/\r?\n/u)) {
+    const m = /CONFLICT\s*\([^)]+\):\s*(?:Merge conflict in|Rename\/delete in|Modify\/delete in)\s+(.+)$/iu.exec(line.trim());
+    const path = m?.[1]?.trim();
+    if (path && !seen.has(path)) {
+      seen.add(path);
+      files.push(path);
+    }
+  }
+  return files;
+}
+function formatFileSnippet(files, lang2) {
+  if (files.length === 0) return "";
+  const head = files.slice(0, 2).join(lang2 === "zh" ? "\u3001" : ", ");
+  if (files.length <= 2) {
+    return lang2 === "zh" ? `\uFF08\u6D89\u53CA\uFF1A${head}\uFF09` : ` (${head})`;
+  }
+  return lang2 === "zh" ? `\uFF08\u6D89\u53CA\uFF1A${head} \u7B49 ${files.length} \u4E2A\u6587\u4EF6\uFF09` : ` (${head} and ${files.length} files)`;
+}
+function analyzeGitError(error, fallbackText, lang2) {
+  const errObj = typeof error === "string" ? { code: void 0, message: error } : error ?? {};
+  const code = errObj.code;
+  const raw = (errObj.message ?? fallbackText ?? "").trim();
+  const remotes = errObj.remotes;
+  if (code === "detached-head" || /You are not currently on a branch|HEAD detached|not currently on any branch/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u5F53\u524D\u5904\u4E8E\u6E38\u79BB\u72B6\u6001\uFF08HEAD \u672A\u68C0\u51FA\u4EFB\u4F55\u5206\u652F\uFF09\uFF0C\u8BF7\u5148\u5207\u6362\u5230\u76EE\u6807\u5206\u652F\u518D\u63D0\u4EA4\u6216\u63A8\u9001\u3002" : "HEAD is detached and not on any branch. Switch to a branch first.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  const noUpstreamBranchMatch = /current branch\s+(\S+)\s+has no upstream branch/iu.exec(raw);
+  const isNoUpstream = code === "no-remotes" || noUpstreamBranchMatch !== null || /no configured push destination/iu.test(raw) || /There is no tracking information for the current branch/iu.test(raw) || /no configured pull destination/iu.test(raw);
+  if (isNoUpstream) {
+    const branch = errObj.branch ?? noUpstreamBranchMatch?.[1];
+    const bText = branch ? lang2 === "zh" ? `\u300C${branch}\u300D` : ` "${branch}"` : "";
+    if (code === "no-remotes" || remotes !== void 0 && remotes.length === 0) {
+      return {
+        text: lang2 === "zh" ? `\u5F53\u524D\u5206\u652F${bText}\u65E0\u6CD5\u63A8\u9001\u6216\u540C\u6B65\uFF1A\u4ED3\u5E93\u5C1A\u672A\u6DFB\u52A0\u4EFB\u4F55\u8FDC\u7A0B\u4ED3\u5E93\u5730\u5740\uFF0C\u8BF7\u5148\u5173\u8054\u8FDC\u7A0B\u4ED3\u5E93\u3002` : `Cannot push or sync${bText}: no remote repository is configured yet.`,
+        raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+        matchedRule: true
+      };
+    }
+    if (code === "pull-failed") {
+      return {
+        text: lang2 === "zh" ? `\u62C9\u53D6\u5931\u8D25\uFF1A\u5F53\u524D\u5206\u652F${bText}\u5C1A\u672A\u7ED1\u5B9A\u8FDC\u7A0B\u5206\u652F\u3002\u5982\u679C\u662F\u672C\u5730\u65B0\u5206\u652F\u60F3\u9996\u6B21\u4E0A\u4F20\uFF0C\u8BF7\u76F4\u63A5\u70B9\u300C\u63A8\u9001\u300D\uFF1B\u5982\u679C\u60F3\u8DDF\u8E2A\u5DF2\u6709\u8FDC\u7A0B\u5206\u652F\uFF0C\u8BF7\u5728\u4E0B\u65B9\u8FDC\u7A0B\u5206\u652F\u5217\u8868\u53CC\u51FB\u68C0\u51FA\u3002` : `Pull failed: branch${bText} is not tracking a remote branch yet. Push to publish it, or double-click a remote branch to track.`,
+        raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+        matchedRule: true
+      };
+    }
+    const multiRemote = remotes !== void 0 && remotes.length >= 2;
+    return {
+      text: lang2 === "zh" ? `\u5F53\u524D\u5206\u652F${bText}\u5C1A\u672A\u5173\u8054\u8FDC\u7A0B\u4E0A\u6E38\u5206\u652F\uFF0CGit \u65E0\u6CD5\u81EA\u52A8\u786E\u5B9A\u8981\u63A8\u9001\u5230\u54EA\u91CC\u3002${multiRemote ? "\u8BF7\u5728\u4E0B\u65B9\u9009\u62E9\u76EE\u6807\u8FDC\u7AEF\u540E\u70B9\u51FB\u300C\u63A8\u9001\u5E76\u7ED1\u5B9A\u4E0A\u6E38\u300D\uFF1A" : "\u70B9\u51FB\u4E0B\u65B9\u6309\u94AE\u5373\u53EF\u9996\u6B21\u63A8\u9001\u5E76\u7ED1\u5B9A\u4E0A\u6E38\uFF1A"}` : `Current branch${bText} has no upstream branch.${multiRemote ? ' Choose a target remote below and click "Push & Set Upstream":' : " Click below to push and set upstream:"}`,
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      quickFix: {
+        kind: "push-upstream",
+        branch,
+        remotes: remotes ?? [],
+        defaultRemote: errObj.defaultRemote
+      },
+      matchedRule: true
+    };
+  }
+  if (/Updates were rejected because the remote contains work|Updates were rejected because the tip of your current branch is behind|\(non-fast-forward\)|\(fetch first\)/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u63A8\u9001\u88AB\u62D2\u7EDD\uFF1A\u8FDC\u7A0B\u4ED3\u5E93\u5B58\u5728\u4F60\u672C\u5730\u5C1A\u672A\u62C9\u53D6\u7684\u65B0\u63D0\u4EA4\u3002\u8BF7\u70B9\u51FB\u4E0B\u65B9\u300C\u5148\u540C\u6B65\u518D\u63A8\u9001\u300D\u5408\u5165\u8FDC\u7A0B\u66F4\u65B0\u540E\u518D\u91CD\u8BD5\u3002" : "Push rejected because the remote has newer commits. Sync (pull --rebase) and push again.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      quickFix: { kind: "sync-before-push" },
+      matchedRule: true
+    };
+  }
+  if (/CONFLICT\s*\(|Automatic merge failed|fix conflicts and then commit|Resolve all conflicts manually|unmerged files|needs merge|unresolved conflict|resolve your current index first|could not apply\s+[0-9a-f]+/iu.test(raw)) {
+    const files = extractConflictFiles(raw);
+    return {
+      text: lang2 === "zh" ? `\u53D1\u751F\u5408\u5E76\u51B2\u7A81${formatFileSnippet(files, "zh")}\uFF1AGit \u65E0\u6CD5\u81EA\u52A8\u5408\u5E76\u90E8\u5206\u5DEE\u5F02\uFF0C\u8BF7\u5148\u89E3\u51B3\u51B2\u7A81\u5E76\u4FDD\u5B58\u540E\u518D\u63D0\u4EA4\u3002` : `Conflict detected${formatFileSnippet(files, "en")}. Resolve conflicts and commit the result.`,
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      quickFix: { kind: "view-conflicts", files },
+      matchedRule: true
+    };
+  }
+  if (/local changes to the following files would be overwritten|Untracked working tree files would be overwritten|cannot pull with rebase:\s*You have unstaged changes|Please commit your changes or stash them|cannot (?:switch|checkout).*uncommitted changes/iu.test(raw)) {
+    const files = extractOverwrittenFiles(raw);
+    const isUntracked = /Untracked working tree files/iu.test(raw);
+    return {
+      text: lang2 === "zh" ? `\u64CD\u4F5C\u88AB\u963B\u6B62\uFF1A\u5DE5\u4F5C\u533A\u5B58\u5728\u672A\u63D0\u4EA4${isUntracked ? "\uFF08\u6216\u540C\u540D\u672A\u8DDF\u8E2A\uFF09" : ""}\u7684\u672C\u5730\u6539\u52A8${formatFileSnippet(files, "zh")}\uFF0C\u7EE7\u7EED\u6267\u884C\u4F1A\u88AB\u8986\u76D6\u3002\u8BF7\u5148\u300C\u63D0\u4EA4\u300D\u6216\u70B9\u51FB\u4E0B\u65B9\u300C\u5148\u50A8\u85CF\u6539\u52A8\u300D\u540E\u518D\u91CD\u8BD5\u3002` : `Blocked by local uncommitted${isUntracked ? " or untracked" : ""} changes${formatFileSnippet(files, "en")}. Commit or stash them before retrying.`,
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      quickFix: { kind: "stash-changes" },
+      matchedRule: true
+    };
+  }
+  if (/MERGE_HEAD exists|CHERRY_PICK_HEAD exists|REVERT_HEAD exists|You are in the middle of a rebase|already a rebase-(?:apply|merge) directory|You have not concluded your merge/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u5F53\u524D\u4ED3\u5E93\u6709\u672A\u5B8C\u6210\u7684\u5408\u5E76\u3001\u53D8\u57FA\u6216\u6458\u53D6\u6D41\u7A0B\uFF0C\u8BF7\u5148\u5904\u7406\u5E76\u63D0\u4EA4\uFF08\u6216\u4E2D\u6B62\u8BE5\u6D41\u7A0B\uFF09\u540E\u518D\u8BD5\u3002" : "A merge, rebase, or cherry-pick is already in progress. Finish or abort it first.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/OAuth|Authentication failed|Invalid username or password|HTTP Basic:\s*Access denied|could not read Username|terminal prompts disabled|could not read Password|401 Unauthorized/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u7F3A\u5C11 Git \u8BBF\u95EE\u51ED\u636E\u6216\u8BA4\u8BC1\u5DF2\u5931\u6548\uFF0C\u8BF7\u5728\u4E0B\u65B9\u76F4\u63A5\u8F93\u5165\u8D26\u53F7\u548C\u5BC6\u7801 / Token \u5E76\u4FDD\u5B58\uFF1A" : "Git authentication failed or credentials are missing. Enter and save them below:",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      showAuthForm: true,
+      matchedRule: true
+    };
+  }
+  if (/Permission denied \(publickey|Host key verification failed|No supported authentication methods available/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "SSH \u516C\u94A5\u8BA4\u8BC1\u88AB\u62D2\u7EDD\uFF1A\u8BF7\u68C0\u67E5\u672C\u673A SSH \u5BC6\u94A5\u662F\u5426\u5DF2\u6DFB\u52A0\u5230 Git \u5E73\u53F0\u4E14\u6B63\u5728\u8FD0\u884C\u3002" : "SSH authentication failed. Verify your SSH key configuration and agent.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/pre-receive hook declined|protected branch|You are not allowed to push|403 Forbidden|insufficient permission|remote:\s*GitLab:\s*You are not allowed/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u63A8\u9001\u88AB\u8FDC\u7A0B\u62D2\u7EDD\uFF1A\u4F60\u6CA1\u6709\u8BE5\u5206\u652F\u7684\u5199\u5165\u6743\u9650\uFF0C\u6216\u76EE\u6807\u5C5E\u4E8E\u53D7\u4FDD\u62A4\u5206\u652F\uFF08\u5EFA\u8BAE\u65B0\u5EFA\u7279\u6027\u5206\u652F\u63A8\u9001\u5E76\u53D1\u8D77\u5408\u5E76\u8BF7\u6C42\uFF09\u3002" : "Push declined by remote: insufficient permissions or target branch is protected.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  const resolveHostMatch = /Could not resolve host:\s*([^\s'"]+)/iu.exec(raw);
+  if (resolveHostMatch) {
+    const host = resolveHostMatch[1];
+    return {
+      text: lang2 === "zh" ? `\u65E0\u6CD5\u8BBF\u95EE\u8FDC\u7A0B\u4ED3\u5E93\uFF1A\u57DF\u540D\u300C${host}\u300D\u89E3\u6790\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u8FDE\u63A5\u3001DNS \u6216\u4EE3\u7406\u8BBE\u7F6E\u3002` : `Could not resolve remote host "${host}". Check network, DNS, or proxy settings.`,
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/Failed to connect to|Connection refused|Connection timed out|Recv failure|OpenSSL|SSL certificate problem|schannel:|unable to access .*Recv failure|Empty reply from server/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u8FDE\u63A5\u8FDC\u7A0B\u4ED3\u5E93\u5931\u8D25\uFF08\u7F51\u7EDC\u8D85\u65F6\u3001\u4EE3\u7406\u5F02\u5E38\u6216 SSL \u8BC1\u4E66\u9519\u8BEF\uFF09\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u6216\u4EE3\u7406\u914D\u7F6E\u540E\u91CD\u8BD5\u3002" : "Failed to connect to remote repository (network timeout, proxy error, or SSL issue).",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/Repository .+ not found|does not appear to be a git repository|Could not read from remote repository/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u627E\u4E0D\u5230\u6307\u5B9A\u8FDC\u7A0B\u4ED3\u5E93\u6216\u65E0\u8BFB\u53D6\u6743\u9650\uFF0C\u8BF7\u68C0\u67E5\u8FDC\u7A0B\u5730\u5740\u548C\u4ED3\u5E93\u8DEF\u5F84\u662F\u5426\u6B63\u786E\u3002" : "Remote repository not found or inaccessible. Check remote URL and permissions.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/Another git process seems to be running|Unable to create ['"].*\.lock['"]/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u4ED3\u5E93\u64CD\u4F5C\u88AB\u9501\u5B9A\uFF1A\u6709\u53E6\u4E00\u4E2A Git \u8FDB\u7A0B\u6B63\u5728\u8FD0\u884C\uFF0C\u6216\u5B58\u5728\u6B8B\u7559 .git/index.lock \u9501\u6587\u4EF6\uFF08\u786E\u8BA4\u65E0\u5176\u5B83 Git \u7A0B\u5E8F\u540E\u53EF\u6E05\u7406\u8BE5\u9501\u6587\u4EF6\uFF09\u3002" : "Repository is locked by another Git process or a stale .lock file.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/Author identity unknown|Please tell me who you are/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u5C1A\u672A\u914D\u7F6E Git \u63D0\u4EA4\u8005\u59D3\u540D\u4E0E\u90AE\u7BB1\uFF08user.name / user.email\uFF09\uFF0C\u8BF7\u5148\u5728\u7EC8\u7AEF\u6216\u4ED3\u5E93\u914D\u7F6E\u540E\u518D\u63D0\u4EA4\u3002" : "Git author identity is not configured (user.name / user.email). Configure it before committing.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  const existsMatch = /branch named ['"]([^'"]+)['"] already exists/iu.exec(raw);
+  if (existsMatch) {
+    return {
+      text: lang2 === "zh" ? `\u5206\u652F\u300C${existsMatch[1]}\u300D\u5DF2\u5B58\u5728\uFF0C\u8BF7\u6362\u4E00\u4E2A\u5176\u4ED6\u540D\u79F0\u3002` : `Branch "${existsMatch[1]}" already exists.`,
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  const notMergedMatch = /The branch ['"]([^'"]+)['"] is not fully merged/iu.exec(raw);
+  if (notMergedMatch) {
+    return {
+      text: lang2 === "zh" ? `\u5206\u652F\u300C${notMergedMatch[1]}\u300D\u5C1A\u6709\u672A\u5408\u5E76\u5230\u5F53\u524D\u5206\u652F\u7684\u63D0\u4EA4\uFF0C\u5B89\u5168\u5220\u9664\u5DF2\u963B\u6B62\u3002` : `Branch "${notMergedMatch[1]}" is not fully merged.`,
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/checked out at|which you are currently on/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u65E0\u6CD5\u5220\u9664\u5F53\u524D\u6B63\u68C0\u51FA\u4F7F\u7528\u7684\u5206\u652F\uFF0C\u8BF7\u5148\u5207\u6362\u5230\u5176\u4ED6\u5206\u652F\u3002" : "Cannot delete the branch you are currently checked out on.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/is not a valid branch name/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u975E\u6CD5\u5206\u652F\u540D\u79F0\uFF0C\u8BF7\u52FF\u5305\u542B\u7A7A\u683C\u6216\u7279\u6B8A\u7981\u6B62\u5B57\u7B26\u3002" : "Invalid branch name.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/invalid reference:|pathspec ['"].+['"] did not match|not something we can merge|bad revision|unknown revision/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u627E\u4E0D\u5230\u76EE\u6807\u5206\u652F\u3001\u63D0\u4EA4\u54C8\u5E0C\u6216\u6587\u4EF6\u8DEF\u5F84\uFF0C\u8BF7\u5237\u65B0\u5206\u652F\u4E0E\u5DE5\u4F5C\u533A\u5217\u8868\u540E\u91CD\u8BD5\u3002" : "Target branch, revision, or file path was not found. Refresh and retry.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/No stash entries found/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u50A8\u85CF\u533A\u4E3A\u7A7A\uFF0C\u6CA1\u6709\u53EF\u6062\u590D\u7684\u50A8\u85CF\u8BB0\u5F55\u3002" : "No stash entries found.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/nothing to commit|no changes added to commit/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u6682\u5B58\u533A\u4E3A\u7A7A\uFF0C\u6CA1\u6709\u8981\u63D0\u4EA4\u7684\u6539\u52A8\u3002" : "Nothing is staged to commit.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/The previous cherry-pick is now empty/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u8BE5\u63D0\u4EA4\u7684\u66F4\u6539\u5DF2\u5728\u5F53\u524D\u5206\u652F\u5B58\u5728\uFF0C\u65E0\u9700\u91CD\u590D\u6458\u53D6\u3002" : "The cherry-pick result is empty because changes are already applied.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/refusing to merge unrelated histories/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u4E24\u4E2A\u5206\u652F\u6CA1\u6709\u5171\u540C\u63D0\u4EA4\u5386\u53F2\uFF0CGit \u9ED8\u8BA4\u62D2\u7EDD\u5408\u5E76\u3002" : "Refusing to merge unrelated histories.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/Filename too long/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u6587\u4EF6\u8DEF\u5F84\u8D85\u51FA Windows \u9ED8\u8BA4\u957F\u5EA6\u9650\u5236\uFF0C\u5EFA\u8BAE\u5F00\u542F Git \u957F\u8DEF\u5F84\u652F\u6301\uFF08git config --global core.longpaths true\uFF09\u3002" : "Filename too long for Windows path limit (enable git core.longpaths).",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (/pre-commit|commit-msg|hook declined|prepare-commit-msg/iu.test(raw)) {
+    return {
+      text: lang2 === "zh" ? "\u64CD\u4F5C\u88AB Git \u94A9\u5B50\uFF08Hook\uFF0C\u5982\u683C\u5F0F/\u63D0\u4EA4\u89C4\u8303\u68C0\u67E5\uFF09\u62E6\u622A\uFF0C\u8BF7\u5C55\u5F00\u4E0B\u65B9\u539F\u59CB\u62A5\u9519\u67E5\u770B\u5177\u4F53\u6821\u9A8C\u5931\u8D25\u4FE1\u606F\u3002" : "Blocked by a Git hook. Expand the raw error below for details.",
+      raw: raw && !HAS_CJK_RE.test(raw) ? raw : void 0,
+      matchedRule: true
+    };
+  }
+  if (code !== void 0 && OP_LABEL[code] !== void 0) {
+    const label = OP_LABEL[code][lang2];
+    if (raw === "") {
+      return { text: label, matchedRule: true };
+    }
+    if (lang2 === "zh" && !HAS_CJK_RE.test(raw)) {
+      return {
+        text: `${label}\uFF1A\u9047\u5230\u672A\u6536\u5F55\u7684 Git \u5F02\u5E38\uFF0C\u8BF7\u67E5\u770B\u4E0B\u65B9\u539F\u59CB\u62A5\u9519\u4E86\u89E3\u8BE6\u60C5\u3002`,
+        raw,
+        matchedRule: false
+      };
+    }
+    return {
+      text: `${label}\uFF1A${raw}`,
+      matchedRule: true
+    };
+  }
+  return {
+    text: raw || (lang2 === "zh" ? "\u64CD\u4F5C\u5931\u8D25" : "Operation failed"),
+    matchedRule: false
+  };
+}
+
+// src/client/i18n.ts
 var DICTS = {
   zh: {
     // 顶部工作台与全局外壳
@@ -26448,7 +26757,21 @@ var DICTS = {
     "review.author": "\u4F5C\u8005",
     "review.date": "\u65E5\u671F",
     "review.commit": "\u63D0\u4EA4",
-    "review.parents": "\u7236\u63D0\u4EA4"
+    "review.parents": "\u7236\u63D0\u4EA4",
+    // 报错展示与一键自愈
+    "err.showRaw": "\u67E5\u770B\u539F\u59CB\u62A5\u9519",
+    "err.hideRaw": "\u6536\u8D77\u539F\u59CB\u62A5\u9519",
+    "err.copyRaw": "\u590D\u5236",
+    "err.copiedRaw": "\u5DF2\u590D\u5236",
+    "err.dismiss": "\u5173\u95ED\u63D0\u793A",
+    "err.targetRemote": "\u76EE\u6807\u8FDC\u7AEF",
+    "err.fixPushUpstream": "\u63A8\u9001\u5E76\u7ED1\u5B9A\u4E0A\u6E38",
+    "err.fixPushUpstreamTo": "\u63A8\u9001\u5E76\u7ED1\u5B9A\u5230 {remote}",
+    "err.fixSyncBeforePush": "\u5148\u540C\u6B65\u518D\u63A8\u9001",
+    "err.fixStashChanges": "\u5148\u50A8\u85CF\u6539\u52A8",
+    "err.fixStashedDone": "\u5DF2\u5C06\u672C\u5730\u6539\u52A8\u5B89\u5168\u6536\u8FDB\u50A8\u85CF\u533A\uFF0C\u8BF7\u91CD\u65B0\u6267\u884C\u521A\u624D\u7684\u64CD\u4F5C\uFF08\u5B8C\u6210\u540E\u70B9\u300C\u6062\u590D\u50A8\u85CF\u300D\u5373\u53EF\u53D6\u56DE\uFF09",
+    "err.fixViewConflicts": "\u524D\u5F80\u89E3\u51B3\u51B2\u7A81",
+    "err.pushUpstreamDone": "\u5DF2\u6210\u529F\u63A8\u9001\u5E76\u5173\u8054\u4E0A\u6E38 {target}"
   },
   en: {
     // Top workbench shell
@@ -26798,7 +27121,21 @@ var DICTS = {
     "review.author": "Author",
     "review.date": "Date",
     "review.commit": "Commit",
-    "review.parents": "Parents"
+    "review.parents": "Parents",
+    // Error details & quick fixes
+    "err.showRaw": "Show raw error",
+    "err.hideRaw": "Hide raw error",
+    "err.copyRaw": "Copy",
+    "err.copiedRaw": "Copied",
+    "err.dismiss": "Dismiss",
+    "err.targetRemote": "Remote",
+    "err.fixPushUpstream": "Push & set upstream",
+    "err.fixPushUpstreamTo": "Push & bind to {remote}",
+    "err.fixSyncBeforePush": "Sync & push",
+    "err.fixStashChanges": "Stash changes",
+    "err.fixStashedDone": 'Local changes stashed safely. Retry your action now (use "Restore stash" later).',
+    "err.fixViewConflicts": "Resolve conflicts",
+    "err.pushUpstreamDone": "Pushed and set upstream to {target}"
   }
 };
 var locale = null;
@@ -26903,16 +27240,34 @@ function translateParameterizedHostError(code, fallback, activeLang) {
   }
   return null;
 }
-function tError(code, fallback) {
-  if (fallback.includes(TIMEOUT_TOKEN) || fallback.includes("\u8D85\u65F6") || fallback.includes("timed out")) {
-    return HOST_ERRORS.timeout[lang];
+function analyzeError(error, fallback) {
+  const errObj = typeof error === "string" ? { message: error } : error ?? {};
+  const raw = (errObj.message ?? fallback ?? "").trim();
+  const code = errObj.code;
+  if (code === "timeout" || raw.includes(TIMEOUT_TOKEN) || raw.includes("\u8D85\u65F6")) {
+    return {
+      text: HOST_ERRORS.timeout[lang],
+      ...raw && !raw.includes("\u8D85\u65F6") ? { raw } : {},
+      matchedRule: true
+    };
   }
   if (code !== void 0) {
-    const paramText = translateParameterizedHostError(code, fallback, lang);
-    if (paramText !== null) return paramText;
-    if (HOST_ERRORS[code] !== void 0) return HOST_ERRORS[code][lang];
+    const paramText = translateParameterizedHostError(code, raw || fallback, lang);
+    if (paramText !== null) return { text: paramText, matchedRule: true };
+    if (HOST_ERRORS[code] !== void 0) return { text: HOST_ERRORS[code][lang], matchedRule: true };
   }
-  return fallback;
+  const analyzed = analyzeGitError(errObj, raw || fallback, lang);
+  if (!analyzed.matchedRule && (raw.includes("timed out") || fallback.includes("timed out"))) {
+    return {
+      text: HOST_ERRORS.timeout[lang],
+      ...raw ? { raw } : {},
+      matchedRule: true
+    };
+  }
+  return analyzed;
+}
+function tError(code, fallback) {
+  return analyzeError(code !== void 0 ? { code, message: fallback } : fallback, fallback).text;
 }
 function t(key, params) {
   const text = DICTS[lang][key] ?? DICTS.zh[key] ?? key;
@@ -27445,8 +27800,12 @@ var GitPanelApi = class {
     if (final !== null) return final;
     return { ok: false, error: { code: "internal", message: "stream ended without a result" } };
   }
-  push(path) {
-    return post("/git-panel/push", { path });
+  push(path, opts) {
+    return post("/git-panel/push", {
+      path,
+      ...opts?.remote !== void 0 && opts.remote !== "" ? { remote: opts.remote } : {},
+      ...opts?.setUpstream ? { setUpstream: true } : {}
+    });
   }
   sync(path) {
     return post("/git-panel/sync", { path });
@@ -28600,8 +28959,8 @@ body[data-ds-custom-theme] .dsh-gp-changes-pre {
 .dsh-gp-badge.current { background:var(--current); color:#fff; font-weight:600; }
 .dsh-gp-badge.ahead { color:var(--current); background:color-mix(in srgb, var(--current) 11%, transparent); font-weight:600; }
 .dsh-gp-badge.behind { color:var(--accent); background:color-mix(in srgb, var(--accent) 11%, transparent); font-weight:600; }
-.dsh-gp-msg { margin:6px 10px; padding:7px 9px; border-radius:6px; font-size:11.5px;
-  background:var(--panel-bg); white-space:pre-wrap; word-break:break-all; }
+.dsh-gp-msg { margin:6px 10px; padding:8px 10px; border-radius:6px; font-size:11.5px; line-height:1.5;
+  background:var(--panel-bg); white-space:normal; word-break:break-word; }
 .dsh-gp-msg.err { border:1px solid color-mix(in srgb, var(--danger) 45%, transparent); background:color-mix(in srgb, var(--danger) 8%, var(--panel-bg)); color:var(--danger); }
 .dsh-gp-msg.ok { border:1px solid color-mix(in srgb, var(--current) 45%, transparent); background:color-mix(in srgb, var(--current) 8%, var(--panel-bg)); color:var(--current); }
 .dsh-gp-menu-backdrop { position:fixed; inset:0; z-index:950; }
@@ -28742,9 +29101,34 @@ body[data-ds-custom-theme] .dsh-gp-changes-pre {
 .dsh-gp-changes-item:hover .dsh-gp-act, .dsh-gp-act:focus-visible { opacity:1; }
 .dsh-gp-act:hover { background:var(--panel-bg); border-color:var(--control-border); color:var(--fg); }
 .dsh-gp-act.danger:hover { color:var(--danger); border-color:color-mix(in srgb, var(--danger) 45%, transparent); }
-.dsh-gp-msg-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-.dsh-gp-msg-text { display:inline-flex; align-items:center; gap:6px; min-width:0; }
-.dsh-gp-msg-text .dsh-gp-spinner { color:var(--accent); }
+.dsh-gp-msg-row { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.dsh-gp-msg-text { display:inline-flex; align-items:flex-start; gap:6px; min-width:0; flex:1; white-space:pre-wrap; word-break:break-word; }
+.dsh-gp-msg-text .dsh-gp-spinner { color:var(--accent); margin-top:2px; flex:none; }
+.dsh-gp-msg-dismiss { flex:none; width:18px; height:18px; padding:0; display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid transparent; border-radius:4px; background:transparent; color:var(--muted); cursor:pointer;
+  transition:background .12s ease, color .12s ease; }
+.dsh-gp-msg-dismiss:hover { background:color-mix(in srgb, var(--fg) 8%, transparent); color:var(--fg); }
+.dsh-gp-msg-dismiss:focus-visible, .dsh-gp-msg-toggle:focus-visible, .dsh-gp-msg-select:focus-visible {
+  outline:1.5px solid var(--accent); outline-offset:1px; }
+.dsh-gp-msg-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:7px; }
+.dsh-gp-msg-remote-label { font-size:11px; color:var(--muted); }
+.dsh-gp-msg-select { height:24px; max-width:140px; padding:0 6px; font-size:11px; color:var(--fg);
+  background:var(--panel-bg); border:1px solid var(--control-border); border-radius:5px; cursor:pointer; }
+.dsh-gp-msg-fix { border-color:color-mix(in srgb, var(--accent) 45%, transparent);
+  background:color-mix(in srgb, var(--accent) 12%, var(--panel-bg)); color:var(--accent); font-weight:600; }
+.dsh-gp-msg-fix:hover:not(:disabled) { border-color:var(--accent);
+  background:color-mix(in srgb, var(--accent) 18%, var(--panel-bg)); }
+.dsh-gp-msg-toggle { display:inline-flex; align-items:center; gap:3px; padding:2px 6px; height:22px;
+  font-size:11px; color:var(--muted); background:transparent; border:1px solid transparent;
+  border-radius:4px; cursor:pointer; transition:background .12s ease, color .12s ease; }
+.dsh-gp-msg-toggle:hover { background:color-mix(in srgb, var(--fg) 7%, transparent); color:var(--fg); }
+.dsh-gp-msg-raw-wrap { margin-top:6px; border:1px solid color-mix(in srgb, var(--danger) 24%, var(--border));
+  border-radius:5px; background:color-mix(in srgb, var(--bg) 72%, var(--panel-bg)); overflow:hidden; }
+.dsh-gp-msg-raw-head { display:flex; align-items:center; justify-content:space-between; padding:3px 7px;
+  border-bottom:1px solid color-mix(in srgb, var(--danger) 16%, var(--border)); font-size:10.5px; color:var(--muted); }
+.dsh-gp-msg-raw { margin:0; padding:6px 8px; max-height:140px; overflow:auto; font-size:10.5px; line-height:1.45;
+  font-family:var(--ds-font-family-code,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);
+  color:var(--fg); opacity:0.88; white-space:pre-wrap; word-break:break-word; user-select:text; }
 .dsh-gp-cancel { display:inline-flex; align-items:center; gap:4px; flex:none; cursor:pointer;
   font-size:10.5px; line-height:1; padding:3px 7px; border-radius:5px;
   color:var(--danger); background:transparent; border:1px solid color-mix(in srgb, var(--danger) 40%, transparent);
@@ -29755,6 +30139,12 @@ function GitPanel(props) {
   pathRef.current = path;
   const [busy, setBusyState] = (0, import_react7.useState)(() => GLOBAL_GIT_BUSY_MAP.get(path)?.busy ?? false);
   const [message, setMessageState] = (0, import_react7.useState)(() => GLOBAL_GIT_BUSY_MAP.get(path)?.message ?? null);
+  const [rawErrorOpen, setRawErrorOpen] = (0, import_react7.useState)(false);
+  const [rawCopied, setRawCopied] = (0, import_react7.useState)(false);
+  const [selectedPushRemote, setSelectedPushRemote] = (0, import_react7.useState)(() => {
+    const qf = GLOBAL_GIT_BUSY_MAP.get(path)?.message?.quickFix;
+    return qf?.kind === "push-upstream" ? qf.defaultRemote || qf.remotes[0] || "" : "";
+  });
   const [pendingOp, setPendingOpState] = (0, import_react7.useState)(() => GLOBAL_GIT_BUSY_MAP.get(path)?.pendingOp ?? null);
   const setBusy = (val) => {
     setBusyState(val);
@@ -29768,9 +30158,42 @@ function GitPanel(props) {
   };
   const setMessage = (msg) => {
     setMessageState(msg);
+    setRawErrorOpen(false);
+    setRawCopied(false);
+    if (msg?.quickFix?.kind === "push-upstream") {
+      setSelectedPushRemote(msg.quickFix.defaultRemote || msg.quickFix.remotes[0] || "");
+    }
     const cur = GLOBAL_GIT_BUSY_MAP.get(path) || {};
     GLOBAL_GIT_BUSY_MAP.set(path, { ...cur, message: msg });
   };
+  const buildErrorMessage = (0, import_react7.useCallback)((error, fallback) => {
+    const analyzed = analyzeError(error, fallback);
+    let quickFix = analyzed.quickFix;
+    if (quickFix?.kind === "push-upstream" && quickFix.remotes.length === 0) {
+      const inferred = [];
+      for (const row of branchesRef.current?.remote ?? []) {
+        const slash = row.name.indexOf("/");
+        if (slash > 0) {
+          const r = row.name.slice(0, slash);
+          if (!inferred.includes(r)) inferred.push(r);
+        }
+      }
+      if (inferred.length > 0) {
+        quickFix = {
+          ...quickFix,
+          remotes: inferred,
+          defaultRemote: quickFix.defaultRemote || (inferred.includes("origin") ? "origin" : inferred[0])
+        };
+      }
+    }
+    return {
+      text: analyzed.text,
+      kind: "err",
+      ...analyzed.raw ? { raw: analyzed.raw } : {},
+      ...analyzed.showAuthForm ? { showAuthForm: true } : {},
+      ...quickFix ? { quickFix } : {}
+    };
+  }, []);
   (0, import_react7.useEffect)(() => {
     if (!message || message.kind !== "ok" || busy || message.showAuthForm) return;
     const timer = setTimeout(() => {
@@ -29784,11 +30207,19 @@ function GitPanel(props) {
     setStagedStats({});
     setUnstagedStats({});
     setStash(null);
+    setRawErrorOpen(false);
+    setRawCopied(false);
     const globalState = GLOBAL_GIT_BUSY_MAP.get(path);
     if (globalState) {
       if (globalState.busy !== void 0) setBusyState(globalState.busy);
       if (globalState.pendingOp !== void 0) setPendingOpState(globalState.pendingOp);
-      if (globalState.message !== void 0) setMessageState(globalState.message);
+      if (globalState.message !== void 0) {
+        setMessageState(globalState.message ?? null);
+        const qf = globalState.message?.quickFix;
+        if (qf?.kind === "push-upstream") {
+          setSelectedPushRemote(qf.defaultRemote || qf.remotes[0] || "");
+        }
+      }
     }
   }, [path]);
   const [menu, setMenu] = (0, import_react7.useState)(null);
@@ -29862,7 +30293,7 @@ function GitPanel(props) {
         }
       }
       if (!silent) {
-        if (!b.ok) setMessage({ text: tError(b.error.code, b.error.message), kind: "err" });
+        if (!b.ok) setMessage(buildErrorMessage(b.error, b.error.message));
         setLoading(false);
       }
     } finally {
@@ -30027,7 +30458,7 @@ function GitPanel(props) {
       result = { ok: false, error: { code: "internal", message: error instanceof Error ? error.message : String(error) } };
     }
     if (result.ok) {
-      setMessage({ text: result.output ?? t2("op.ok"), kind: "ok" });
+      setMessage({ text: result.value.output || t2("op.ok"), kind: "ok" });
       if (action === "commit" || action === "stash-pop") setCommitMsg("");
       void refreshStatus();
       void refreshStash();
@@ -30035,17 +30466,60 @@ function GitPanel(props) {
       onRefreshStatus?.();
       window.dispatchEvent(new CustomEvent("dsh-git-panel:switched"));
     } else {
-      let errMsg = tError(result.error?.code, result.error?.message ?? t2("op.failed"));
-      let showAuthForm = false;
-      if (errMsg.includes("OAuth") || errMsg.includes("Authentication") || errMsg.includes("fatal: could not read Username") || errMsg.includes("terminal prompts disabled")) {
-        errMsg = t2("panel.needCredential");
-        showAuthForm = true;
-      }
-      setMessage({ text: errMsg, kind: "err", showAuthForm });
+      setMessage(buildErrorMessage(result.error, result.error.message || t2("op.failed")));
     }
     setPendingOp(null);
     setBusy(false);
-  }, [path, api, busy, commitMsg, t2, refreshStatus, refreshStash, load, onRefreshStatus, staged.length]);
+  }, [path, api, busy, commitMsg, t2, refreshStatus, refreshStash, load, onRefreshStatus, staged.length, buildErrorMessage]);
+  const handleQuickPushUpstream = (0, import_react7.useCallback)(async (remote, branch) => {
+    if (!path || busy || !remote) return;
+    setBusy(true);
+    setPendingOp("push");
+    setMessage({ text: t2("op.pushing"), kind: "ok" });
+    let result;
+    try {
+      result = await api.push(path, { remote, setUpstream: true });
+    } catch (error) {
+      result = { ok: false, error: { code: "internal", message: error instanceof Error ? error.message : String(error) } };
+    }
+    if (result.ok) {
+      const target = result.value.output && result.value.output.includes("/") ? result.value.output : `${remote}${branch ? `/${branch}` : ""}`;
+      setMessage({ text: t2("err.pushUpstreamDone", { target }), kind: "ok" });
+      void refreshStatus();
+      void refreshStash();
+      await load(true);
+      onRefreshStatus?.();
+      window.dispatchEvent(new CustomEvent("dsh-git-panel:switched"));
+    } else {
+      setMessage(buildErrorMessage(result.error, result.error.message || t2("op.failed")));
+    }
+    setPendingOp(null);
+    setBusy(false);
+  }, [path, api, busy, t2, refreshStatus, refreshStash, load, onRefreshStatus, buildErrorMessage]);
+  const handleQuickStash = (0, import_react7.useCallback)(async () => {
+    if (!path || busy) return;
+    setBusy(true);
+    setPendingOp("stash-push");
+    setMessage({ text: t2("panel.running", { label: t2("write.stash") }), kind: "ok" });
+    let result;
+    try {
+      result = await api.stashPush(path);
+    } catch (error) {
+      result = { ok: false, error: { code: "internal", message: error instanceof Error ? error.message : String(error) } };
+    }
+    if (result.ok) {
+      setMessage({ text: t2("err.fixStashedDone"), kind: "ok" });
+      void refreshStatus();
+      void refreshStash();
+      void load(true);
+      onRefreshStatus?.();
+      window.dispatchEvent(new CustomEvent("dsh-git-panel:switched"));
+    } else {
+      setMessage(buildErrorMessage(result.error, result.error.message || t2("op.failed")));
+    }
+    setPendingOp(null);
+    setBusy(false);
+  }, [path, api, busy, t2, refreshStatus, refreshStash, load, onRefreshStatus, buildErrorMessage]);
   const confirmDiscard = (0, import_react7.useCallback)(async () => {
     if (!discardTarget) return;
     const { file, untracked } = discardTarget;
@@ -30196,7 +30670,11 @@ function GitPanel(props) {
     } else if (result.error.code === "generate-failed" && fallbackCountRef.current > 0) {
       setMessage({ text: t2("write.commit.allFailed"), kind: "err" });
     } else {
-      setMessage({ text: t2("write.commit.failed", { reason: tError(result.error.code, result.error.message) }), kind: "err" });
+      const analyzed = buildErrorMessage(result.error, result.error.message);
+      setMessage({
+        ...analyzed,
+        text: t2("write.commit.failed", { reason: analyzed.text })
+      });
     }
     setGenerating(false);
   }, [path, api, generating, busy, t2]);
@@ -30233,17 +30711,11 @@ function GitPanel(props) {
       await load(true);
       window.dispatchEvent(new CustomEvent("dsh-git-panel:switched"));
     } else {
-      let errMsg = tError(result.error.code, result.error.message || t2("panel.opFailed"));
-      let showAuthForm = false;
-      if (errMsg.includes("OAuth") || errMsg.includes("Authentication") || errMsg.includes("fatal: could not read Username") || errMsg.includes("terminal prompts disabled")) {
-        errMsg = t2("panel.needCredential");
-        showAuthForm = true;
-      }
-      setMessage({ text: errMsg, kind: "err", showAuthForm });
+      setMessage(buildErrorMessage(result.error, result.error.message || t2("panel.opFailed")));
     }
     setPendingOp(null);
     setBusy(false);
-  }, [load, t2, refreshStatus, refreshStash]);
+  }, [load, t2, refreshStatus, refreshStash, buildErrorMessage]);
   const repoName = branches?.repo ?? "";
   const drawerSummary = (() => {
     if (stash === null || stash.files === 0) return "";
@@ -30729,7 +31201,7 @@ function GitPanel(props) {
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-msg-row", children: [
             /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dsh-gp-msg-text", children: [
               busy ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-spinner", "aria-hidden": "true" }) : null,
-              message.text
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: message.text })
             ] }),
             busy ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
               "button",
@@ -30749,8 +31221,132 @@ function GitPanel(props) {
                   /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("menu.cancel") })
                 ]
               }
+            ) : message.kind === "err" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "dsh-gp-msg-dismiss",
+                title: t2("err.dismiss"),
+                "aria-label": t2("err.dismiss"),
+                onClick: () => setMessage(null),
+                children: icon("close", 12)
+              }
             ) : null
           ] }),
+          !busy && message.kind === "err" && (message.quickFix || message.raw) ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-msg-actions", children: [
+            message.quickFix?.kind === "push-upstream" && message.quickFix.remotes.length > 0 ? (() => {
+              const qf = message.quickFix;
+              const chosen = qf.remotes.includes(selectedPushRemote) ? selectedPushRemote : qf.defaultRemote || qf.remotes[0] || "";
+              return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+                qf.remotes.length >= 2 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-msg-remote-label", children: t2("err.targetRemote") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                    "select",
+                    {
+                      className: "dsh-gp-msg-select",
+                      "aria-label": t2("err.targetRemote"),
+                      value: chosen,
+                      onChange: (e) => setSelectedPushRemote(e.target.value),
+                      children: qf.remotes.map((r) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: r, children: r }, r))
+                    }
+                  )
+                ] }) : null,
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                  "button",
+                  {
+                    type: "button",
+                    className: "dsh-gp-btn dsh-gp-msg-fix",
+                    onClick: () => void handleQuickPushUpstream(chosen, qf.branch),
+                    children: [
+                      icon("arrowUp", 12),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: qf.remotes.length === 1 ? t2("err.fixPushUpstreamTo", { remote: chosen }) : t2("err.fixPushUpstream") })
+                    ]
+                  }
+                )
+              ] });
+            })() : null,
+            message.quickFix?.kind === "sync-before-push" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "dsh-gp-btn dsh-gp-msg-fix",
+                onClick: () => void runWrite("sync"),
+                children: [
+                  icon("sync", 12),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("err.fixSyncBeforePush") })
+                ]
+              }
+            ) : null,
+            message.quickFix?.kind === "stash-changes" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "dsh-gp-btn dsh-gp-msg-fix",
+                onClick: () => void handleQuickStash(),
+                children: [
+                  icon("save", 12),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("err.fixStashChanges") })
+                ]
+              }
+            ) : null,
+            message.quickFix?.kind === "view-conflicts" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "dsh-gp-btn dsh-gp-msg-fix",
+                onClick: () => {
+                  const sid = sessionId ?? path;
+                  const targetFile = message.quickFix?.kind === "view-conflicts" ? message.quickFix.files?.[0] ?? conflicts[0]?.file : conflicts[0]?.file;
+                  if (sid) {
+                    reviewStore.openWorkspaceChanges(sid);
+                    if (targetFile) reviewStore.setChangesFile(sid, targetFile, "worktree");
+                  }
+                  void refreshStatus();
+                },
+                children: [
+                  icon("conflict", 12),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("err.fixViewConflicts") })
+                ]
+              }
+            ) : null,
+            message.raw ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "dsh-gp-msg-toggle",
+                "aria-expanded": rawErrorOpen,
+                onClick: () => setRawErrorOpen((prev) => !prev),
+                children: [
+                  icon(rawErrorOpen ? "chevronDown" : "chevronRight", 11),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2(rawErrorOpen ? "err.hideRaw" : "err.showRaw") })
+                ]
+              }
+            ) : null
+          ] }) : null,
+          !busy && message.kind === "err" && message.raw && rawErrorOpen ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-msg-raw-wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-msg-raw-head", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Git stderr" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  className: "dsh-gp-msg-toggle",
+                  onClick: () => {
+                    if (navigator?.clipboard?.writeText && message.raw) {
+                      void navigator.clipboard.writeText(message.raw);
+                      setRawCopied(true);
+                      setTimeout(() => setRawCopied(false), 1500);
+                    }
+                  },
+                  children: [
+                    icon(rawCopied ? "check" : "copy", 11),
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2(rawCopied ? "err.copiedRaw" : "err.copyRaw") })
+                  ]
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("pre", { className: "dsh-gp-msg-raw", children: message.raw })
+          ] }) : null,
           fallbackNotes.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-fallbacks", children: fallbackNotes.map((note, i) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-fallback", title: note.detail ?? note.text, children: note.text }, i)) }) : null,
           message.showAuthForm ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: {
             background: "rgba(128,128,128,0.12)",

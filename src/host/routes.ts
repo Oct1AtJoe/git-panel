@@ -399,7 +399,9 @@ export function createApiHandler(service: GitService, store: RepoStore, control?
           return true
         }
         case '/git-panel/push': {
-          const value = await service.push(root)
+          const remote = field(payload, 'remote')
+          const setUpstream = (payload as Record<string, unknown> | null)?.setUpstream === true
+          const value = await service.push(root, remote ?? undefined, setUpstream)
           json(res, value.ok ? { ok: true, value } : { ok: false, error: value.error ?? BAD_REQUEST })
           return true
         }
