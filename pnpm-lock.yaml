@@ -30,6 +30,9 @@ importers:
       esbuild:
         specifier: ^0.25.0
         version: 0.25.12
+      material-icon-theme:
+        specifier: ^5.41.0
+        version: 5.41.0
       typescript:
         specifier: ^5.6.0
         version: 5.9.3
@@ -206,6 +209,9 @@ packages:
   '@types/react@18.3.32':
     resolution: {integrity: sha512-hKTeN+STHjfr2eS1uLImPsGpmIQD5SD8DUTQ+14zSne5CTwRpYh25ggOKG/pFIs2r0JmNYrSv4ZqIL07ipSvOA==}
 
+  chroma-js@3.3.0:
+    resolution: {integrity: sha512-afEEP0zHO4dxwrqTllKSFWs83+u+htEsmyvSe8IPjKjrfy3qmNk+vpWAdpbA2fJa14LTgkGyemC74J6v3HSUZA==}
+
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
 
@@ -224,6 +230,10 @@ packages:
   loose-envify@1.4.0:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
     hasBin: true
+
+  material-icon-theme@5.41.0:
+    resolution: {integrity: sha512-IRjOqhhqX0ELmXCVMvNcnLmvE/ARlSTfTF7OtiFQWQSMcD9F0uZSZY/5og+CphDZaIbifITHpNIOldiev7/NYw==}
+    engines: {vscode: ^1.55.0}
 
   react-dom@18.3.1:
     resolution: {integrity: sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==}
@@ -340,6 +350,8 @@ snapshots:
       '@types/prop-types': 15.7.15
       csstype: 3.2.4
 
+  chroma-js@3.3.0: {}
+
   csstype@3.2.4: {}
 
   esbuild@0.25.12:
@@ -378,6 +390,10 @@ snapshots:
   loose-envify@1.4.0:
     dependencies:
       js-tokens: 4.0.0
+
+  material-icon-theme@5.41.0:
+    dependencies:
+      chroma-js: 3.3.0
 
   react-dom@18.3.1(react@18.3.1):
     dependencies:

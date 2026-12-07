@@ -249,7 +249,7 @@ export const REVIEW_STYLE = `
   border: none;
   flex-direction: row;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 0 8px;
   font-size: 12.5px;
   display: flex;

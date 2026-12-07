@@ -1031,7 +1031,7 @@ var require_react_development = __commonJS({
           }
           return false;
         }
-        function memo12(type, compare) {
+        function memo13(type, compare) {
           {
             if (!isValidElementType(type)) {
               error("memo: The first argument must be a component. Instead received: %s", type === null ? "null" : typeof type);
@@ -1137,7 +1137,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useId();
         }
-        function useSyncExternalStore3(subscribe2, getSnapshot2, getServerSnapshot) {
+        function useSyncExternalStore4(subscribe2, getSnapshot2, getServerSnapshot) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useSyncExternalStore(subscribe2, getSnapshot2, getServerSnapshot);
         }
@@ -1871,7 +1871,7 @@ var require_react_development = __commonJS({
         exports.forwardRef = forwardRef;
         exports.isValidElement = isValidElement;
         exports.lazy = lazy;
-        exports.memo = memo12;
+        exports.memo = memo13;
         exports.startTransition = startTransition;
         exports.unstable_act = act;
         exports.useCallback = useCallback11;
@@ -1887,7 +1887,7 @@ var require_react_development = __commonJS({
         exports.useReducer = useReducer;
         exports.useRef = useRef8;
         exports.useState = useState16;
-        exports.useSyncExternalStore = useSyncExternalStore3;
+        exports.useSyncExternalStore = useSyncExternalStore4;
         exports.useTransition = useTransition;
         exports.version = ReactVersion;
         if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ !== "undefined" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop === "function") {
@@ -24463,10 +24463,10 @@ var require_react_jsx_runtime_development = __commonJS({
             return jsxWithValidation(type, props, key, false);
           }
         }
-        var jsx17 = jsxWithValidationDynamic;
+        var jsx18 = jsxWithValidationDynamic;
         var jsxs16 = jsxWithValidationStatic;
         exports.Fragment = REACT_FRAGMENT_TYPE;
-        exports.jsx = jsx17;
+        exports.jsx = jsx18;
         exports.jsxs = jsxs16;
       })();
     }
@@ -26040,7 +26040,7 @@ var require_core = __commonJS({
 });
 
 // src/client/main.tsx
-var import_react20 = __toESM(require_react(), 1);
+var import_react21 = __toESM(require_react(), 1);
 var import_client = __toESM(require_client(), 1);
 
 // src/client/ui-zoom.ts
@@ -26091,7 +26091,7 @@ function toFixedMenuPos(clientX, clientY, menuWidth, menuHeight) {
 }
 
 // src/client/App.tsx
-var import_react19 = __toESM(require_react(), 1);
+var import_react20 = __toESM(require_react(), 1);
 
 // src/client/AiConfigModal.tsx
 var import_react3 = __toESM(require_react(), 1);
@@ -28141,7 +28141,7 @@ function BranchChip(props) {
 }
 
 // src/client/Panel.tsx
-var import_react7 = __toESM(require_react(), 1);
+var import_react8 = __toESM(require_react(), 1);
 var import_react_dom2 = __toESM(require_react_dom(), 1);
 
 // src/client/batch-stage.ts
@@ -28509,16 +28509,104 @@ function hideTip() {
 }
 
 // src/client/FileTreeTab.tsx
+var import_react6 = __toESM(require_react(), 1);
+
+// src/client/FileTypeIcon.tsx
 var import_react5 = __toESM(require_react(), 1);
+
+// src/client/generated/file-icon-manifest.json
+var file_icon_manifest_default = { f: "file", d: "folder", do: "folder-open", fe: { "60": "slint", htm: "html", xhtml: "html", html_vm: "html", asp: "html", html: "html", aspx: "html", jshtm: "html", rhtml: "html", shtml: "html", volt: "html", xht: "html", jade: "pug", pug: "pug", md: "markdown", markdown: "markdown", rst: "markdown", copilotmd: "markdown", litcoffee: "markdown", markdn: "markdown", mdown: "markdown", mdtext: "markdown", mdtxt: "markdown", mdwn: "markdown", mkd: "markdown", mkdn: "markdown", ronn: "markdown", workbook: "markdown", blink: "blink", css: "css", scss: "sass", sass: "sass", less: "less", json: "json", jsonc: "json", tsbuildinfo: "json", json5: "json", jsonl: "json", ndjson: "json", geojson: "json", har: "json", jsonld: "json", webmanifest: "json", "ts.map": "json", "schema.json": "json_schema", hjson: "hjson", jinja: "jinja", jinja2: "jinja", j2: "jinja", "jinja-html": "jinja", proto: "proto", "prompt.md": "prompt", "prompts.md": "prompt", "sublime-project": "sublime", "sublime-workspace": "sublime", slx: "simulink", qmd: "quarto", tw: "twine", twee: "twine", "yml.dist": "yaml", "yaml.dist": "yaml", "YAML-tmLanguage": "yaml", yaml: "yaml", yml: "yaml", cff: "yaml", eyaml: "yaml", eyml: "yaml", winget: "yaml", "yaml-tmpreferences": "yaml", "yaml-tmtheme": "yaml", xml: "xml", plist: "xml", xsd: "xml", dtd: "xml", xsl: "xml", xslt: "xml", resx: "xml", iml: "xml", xquery: "xml", tmLanguage: "xml", manifest: "xml", project: "xml", "xml.dist": "xml", "xml.dist.sample": "xml", dmn: "xml", jrxml: "xml", xmp: "xml", ascx: "xml", atom: "xml", axaml: "xml", axml: "xml", bpmn: "xml", csl: "xml", "csproj.user": "xml", dita: "xml", ditamap: "xml", dtml: "xml", ent: "xml", fxml: "xml", isml: "xml", jmx: "xml", launch: "xml", menu: "xml", opml: "xml", owl: "xml", proj: "xml", publishsettings: "xml", pubxml: "xml", "pubxml.user": "xml", rdf: "xml", rng: "xml", rss: "xml", shproj: "xml", storyboard: "xml", targets: "xml", tld: "xml", tmx: "xml", vbproj: "xml", "vbproj.user": "xml", wsdl: "xml", wxi: "xml", wxl: "xml", wxs: "xml", xbl: "xml", xib: "xml", xliff: "xml", xoml: "xml", xpdl: "xml", xul: "xml", toml: "toml", tosd: "toml", toon: "toon", png: "image", jpeg: "image", jpg: "image", gif: "image", ico: "image", tif: "image", tiff: "image", ami: "image", apx: "image", avif: "image", bmp: "image", bpg: "image", brk: "image", cur: "image", dds: "image", exr: "image", fpx: "image", gbr: "image", img: "image", jbig2: "image", jb2: "image", jng: "image", jxl: "image", jxr: "image", pgf: "image", pic: "image", raw: "image", webp: "image", eps: "image", afphoto: "image", ase: "image", aseprite: "image", clip: "image", cpt: "image", heif: "image", heic: "image", kra: "image", mdp: "image", ora: "image", pdn: "image", reb: "image", sai: "image", tga: "image", xcf: "image", jfif: "image", ppm: "image", pbm: "image", pgm: "image", pnm: "image", icns: "image", "3fr": "image", ari: "image", arw: "image", bay: "image", braw: "image", crw: "image", cr2: "image", cr3: "image", cap: "image", data: "image", dcs: "image", dcr: "image", dng: "image", drf: "image", eip: "image", erf: "image", fff: "image", gpr: "image", iiq: "image", k25: "image", kdc: "image", mdc: "image", mef: "image", mos: "image", mrw: "image", nef: "image", nrw: "image", obm: "image", orf: "image", pef: "image", ptx: "image", pxn: "image", r3d: "image", raf: "image", rwl: "image", rw2: "image", rwz: "image", sr2: "image", srf: "image", srw: "image", x3f: "image", ktx: "image", ktx2: "image", pal: "palette", gpl: "palette", act: "palette", esx: "javascript", mjs: "javascript", js: "javascript", cjs: "javascript", es6: "javascript", pac: "javascript", jsx: "react", tsx: "react_ts", "routing.ts": "routing", "routing.tsx": "routing", "routing.js": "routing", "routing.jsx": "routing", "route.ts": "routing", "route.tsx": "routing", "route.js": "routing", "route.jsx": "routing", "routes.ts": "routing", "routes.tsx": "routing", "routes.js": "routing", "routes.jsx": "routing", ini: "settings", dlc: "settings", config: "settings", conf: "settings", properties: "settings", prop: "settings", settings: "settings", option: "settings", props: "settings", prefs: "settings", "sln.dotsettings": "settings", "sln.dotsettings.user": "settings", cfg: "settings", cnf: "settings", "tool-versions": "settings", directory: "settings", mak: "settings", npmrc: "settings", repo: "settings", ts: "typescript", cts: "typescript", mts: "typescript", "d.ts": "typescript-def", "d.cts": "typescript-def", "d.mts": "typescript-def", "d.ets": "typescript-def", mdoc: "markdoc", markdoc: "markdoc", "markdoc.md": "markdoc", marko: "markojs", astro: "astro", pdf: "pdf", xlsx: "table", xlsm: "table", xls: "table", csv: "table", tsv: "table", psv: "table", ods: "table", vscodeignore: "vscode", vsixmanifest: "vscode", vsix: "vscode", "code-workplace": "vscode", "code-workspace": "vscode", "code-profile": "vscode", "code-snippets": "vscode", csproj: "visualstudio", ruleset: "visualstudio", sln: "visualstudio", slnf: "visualstudio", slnx: "visualstudio", suo: "visualstudio", vb: "visualstudio", vbs: "visualstudio", vcxitems: "visualstudio", "vcxitems.filters": "visualstudio", vcxproj: "visualstudio", "vcxproj.filters": "visualstudio", wixproj: "visualstudio", bas: "visualstudio", vba: "visualstudio", vcl: "varnish", pdb: "database", sql: "database", sqlnb: "database", pks: "database", pkb: "database", accdb: "database", mdb: "database", sqlite: "database", sqlite3: "database", pgsql: "database", postgres: "database", plpgsql: "database", psql: "database", db: "database", db3: "database", dblite: "database", dblite3: "database", debugsymbols: "database", odb: "database", accde: "database", adp: "database", bak: "database", bdb: "database", dbf: "database", fdb: "database", feather: "database", gdb: "database", ibd: "database", mdf: "database", mde: "database", myd: "database", myi: "database", ndf: "database", orc: "database", parquet: "database", sdf: "database", ldf: "database", frm: "database", kdbx: "database", dsql: "database", kql: "kusto", cs: "csharp", csx: "csharp", csharp: "csharp", qs: "qsharp", zip: "zip", z: "zip", tar: "zip", gz: "zip", xz: "zip", lz: "zip", liz: "zip", lzma: "zip", lzma2: "zip", lz4: "zip", lz5: "zip", lzh: "zip", lha: "zip", br: "zip", bz2: "zip", bzip2: "zip", gzip: "zip", brotli: "zip", "7z": "zip", "001": "zip", rar: "zip", far: "zip", tz: "zip", taz: "zip", tlz: "zip", txz: "zip", tgz: "zip", tpz: "zip", tbz: "zip", tbz2: "zip", zst: "zip", zstd: "zip", tzst: "zip", tzstd: "zip", cab: "zip", cpio: "zip", rpm: "zip", deb: "zip", arj: "zip", wim: "zip", swm: "zip", esd: "zip", fat: "zip", xar: "zip", ntfs: "zip", hfs: "zip", squashfs: "zip", apfs: "zip", vala: "vala", zig: "zig", zon: "zig", exe: "exe", msi: "exe", dat: "hex", bin: "hex", hex: "hex", java: "java", jsp: "java", jav: "java", jar: "jar", class: "javaclass", c3: "c3", c: "c", i: "c", mi: "c", h: "h", hip: "hip", cc: "cpp", cpp: "cpp", cxx: "cpp", "c++": "cpp", cp: "cpp", mii: "cpp", ii: "cpp", cppm: "cpp", "c++m": "cpp", ccm: "cpp", cxxm: "cpp", "h.in": "cpp", "hpp.in": "cpp", ipp: "cpp", ixx: "cpp", tpp: "cpp", txx: "cpp", hh: "hpp", hpp: "hpp", hxx: "hpp", "h++": "hpp", hp: "hpp", tcc: "hpp", inl: "hpp", m: "objective-c", mm: "objective-cpp", rc: "rc", go: "go", py: "python", cpy: "python", gyp: "python", gypi: "python", ipy: "python", pyi: "python", pyt: "python", pyw: "python", rpy: "python", pyc: "python-misc", whl: "python-misc", egg: "python-misc", url: "url", sh: "console", ksh: "console", csh: "console", tcsh: "console", zsh: "console", bash: "console", bat: "console", cmd: "console", awk: "console", fish: "console", exp: "console", nu: "console", xsh: "console", bash_aliases: "console", bash_login: "console", bash_logout: "console", bash_profile: "console", bashrc: "console", cshrc: "console", ebuild: "console", eclass: "console", profile: "console", tcshrc: "console", xprofile: "console", xsession: "console", xsessionrc: "console", yash_profile: "console", yashrc: "console", zlogin: "console", zlogout: "console", zprofile: "console", "zsh-theme": "console", zshenv: "console", zshrc: "console", ps1: "powershell", psm1: "powershell", psd1: "powershell", ps1xml: "powershell", psc1: "powershell", pssc: "powershell", psrc: "powershell", excalidraw: "excalidraw", "excalidraw.json": "excalidraw", "excalidraw.svg": "excalidraw", "excalidraw.png": "excalidraw", gradle: "gradle", doc: "word", docx: "word", rtf: "word", odt: "word", cer: "certificate", cert: "certificate", crt: "certificate", pub: "key", key: "key", pem: "key", asc: "key", gpg: "key", passwd: "key", shasum: "key", sha256: "key", sha256sum: "key", sha256sums: "key", secret: "key", woff: "font", woff2: "font", ttf: "font", eot: "font", suit: "font", otf: "font", bmap: "font", fnt: "font", odttf: "font", ttc: "font", font: "font", fonts: "font", sui: "font", ntf: "font", mrf: "font", lib: "lib", a: "lib", bib: "bibliography", bbl: "bibliography", bcf: "bibliography", blg: "bibliography", bst: "bibtex-style", dll: "dll", ilk: "dll", so: "dll", rb: "ruby", erb: "ruby", rbs: "ruby", gemspec: "ruby", podspec: "ruby", rake: "ruby", rbi: "ruby", rbx: "ruby", rjs: "ruby", ru: "ruby", fs: "fsharp", fsx: "fsharp", fsi: "fsharp", fsproj: "fsharp", fsscript: "fsharp", swift: "swift", xcplayground: "swift", swiftdeps: "swift", swiftdoc: "swift", swiftmodule: "swift", swiftsourceinfo: "swift", ino: "arduino", dockerignore: "docker", dockerfile: "docker", "docker-compose.yml": "docker", "docker-compose.yaml": "docker", containerignore: "docker", containerfile: "docker", "compose.yaml": "docker", "compose.yml": "docker", tex: "tex", ltx: "tex", cls: "tex", clo: "tex", latex: "tex", aux: "tex", tikz: "tex", synctex: "tex", "synctex.gz": "tex", sty: "sty", ctx: "context", dtx: "dtx", ins: "doctex-installer", bbx: "bbx", cbx: "cbx", lbx: "lbx", pptx: "powerpoint", ppt: "powerpoint", pptm: "powerpoint", potx: "powerpoint", potm: "powerpoint", ppsx: "powerpoint", ppsm: "powerpoint", pps: "powerpoint", ppam: "powerpoint", ppa: "powerpoint", odp: "powerpoint", webm: "video", mkv: "video", flv: "video", vob: "video", ogv: "video", ogg: "video", gifv: "video", avi: "video", mov: "video", qt: "video", wmv: "video", yuv: "video", rm: "video", rmvb: "video", mp4: "video", m4v: "video", mpg: "video", mp2: "video", mpeg: "video", mpe: "video", mpv: "video", m2v: "video", vdi: "virtual", vbox: "virtual", "vbox-prev": "virtual", ved: "vedic", veda: "vedic", vedic: "vedic", edb: "email", eml: "email", emlx: "email", ics: "email", mbox: "email", msg: "email", oft: "email", olm: "email", ost: "email", p7s: "email", pst: "email", rpmsg: "email", tnef: "email", "8svx": "audio", aa: "audio", aac: "audio", aax: "audio", ac3: "audio", aif: "audio", aiff: "audio", alac: "audio", amr: "audio", ape: "audio", caf: "audio", cda: "audio", cdr: "audio", dss: "audio", ec3: "audio", efs: "audio", enc: "audio", flac: "audio", flp: "audio", gsm: "audio", it: "audio", m3u: "audio", m3u8: "audio", m4a: "audio", m4b: "audio", m4p: "audio", m4r: "audio", mid: "audio", mka: "audio", mmf: "audio", mod: "audio", mp3: "audio", mpc: "audio", mscz: "audio", mtm: "audio", mui: "audio", musx: "audio", mxl: "audio", nsa: "audio", opus: "audio", pkf: "audio", qcp: "audio", ra: "audio", rf64: "audio", rip: "audio", sdt: "audio", sesx: "audio", sf2: "audio", stap: "audio", tg: "audio", voc: "audio", vqf: "audio", wav: "audio", weba: "audio", wfp: "audio", wma: "audio", wpl: "audio", wproj: "audio", wv: "audio", coffee: "coffee", cson: "coffee", iced: "coffee", txt: "document", lrc: "lyric", graphql: "graphql", gql: "graphql", rs: "rust", ron: "rust", raml: "raml", xaml: "xaml", hs: "haskell", lhs: "haskell", kt: "kotlin", kts: "kotlin", "mist.js": "mist", "mist.ts": "mist", "mist.jsx": "mist", "mist.tsx": "mist", otne: "otne", patch: "git", diff: "diff", rej: "diff", lua: "lua", clj: "clojure", cljs: "clojure", cljc: "clojure", cljx: "clojure", clojure: "clojure", edn: "clojure", groovy: "groovy", gvy: "groovy", nf: "nextflow", r: "r", rmd: "r", rhistory: "r", rprofile: "r", rt: "r", dart: "dart", "freezed.dart": "dart_generated", "g.dart": "dart_generated", as: "actionscript", mxml: "mxml", ahk: "autohotkey", swf: "flash", swc: "adobe-swc", swcrc: "swc", cmake: "cmake", asm: "assembly", a51: "assembly", inc: "assembly", nasm: "assembly", s: "assembly", ms: "assembly", agc: "assembly", ags: "assembly", aea: "assembly", argus: "assembly", mitigus: "assembly", binsource: "assembly", vue: "vue", ml: "ocaml", mli: "ocaml", cmx: "ocaml", odin: "odin", onnx: "onnx", safetensors: "safetensors", "js.map": "javascript-map", "mjs.map": "javascript-map", "cjs.map": "javascript-map", "css.map": "css-map", lock: "lock", hbs: "handlebars", mustache: "handlebars", handlebars: "handlebars", hjs: "handlebars", pm: "perl", raku: "perl", pod: "perl", psgi: "perl", t: "perl", hx: "haxe", "spec.ts": "test-ts", "spec.cts": "test-ts", "spec.mts": "test-ts", "cy.ts": "test-ts", "e2e-spec.ts": "test-ts", "e2e-spec.cts": "test-ts", "e2e-spec.mts": "test-ts", "test.ts": "test-ts", "test.cts": "test-ts", "test.mts": "test-ts", "ts.snap": "test-ts", "cts.snap": "test-ts", "mts.snap": "test-ts", "spec-d.ts": "test-ts", "test-d.ts": "test-ts", "spec.tsx": "test-jsx", "test.tsx": "test-jsx", "tsx.snap": "test-jsx", "spec.jsx": "test-jsx", "test.jsx": "test-jsx", "jsx.snap": "test-jsx", "cy.jsx": "test-jsx", "cy.tsx": "test-jsx", "spec-d.tsx": "test-jsx", "test-d.tsx": "test-jsx", "spec.js": "test-js", "spec.cjs": "test-js", "spec.mjs": "test-js", "e2e-spec.js": "test-js", "e2e-spec.cjs": "test-js", "e2e-spec.mjs": "test-js", "test.js": "test-js", "test.cjs": "test-js", "test.mjs": "test-js", "js.snap": "test-js", "cjs.snap": "test-js", "mjs.snap": "test-js", "cy.js": "test-js", "module.ts": "angular", "module.js": "angular", "ng-template": "angular", "component.ts": "angular-component", "component.js": "angular-component", "guard.ts": "angular-guard", "guard.js": "angular-guard", "service.ts": "angular-service", "service.js": "angular-service", "pipe.ts": "angular-pipe", "pipe.js": "angular-pipe", "filter.js": "angular-pipe", "directive.ts": "angular-directive", "directive.js": "angular-directive", "resolver.ts": "angular-resolver", "resolver.js": "angular-resolver", "interceptor.ts": "angular-interceptor", "interceptor.js": "angular-interceptor", pp: "puppet", ex: "elixir", exs: "elixir", eex: "elixir", leex: "elixir", heex: "elixir", ls: "livescript", erl: "erlang", twig: "twig", jl: "julia", elm: "elm", pure: "purescript", purs: "purescript", tpl: "smarty", styl: "stylus", re: "reason", rei: "reason", cmj: "bucklescript", merlin: "merlin", vhd: "verilog", vhdx: "verilog", sv: "verilog", svh: "verilog", vhdl: "verilog", nb: "mathematica", wl: "wolframlanguage", wls: "wolframlanguage", njk: "nunjucks", nunjucks: "nunjucks", robot: "robot", sol: "solidity", au3: "autoit", haml: "haml", yang: "yang", mjml: "mjml", tf: "terraform", "tf.json": "terraform", tfvars: "terraform", tfstate: "terraform", tfbackend: "terraform", terraformignore: "terraform", tofu: "opentofu", "blade.php": "laravel", "inky.php": "laravel", applescript: "applescript", ipa: "applescript", cake: "cake", feature: "cucumber", features: "cucumber", nim: "nim", nimble: "nim", apib: "apiblueprint", apiblueprint: "apiblueprint", riot: "riot", tag: "riot", vfl: "vfl", kl: "kl", pcss: "postcss", sss: "postcss", todo: "todo", cfml: "coldfusion", cfc: "coldfusion", lucee: "coldfusion", cfm: "coldfusion", cabal: "cabal", nix: "nix", slim: "slim", http: "http", rest: "http", rql: "restql", restql: "restql", kv: "kivy", graphcool: "graphcool", sbt: "sbt", apk: "android", smali: "android", dex: "android", env: "tune", "gitlab-ci.yml": "gitlab", jenkinsfile: "jenkins", jenkins: "jenkins", fig: "figma", huff: "huff", cr: "crystal", ecr: "crystal", "drone.yml": "drone", cu: "cuda", cuh: "cuda", log: "log", def: "dotjs", dot: "dotjs", jst: "dotjs", ejs: "ejs", ".wakatime-project": "wakatime", pde: "processing", "stories.js": "storybook", "stories.jsx": "storybook", "stories.mdx": "storybook", "story.js": "storybook", "story.jsx": "storybook", "stories.ts": "storybook", "stories.tsx": "storybook", "story.ts": "storybook", "story.tsx": "storybook", "stories.svelte": "storybook", "story.mdx": "storybook", "stories.vue": "storybook", wpy: "wepy", hcl: "hcl", san: "san", "quokka.js": "quokka", "quokka.ts": "quokka", "quokka.jsx": "quokka", "quokka.tsx": "quokka", djt: "django", red: "red", mk: "makefile", fxp: "foxpro", prg: "foxpro", pot: "i18n", po: "i18n", mo: "i18n", lang: "i18n", xlf: "i18n", wat: "webassembly", wasm: "webassembly", ipynb: "jupyter", d: "d", mdx: "mdx", svx: "mdsvex", bal: "ballerina", balx: "ballerina", rkt: "racket", bzl: "bazel", bazel: "bazel", mint: "mint", vm: "velocity", fhtml: "velocity", vtl: "velocity", gd: "godot", godot: "godot-assets", tres: "godot-assets", tscn: "godot-assets", gdns: "godot-assets", gdnlib: "godot-assets", gdshader: "godot-assets", gdshaderinc: "godot-assets", gdextension: "godot-assets", "azure-pipelines.yml": "azure-pipelines", "azure-pipelines.yaml": "azure-pipelines", "azure-pipelines-main.yml": "azure-pipelines", "azure-pipelines-main.yaml": "azure-pipelines", azcli: "azure", vagrantfile: "vagrant", prisma: "prisma", cshtml: "razor", vbhtml: "razor", razor: "razor", abc: "abc", ad: "asciidoc", adoc: "asciidoc", asciidoc: "asciidoc", edge: "edge", ss: "scheme", scm: "scheme", lisp: "lisp", lsp: "lisp", cl: "lisp", fast: "lisp", stl: "3d", stp: "3d", step: "3d", ste: "3d", obj: "3d", o: "3d", ac: "3d", dwg: "3d", dxf: "3d", fbx: "3d", mesh: "3d", "3dm": "3d", "3mf": "3d", catpart: "3d", catproduct: "3d", f3d: "3d", iam: "3d", ige: "3d", iges: "3d", igs: "3d", ipt: "3d", jt: "3d", mqo: "3d", pmd: "3d", pmx: "3d", prt: "3d", sab: "3d", sat: "3d", skp: "3d", sldasm: "3d", slddrw: "3d", sldprt: "3d", smb: "3d", smt: "3d", vac: "3d", vdp: "3d", vox: "3d", gltf: "3d", glb: "3d", "3ds": "3d", dae: "3d", ply: "3d", wrl: "3d", usd: "3d", usdz: "3d", wire: "3d", x_b: "3d", x_t: "3d", "123dx": "3d", svg: "svg", ai: "adobe-illustrator", ait: "adobe-illustrator", psd: "adobe-photoshop", psb: "adobe-photoshop", psdt: "adobe-photoshop", svelte: "svelte", "svelte.js": "svelte_js", "svelte.ts": "svelte_ts", vimrc: "vim", gvimrc: "vim", exrc: "vim", vim: "vim", viminfo: "vim", moon: "moonscript", prw: "advpl", prx: "advpl", ptm: "advpl-ptm", tlpp: "advpl-tlpp", ch: "advpl-include", iso: "disc", vmdk: "disc", hdd: "disc", qcow: "disc", qcow2: "disc", qed: "disc", dmg: "disc", f: "fortran", f77: "fortran", f90: "fortran", f95: "fortran", f03: "fortran", f08: "fortran", tcl: "tcl", do: "tcl", liquid: "liquid", p: "prolog", pro: "prolog", pl: "prolog", coco: "coconut", sketch: "sketch", pwn: "pawn", amx: "pawn", "4th": "forth", fth: "forth", frt: "forth", iuml: "uml", pu: "uml", puml: "uml", plantuml: "uml", wsd: "uml", wrap: "meson", dhall: "dhall", dhallb: "dhall", sml: "sml", mlton: "sml", mlb: "sml", sig: "sml", fun: "sml", cm: "sml", lex: "sml", use: "sml", grm: "sml", opam: "opam", imba: "imba", drawio: "drawio", dio: "drawio", pas: "pascal", unity: "unity", unitypackage: "unity", sas: "sas", sas7bdat: "sas", sashdat: "sas", astore: "sas", ast: "sas", sast: "sas", nupkg: "nuget", nuspec: "nuget", command: "command", dsc: "denizenscript", "code-search": "search", nginx: "nginx", nginxconf: "nginx", nginxconfig: "nginx", mcfunction: "minecraft", mcmeta: "minecraft", mcr: "minecraft", mca: "minecraft", mcgame: "minecraft", mclevel: "minecraft", mcworld: "minecraft", mine: "minecraft", mus: "minecraft", mcstructure: "minecraft", mcpack: "minecraft", mcaddon: "minecraft", mctemplate: "minecraft", mcproject: "minecraft", res: "rescript", resi: "rescript-interface", duc: "duc", b: "brainfuck", bf: "brainfuck", bicep: "bicep", cob: "cobol", cbl: "cobol", gr: "grain", lol: "lolcode", idr: "idris", ibc: "idris", pipeline: "pipeline", rego: "opa", windi: "windicss", scala: "scala", sc: "scala", ly: "lilypond", v: "vlang", pgn: "chess", fen: "chess", gmi: "gemini", gemini: "gemini", php: "php", php4: "php", php5: "php", phtml: "php", ctp: "php", "tsconfig.json": "tsconfig", tauri: "tauri", "jsconfig.json": "jsconfig", ada: "ada", adb: "ada", ads: "ada", ali: "ada", "horusec-config.json": "horusec", "pdm.lock": "pdm", "pdm.toml": "pdm", coarc: "coala", coafile: "coala", bubble: "dinophp", "html.bubble": "dinophp", "php.bubble": "dinophp", tl: "teal", template: "template", glsl: "shader", vert: "shader", tesc: "shader", tese: "shader", geom: "shader", frag: "shader", comp: "shader", rgen: "shader", rint: "shader", rahit: "shader", rchit: "shader", rmiss: "shader", rcall: "shader", "vert.glsl": "shader", "tesc.glsl": "shader", "tese.glsl": "shader", "geom.glsl": "shader", "frag.glsl": "shader", "comp.glsl": "shader", "rgen.glsl": "shader", "rint.glsl": "shader", "rahit.glsl": "shader", "rchit.glsl": "shader", "rmiss.glsl": "shader", "rcall.glsl": "shader", "vertex.glsl": "shader", "geometry.glsl": "shader", "fragment.glsl": "shader", "compute.glsl": "shader", "ts.glsl": "shader", "gs.glsl": "shader", "vs.glsl": "shader", "fs.glsl": "shader", shader: "shader", vertexshader: "shader", fragmentshader: "shader", geometryshader: "shader", computeshader: "shader", hlsl: "shader", "pixel.hlsl": "shader", "geometry.hlsl": "shader", "compute.hlsl": "shader", "tessellation.hlsl": "shader", "px.hlsl": "shader", "geom.hlsl": "shader", "comp.hlsl": "shader", "tess.hlsl": "shader", wgsl: "shader", spv: "shader", slang: "shader", cginc: "shader", compute: "shader", fx: "shader", fxh: "shader", hlsli: "shader", psh: "shader", vsh: "shader", sy: "siyuan", "ndst.yml": "ndst", "ndst.yaml": "ndst", "ndst.json": "ndst", tobi: "tobi", gleam: "gleam", "steadybit.yml": "steadybit", "steadybit.yaml": "steadybit", capnp: "capnp", tree: "tree", cdc: "cadence", "openapi.json": "openapi", "openapi.yml": "openapi", "openapi.yaml": "openapi", "swagger.json": "swagger", "swagger.yml": "swagger", "swagger.yaml": "swagger", g4: "antlr", "st.css": "stylable", pine: "pinejs", "taskfile.yml": "taskfile", "taskfile.yaml": "taskfile", gml: "gamemaker", yy: "gamemaker", yyp: "gamemaker", yyz: "gamemaker", tldr: "tldraw", typ: "typst", mmd: "mermaid", mermaid: "mermaid", mojo: "mojo", "\u{1F525}": "mojo", rbxl: "roblox", rbxlx: "roblox", rbxm: "roblox", rbxmx: "roblox", luau: "luau", "rbxmk.lua": "rbxmk", "rbxmk.luau": "rbxmk", spwn: "spwn", templ: "templ", crx: "chrome", stan: "stan", abap: "abap", acds: "abap", asddls: "abap", lottie: "lottie", gs: "apps-script", "garden.yml": "garden", "garden.yaml": "garden", pkl: "pkl", k: "kcl", "sigstore.json": "verified", bru: "bruno", cairo: "cairo", alloy: "grafana-alloy", ftl: "freemarker", \u0446: "tsil", tape: "tape", hurl: "hurl", cds: "cds", slint: "slint", verse: "verse", sw: "sway", zeabur: "zeabur", "bench.ts": "bench-ts", "bench.cts": "bench-ts", "bench.mts": "bench-ts", "bench.jsx": "bench-jsx", "bench.tsx": "bench-jsx", "bench.js": "bench-js", "bench.cjs": "bench-js", "bench.mjs": "bench-js", "controller.js": "controller", "controller.ts": "controller", ".ncurc.json": "dependencies-update", ".ncurc.yml": "dependencies-update", ".ncurc.js": "dependencies-update", srt: "subtitles", ssa: "subtitles", ttml: "subtitles", sbv: "subtitles", dfxp: "subtitles", vtt: "subtitles", sub: "subtitles", ass: "subtitles", beancount: "beancount", bean: "beancount", epub: "epub", reg: "regedit", gnu: "gnuplot", gnuplot: "gnuplot", gp: "gnuplot", gpi: "gnuplot", plt: "gnuplot", plot: "gnuplot", smk: "snakemake", snakemake: "snakemake", cpn: "coloredpetrinets", pnml: "coloredpetrinets", pt: "pytorch", pth: "pytorch", pwf: "pytorch", blend: "blender", blend1: "blender", blend2: "blender", "css.ts": "vanilla-extract", "css.js": "vanilla-extract", "css.cjs": "vanilla-extract", "css.mjs": "vanilla-extract", "css.tsx": "vanilla-extract", "css.jsx": "vanilla-extract", toc: "toc", cue: "cue", lean: "lean", sls: "salt", m2: "macaulay2", ua: "uiua", "skill.md": "skill", "skills.md": "skill", "instructions.md": "instructions", "instruction.md": "instructions", mrpack: "mrpack", peg: "peg", cleanpeg: "peg", pegjs: "peg", pest: "peg", gram: "peg" }, fn: { ".pug-lintrc": "pug", ".pug-lintrc.js": "pug", ".pug-lintrc.json": "pug", justfile: "just", ".justfile": "just", ".jscsrc": "json", ".jshintrc": "json", "composer.lock": "json", ".jsbeautifyrc": "json", ".esformatter": "json", "cdp.pid": "json", ".whitesource": "json", "playwright.config.js": "playwright", "playwright.config.cjs": "playwright", "playwright.config.mjs": "playwright", "playwright.config.ts": "playwright", "playwright.config.cts": "playwright", "playwright.config.mts": "playwright", "playwright.config.base.js": "playwright", "playwright.config.base.cjs": "playwright", "playwright.config.base.mjs": "playwright", "playwright.config.base.ts": "playwright", "playwright.config.base.cts": "playwright", "playwright.config.base.mts": "playwright", "playwright-ct.config.js": "playwright", "playwright-ct.config.cjs": "playwright", "playwright-ct.config.mjs": "playwright", "playwright-ct.config.ts": "playwright", "playwright-ct.config.cts": "playwright", "playwright-ct.config.mts": "playwright", ".htaccess": "xml", jakefile: "javascript", ".release-it.json": "rocket", ".release-it.ts": "rocket", ".release-it.js": "rocket", ".release-it.cjs": "rocket", ".release-it.yaml": "rocket", ".release-it.yml": "rocket", ".release-it.toml": "rocket", "release.toml": "rocket", "release-plz.toml": "rocket", ".release-plz.toml": "rocket", "router.js": "routing", "router.jsx": "routing", "router.ts": "routing", "router.tsx": "routing", "route.js": "routing", "route.jsx": "routing", "route.ts": "routing", "route.tsx": "routing", "routes.js": "routing", "routes.jsx": "routing", "routes.ts": "routing", "routes.tsx": "routing", ".jshintignore": "settings", ".buildignore": "settings", ".mrconfig": "settings", ".yardopts": "settings", "manifest.mf": "settings", ".clang-format": "settings", ".clang-format-ignore": "settings", ".clang-tidy": "settings", ".conf": "settings", "compile_flags.txt": "settings", "typedoc.js": "typedoc", "typedoc.json": "typedoc", "markdoc.config.js": "markdoc-config", "markdoc.config.mjs": "markdoc-config", "markdoc.config.cjs": "markdoc-config", "markdoc.config.ts": "markdoc-config", "markdoc.config.mts": "markdoc-config", "markdoc.config.cts": "markdoc-config", "astro.config.js": "astro-config", "astro.config.mjs": "astro-config", "astro.config.cjs": "astro-config", "astro.config.ts": "astro-config", "astro.config.cts": "astro-config", "astro.config.mts": "astro-config", ".vsconfig": "visualstudio", "go.mod": "go-mod", "go.sum": "go-mod", "go.work": "go-mod", "go.work.sum": "go-mod", "requirements.txt": "python-misc", pipfile: "python-misc", ".python-version": "python-misc", "manifest.in": "python-misc", pylintrc: "python-misc", ".pylintrc": "python-misc", "pyproject.toml": "python-misc", "py.typed": "python-misc", ".coveragerc": "python-misc", ".coverage": "python-misc", ".scrapy": "python-misc", "celerybeat-schedule": "python-misc", "celerybeat.pid": "python-misc", "ruff.toml": "ruff", ".ruff.toml": "ruff", "uv.toml": "uv", ".uv.toml": "uv", "uv.lock": "uv", sconstruct: "scons", sconscript: "scons", scsub: "scons", "commit-msg": "console", "pre-commit": "console", "pre-push": "console", "post-merge": "console", ".envrc": "console", ".hushlogin": "console", APKBUILD: "console", PKGBUILD: "console", bashrc_Apple_Terminal: "console", zlogin: "console", zlogout: "console", zprofile: "console", zshenv: "console", zshrc: "console", zshrc_Apple_Terminal: "console", excalidraw: "excalidraw", "excalidraw.json": "excalidraw", "excalidraw.svg": "excalidraw", "excalidraw.png": "excalidraw", "gradle.properties": "gradle", gradlew: "gradle", "gradle-wrapper.properties": "gradle", "gradlew.bat": "gradle", copying: "license", "copying.md": "license", "copying.rst": "license", "copying.txt": "license", copyright: "license", "copyright.md": "license", "copyright.rst": "license", "copyright.txt": "license", license: "license", "license-agpl": "license", "license-apache": "license", "license-bsd": "license", "license-mit": "license", "license-gpl": "license", "license-lgpl": "license", "license.md": "license", "license.rst": "license", "license.txt": "license", licence: "license", "licence-agpl": "license", "licence-apache": "license", "licence-bsd": "license", "licence-mit": "license", "licence-gpl": "license", "licence-lgpl": "license", "licence.md": "license", "licence.rst": "license", "licence.txt": "license", unlicense: "unlicense", "unlicense.txt": "unlicense", ".htpasswd": "key", sha256sums: "key", ".secrets": "key", "keystatic.config.tsx": "keystatic", "keystatic.config.ts": "keystatic", "keystatic.config.jsx": "keystatic", "keystatic.config.js": "keystatic", ".ruby-version": "ruby", appraisals: "ruby", berksfile: "ruby", "berksfile.lock": "ruby", brewfile: "ruby", capfile: "ruby", cheffile: "ruby", dangerfile: "ruby", deliverfile: "ruby", guardfile: "ruby", gymfile: "ruby", hobofile: "ruby", matchfile: "ruby", podfile: "ruby", puppetfile: "ruby", rakefile: "ruby", rantfile: "ruby", scanfile: "ruby", snapfile: "ruby", thorfile: "ruby", gemfile: "gemfile", ".rubocop.yml": "rubocop", ".rubocop-todo.yml": "rubocop", ".rubocop_todo.yml": "rubocop", ".rspec": "rspec", ".swift-format": "swift", ".swift-version": "swift", ".swiftformat": "swift", ".xcode-version": "swift", dockerfile: "docker", "dockerfile.prod": "docker", "dockerfile.production": "docker", "dockerfile.alpha": "docker", "dockerfile.beta": "docker", "dockerfile.stage": "docker", "dockerfile.staging": "docker", "dockerfile.dev": "docker", "dockerfile.development": "docker", "dockerfile.local": "docker", "dockerfile.test": "docker", "dockerfile.testing": "docker", "dockerfile.ci": "docker", "dockerfile.web": "docker", "dockerfile.windows": "docker", "dockerfile.worker": "docker", "docker-compose.yml": "docker", "docker-compose.override.yml": "docker", "docker-compose.prod.yml": "docker", "docker-compose.production.yml": "docker", "docker-compose.alpha.yml": "docker", "docker-compose.beta.yml": "docker", "docker-compose.stage.yml": "docker", "docker-compose.staging.yml": "docker", "docker-compose.dev.yml": "docker", "docker-compose.development.yml": "docker", "docker-compose.local.yml": "docker", "docker-compose.test.yml": "docker", "docker-compose.testing.yml": "docker", "docker-compose.ci.yml": "docker", "docker-compose.web.yml": "docker", "docker-compose.worker.yml": "docker", "docker-compose.yaml": "docker", "docker-compose.override.yaml": "docker", "docker-compose.prod.yaml": "docker", "docker-compose.production.yaml": "docker", "docker-compose.alpha.yaml": "docker", "docker-compose.beta.yaml": "docker", "docker-compose.stage.yaml": "docker", "docker-compose.staging.yaml": "docker", "docker-compose.dev.yaml": "docker", "docker-compose.development.yaml": "docker", "docker-compose.local.yaml": "docker", "docker-compose.test.yaml": "docker", "docker-compose.testing.yaml": "docker", "docker-compose.ci.yaml": "docker", "docker-compose.web.yaml": "docker", "docker-compose.worker.yaml": "docker", containerfile: "docker", "containerfile.prod": "docker", "containerfile.production": "docker", "containerfile.alpha": "docker", "containerfile.beta": "docker", "containerfile.stage": "docker", "containerfile.staging": "docker", "containerfile.dev": "docker", "containerfile.development": "docker", "containerfile.local": "docker", "containerfile.test": "docker", "containerfile.testing": "docker", "containerfile.ci": "docker", "containerfile.web": "docker", "containerfile.worker": "docker", "compose.yaml": "docker", "compose.override.yaml": "docker", "compose.prod.yaml": "docker", "compose.production.yaml": "docker", "compose.alpha.yaml": "docker", "compose.beta.yaml": "docker", "compose.stage.yaml": "docker", "compose.staging.yaml": "docker", "compose.dev.yaml": "docker", "compose.development.yaml": "docker", "compose.local.yaml": "docker", "compose.test.yaml": "docker", "compose.testing.yaml": "docker", "compose.ci.yaml": "docker", "compose.web.yaml": "docker", "compose.worker.yaml": "docker", "compose.yml": "docker", "compose.override.yml": "docker", "compose.prod.yml": "docker", "compose.production.yml": "docker", "compose.alpha.yml": "docker", "compose.beta.yml": "docker", "compose.stage.yml": "docker", "compose.staging.yml": "docker", "compose.dev.yml": "docker", "compose.development.yml": "docker", "compose.local.yml": "docker", "compose.test.yml": "docker", "compose.testing.yml": "docker", "compose.ci.yml": "docker", "compose.web.yml": "docker", "compose.worker.yml": "docker", ".latexmkrc": "latexmk", latexmkrc: "latexmk", ".mailmap": "email", ".graphqlrc": "graphql", ".graphqlrc.json": "graphql", ".graphqlrc.jsonc": "graphql", ".graphqlrc.json5": "graphql", ".graphqlrc.yaml": "graphql", ".graphqlrc.yml": "graphql", ".graphqlrc.toml": "graphql", ".graphqlrc.js": "graphql", ".graphqlrc.mjs": "graphql", ".graphqlrc.cjs": "graphql", ".graphqlrc.ts": "graphql", ".graphqlrc.mts": "graphql", ".graphqlrc.cts": "graphql", ".config/graphqlrc": "graphql", ".config/graphqlrc.json": "graphql", ".config/graphqlrc.jsonc": "graphql", ".config/graphqlrc.json5": "graphql", ".config/graphqlrc.yaml": "graphql", ".config/graphqlrc.yml": "graphql", ".config/graphqlrc.toml": "graphql", ".config/graphqlrc.js": "graphql", ".config/graphqlrc.mjs": "graphql", ".config/graphqlrc.cjs": "graphql", ".config/graphqlrc.ts": "graphql", ".config/graphqlrc.mts": "graphql", ".config/graphqlrc.cts": "graphql", "graphql.config.json": "graphql", "graphql.config.jsonc": "graphql", "graphql.config.json5": "graphql", "graphql.config.yaml": "graphql", "graphql.config.yml": "graphql", "graphql.config.toml": "graphql", "graphql.config.js": "graphql", "graphql.config.mjs": "graphql", "graphql.config.cjs": "graphql", "graphql.config.ts": "graphql", "graphql.config.mts": "graphql", "graphql.config.cts": "graphql", ".graphqlconfig": "graphql", "XamlStyler.json": "xaml", ".happo.js": "happo", ".happo.mjs": "happo", ".happo.cjs": "happo", "chromatic.config.json": "chromatic", ".git": "git", ".gitignore": "git", ".gitmessage": "git", ".gitignore-global": "git", ".gitignore_global": "git", ".gitattributes": "git", ".gitattributes-global": "git", ".gitattributes_global": "git", ".gitconfig": "git", ".gitmodules": "git", ".gitkeep": "git", ".keep": "git", ".gitpreserve": "git", ".gitinclude": "git", ".git-blame-ignore": "git", ".git-blame-ignore-revs": "git", ".git-for-windows-updater": "git", "git-history": "git", COMMIT_EDITMSG: "git", MERGE_MSG: "git", "git-rebase-todo": "git", ".luacheckrc": "lua", ".Rhistory": "r", ".pubignore": "dart", "cmakelists.txt": "cmake", "cmakecache.txt": "cmake", "CMakePresets.json": "cmake", "semgrep.yml": "semgrep", ".semgrepignore": "semgrep", "vue.config.js": "vue-config", "vue.config.cjs": "vue-config", "vue.config.mjs": "vue-config", "vue.config.ts": "vue-config", "vetur.config.js": "vue-config", "vetur.config.ts": "vue-config", "volar.config.js": "vue-config", ".vuerc": "vue-config", "nuxt.config.js": "nuxt", "nuxt.config.ts": "nuxt", ".nuxtignore": "nuxt", ".nuxtrc": "nuxt", "harmonix.config.js": "harmonix", "harmonix.config.ts": "harmonix", "security.md": "lock", "security.txt": "lock", security: "lock", "angular-cli.json": "angular", ".angular-cli.json": "angular", "angular.json": "angular", "ng-package.json": "angular", ".mjmlconfig": "mjml", "vercel.json": "vercel", "vercel.ts": "vercel", ".vercelignore": "vercel", "now.json": "vercel", ".nowignore": "vercel", "liara.json": "liara", ".liaraignore": "liara", "verdaccio.yml": "verdaccio", "payload.config.js": "payload", "payload.config.mjs": "payload", "payload.config.ts": "payload", "payload.config.mts": "payload", "next.config.js": "next", "next.config.mjs": "next", "next.config.ts": "next", "next.config.mts": "next", ".remarkrc": "remark", ".remarkrc.cjs": "remark", ".remarkrc.js": "remark", ".remarkrc.json": "remark", ".remarkrc.mjs": "remark", ".remarkrc.yaml": "remark", ".remarkrc.yml": "remark", ".remarkignore": "remark", "remix.config.js": "remix", "remix.config.ts": "remix", artisan: "laravel", ".vfl": "vfl", ".kl": "kl", ".postcssrc": "postcss", ".postcssrc.json": "postcss", ".postcssrc.jsonc": "postcss", ".postcssrc.json5": "postcss", ".postcssrc.yaml": "postcss", ".postcssrc.yml": "postcss", ".postcssrc.toml": "postcss", ".postcssrc.js": "postcss", ".postcssrc.mjs": "postcss", ".postcssrc.cjs": "postcss", ".postcssrc.ts": "postcss", ".postcssrc.mts": "postcss", ".postcssrc.cts": "postcss", ".config/postcssrc": "postcss", ".config/postcssrc.json": "postcss", ".config/postcssrc.jsonc": "postcss", ".config/postcssrc.json5": "postcss", ".config/postcssrc.yaml": "postcss", ".config/postcssrc.yml": "postcss", ".config/postcssrc.toml": "postcss", ".config/postcssrc.js": "postcss", ".config/postcssrc.mjs": "postcss", ".config/postcssrc.cjs": "postcss", ".config/postcssrc.ts": "postcss", ".config/postcssrc.mts": "postcss", ".config/postcssrc.cts": "postcss", "postcss.config.json": "postcss", "postcss.config.jsonc": "postcss", "postcss.config.json5": "postcss", "postcss.config.yaml": "postcss", "postcss.config.yml": "postcss", "postcss.config.toml": "postcss", "postcss.config.js": "postcss", "postcss.config.mjs": "postcss", "postcss.config.cjs": "postcss", "postcss.config.ts": "postcss", "postcss.config.mts": "postcss", "postcss.config.cts": "postcss", ".posthtmlrc": "posthtml", ".posthtmlrc.json": "posthtml", ".posthtmlrc.jsonc": "posthtml", ".posthtmlrc.json5": "posthtml", ".posthtmlrc.yaml": "posthtml", ".posthtmlrc.yml": "posthtml", ".posthtmlrc.toml": "posthtml", ".posthtmlrc.js": "posthtml", ".posthtmlrc.mjs": "posthtml", ".posthtmlrc.cjs": "posthtml", ".posthtmlrc.ts": "posthtml", ".posthtmlrc.mts": "posthtml", ".posthtmlrc.cts": "posthtml", ".config/posthtmlrc": "posthtml", ".config/posthtmlrc.json": "posthtml", ".config/posthtmlrc.jsonc": "posthtml", ".config/posthtmlrc.json5": "posthtml", ".config/posthtmlrc.yaml": "posthtml", ".config/posthtmlrc.yml": "posthtml", ".config/posthtmlrc.toml": "posthtml", ".config/posthtmlrc.js": "posthtml", ".config/posthtmlrc.mjs": "posthtml", ".config/posthtmlrc.cjs": "posthtml", ".config/posthtmlrc.ts": "posthtml", ".config/posthtmlrc.mts": "posthtml", ".config/posthtmlrc.cts": "posthtml", "posthtml.config.json": "posthtml", "posthtml.config.jsonc": "posthtml", "posthtml.config.json5": "posthtml", "posthtml.config.yaml": "posthtml", "posthtml.config.yml": "posthtml", "posthtml.config.toml": "posthtml", "posthtml.config.js": "posthtml", "posthtml.config.mjs": "posthtml", "posthtml.config.cjs": "posthtml", "posthtml.config.ts": "posthtml", "posthtml.config.mts": "posthtml", "posthtml.config.cts": "posthtml", "todo.md": "todo", "todos.md": "todo", "cabal.project": "cabal", "cabal.project.freeze": "cabal", "cabal.project.local": "cabal", CNAME: "http", "project.graphcool": "graphcool", "webpack.base.js": "webpack", "webpack.base.mjs": "webpack", "webpack.base.cjs": "webpack", "webpack.base.ts": "webpack", "webpack.base.mts": "webpack", "webpack.base.cts": "webpack", "webpack.client.js": "webpack", "webpack.client.mjs": "webpack", "webpack.client.cjs": "webpack", "webpack.client.ts": "webpack", "webpack.client.mts": "webpack", "webpack.client.cts": "webpack", "webpack.common.js": "webpack", "webpack.common.mjs": "webpack", "webpack.common.cjs": "webpack", "webpack.common.ts": "webpack", "webpack.common.mts": "webpack", "webpack.common.cts": "webpack", "webpack.config.babel.js": "webpack", "webpack.config.babel.mjs": "webpack", "webpack.config.babel.cjs": "webpack", "webpack.config.babel.ts": "webpack", "webpack.config.babel.mts": "webpack", "webpack.config.babel.cts": "webpack", "webpack.config.base.babel.js": "webpack", "webpack.config.base.babel.mjs": "webpack", "webpack.config.base.babel.cjs": "webpack", "webpack.config.base.babel.ts": "webpack", "webpack.config.base.babel.mts": "webpack", "webpack.config.base.babel.cts": "webpack", "webpack.config.base.js": "webpack", "webpack.config.base.mjs": "webpack", "webpack.config.base.cjs": "webpack", "webpack.config.base.ts": "webpack", "webpack.config.base.mts": "webpack", "webpack.config.base.cts": "webpack", "webpack.config.client.js": "webpack", "webpack.config.client.mjs": "webpack", "webpack.config.client.cjs": "webpack", "webpack.config.client.ts": "webpack", "webpack.config.client.mts": "webpack", "webpack.config.client.cts": "webpack", "webpack.config.common.babel.js": "webpack", "webpack.config.common.babel.mjs": "webpack", "webpack.config.common.babel.cjs": "webpack", "webpack.config.common.babel.ts": "webpack", "webpack.config.common.babel.mts": "webpack", "webpack.config.common.babel.cts": "webpack", "webpack.config.common.js": "webpack", "webpack.config.common.mjs": "webpack", "webpack.config.common.cjs": "webpack", "webpack.config.common.ts": "webpack", "webpack.config.common.mts": "webpack", "webpack.config.common.cts": "webpack", "webpack.config.dev.babel.js": "webpack", "webpack.config.dev.babel.mjs": "webpack", "webpack.config.dev.babel.cjs": "webpack", "webpack.config.dev.babel.ts": "webpack", "webpack.config.dev.babel.mts": "webpack", "webpack.config.dev.babel.cts": "webpack", "webpack.config.dev.js": "webpack", "webpack.config.dev.mjs": "webpack", "webpack.config.dev.cjs": "webpack", "webpack.config.dev.ts": "webpack", "webpack.config.dev.mts": "webpack", "webpack.config.dev.cts": "webpack", "webpack.config.main.js": "webpack", "webpack.config.main.mjs": "webpack", "webpack.config.main.cjs": "webpack", "webpack.config.main.ts": "webpack", "webpack.config.main.mts": "webpack", "webpack.config.main.cts": "webpack", "webpack.config.prod.babel.js": "webpack", "webpack.config.prod.babel.mjs": "webpack", "webpack.config.prod.babel.cjs": "webpack", "webpack.config.prod.babel.ts": "webpack", "webpack.config.prod.babel.mts": "webpack", "webpack.config.prod.babel.cts": "webpack", "webpack.config.prod.js": "webpack", "webpack.config.prod.mjs": "webpack", "webpack.config.prod.cjs": "webpack", "webpack.config.prod.ts": "webpack", "webpack.config.prod.mts": "webpack", "webpack.config.prod.cts": "webpack", "webpack.config.production.babel.js": "webpack", "webpack.config.production.babel.mjs": "webpack", "webpack.config.production.babel.cjs": "webpack", "webpack.config.production.babel.ts": "webpack", "webpack.config.production.babel.mts": "webpack", "webpack.config.production.babel.cts": "webpack", "webpack.config.production.js": "webpack", "webpack.config.production.mjs": "webpack", "webpack.config.production.cjs": "webpack", "webpack.config.production.ts": "webpack", "webpack.config.production.mts": "webpack", "webpack.config.production.cts": "webpack", "webpack.config.renderer.js": "webpack", "webpack.config.renderer.mjs": "webpack", "webpack.config.renderer.cjs": "webpack", "webpack.config.renderer.ts": "webpack", "webpack.config.renderer.mts": "webpack", "webpack.config.renderer.cts": "webpack", "webpack.config.server.js": "webpack", "webpack.config.server.mjs": "webpack", "webpack.config.server.cjs": "webpack", "webpack.config.server.ts": "webpack", "webpack.config.server.mts": "webpack", "webpack.config.server.cts": "webpack", "webpack.config.staging.babel.js": "webpack", "webpack.config.staging.babel.mjs": "webpack", "webpack.config.staging.babel.cjs": "webpack", "webpack.config.staging.babel.ts": "webpack", "webpack.config.staging.babel.mts": "webpack", "webpack.config.staging.babel.cts": "webpack", "webpack.config.staging.js": "webpack", "webpack.config.staging.mjs": "webpack", "webpack.config.staging.cjs": "webpack", "webpack.config.staging.ts": "webpack", "webpack.config.staging.mts": "webpack", "webpack.config.staging.cts": "webpack", "webpack.config.test.js": "webpack", "webpack.config.test.mjs": "webpack", "webpack.config.test.cjs": "webpack", "webpack.config.test.ts": "webpack", "webpack.config.test.mts": "webpack", "webpack.config.test.cts": "webpack", "webpack.config.vendor.production.js": "webpack", "webpack.config.vendor.production.mjs": "webpack", "webpack.config.vendor.production.cjs": "webpack", "webpack.config.vendor.production.ts": "webpack", "webpack.config.vendor.production.mts": "webpack", "webpack.config.vendor.production.cts": "webpack", "webpack.config.vendor.js": "webpack", "webpack.config.vendor.mjs": "webpack", "webpack.config.vendor.cjs": "webpack", "webpack.config.vendor.ts": "webpack", "webpack.config.vendor.mts": "webpack", "webpack.config.vendor.cts": "webpack", "webpack.config.js": "webpack", "webpack.config.mjs": "webpack", "webpack.config.cjs": "webpack", "webpack.config.ts": "webpack", "webpack.config.mts": "webpack", "webpack.config.cts": "webpack", "webpack.dev.js": "webpack", "webpack.dev.mjs": "webpack", "webpack.dev.cjs": "webpack", "webpack.dev.ts": "webpack", "webpack.dev.mts": "webpack", "webpack.dev.cts": "webpack", "webpack.development.js": "webpack", "webpack.development.mjs": "webpack", "webpack.development.cjs": "webpack", "webpack.development.ts": "webpack", "webpack.development.mts": "webpack", "webpack.development.cts": "webpack", "webpack.dist.js": "webpack", "webpack.dist.mjs": "webpack", "webpack.dist.cjs": "webpack", "webpack.dist.ts": "webpack", "webpack.dist.mts": "webpack", "webpack.dist.cts": "webpack", "webpack.mix.js": "webpack", "webpack.mix.mjs": "webpack", "webpack.mix.cjs": "webpack", "webpack.mix.ts": "webpack", "webpack.mix.mts": "webpack", "webpack.mix.cts": "webpack", "webpack.prod.config.js": "webpack", "webpack.prod.config.mjs": "webpack", "webpack.prod.config.cjs": "webpack", "webpack.prod.config.ts": "webpack", "webpack.prod.config.mts": "webpack", "webpack.prod.config.cts": "webpack", "webpack.prod.js": "webpack", "webpack.prod.mjs": "webpack", "webpack.prod.cjs": "webpack", "webpack.prod.ts": "webpack", "webpack.prod.mts": "webpack", "webpack.prod.cts": "webpack", "webpack.production.js": "webpack", "webpack.production.mjs": "webpack", "webpack.production.cjs": "webpack", "webpack.production.ts": "webpack", "webpack.production.mts": "webpack", "webpack.production.cts": "webpack", "webpack.server.js": "webpack", "webpack.server.mjs": "webpack", "webpack.server.cjs": "webpack", "webpack.server.ts": "webpack", "webpack.server.mts": "webpack", "webpack.server.cts": "webpack", "webpack.test.js": "webpack", "webpack.test.mjs": "webpack", "webpack.test.cjs": "webpack", "webpack.test.ts": "webpack", "webpack.test.mts": "webpack", "webpack.test.cts": "webpack", "webpack.js": "webpack", "webpack.mjs": "webpack", "webpack.cjs": "webpack", "webpack.ts": "webpack", "webpack.mts": "webpack", "webpack.cts": "webpack", "webpackfile.js": "webpack", "webpackfile.mjs": "webpack", "webpackfile.cjs": "webpack", "webpackfile.ts": "webpack", "webpackfile.mts": "webpack", "webpackfile.cts": "webpack", "webpack.config.coffee": "webpack", "rstack.config.js": "rstack", "rstack.config.mjs": "rstack", "rstack.config.cjs": "rstack", "rstack.config.ts": "rstack", "rstack.config.mts": "rstack", "rstack.config.cts": "rstack", "rspack.config.js": "rstack", "rspack.config.mjs": "rstack", "rspack.config.cjs": "rstack", "rspack.config.ts": "rstack", "rspack.config.mts": "rstack", "rspack.config.cts": "rstack", "rsbuild.config.js": "rstack", "rsbuild.config.mjs": "rstack", "rsbuild.config.cjs": "rstack", "rsbuild.config.ts": "rstack", "rsbuild.config.mts": "rstack", "rsbuild.config.cts": "rstack", "rslib.config.js": "rstack", "rslib.config.mjs": "rstack", "rslib.config.cjs": "rstack", "rslib.config.ts": "rstack", "rslib.config.mts": "rstack", "rslib.config.cts": "rstack", "rstest.config.js": "rstack", "rstest.config.mjs": "rstack", "rstest.config.cjs": "rstack", "rstest.config.ts": "rstack", "rstest.config.mts": "rstack", "rstest.config.cts": "rstack", "rspress.config.js": "rstack", "rspress.config.mjs": "rstack", "rspress.config.cjs": "rstack", "rspress.config.ts": "rstack", "rspress.config.mts": "rstack", "rspress.config.cts": "rstack", "rslint.config.js": "rstack", "rslint.config.mjs": "rstack", "rslint.config.cjs": "rstack", "rslint.config.ts": "rstack", "rslint.config.mts": "rstack", "rslint.config.cts": "rstack", "rslint.json": "rstack", "rslint.jsonc": "rstack", "lynx.config.js": "lynx", "lynx.config.mjs": "lynx", "lynx.config.cjs": "lynx", "lynx.config.ts": "lynx", "lynx.config.mts": "lynx", "lynx.config.cts": "lynx", "ionic.config.json": "ionic", ".io-config.json": "ionic", "gulpfile.js": "gulp", "gulpfile.mjs": "gulp", "gulpfile.ts": "gulp", "gulpfile.cts": "gulp", "gulpfile.mts": "gulp", "gulpfile.babel.js": "gulp", "gulpfile.cjs": "gulp", "package.json": "nodejs", "package-lock.json": "nodejs", ".nvmrc": "nodejs", ".esmrc": "nodejs", ".node-version": "nodejs", ".npmignore": "npm", ".npmrc": "npm", ".yarnrc": "yarn", "yarn.lock": "yarn", ".yarnclean": "yarn", ".yarn-integrity": "yarn", "yarn-error.log": "yarn", ".yarnrc.yml": "yarn", ".yarnrc.yaml": "yarn", "androidmanifest.xml": "android", ".env.defaults": "tune", ".env.example": "tune", ".env.sample": "tune", ".env.template": "tune", ".env.schema": "tune", ".env.local": "tune", ".env.dev": "tune", ".env.development": "tune", ".env.alpha": "tune", ".env.e2e": "tune", ".env.qa": "tune", ".env.dist": "tune", ".env.preprod": "tune", ".env.prod": "tune", ".env.production": "tune", ".env.prod.example": "tune", ".env.production.example": "tune", ".env.stg": "tune", ".env.stage": "tune", ".env.staging": "tune", ".env.preview": "tune", ".env.test": "tune", ".env.testing": "tune", ".env.dev.local": "tune", ".env.development.local": "tune", ".env.qa.local": "tune", ".env.prod.local": "tune", ".env.production.local": "tune", ".env.stg.local": "tune", ".env.staging.local": "tune", ".env.test.local": "tune", ".env.test.example": "tune", ".env.uat": "tune", ".vars": "tune", ".dev.vars": "tune", "turbo.json": "turborepo", "turbo.jsonc": "turborepo", ".babelrc": "babel", ".babelrc.json": "babel", ".babelrc.jsonc": "babel", ".babelrc.json5": "babel", ".babelrc.yaml": "babel", ".babelrc.yml": "babel", ".babelrc.toml": "babel", ".babelrc.js": "babel", ".babelrc.mjs": "babel", ".babelrc.cjs": "babel", ".babelrc.ts": "babel", ".babelrc.mts": "babel", ".babelrc.cts": "babel", ".config/babelrc": "babel", ".config/babelrc.json": "babel", ".config/babelrc.jsonc": "babel", ".config/babelrc.json5": "babel", ".config/babelrc.yaml": "babel", ".config/babelrc.yml": "babel", ".config/babelrc.toml": "babel", ".config/babelrc.js": "babel", ".config/babelrc.mjs": "babel", ".config/babelrc.cjs": "babel", ".config/babelrc.ts": "babel", ".config/babelrc.mts": "babel", ".config/babelrc.cts": "babel", "babel.config.json": "babel", "babel.config.jsonc": "babel", "babel.config.json5": "babel", "babel.config.yaml": "babel", "babel.config.yml": "babel", "babel.config.toml": "babel", "babel.config.js": "babel", "babel.config.mjs": "babel", "babel.config.cjs": "babel", "babel.config.ts": "babel", "babel.config.mts": "babel", "babel.config.cts": "babel", ".babel-plugin-macrosrc": "babel", ".babel-plugin-macrosrc.json": "babel", ".babel-plugin-macrosrc.jsonc": "babel", ".babel-plugin-macrosrc.json5": "babel", ".babel-plugin-macrosrc.yaml": "babel", ".babel-plugin-macrosrc.yml": "babel", ".babel-plugin-macrosrc.toml": "babel", ".babel-plugin-macrosrc.js": "babel", ".babel-plugin-macrosrc.mjs": "babel", ".babel-plugin-macrosrc.cjs": "babel", ".babel-plugin-macrosrc.ts": "babel", ".babel-plugin-macrosrc.mts": "babel", ".babel-plugin-macrosrc.cts": "babel", ".config/babel-plugin-macrosrc": "babel", ".config/babel-plugin-macrosrc.json": "babel", ".config/babel-plugin-macrosrc.jsonc": "babel", ".config/babel-plugin-macrosrc.json5": "babel", ".config/babel-plugin-macrosrc.yaml": "babel", ".config/babel-plugin-macrosrc.yml": "babel", ".config/babel-plugin-macrosrc.toml": "babel", ".config/babel-plugin-macrosrc.js": "babel", ".config/babel-plugin-macrosrc.mjs": "babel", ".config/babel-plugin-macrosrc.cjs": "babel", ".config/babel-plugin-macrosrc.ts": "babel", ".config/babel-plugin-macrosrc.mts": "babel", ".config/babel-plugin-macrosrc.cts": "babel", "babel-plugin-macros.config.json": "babel", "babel-plugin-macros.config.jsonc": "babel", "babel-plugin-macros.config.json5": "babel", "babel-plugin-macros.config.yaml": "babel", "babel-plugin-macros.config.yml": "babel", "babel-plugin-macros.config.toml": "babel", "babel-plugin-macros.config.js": "babel", "babel-plugin-macros.config.mjs": "babel", "babel-plugin-macros.config.cjs": "babel", "babel-plugin-macros.config.ts": "babel", "babel-plugin-macros.config.mts": "babel", "babel-plugin-macros.config.cts": "babel", "babel-transform.js": "babel", "blitz.config.js": "blitz", "blitz.config.ts": "blitz", ".blitz.config.compiled.js": "blitz", "contributing.md": "contributing", "contributing.rst": "contributing", "contributing.txt": "contributing", contributing: "contributing", "readme.md": "readme", "readme.rst": "readme", "readme.txt": "readme", readme: "readme", changelog: "changelog", "changelog.md": "changelog", "changelog.rst": "changelog", "changelog.txt": "changelog", changes: "changelog", "changes.md": "changelog", "changes.rst": "changelog", "changes.txt": "changelog", "architecture.md": "architecture", "architecture.rst": "architecture", "architecture.txt": "architecture", architecture: "architecture", "credits.md": "credits", "credits.rst": "credits", "credits.txt": "credits", credits: "credits", "authors.md": "authors", "authors.rst": "authors", "authors.txt": "authors", authors: "authors", "contributors.md": "authors", "contributors.rst": "authors", "contributors.txt": "authors", contributors: "authors", ".flowconfig": "flow", "favicon.ico": "favicon", "karma.conf.js": "karma", "karma.conf.ts": "karma", "karma.conf.coffee": "karma", "karma.config.js": "karma", "karma.config.ts": "karma", "karma-main.js": "karma", "karma-main.ts": "karma", ".bithoundrc": "bithound", "svgo.config.js": "svgo", "svgo.config.cjs": "svgo", "svgo.config.mjs": "svgo", ".appveyor.yml": "appveyor", "appveyor.yml": "appveyor", ".travis.yml": "travis", ".codecov.yml": "codecov", "codecov.yml": "codecov", ".codecov.yaml": "codecov", "codecov.yaml": "codecov", "sonar-project.properties": "sonarcloud", ".sonarcloud.properties": "sonarcloud", "sonarcloud.yaml": "sonarcloud", "SonarQube.Analysis.xml": "sonarcloud", "protractor.conf.js": "protractor", "protractor.conf.ts": "protractor", "protractor.conf.coffee": "protractor", "protractor.config.js": "protractor", "protractor.config.ts": "protractor", "fuse.js": "fusebox", procfile: "heroku", "procfile.windows": "heroku", ".editorconfig": "editorconfig", ".editorconfig-checker.json": "editorconfig", ".ecrc": "editorconfig", ".bowerrc": "bower", "bower.json": "bower", ".eslintrc": "eslint", ".eslintrc.json": "eslint", ".eslintrc.jsonc": "eslint", ".eslintrc.json5": "eslint", ".eslintrc.yaml": "eslint", ".eslintrc.yml": "eslint", ".eslintrc.toml": "eslint", ".eslintrc.js": "eslint", ".eslintrc.mjs": "eslint", ".eslintrc.cjs": "eslint", ".eslintrc.ts": "eslint", ".eslintrc.mts": "eslint", ".eslintrc.cts": "eslint", ".config/eslintrc": "eslint", ".config/eslintrc.json": "eslint", ".config/eslintrc.jsonc": "eslint", ".config/eslintrc.json5": "eslint", ".config/eslintrc.yaml": "eslint", ".config/eslintrc.yml": "eslint", ".config/eslintrc.toml": "eslint", ".config/eslintrc.js": "eslint", ".config/eslintrc.mjs": "eslint", ".config/eslintrc.cjs": "eslint", ".config/eslintrc.ts": "eslint", ".config/eslintrc.mts": "eslint", ".config/eslintrc.cts": "eslint", "eslint.config.json": "eslint", "eslint.config.jsonc": "eslint", "eslint.config.json5": "eslint", "eslint.config.yaml": "eslint", "eslint.config.yml": "eslint", "eslint.config.toml": "eslint", "eslint.config.js": "eslint", "eslint.config.mjs": "eslint", "eslint.config.cjs": "eslint", "eslint.config.ts": "eslint", "eslint.config.mts": "eslint", "eslint.config.cts": "eslint", ".eslintrc-md.js": "eslint", ".eslintrc-jsdoc.js": "eslint", ".eslintrc.base.json": "eslint", ".eslintignore": "eslint", ".eslintcache": "eslint", "eslint-options.js": "eslint", "code_of_conduct.md": "conduct", "code_of_conduct.txt": "conduct", code_of_conduct: "conduct", ".watchmanconfig": "watchman", "aurelia.json": "aurelia", ".autorc": "auto", "auto.config.js": "auto", "auto.config.ts": "auto", "auto-config.json": "auto", "auto-config.yaml": "auto", "auto-config.yml": "auto", "auto-config.ts": "auto", "auto-config.js": "auto", "mocha.opts": "mocha", ".mocharc.yml": "mocha", ".mocharc.yaml": "mocha", ".mocharc.js": "mocha", ".mocharc.cjs": "mocha", ".mocharc.json": "mocha", ".mocharc.jsonc": "mocha", jenkinsfile: "jenkins", "firebase.config.js": "firebase", "firebase.json": "firebase", ".firebaserc": "firebase", "firestore.rules": "firebase", "firestore.indexes.json": "firebase", "rollup.config.js": "rollup", "rollup.config.mjs": "rollup", "rollup.config.ts": "rollup", "rollup-config.js": "rollup", "rollup-config.mjs": "rollup", "rollup-config.ts": "rollup", "rollup.config.common.js": "rollup", "rollup.config.common.mjs": "rollup", "rollup.config.common.ts": "rollup", "rollup.config.base.js": "rollup", "rollup.config.base.mjs": "rollup", "rollup.config.base.ts": "rollup", "rollup.config.prod.js": "rollup", "rollup.config.prod.mjs": "rollup", "rollup.config.prod.ts": "rollup", "rollup.config.dev.js": "rollup", "rollup.config.dev.mjs": "rollup", "rollup.config.dev.ts": "rollup", "rollup.config.prod.vendor.js": "rollup", "rollup.config.prod.vendor.mjs": "rollup", "rollup.config.prod.vendor.ts": "rollup", ".hhconfig": "hack", "hardhat.config.js": "hardhat", "hardhat.config.ts": "hardhat", ".stylelintrc": "stylelint", ".stylelintrc.json": "stylelint", ".stylelintrc.jsonc": "stylelint", ".stylelintrc.json5": "stylelint", ".stylelintrc.yaml": "stylelint", ".stylelintrc.yml": "stylelint", ".stylelintrc.toml": "stylelint", ".stylelintrc.js": "stylelint", ".stylelintrc.mjs": "stylelint", ".stylelintrc.cjs": "stylelint", ".stylelintrc.ts": "stylelint", ".stylelintrc.mts": "stylelint", ".stylelintrc.cts": "stylelint", ".config/stylelintrc": "stylelint", ".config/stylelintrc.json": "stylelint", ".config/stylelintrc.jsonc": "stylelint", ".config/stylelintrc.json5": "stylelint", ".config/stylelintrc.yaml": "stylelint", ".config/stylelintrc.yml": "stylelint", ".config/stylelintrc.toml": "stylelint", ".config/stylelintrc.js": "stylelint", ".config/stylelintrc.mjs": "stylelint", ".config/stylelintrc.cjs": "stylelint", ".config/stylelintrc.ts": "stylelint", ".config/stylelintrc.mts": "stylelint", ".config/stylelintrc.cts": "stylelint", "stylelint.config.json": "stylelint", "stylelint.config.jsonc": "stylelint", "stylelint.config.json5": "stylelint", "stylelint.config.yaml": "stylelint", "stylelint.config.yml": "stylelint", "stylelint.config.toml": "stylelint", "stylelint.config.js": "stylelint", "stylelint.config.mjs": "stylelint", "stylelint.config.cjs": "stylelint", "stylelint.config.ts": "stylelint", "stylelint.config.mts": "stylelint", "stylelint.config.cts": "stylelint", ".stylelintignore": "stylelint", ".stylelintcache": "stylelint", ".codeclimate.yml": "code-climate", ".prettierrc": "prettier", ".prettierrc.json": "prettier", ".prettierrc.jsonc": "prettier", ".prettierrc.json5": "prettier", ".prettierrc.yaml": "prettier", ".prettierrc.yml": "prettier", ".prettierrc.toml": "prettier", ".prettierrc.js": "prettier", ".prettierrc.mjs": "prettier", ".prettierrc.cjs": "prettier", ".prettierrc.ts": "prettier", ".prettierrc.mts": "prettier", ".prettierrc.cts": "prettier", ".config/prettierrc": "prettier", ".config/prettierrc.json": "prettier", ".config/prettierrc.jsonc": "prettier", ".config/prettierrc.json5": "prettier", ".config/prettierrc.yaml": "prettier", ".config/prettierrc.yml": "prettier", ".config/prettierrc.toml": "prettier", ".config/prettierrc.js": "prettier", ".config/prettierrc.mjs": "prettier", ".config/prettierrc.cjs": "prettier", ".config/prettierrc.ts": "prettier", ".config/prettierrc.mts": "prettier", ".config/prettierrc.cts": "prettier", "prettier.config.json": "prettier", "prettier.config.jsonc": "prettier", "prettier.config.json5": "prettier", "prettier.config.yaml": "prettier", "prettier.config.yml": "prettier", "prettier.config.toml": "prettier", "prettier.config.js": "prettier", "prettier.config.mjs": "prettier", "prettier.config.cjs": "prettier", "prettier.config.ts": "prettier", "prettier.config.mts": "prettier", "prettier.config.cts": "prettier", ".prettierignore": "prettier", ".renovaterc": "renovate", ".renovaterc.json": "renovate", "renovate-config.json": "renovate", "renovate.json": "renovate", "renovate.json5": "renovate", "apollo.config.js": "apollo", "nodemon.json": "nodemon", "nodemon-debug.json": "nodemon", ".hintrc": "webhint", browserslist: "browserlist", ".browserslistrc": "browserlist", ".snyk": "snyk", ".drone.yml": "drone", "opencode.json": "opencode", "opencode.jsonc": "opencode", ".sequelizerc": "sequelize", "gatsby-config.js": "gatsby", "gatsby-config.mjs": "gatsby", "gatsby-config.ts": "gatsby", "gatsby-node.js": "gatsby", "gatsby-node.mjs": "gatsby", "gatsby-node.ts": "gatsby", "gatsby-browser.js": "gatsby", "gatsby-browser.tsx": "gatsby", "gatsby-ssr.js": "gatsby", "gatsby-ssr.tsx": "gatsby", ".wakatime-project": "wakatime", "circle.yml": "circleci", ".cfignore": "cloudfoundry", "gruntfile.js": "grunt", "gruntfile.ts": "grunt", "gruntfile.cjs": "grunt", "gruntfile.cts": "grunt", "gruntfile.coffee": "grunt", "gruntfile.babel.js": "grunt", "gruntfile.babel.ts": "grunt", "gruntfile.babel.coffee": "grunt", "jest.config.js": "jest", "jest.config.cjs": "jest", "jest.config.mjs": "jest", "jest.config.ts": "jest", "jest.config.cts": "jest", "jest.config.mts": "jest", "jest.config.json": "jest", "jest.e2e.config.js": "jest", "jest.e2e.config.cjs": "jest", "jest.e2e.config.mjs": "jest", "jest.e2e.config.ts": "jest", "jest.e2e.config.cts": "jest", "jest.e2e.config.mts": "jest", "jest.e2e.config.json": "jest", "jest.e2e.json": "jest", "jest-unit.config.js": "jest", "jest-e2e.config.js": "jest", "jest-e2e.config.cjs": "jest", "jest-e2e.config.mjs": "jest", "jest-e2e.config.ts": "jest", "jest-e2e.config.cts": "jest", "jest-e2e.config.mts": "jest", "jest-e2e.config.json": "jest", "jest-e2e.json": "jest", "jest-github-actions-reporter.js": "jest", "jest.setup.js": "jest", "jest.setup.ts": "jest", "jest.json": "jest", ".jestrc": "jest", ".jestrc.js": "jest", ".jestrc.json": "jest", "jest.teardown.js": "jest", "jest-preset.json": "jest", "jest-preset.js": "jest", "jest-preset.cjs": "jest", "jest-preset.mjs": "jest", "jest.preset.js": "jest", "jest.preset.mjs": "jest", "jest.preset.cjs": "jest", "jest.preset.json": "jest", fastfile: "fastlane", appfile: "fastlane", ".helmignore": "helm", "wallaby.js": "wallaby", "wallaby.conf.js": "wallaby", "stencil.config.js": "stencil", "stencil.config.ts": "stencil", makefile: "makefile", gnumakefile: "makefile", kbuild: "makefile", ".releaserc": "semantic-release", ".releaserc.json": "semantic-release", ".releaserc.jsonc": "semantic-release", ".releaserc.json5": "semantic-release", ".releaserc.yaml": "semantic-release", ".releaserc.yml": "semantic-release", ".releaserc.toml": "semantic-release", ".releaserc.js": "semantic-release", ".releaserc.mjs": "semantic-release", ".releaserc.cjs": "semantic-release", ".releaserc.ts": "semantic-release", ".releaserc.mts": "semantic-release", ".releaserc.cts": "semantic-release", ".config/releaserc": "semantic-release", ".config/releaserc.json": "semantic-release", ".config/releaserc.jsonc": "semantic-release", ".config/releaserc.json5": "semantic-release", ".config/releaserc.yaml": "semantic-release", ".config/releaserc.yml": "semantic-release", ".config/releaserc.toml": "semantic-release", ".config/releaserc.js": "semantic-release", ".config/releaserc.mjs": "semantic-release", ".config/releaserc.cjs": "semantic-release", ".config/releaserc.ts": "semantic-release", ".config/releaserc.mts": "semantic-release", ".config/releaserc.cts": "semantic-release", "release.config.json": "semantic-release", "release.config.jsonc": "semantic-release", "release.config.json5": "semantic-release", "release.config.yaml": "semantic-release", "release.config.yml": "semantic-release", "release.config.toml": "semantic-release", "release.config.js": "semantic-release", "release.config.mjs": "semantic-release", "release.config.cjs": "semantic-release", "release.config.ts": "semantic-release", "release.config.mts": "semantic-release", "release.config.cts": "semantic-release", "bitbucket-pipelines.yaml": "bitbucket", "bitbucket-pipelines.yml": "bitbucket", ".bazelignore": "bazel", ".bazelrc": "bazel", ".bazelversion": "bazel", ".gdignore": "godot-assets", "._sc_": "godot-assets", _sc_: "godot-assets", "azure-pipelines.yml": "azure-pipelines", "azure-pipelines.yaml": "azure-pipelines", "azure-pipelines-main.yml": "azure-pipelines", "azure-pipelines-main.yaml": "azure-pipelines", vagrantfile: "vagrant", "prisma7.config.js": "prisma", "prisma7.config.mjs": "prisma", "prisma7.config.cjs": "prisma", "prisma7.config.ts": "prisma", "prisma7.config.mts": "prisma", "prisma7.config.cts": "prisma", "prisma.config.js": "prisma", "prisma.config.mjs": "prisma", "prisma.config.cjs": "prisma", "prisma.config.ts": "prisma", "prisma.config.mts": "prisma", "prisma.config.cts": "prisma", "prisma.yml": "prisma", ".nycrc": "istanbul", ".nycrc.json": "istanbul", ".nycrc.yaml": "istanbul", ".nycrc.yml": "istanbul", "nyc.config.js": "istanbul", "nyc.config.cjs": "istanbul", ".istanbul.yml": "istanbul", "tailwind.js": "tailwindcss", "tailwind.ts": "tailwindcss", "tailwind.config.js": "tailwindcss", "tailwind.config.cjs": "tailwindcss", "tailwind.config.mjs": "tailwindcss", "tailwind.config.ts": "tailwindcss", "tailwind.config.cts": "tailwindcss", "tailwind.config.mts": "tailwindcss", "buildkite.yml": "buildkite", "buildkite.yaml": "buildkite", "netlify.json": "netlify", "netlify.yml": "netlify", "netlify.yaml": "netlify", "netlify.toml": "netlify", "svelte.config.js": "svelte", "svelte.config.mjs": "svelte", "svelte.config.cjs": "svelte", "svelte.config.ts": "svelte", "svelte.config.mts": "svelte", "svelte.config.cts": "svelte", "nest-cli.json": "nest", ".nest-cli.json": "nest", "nestconfig.json": "nest", ".nestconfig.json": "nest", "moon.yml": "moon", ".percy.yml": "percy", ".gitpod.yml": "gitpod", ".stackblitzrc": "stackblitz", codeowners: "codeowners", OWNERS: "codeowners", ".gcloudignore": "gcp", "amplify.yml": "amplify", ".huskyrc": "husky", ".huskyrc.json": "husky", ".huskyrc.jsonc": "husky", ".huskyrc.json5": "husky", ".huskyrc.yaml": "husky", ".huskyrc.yml": "husky", ".huskyrc.toml": "husky", ".huskyrc.js": "husky", ".huskyrc.mjs": "husky", ".huskyrc.cjs": "husky", ".huskyrc.ts": "husky", ".huskyrc.mts": "husky", ".huskyrc.cts": "husky", ".config/huskyrc": "husky", ".config/huskyrc.json": "husky", ".config/huskyrc.jsonc": "husky", ".config/huskyrc.json5": "husky", ".config/huskyrc.yaml": "husky", ".config/huskyrc.yml": "husky", ".config/huskyrc.toml": "husky", ".config/huskyrc.js": "husky", ".config/huskyrc.mjs": "husky", ".config/huskyrc.cjs": "husky", ".config/huskyrc.ts": "husky", ".config/huskyrc.mts": "husky", ".config/huskyrc.cts": "husky", "husky.config.json": "husky", "husky.config.jsonc": "husky", "husky.config.json5": "husky", "husky.config.yaml": "husky", "husky.config.yml": "husky", "husky.config.toml": "husky", "husky.config.js": "husky", "husky.config.mjs": "husky", "husky.config.cjs": "husky", "husky.config.ts": "husky", "husky.config.mts": "husky", "husky.config.cts": "husky", tiltfile: "tilt", "capacitor.config.json": "capacitor", "capacitor.config.ts": "capacitor", ".adonisrc.json": "adonis", ace: "adonis", "meson.build": "meson", "meson_options.txt": "meson", "meson.options": "meson", ".czrc": "commitizen", ".cz.json": "commitizen", ".cz.toml": "commitizen", ".cz.yaml": "commitizen", ".cz.yml": "commitizen", "cz.json": "commitizen", "cz.toml": "commitizen", "cz.yaml": "commitizen", "cz.yml": "commitizen", ".commitlintrc": "commitlint", ".commitlintrc.json": "commitlint", ".commitlintrc.jsonc": "commitlint", ".commitlintrc.json5": "commitlint", ".commitlintrc.yaml": "commitlint", ".commitlintrc.yml": "commitlint", ".commitlintrc.toml": "commitlint", ".commitlintrc.js": "commitlint", ".commitlintrc.mjs": "commitlint", ".commitlintrc.cjs": "commitlint", ".commitlintrc.ts": "commitlint", ".commitlintrc.mts": "commitlint", ".commitlintrc.cts": "commitlint", ".config/commitlintrc": "commitlint", ".config/commitlintrc.json": "commitlint", ".config/commitlintrc.jsonc": "commitlint", ".config/commitlintrc.json5": "commitlint", ".config/commitlintrc.yaml": "commitlint", ".config/commitlintrc.yml": "commitlint", ".config/commitlintrc.toml": "commitlint", ".config/commitlintrc.js": "commitlint", ".config/commitlintrc.mjs": "commitlint", ".config/commitlintrc.cjs": "commitlint", ".config/commitlintrc.ts": "commitlint", ".config/commitlintrc.mts": "commitlint", ".config/commitlintrc.cts": "commitlint", "commitlint.config.json": "commitlint", "commitlint.config.jsonc": "commitlint", "commitlint.config.json5": "commitlint", "commitlint.config.yaml": "commitlint", "commitlint.config.yml": "commitlint", "commitlint.config.toml": "commitlint", "commitlint.config.js": "commitlint", "commitlint.config.mjs": "commitlint", "commitlint.config.cjs": "commitlint", "commitlint.config.ts": "commitlint", "commitlint.config.mts": "commitlint", "commitlint.config.cts": "commitlint", ".commitlint.yaml": "commitlint", ".commitlint.yml": "commitlint", ".buckconfig": "buck", "nx.json": "nx", ".nxignore": "nx", dune: "dune", "dune-project": "dune", "dune-workspace": "dune", "dune-workspace.dev": "dune", "roadmap.md": "roadmap", "roadmap.txt": "roadmap", "timeline.md": "roadmap", "timeline.txt": "roadmap", "milestones.md": "roadmap", "milestones.txt": "roadmap", "nuget.config": "nuget", ".nuspec": "nuget", "nuget.exe": "nuget", "stryker.conf.json": "stryker", "stryker.conf.js": "stryker", "stryker.conf.cjs": "stryker", "stryker.conf.mjs": "stryker", ".stryker.conf.json": "stryker", ".stryker.conf.js": "stryker", ".stryker.conf.cjs": "stryker", ".stryker.conf.mjs": "stryker", "stryker.config.json": "stryker", "stryker.config.js": "stryker", "stryker.config.mjs": "stryker", "stryker.config.cjs": "stryker", ".stryker.config.json": "stryker", ".stryker.config.js": "stryker", ".stryker.config.mjs": "stryker", ".stryker.config.cjs": "stryker", ".modernizrrc": "modernizr", ".modernizrrc.js": "modernizr", ".modernizrrc.json": "modernizr", ".slugignore": "slug", "stitches.config.js": "stitches", "stitches.config.ts": "stitches", "nginx.conf": "nginx", ".mcattributes": "minecraft", ".mcdefinitions": "minecraft", ".mcignore": "minecraft", ".replit": "replit", "duc.fbs": "duc", "snowpack.config.js": "snowpack", "snowpack.config.cjs": "snowpack", "snowpack.config.mjs": "snowpack", "snowpack.config.ts": "snowpack", "snowpack.config.cts": "snowpack", "snowpack.config.mts": "snowpack", "snowpack.deps.json": "snowpack", "snowpack.config.json": "snowpack", "quasar.conf.js": "quasar", "quasar.config.js": "quasar", "quasar.conf.ts": "quasar", "quasar.config.ts": "quasar", "quasar.config.cjs": "quasar", "dependabot.yml": "dependabot", "dependabot.yaml": "dependabot", "vite.config.js": "vite", "vite.config.mjs": "vite", "vite.config.cjs": "vite", "vite.config.ts": "vite", "vite.config.mts": "vite", "vite.config.cts": "vite", "vitest.workspace.js": "vitest", "vitest.workspace.mjs": "vitest", "vitest.workspace.cjs": "vitest", "vitest.workspace.ts": "vitest", "vitest.workspace.mts": "vitest", "vitest.workspace.cts": "vitest", "vitest.config.js": "vitest", "vitest.config.mjs": "vitest", "vitest.config.cjs": "vitest", "vitest.config.ts": "vitest", "vitest.config.mts": "vitest", "vitest.config.cts": "vitest", "vitest.unit.config.js": "vitest", "vitest.unit.config.mjs": "vitest", "vitest.unit.config.cjs": "vitest", "vitest.unit.config.ts": "vitest", "vitest.unit.config.mts": "vitest", "vitest.unit.config.cts": "vitest", "vitest.e2e.config.js": "vitest", "vitest.e2e.config.mjs": "vitest", "vitest.e2e.config.cjs": "vitest", "vitest.e2e.config.ts": "vitest", "vitest.e2e.config.mts": "vitest", "vitest.e2e.config.cts": "vitest", "velite.config.js": "velite", "velite.config.mjs": "velite", "velite.config.cjs": "velite", "velite.config.ts": "velite", "velite.config.mts": "velite", "velite.config.cts": "velite", "rolldown.config.js": "rolldown", "rolldown.config.mjs": "rolldown", "rolldown.config.cjs": "rolldown", "rolldown.config.ts": "rolldown", "rolldown.config.mts": "rolldown", "rolldown.config.cts": "rolldown", "lerna.json": "lerna", "windi.config.js": "windicss", "windi.config.cjs": "windicss", "windi.config.ts": "windicss", "windi.config.cts": "windicss", "windi.config.json": "windicss", ".textlintrc": "textlint", ".textlintrc.js": "textlint", ".textlintrc.cjs": "textlint", ".textlintrc.json": "textlint", ".textlintrc.yml": "textlint", ".textlintrc.yaml": "textlint", ".textlintignore": "textlint", "vpkg.json": "vlang", "v.mod": "vlang", "sentry.client.config.js": "sentry", "sentry.client.config.mjs": "sentry", "sentry.client.config.cjs": "sentry", "sentry.client.config.ts": "sentry", "sentry.client.config.mts": "sentry", "sentry.client.config.cts": "sentry", "sentry.server.config.js": "sentry", "sentry.server.config.mjs": "sentry", "sentry.server.config.cjs": "sentry", "sentry.server.config.ts": "sentry", "sentry.server.config.mts": "sentry", "sentry.server.config.cts": "sentry", "sentry.edge.config.js": "sentry", "sentry.edge.config.mjs": "sentry", "sentry.edge.config.cjs": "sentry", "sentry.edge.config.ts": "sentry", "sentry.edge.config.mts": "sentry", "sentry.edge.config.cts": "sentry", ".sentryclirc": "sentry", ".env.sentry-build-plugin": "sentry", "contentlayer.config.js": "contentlayer", "contentlayer.config.mjs": "contentlayer", "contentlayer.config.cjs": "contentlayer", "contentlayer.config.ts": "contentlayer", "contentlayer.config.mts": "contentlayer", "contentlayer.config.cts": "contentlayer", ".phpunit.result.cache": "phpunit", ".phpunit-watcher.yml": "phpunit", "phpunit.xml": "phpunit", "phpunit.xml.dist": "phpunit", "phpunit-watcher.yml": "phpunit", "phpunit-watcher.yml.dist": "phpunit", ".php_cs": "php-cs-fixer", ".php_cs.dist": "php-cs-fixer", ".php_cs.php": "php-cs-fixer", ".php_cs.dist.php": "php-cs-fixer", ".php-cs-fixer.php": "php-cs-fixer", ".php-cs-fixer.dist.php": "php-cs-fixer", "robots.txt": "robots", "tsconfig.json": "tsconfig", "tsconfig.app.json": "tsconfig", "tsconfig.editor.json": "tsconfig", "tsconfig.spec.json": "tsconfig", "tsconfig.base.json": "tsconfig", "tsconfig.build.json": "tsconfig", "tsconfig.eslint.json": "tsconfig", "tsconfig.lib.json": "tsconfig", "tsconfig.lib.prod.json": "tsconfig", "tsconfig.node.json": "tsconfig", "tsconfig.test.json": "tsconfig", "tsconfig.e2e.json": "tsconfig", "tsconfig.web.json": "tsconfig", "tsconfig.webworker.json": "tsconfig", "tsconfig.worker.json": "tsconfig", "tsconfig.config.json": "tsconfig", "tsconfig.vitest.json": "tsconfig", "tsconfig.cjs.json": "tsconfig", "tsconfig.esm.json": "tsconfig", "tsconfig.mjs.json": "tsconfig", "tsconfig.doc.json": "tsconfig", "tsconfig.paths.json": "tsconfig", "tsconfig.main.json": "tsconfig", "tsconfig.renderer.json": "tsconfig", "tsconfig.server.json": "tsconfig", "tsconfig.client.json": "tsconfig", "tsconfig.declaration.json": "tsconfig", "tsconfig.dev.json": "tsconfig", "tsconfig.prod.json": "tsconfig", "tauri.conf.json": "tauri", "tauri.config.json": "tauri", "tauri.linux.conf.json": "tauri", "tauri.windows.conf.json": "tauri", "tauri.macos.conf.json": "tauri", ".taurignore": "tauri", "jsconfig.json": "jsconfig", "maven.config": "maven", "jvm.config": "maven", "pom.xml": "maven", "serverless.yml": "serverless", "serverless.yaml": "serverless", "serverless.json": "serverless", "serverless.js": "serverless", "serverless.ts": "serverless", "supabase.js": "supabase", "supabase.ts": "supabase", "supabase.py": "supabase", ".ember-cli": "ember", ".ember-cli.js": "ember", "ember-cli-builds.js": "ember", "horusec-config.json": "horusec", "poetry.lock": "poetry", "pdm.lock": "pdm", "pdm.toml": "pdm", ".pdm-python": "pdm", ".parcelrc": "parcel", ".astylerc": "astyle", ".lighthouserc.js": "lighthouse", "lighthouserc.js": "lighthouse", ".lighthouserc.cjs": "lighthouse", "lighthouserc.cjs": "lighthouse", ".lighthouserc.json": "lighthouse", "lighthouserc.json": "lighthouse", ".lighthouserc.yml": "lighthouse", "lighthouserc.yml": "lighthouse", ".lighthouserc.yaml": "lighthouse", "lighthouserc.yaml": "lighthouse", ".svgrrc": "svgr", ".svgrrc.json": "svgr", ".svgrrc.jsonc": "svgr", ".svgrrc.json5": "svgr", ".svgrrc.yaml": "svgr", ".svgrrc.yml": "svgr", ".svgrrc.toml": "svgr", ".svgrrc.js": "svgr", ".svgrrc.mjs": "svgr", ".svgrrc.cjs": "svgr", ".svgrrc.ts": "svgr", ".svgrrc.mts": "svgr", ".svgrrc.cts": "svgr", ".config/svgrrc": "svgr", ".config/svgrrc.json": "svgr", ".config/svgrrc.jsonc": "svgr", ".config/svgrrc.json5": "svgr", ".config/svgrrc.yaml": "svgr", ".config/svgrrc.yml": "svgr", ".config/svgrrc.toml": "svgr", ".config/svgrrc.js": "svgr", ".config/svgrrc.mjs": "svgr", ".config/svgrrc.cjs": "svgr", ".config/svgrrc.ts": "svgr", ".config/svgrrc.mts": "svgr", ".config/svgrrc.cts": "svgr", "svgr.config.json": "svgr", "svgr.config.jsonc": "svgr", "svgr.config.json5": "svgr", "svgr.config.yaml": "svgr", "svgr.config.yml": "svgr", "svgr.config.toml": "svgr", "svgr.config.js": "svgr", "svgr.config.mjs": "svgr", "svgr.config.cjs": "svgr", "svgr.config.ts": "svgr", "svgr.config.mts": "svgr", "svgr.config.cts": "svgr", "rome.json": "rome", "cypress.config.js": "cypress", "cypress.config.mjs": "cypress", "cypress.config.cjs": "cypress", "cypress.config.ts": "cypress", "cypress.config.mts": "cypress", "cypress.config.cts": "cypress", "cypress.json": "cypress", "cypress.env.json": "cypress", "plopfile.js": "plop", "plopfile.cjs": "plop", "plopfile.mjs": "plop", "plopfile.ts": "plop", ".tobimake": "tobimake", "gleam.toml": "gleam", "pnpm-lock.yaml": "pnpm", "pnpm-workspace.yaml": "pnpm", ".pnpmfile.cjs": "pnpm", "gridsome.config.js": "gridsome", "gridsome.server.js": "gridsome", ".steadybit.yml": "steadybit", "steadybit.yml": "steadybit", ".steadybit.yaml": "steadybit", "steadybit.yaml": "steadybit", Caddyfile: "caddy", "openapi.json": "openapi", "openapi.yml": "openapi", "openapi.yaml": "openapi", "swagger.json": "swagger", "swagger.yml": "swagger", "swagger.yaml": "swagger", "bun.lockb": "bun", "bunfig.toml": "bun", ".bun-version": "bun", "bun.lock": "bun", ".nano-staged.js": "nano-staged", "nano-staged.js": "nano-staged", ".nano-staged.cjs": "nano-staged", "nano-staged.cjs": "nano-staged", ".nano-staged.mjs": "nano-staged", "nano-staged.mjs": "nano-staged", ".nano-staged.json": "nano-staged", "nano-staged.json": "nano-staged", ".nanostagedrc": "nano-staged", "knip.json": "knip", "knip.jsonc": "knip", ".knip.json": "knip", ".knip.jsonc": "knip", "knip.ts": "knip", "knip.js": "knip", "knip.config.ts": "knip", "knip.config.js": "knip", "taskfile.yml": "taskfile", "taskfile.yaml": "taskfile", "taskfile.dist.yml": "taskfile", "taskfile.dist.yaml": "taskfile", ".taskrc.yml": "taskfile", ".taskrc.yaml": "taskfile", ".cracorc": "craco", ".cracorc.json": "craco", ".cracorc.jsonc": "craco", ".cracorc.json5": "craco", ".cracorc.yaml": "craco", ".cracorc.yml": "craco", ".cracorc.toml": "craco", ".cracorc.js": "craco", ".cracorc.mjs": "craco", ".cracorc.cjs": "craco", ".cracorc.ts": "craco", ".cracorc.mts": "craco", ".cracorc.cts": "craco", ".config/cracorc": "craco", ".config/cracorc.json": "craco", ".config/cracorc.jsonc": "craco", ".config/cracorc.json5": "craco", ".config/cracorc.yaml": "craco", ".config/cracorc.yml": "craco", ".config/cracorc.toml": "craco", ".config/cracorc.js": "craco", ".config/cracorc.mjs": "craco", ".config/cracorc.cjs": "craco", ".config/cracorc.ts": "craco", ".config/cracorc.mts": "craco", ".config/cracorc.cts": "craco", "craco.config.json": "craco", "craco.config.jsonc": "craco", "craco.config.json5": "craco", "craco.config.yaml": "craco", "craco.config.yml": "craco", "craco.config.toml": "craco", "craco.config.js": "craco", "craco.config.mjs": "craco", "craco.config.cjs": "craco", "craco.config.ts": "craco", "craco.config.mts": "craco", "craco.config.cts": "craco", ".hg": "mercurial", ".hgignore": "mercurial", ".hgflow": "mercurial", ".hgtags": "mercurial", ".hgrc": "mercurial", hgrc: "mercurial", "mercurial.ini": "mercurial", "deno.json": "deno", "deno.jsonc": "deno", "deno.lock": "deno", "plastic.branchexplorer": "plastic", "plastic.selector": "plastic", "plastic.wktree": "plastic", "plastic.workspace": "plastic", "plastic.workspaces": "plastic", "typst.toml": "typst", "uno.config.js": "unocss", "uno.config.mjs": "unocss", "uno.config.ts": "unocss", "uno.config.mts": "unocss", "unocss.config.js": "unocss", "unocss.config.mjs": "unocss", "unocss.config.ts": "unocss", "unocss.config.mts": "unocss", ".mincloudrc": "ifanr-cloud", ".qa-mincloudrc": "ifanr-cloud", "concourse.yml": "concourse", ".syncpackrc": "syncpack", ".syncpackrc.json": "syncpack", ".syncpackrc.jsonc": "syncpack", ".syncpackrc.json5": "syncpack", ".syncpackrc.yaml": "syncpack", ".syncpackrc.yml": "syncpack", ".syncpackrc.toml": "syncpack", ".syncpackrc.js": "syncpack", ".syncpackrc.mjs": "syncpack", ".syncpackrc.cjs": "syncpack", ".syncpackrc.ts": "syncpack", ".syncpackrc.mts": "syncpack", ".syncpackrc.cts": "syncpack", ".config/syncpackrc": "syncpack", ".config/syncpackrc.json": "syncpack", ".config/syncpackrc.jsonc": "syncpack", ".config/syncpackrc.json5": "syncpack", ".config/syncpackrc.yaml": "syncpack", ".config/syncpackrc.yml": "syncpack", ".config/syncpackrc.toml": "syncpack", ".config/syncpackrc.js": "syncpack", ".config/syncpackrc.mjs": "syncpack", ".config/syncpackrc.cjs": "syncpack", ".config/syncpackrc.ts": "syncpack", ".config/syncpackrc.mts": "syncpack", ".config/syncpackrc.cts": "syncpack", "syncpack.config.json": "syncpack", "syncpack.config.jsonc": "syncpack", "syncpack.config.json5": "syncpack", "syncpack.config.yaml": "syncpack", "syncpack.config.yml": "syncpack", "syncpack.config.toml": "syncpack", "syncpack.config.js": "syncpack", "syncpack.config.mjs": "syncpack", "syncpack.config.cjs": "syncpack", "syncpack.config.ts": "syncpack", "syncpack.config.mts": "syncpack", "syncpack.config.cts": "syncpack", "werf.yaml": "werf", "werf.yml": "werf", "werf-giterminism.yaml": "werf", "werf-giterminism.yml": "werf", "werf-includes.lock": "werf", "werf-includes.yaml": "werf", "werf-includes.yml": "werf", ".luaurc": "luau", "wally.toml": "wally", "panda.config.js": "panda", "panda.config.mjs": "panda", "panda.config.cjs": "panda", "panda.config.ts": "panda", "panda.config.mts": "panda", "panda.config.cts": "panda", "biome.json": "biome", "biome.jsonc": "biome", ".biome.json": "biome", ".biome.jsonc": "biome", "esbuild.js": "esbuild", "esbuild.mjs": "esbuild", "esbuild.cjs": "esbuild", "esbuild.ts": "esbuild", "esbuild.mts": "esbuild", "esbuild.cts": "esbuild", "esbuild.config.js": "esbuild", "esbuild.config.mjs": "esbuild", "esbuild.config.cjs": "esbuild", "esbuild.config.ts": "esbuild", "esbuild.config.mts": "esbuild", "esbuild.config.cts": "esbuild", "esbuild.dev.js": "esbuild", "esbuild.dev.mjs": "esbuild", "esbuild.dev.cjs": "esbuild", "esbuild.dev.ts": "esbuild", "esbuild.dev.mts": "esbuild", "esbuild.dev.cts": "esbuild", "esbuild.stage.js": "esbuild", "esbuild.stage.mjs": "esbuild", "esbuild.stage.cjs": "esbuild", "esbuild.stage.ts": "esbuild", "esbuild.stage.mts": "esbuild", "esbuild.stage.cts": "esbuild", "esbuild.prod.js": "esbuild", "esbuild.prod.mjs": "esbuild", "esbuild.prod.cjs": "esbuild", "esbuild.prod.ts": "esbuild", "esbuild.prod.mts": "esbuild", "esbuild.prod.cts": "esbuild", "esbuild.test.js": "esbuild", "esbuild.test.mjs": "esbuild", "esbuild.test.cjs": "esbuild", "esbuild.test.ts": "esbuild", "esbuild.test.mts": "esbuild", "esbuild.test.cts": "esbuild", "drizzle.config.ts": "drizzle", "drizzle.config.dev.ts": "drizzle", "drizzle.config.prod.ts": "drizzle", "drizzle.config.js": "drizzle", "drizzle.config.dev.js": "drizzle", "drizzle.config.prod.js": "drizzle", "drizzle.config.json": "drizzle", "drizzle.config.dev.json": "drizzle", "drizzle.config.prod.json": "drizzle", ".puppeteerrc": "puppeteer", ".puppeteerrc.json": "puppeteer", ".puppeteerrc.jsonc": "puppeteer", ".puppeteerrc.json5": "puppeteer", ".puppeteerrc.yaml": "puppeteer", ".puppeteerrc.yml": "puppeteer", ".puppeteerrc.toml": "puppeteer", ".puppeteerrc.js": "puppeteer", ".puppeteerrc.mjs": "puppeteer", ".puppeteerrc.cjs": "puppeteer", ".puppeteerrc.ts": "puppeteer", ".puppeteerrc.mts": "puppeteer", ".puppeteerrc.cts": "puppeteer", ".config/puppeteerrc": "puppeteer", ".config/puppeteerrc.json": "puppeteer", ".config/puppeteerrc.jsonc": "puppeteer", ".config/puppeteerrc.json5": "puppeteer", ".config/puppeteerrc.yaml": "puppeteer", ".config/puppeteerrc.yml": "puppeteer", ".config/puppeteerrc.toml": "puppeteer", ".config/puppeteerrc.js": "puppeteer", ".config/puppeteerrc.mjs": "puppeteer", ".config/puppeteerrc.cjs": "puppeteer", ".config/puppeteerrc.ts": "puppeteer", ".config/puppeteerrc.mts": "puppeteer", ".config/puppeteerrc.cts": "puppeteer", "puppeteer.config.json": "puppeteer", "puppeteer.config.jsonc": "puppeteer", "puppeteer.config.json5": "puppeteer", "puppeteer.config.yaml": "puppeteer", "puppeteer.config.yml": "puppeteer", "puppeteer.config.toml": "puppeteer", "puppeteer.config.js": "puppeteer", "puppeteer.config.mjs": "puppeteer", "puppeteer.config.cjs": "puppeteer", "puppeteer.config.ts": "puppeteer", "puppeteer.config.mts": "puppeteer", "puppeteer.config.cts": "puppeteer", "garden.yml": "garden", "garden.yaml": "garden", "project.garden.yml": "garden", "project.garden.yaml": "garden", ".gardenignore": "garden", PklProject: "pkl", "PklProject.deps.json": "pkl", "k8s.yml": "kubernetes", "k8s.yaml": "kubernetes", "kubernetes.yml": "kubernetes", "kubernetes.yaml": "kubernetes", ".k8s.yml": "kubernetes", ".k8s.yaml": "kubernetes", "phpstan.neon": "phpstan", "phpstan.neon.dist": "phpstan", "phpstan.dist.neon": "phpstan", "screwdriver.yaml": "screwdriver", "screwdriver.yml": "screwdriver", "snapcraft.yaml": "snapcraft", "snapcraft.yml": "snapcraft", ".devcontainer/devcontainer.json": "container", ".devcontainer/devcontainer-lock.json": "container", "kcl.mod": "kcl", "kcl.yaml": "kcl", "kcl.yml": "kcl", ".clangd": "clangd", ".markdownlint.json": "markdownlint", ".markdownlint.jsonc": "markdownlint", ".markdownlint.yaml": "markdownlint", ".markdownlint.yml": "markdownlint", ".markdownlint-cli2.jsonc": "markdownlint", ".markdownlint-cli2.yaml": "markdownlint", ".markdownlint-cli2.cjs": "markdownlint", ".markdownlint-cli2.mjs": "markdownlint", ".markdownlintignore": "markdownlint", "trigger.config.js": "trigger", "trigger.config.mjs": "trigger", "trigger.config.cjs": "trigger", "trigger.config.ts": "trigger", "trigger.config.mts": "trigger", "trigger.config.cts": "trigger", ".deepsource.toml": "deepsource", "jsr.json": "jsr", "jsr.jsonc": "jsr", ".coderabbit.yml": "coderabbit-ai", ".coderabbit.yaml": "coderabbit-ai", ".aiexclude": "gemini-ai", "GEMINI.md": "gemini-ai", "taze.config.js": "taze", "taze.config.mjs": "taze", "taze.config.cjs": "taze", "taze.config.ts": "taze", "taze.config.mts": "taze", "taze.config.cts": "taze", ".tazerc": "taze", ".tazerc.json": "taze", "wxt.config.js": "wxt", "wxt.config.mjs": "wxt", "wxt.config.cjs": "wxt", "wxt.config.ts": "wxt", "wxt.config.mts": "wxt", "wxt.config.cts": "wxt", ".lefthook-local.json": "lefthook", ".lefthook-local.toml": "lefthook", ".lefthook-local.yaml": "lefthook", ".lefthook-local.yml": "lefthook", ".lefthook.json": "lefthook", ".lefthook.toml": "lefthook", ".lefthook.yaml": "lefthook", ".lefthook.yml": "lefthook", ".lefthookrc": "lefthook", "lefthook-local.json": "lefthook", "lefthook-local.toml": "lefthook", "lefthook-local.yaml": "lefthook", "lefthook-local.yml": "lefthook", "lefthook.json": "lefthook", "lefthook.toml": "lefthook", "lefthook.yaml": "lefthook", "lefthook.yml": "lefthook", lefthookrc: "lefthook", ".github/labeler.yml": "label", ".github/labeler.yaml": "label", tags: "label", "zeabur.json": "zeabur", "zeabur.jsonc": "zeabur", "zeabur.json5": "zeabur", "zeabur.yaml": "zeabur", "zeabur.yml": "zeabur", "zeabur.toml": "zeabur", "copilot-instructions.md": "copilot", ".copilotignore": "copilot", ".pre-commit-config.yaml": "pre-commit", ".pre-commit-hooks.yaml": "pre-commit", ".lintstagedrc": "lintstaged", ".lintstagedrc.json": "lintstaged", ".lintstagedrc.yaml": "lintstaged", ".lintstagedrc.yml": "lintstaged", ".lintstagedrc.mjs": "lintstaged", ".lintstagedrc.cjs": "lintstaged", "lint-staged.config.ts": "lintstaged", "lint-staged.config.mjs": "lintstaged", "lint-staged.config.cjs": "lintstaged", "lint-staged.config.js": "lintstaged", ".lintstagedrc.js": "lintstaged", "histoire.config.js": "histoire", "histoire.config.mjs": "histoire", "histoire.config.cjs": "histoire", "histoire.config.ts": "histoire", "histoire.config.mts": "histoire", "histoire.config.cts": "histoire", ".histoire.js": "histoire", ".histoire.mjs": "histoire", ".histoire.cjs": "histoire", ".histoire.ts": "histoire", ".histoire.mts": "histoire", ".histoire.cts": "histoire", install: "installation", installation: "installation", ".github/FUNDING.yml": "github-sponsors", "fabric.mod.json": "minecraft-fabric", ".umirc.js": "umi", ".umirc.mjs": "umi", ".umirc.cjs": "umi", ".umirc.ts": "umi", ".umirc.mts": "umi", ".umirc.cts": "umi", "ecosystem.config.js": "pm2-ecosystem", "ecosystem.config.mjs": "pm2-ecosystem", "ecosystem.config.cjs": "pm2-ecosystem", "ecosystem.config.ts": "pm2-ecosystem", "ecosystem.config.mts": "pm2-ecosystem", "ecosystem.config.cts": "pm2-ecosystem", hosts: "hosts", "citation.cff": "citation", "xmake.lua": "xmake", xmake: "xmake", "wrangler.toml": "wrangler", "wrangler.json": "wrangler", "wrangler.jsonc": "wrangler", ".wranglerignore": "wrangler", ".clinerules": "cline", ".packshiprc": "packship", ".packshiprc.json": "packship", ".packshiprc.js": "packship", ".packshiprc.ts": "packship", "packship.config.js": "packship", "packship.config.ts": "packship", "packship.config.mjs": "packship", "packship.config.mts": "packship", "packship.config.json": "packship", Snakefile: "snakemake", ".hadolint.yaml": "hadolint", ".hadolint.yml": "hadolint", "hadolint.yaml": "hadolint", "hadolint.yml": "hadolint", "tsdoc.json": "tsdoc", ".oxlintrc.json": "oxc", ".oxlintrc.jsonc": "oxc", ".oxfmtrc.json": "oxc", ".oxfmtrc.jsonc": "oxc", "oxlint.config.ts": "oxc", "oxfmt.config.ts": "oxc", "CLAUDE.md": "claude", "CLAUDE.local.md": "claude", ".cursorignore": "cursor", ".cursorindexingignore": "cursor", ".cursorrules": "cursor", ".cursor": "cursor", ".cursor.json": "cursor", ".cursorrc": "cursor", "metro.config.js": "metro", "metro.config.cjs": "metro", "metro.config.mjs": "metro", "metro.config.json": "metro", "metro.config.ts": "metro", "metro.config.cts": "metro", "metro.config.mts": "metro", "src/bashly.yaml": "bashly", "src/bashly.yml": "bashly", "bashly-settings.yaml": "bashly-settings", "bashly-settings.yml": "bashly-settings", "src/bashly-strings.yaml": "bashly-strings", "src/bashly-strings.yml": "bashly-strings", "google-services.json": "google", "GoogleService-Info.plist": "google", ".shellcheckrc": "shellcheck", shellcheckrc: "shellcheck", "warp.md": "warp", "skill.md": "skill", "instructions.md": "instructions", "instruction.md": "instructions", "tsdown.config.ts": "tsdown", "tsdown.config.mts": "tsdown", "tsdown.config.cts": "tsdown", "tsdown.config.js": "tsdown", "tsdown.config.mjs": "tsdown", "tsdown.config.cjs": "tsdown", "tsdown.config.json": "tsdown", "tsdown.config": "tsdown", "appwrite.json": "appwrite", "appwrite.js": "appwrite", "appwrite.ts": "appwrite", "eas.json": "expo", ".easignore": "expo", "agents.md": "agent", "zizmor.yml": "zizmor", "zizmor.yaml": "zizmor" }, dn: { swift: "folder-swift", ".swift": "folder-swift", _swift: "folder-swift", "-swift": "folder-swift", __swift__: "folder-swift", rust: "folder-rust", ".rust": "folder-rust", _rust: "folder-rust", "-rust": "folder-rust", __rust__: "folder-rust", cargo: "folder-rust", ".cargo": "folder-rust", _cargo: "folder-rust", "-cargo": "folder-rust", __cargo__: "folder-rust", bot: "folder-robot", ".bot": "folder-robot", _bot: "folder-robot", "-bot": "folder-robot", __bot__: "folder-robot", bots: "folder-robot", ".bots": "folder-robot", _bots: "folder-robot", "-bots": "folder-robot", __bots__: "folder-robot", robot: "folder-robot", ".robot": "folder-robot", _robot: "folder-robot", "-robot": "folder-robot", __robot__: "folder-robot", robots: "folder-robot", ".robots": "folder-robot", _robots: "folder-robot", "-robots": "folder-robot", __robots__: "folder-robot", agent: "folder-robot", ".agent": "folder-robot", _agent: "folder-robot", "-agent": "folder-robot", __agent__: "folder-robot", agents: "folder-robot", ".agents": "folder-robot", _agents: "folder-robot", "-agents": "folder-robot", __agents__: "folder-robot", src: "folder-src", ".src": "folder-src", _src: "folder-src", "-src": "folder-src", __src__: "folder-src", srcs: "folder-src", ".srcs": "folder-src", _srcs: "folder-src", "-srcs": "folder-src", __srcs__: "folder-src", source: "folder-src", ".source": "folder-src", _source: "folder-src", "-source": "folder-src", __source__: "folder-src", sources: "folder-src", ".sources": "folder-src", _sources: "folder-src", "-sources": "folder-src", __sources__: "folder-src", code: "folder-src", ".code": "folder-src", _code: "folder-src", "-code": "folder-src", __code__: "folder-src", dist: "folder-dist", ".dist": "folder-dist", _dist: "folder-dist", "-dist": "folder-dist", __dist__: "folder-dist", out: "folder-dist", ".out": "folder-dist", _out: "folder-dist", "-out": "folder-dist", __out__: "folder-dist", output: "folder-dist", ".output": "folder-dist", _output: "folder-dist", "-output": "folder-dist", __output__: "folder-dist", outputs: "folder-dist", ".outputs": "folder-dist", _outputs: "folder-dist", "-outputs": "folder-dist", __outputs__: "folder-dist", build: "folder-dist", ".build": "folder-dist", _build: "folder-dist", "-build": "folder-dist", __build__: "folder-dist", builds: "folder-dist", ".builds": "folder-dist", _builds: "folder-dist", "-builds": "folder-dist", __builds__: "folder-dist", release: "folder-dist", ".release": "folder-dist", _release: "folder-dist", "-release": "folder-dist", __release__: "folder-dist", bin: "folder-dist", ".bin": "folder-dist", _bin: "folder-dist", "-bin": "folder-dist", __bin__: "folder-dist", distribution: "folder-dist", ".distribution": "folder-dist", _distribution: "folder-dist", "-distribution": "folder-dist", __distribution__: "folder-dist", built: "folder-dist", ".built": "folder-dist", _built: "folder-dist", "-built": "folder-dist", __built__: "folder-dist", compiled: "folder-dist", ".compiled": "folder-dist", _compiled: "folder-dist", "-compiled": "folder-dist", __compiled__: "folder-dist", css: "folder-css", ".css": "folder-css", _css: "folder-css", "-css": "folder-css", __css__: "folder-css", stylesheet: "folder-css", ".stylesheet": "folder-css", _stylesheet: "folder-css", "-stylesheet": "folder-css", __stylesheet__: "folder-css", stylesheets: "folder-css", ".stylesheets": "folder-css", _stylesheets: "folder-css", "-stylesheets": "folder-css", __stylesheets__: "folder-css", style: "folder-css", ".style": "folder-css", _style: "folder-css", "-style": "folder-css", __style__: "folder-css", styles: "folder-css", ".styles": "folder-css", _styles: "folder-css", "-styles": "folder-css", __styles__: "folder-css", sass: "folder-sass", ".sass": "folder-sass", _sass: "folder-sass", "-sass": "folder-sass", __sass__: "folder-sass", scss: "folder-sass", ".scss": "folder-sass", _scss: "folder-sass", "-scss": "folder-sass", __scss__: "folder-sass", tv: "folder-television", ".tv": "folder-television", _tv: "folder-television", "-tv": "folder-television", __tv__: "folder-television", television: "folder-television", ".television": "folder-television", _television: "folder-television", "-television": "folder-television", __television__: "folder-television", desktop: "folder-desktop", ".desktop": "folder-desktop", _desktop: "folder-desktop", "-desktop": "folder-desktop", __desktop__: "folder-desktop", display: "folder-desktop", ".display": "folder-desktop", _display: "folder-desktop", "-display": "folder-desktop", __display__: "folder-desktop", bluetooth: "folder-bluetooth", ".bluetooth": "folder-bluetooth", _bluetooth: "folder-bluetooth", "-bluetooth": "folder-bluetooth", __bluetooth__: "folder-bluetooth", ble: "folder-bluetooth", ".ble": "folder-bluetooth", _ble: "folder-bluetooth", "-ble": "folder-bluetooth", __ble__: "folder-bluetooth", console: "folder-console", ".console": "folder-console", _console: "folder-console", "-console": "folder-console", __console__: "folder-console", xbox: "folder-console", ".xbox": "folder-console", _xbox: "folder-console", "-xbox": "folder-console", __xbox__: "folder-console", ps4: "folder-console", ".ps4": "folder-console", _ps4: "folder-console", "-ps4": "folder-console", __ps4__: "folder-console", ps5: "folder-console", ".ps5": "folder-console", _ps5: "folder-console", "-ps5": "folder-console", __ps5__: "folder-console", switch: "folder-console", ".switch": "folder-console", _switch: "folder-console", "-switch": "folder-console", __switch__: "folder-console", game: "folder-console", ".game": "folder-console", _game: "folder-console", "-game": "folder-console", __game__: "folder-console", games: "folder-console", ".games": "folder-console", _games: "folder-console", "-games": "folder-console", __games__: "folder-console", images: "folder-images", ".images": "folder-images", _images: "folder-images", "-images": "folder-images", __images__: "folder-images", image: "folder-images", ".image": "folder-images", _image: "folder-images", "-image": "folder-images", __image__: "folder-images", imgs: "folder-images", ".imgs": "folder-images", _imgs: "folder-images", "-imgs": "folder-images", __imgs__: "folder-images", img: "folder-images", ".img": "folder-images", _img: "folder-images", "-img": "folder-images", __img__: "folder-images", icons: "folder-images", ".icons": "folder-images", _icons: "folder-images", "-icons": "folder-images", __icons__: "folder-images", icon: "folder-images", ".icon": "folder-images", _icon: "folder-images", "-icon": "folder-images", __icon__: "folder-images", icos: "folder-images", ".icos": "folder-images", _icos: "folder-images", "-icos": "folder-images", __icos__: "folder-images", ico: "folder-images", ".ico": "folder-images", _ico: "folder-images", "-ico": "folder-images", __ico__: "folder-images", figures: "folder-images", ".figures": "folder-images", _figures: "folder-images", "-figures": "folder-images", __figures__: "folder-images", figure: "folder-images", ".figure": "folder-images", _figure: "folder-images", "-figure": "folder-images", __figure__: "folder-images", figs: "folder-images", ".figs": "folder-images", _figs: "folder-images", "-figs": "folder-images", __figs__: "folder-images", fig: "folder-images", ".fig": "folder-images", _fig: "folder-images", "-fig": "folder-images", __fig__: "folder-images", screenshot: "folder-images", ".screenshot": "folder-images", _screenshot: "folder-images", "-screenshot": "folder-images", __screenshot__: "folder-images", screenshots: "folder-images", ".screenshots": "folder-images", _screenshots: "folder-images", "-screenshots": "folder-images", __screenshots__: "folder-images", screengrab: "folder-images", ".screengrab": "folder-images", _screengrab: "folder-images", "-screengrab": "folder-images", __screengrab__: "folder-images", screengrabs: "folder-images", ".screengrabs": "folder-images", _screengrabs: "folder-images", "-screengrabs": "folder-images", __screengrabs__: "folder-images", pic: "folder-images", ".pic": "folder-images", _pic: "folder-images", "-pic": "folder-images", __pic__: "folder-images", pics: "folder-images", ".pics": "folder-images", _pics: "folder-images", "-pics": "folder-images", __pics__: "folder-images", picture: "folder-images", ".picture": "folder-images", _picture: "folder-images", "-picture": "folder-images", __picture__: "folder-images", pictures: "folder-images", ".pictures": "folder-images", _pictures: "folder-images", "-pictures": "folder-images", __pictures__: "folder-images", photo: "folder-images", ".photo": "folder-images", _photo: "folder-images", "-photo": "folder-images", __photo__: "folder-images", photos: "folder-images", ".photos": "folder-images", _photos: "folder-images", "-photos": "folder-images", __photos__: "folder-images", photograph: "folder-images", ".photograph": "folder-images", _photograph: "folder-images", "-photograph": "folder-images", __photograph__: "folder-images", photographs: "folder-images", ".photographs": "folder-images", _photographs: "folder-images", "-photographs": "folder-images", __photographs__: "folder-images", texture: "folder-images", ".texture": "folder-images", _texture: "folder-images", "-texture": "folder-images", __texture__: "folder-images", textures: "folder-images", ".textures": "folder-images", _textures: "folder-images", "-textures": "folder-images", __textures__: "folder-images", cam: "folder-images", ".cam": "folder-images", _cam: "folder-images", "-cam": "folder-images", __cam__: "folder-images", camera: "folder-images", ".camera": "folder-images", _camera: "folder-images", "-camera": "folder-images", __camera__: "folder-images", script: "folder-scripts", ".script": "folder-scripts", _script: "folder-scripts", "-script": "folder-scripts", __script__: "folder-scripts", scripts: "folder-scripts", ".scripts": "folder-scripts", _scripts: "folder-scripts", "-scripts": "folder-scripts", __scripts__: "folder-scripts", scripting: "folder-scripts", ".scripting": "folder-scripts", _scripting: "folder-scripts", "-scripting": "folder-scripts", __scripting__: "folder-scripts", xtask: "folder-scripts", ".xtask": "folder-scripts", _xtask: "folder-scripts", "-xtask": "folder-scripts", __xtask__: "folder-scripts", node: "folder-node", ".node": "folder-node", _node: "folder-node", "-node": "folder-node", __node__: "folder-node", nodejs: "folder-node", ".nodejs": "folder-node", _nodejs: "folder-node", "-nodejs": "folder-node", __nodejs__: "folder-node", node_modules: "folder-node", ".node_modules": "folder-node", _node_modules: "folder-node", "-node_modules": "folder-node", __node_modules__: "folder-node", js: "folder-javascript", ".js": "folder-javascript", _js: "folder-javascript", "-js": "folder-javascript", __js__: "folder-javascript", javascript: "folder-javascript", ".javascript": "folder-javascript", _javascript: "folder-javascript", "-javascript": "folder-javascript", __javascript__: "folder-javascript", javascripts: "folder-javascript", ".javascripts": "folder-javascript", _javascripts: "folder-javascript", "-javascripts": "folder-javascript", __javascripts__: "folder-javascript", cjs: "folder-javascript", ".cjs": "folder-javascript", _cjs: "folder-javascript", "-cjs": "folder-javascript", __cjs__: "folder-javascript", mjs: "folder-javascript", ".mjs": "folder-javascript", _mjs: "folder-javascript", "-mjs": "folder-javascript", __mjs__: "folder-javascript", json: "folder-json", ".json": "folder-json", _json: "folder-json", "-json": "folder-json", __json__: "folder-json", jsons: "folder-json", ".jsons": "folder-json", _jsons: "folder-json", "-jsons": "folder-json", __jsons__: "folder-json", jsonc: "folder-json", ".jsonc": "folder-json", _jsonc: "folder-json", "-jsonc": "folder-json", __jsonc__: "folder-json", jsonl: "folder-json", ".jsonl": "folder-json", _jsonl: "folder-json", "-jsonl": "folder-json", __jsonl__: "folder-json", font: "folder-font", ".font": "folder-font", _font: "folder-font", "-font": "folder-font", __font__: "folder-font", fonts: "folder-font", ".fonts": "folder-font", _fonts: "folder-font", "-fonts": "folder-font", __fonts__: "folder-font", typeface: "folder-font", ".typeface": "folder-font", _typeface: "folder-font", "-typeface": "folder-font", __typeface__: "folder-font", typefaces: "folder-font", ".typefaces": "folder-font", _typefaces: "folder-font", "-typefaces": "folder-font", __typefaces__: "folder-font", bower_components: "folder-bower", ".bower_components": "folder-bower", _bower_components: "folder-bower", "-bower_components": "folder-bower", __bower_components__: "folder-bower", test: "folder-test", ".test": "folder-test", _test: "folder-test", "-test": "folder-test", __test__: "folder-test", tests: "folder-test", ".tests": "folder-test", _tests: "folder-test", "-tests": "folder-test", __tests__: "folder-test", testing: "folder-test", ".testing": "folder-test", _testing: "folder-test", "-testing": "folder-test", __testing__: "folder-test", snapshots: "folder-test", ".snapshots": "folder-test", _snapshots: "folder-test", "-snapshots": "folder-test", __snapshots__: "folder-test", spec: "folder-test", ".spec": "folder-test", _spec: "folder-test", "-spec": "folder-test", __spec__: "folder-test", specs: "folder-test", ".specs": "folder-test", _specs: "folder-test", "-specs": "folder-test", __specs__: "folder-test", testfiles: "folder-test", ".testfiles": "folder-test", _testfiles: "folder-test", "-testfiles": "folder-test", __testfiles__: "folder-test", directive: "folder-directive", ".directive": "folder-directive", _directive: "folder-directive", "-directive": "folder-directive", __directive__: "folder-directive", directives: "folder-directive", ".directives": "folder-directive", _directives: "folder-directive", "-directives": "folder-directive", __directives__: "folder-directive", jinja: "folder-jinja", ".jinja": "folder-jinja", _jinja: "folder-jinja", "-jinja": "folder-jinja", __jinja__: "folder-jinja", jinja2: "folder-jinja", ".jinja2": "folder-jinja", _jinja2: "folder-jinja", "-jinja2": "folder-jinja", __jinja2__: "folder-jinja", j2: "folder-jinja", ".j2": "folder-jinja", _j2: "folder-jinja", "-j2": "folder-jinja", __j2__: "folder-jinja", markdown: "folder-markdown", ".markdown": "folder-markdown", _markdown: "folder-markdown", "-markdown": "folder-markdown", __markdown__: "folder-markdown", md: "folder-markdown", ".md": "folder-markdown", _md: "folder-markdown", "-md": "folder-markdown", __md__: "folder-markdown", "pdm-plugins": "folder-pdm", ".pdm-plugins": "folder-pdm", "_pdm-plugins": "folder-pdm", "-pdm-plugins": "folder-pdm", "__pdm-plugins__": "folder-pdm", "pdm-build": "folder-pdm", ".pdm-build": "folder-pdm", "_pdm-build": "folder-pdm", "-pdm-build": "folder-pdm", "__pdm-build__": "folder-pdm", php: "folder-php", ".php": "folder-php", _php: "folder-php", "-php": "folder-php", __php__: "folder-php", phpmailer: "folder-phpmailer", ".phpmailer": "folder-phpmailer", _phpmailer: "folder-phpmailer", "-phpmailer": "folder-phpmailer", __phpmailer__: "folder-phpmailer", sublime: "folder-sublime", ".sublime": "folder-sublime", _sublime: "folder-sublime", "-sublime": "folder-sublime", __sublime__: "folder-sublime", doc: "folder-docs", ".doc": "folder-docs", _doc: "folder-docs", "-doc": "folder-docs", __doc__: "folder-docs", docs: "folder-docs", ".docs": "folder-docs", _docs: "folder-docs", "-docs": "folder-docs", __docs__: "folder-docs", document: "folder-docs", ".document": "folder-docs", _document: "folder-docs", "-document": "folder-docs", __document__: "folder-docs", documents: "folder-docs", ".documents": "folder-docs", _documents: "folder-docs", "-documents": "folder-docs", __documents__: "folder-docs", documentation: "folder-docs", ".documentation": "folder-docs", _documentation: "folder-docs", "-documentation": "folder-docs", __documentation__: "folder-docs", post: "folder-docs", ".post": "folder-docs", _post: "folder-docs", "-post": "folder-docs", __post__: "folder-docs", posts: "folder-docs", ".posts": "folder-docs", _posts: "folder-docs", "-posts": "folder-docs", __posts__: "folder-docs", article: "folder-docs", ".article": "folder-docs", _article: "folder-docs", "-article": "folder-docs", __article__: "folder-docs", articles: "folder-docs", ".articles": "folder-docs", _articles: "folder-docs", "-articles": "folder-docs", __articles__: "folder-docs", wiki: "folder-docs", ".wiki": "folder-docs", _wiki: "folder-docs", "-wiki": "folder-docs", __wiki__: "folder-docs", news: "folder-docs", ".news": "folder-docs", _news: "folder-docs", "-news": "folder-docs", __news__: "folder-docs", blog: "folder-docs", ".blog": "folder-docs", _blog: "folder-docs", "-blog": "folder-docs", __blog__: "folder-docs", knowledge: "folder-docs", ".knowledge": "folder-docs", _knowledge: "folder-docs", "-knowledge": "folder-docs", __knowledge__: "folder-docs", diary: "folder-docs", ".diary": "folder-docs", _diary: "folder-docs", "-diary": "folder-docs", __diary__: "folder-docs", note: "folder-docs", ".note": "folder-docs", _note: "folder-docs", "-note": "folder-docs", __note__: "folder-docs", notes: "folder-docs", ".notes": "folder-docs", _notes: "folder-docs", "-notes": "folder-docs", __notes__: "folder-docs", "github/workflows": "folder-gh-workflows", ".github/workflows": "folder-gh-workflows", "_github/workflows": "folder-gh-workflows", "-github/workflows": "folder-gh-workflows", "__github/workflows__": "folder-gh-workflows", "gitea/workflows": "folder-gitea-workflows", ".gitea/workflows": "folder-gitea-workflows", "_gitea/workflows": "folder-gitea-workflows", "-gitea/workflows": "folder-gitea-workflows", "__gitea/workflows__": "folder-gitea-workflows", git: "folder-git", ".git": "folder-git", _git: "folder-git", "-git": "folder-git", __git__: "folder-git", patches: "folder-git", ".patches": "folder-git", _patches: "folder-git", "-patches": "folder-git", __patches__: "folder-git", githooks: "folder-git", ".githooks": "folder-git", _githooks: "folder-git", "-githooks": "folder-git", __githooks__: "folder-git", submodules: "folder-git", ".submodules": "folder-git", _submodules: "folder-git", "-submodules": "folder-git", __submodules__: "folder-git", github: "folder-github", ".github": "folder-github", _github: "folder-github", "-github": "folder-github", __github__: "folder-github", gitea: "folder-gitea", ".gitea": "folder-gitea", _gitea: "folder-gitea", "-gitea": "folder-gitea", __gitea__: "folder-gitea", gitlab: "folder-gitlab", ".gitlab": "folder-gitlab", _gitlab: "folder-gitlab", "-gitlab": "folder-gitlab", __gitlab__: "folder-gitlab", forgejo: "folder-forgejo", ".forgejo": "folder-forgejo", _forgejo: "folder-forgejo", "-forgejo": "folder-forgejo", __forgejo__: "folder-forgejo", vscode: "folder-vscode", ".vscode": "folder-vscode", _vscode: "folder-vscode", "-vscode": "folder-vscode", __vscode__: "folder-vscode", "vscode-test": "folder-vscode", ".vscode-test": "folder-vscode", "_vscode-test": "folder-vscode", "-vscode-test": "folder-vscode", "__vscode-test__": "folder-vscode", view: "folder-views", ".view": "folder-views", _view: "folder-views", "-view": "folder-views", __view__: "folder-views", views: "folder-views", ".views": "folder-views", _views: "folder-views", "-views": "folder-views", __views__: "folder-views", screen: "folder-views", ".screen": "folder-views", _screen: "folder-views", "-screen": "folder-views", __screen__: "folder-views", screens: "folder-views", ".screens": "folder-views", _screens: "folder-views", "-screens": "folder-views", __screens__: "folder-views", page: "folder-views", ".page": "folder-views", _page: "folder-views", "-page": "folder-views", __page__: "folder-views", pages: "folder-views", ".pages": "folder-views", _pages: "folder-views", "-pages": "folder-views", __pages__: "folder-views", public_html: "folder-views", ".public_html": "folder-views", _public_html: "folder-views", "-public_html": "folder-views", __public_html__: "folder-views", html: "folder-views", ".html": "folder-views", _html: "folder-views", "-html": "folder-views", __html__: "folder-views", vue: "folder-vue", ".vue": "folder-vue", _vue: "folder-vue", "-vue": "folder-vue", __vue__: "folder-vue", vuepress: "folder-vuepress", ".vuepress": "folder-vuepress", _vuepress: "folder-vuepress", "-vuepress": "folder-vuepress", __vuepress__: "folder-vuepress", expo: "folder-expo", ".expo": "folder-expo", _expo: "folder-expo", "-expo": "folder-expo", __expo__: "folder-expo", "expo-shared": "folder-expo", ".expo-shared": "folder-expo", "_expo-shared": "folder-expo", "-expo-shared": "folder-expo", "__expo-shared__": "folder-expo", cfg: "folder-config", ".cfg": "folder-config", _cfg: "folder-config", "-cfg": "folder-config", __cfg__: "folder-config", cfgs: "folder-config", ".cfgs": "folder-config", _cfgs: "folder-config", "-cfgs": "folder-config", __cfgs__: "folder-config", conf: "folder-config", ".conf": "folder-config", _conf: "folder-config", "-conf": "folder-config", __conf__: "folder-config", confs: "folder-config", ".confs": "folder-config", _confs: "folder-config", "-confs": "folder-config", __confs__: "folder-config", config: "folder-config", ".config": "folder-config", _config: "folder-config", "-config": "folder-config", __config__: "folder-config", configs: "folder-config", ".configs": "folder-config", _configs: "folder-config", "-configs": "folder-config", __configs__: "folder-config", configuration: "folder-config", ".configuration": "folder-config", _configuration: "folder-config", "-configuration": "folder-config", __configuration__: "folder-config", configurations: "folder-config", ".configurations": "folder-config", _configurations: "folder-config", "-configurations": "folder-config", __configurations__: "folder-config", setting: "folder-config", ".setting": "folder-config", _setting: "folder-config", "-setting": "folder-config", __setting__: "folder-config", settings: "folder-config", ".settings": "folder-config", _settings: "folder-config", "-settings": "folder-config", __settings__: "folder-config", "META-INF": "folder-config", ".META-INF": "folder-config", "_META-INF": "folder-config", "-META-INF": "folder-config", "__META-INF__": "folder-config", option: "folder-config", ".option": "folder-config", _option: "folder-config", "-option": "folder-config", __option__: "folder-config", options: "folder-config", ".options": "folder-config", _options: "folder-config", "-options": "folder-config", __options__: "folder-config", pref: "folder-config", ".pref": "folder-config", _pref: "folder-config", "-pref": "folder-config", __pref__: "folder-config", prefs: "folder-config", ".prefs": "folder-config", _prefs: "folder-config", "-prefs": "folder-config", __prefs__: "folder-config", preference: "folder-config", ".preference": "folder-config", _preference: "folder-config", "-preference": "folder-config", __preference__: "folder-config", preferences: "folder-config", ".preferences": "folder-config", _preferences: "folder-config", "-preferences": "folder-config", __preferences__: "folder-config", props: "folder-config", ".props": "folder-config", _props: "folder-config", "-props": "folder-config", __props__: "folder-config", properties: "folder-config", ".properties": "folder-config", _properties: "folder-config", "-properties": "folder-config", __properties__: "folder-config", i18n: "folder-i18n", ".i18n": "folder-i18n", _i18n: "folder-i18n", "-i18n": "folder-i18n", __i18n__: "folder-i18n", internationalization: "folder-i18n", ".internationalization": "folder-i18n", _internationalization: "folder-i18n", "-internationalization": "folder-i18n", __internationalization__: "folder-i18n", lang: "folder-i18n", ".lang": "folder-i18n", _lang: "folder-i18n", "-lang": "folder-i18n", __lang__: "folder-i18n", langs: "folder-i18n", ".langs": "folder-i18n", _langs: "folder-i18n", "-langs": "folder-i18n", __langs__: "folder-i18n", language: "folder-i18n", ".language": "folder-i18n", _language: "folder-i18n", "-language": "folder-i18n", __language__: "folder-i18n", languages: "folder-i18n", ".languages": "folder-i18n", _languages: "folder-i18n", "-languages": "folder-i18n", __languages__: "folder-i18n", locale: "folder-i18n", ".locale": "folder-i18n", _locale: "folder-i18n", "-locale": "folder-i18n", __locale__: "folder-i18n", locales: "folder-i18n", ".locales": "folder-i18n", _locales: "folder-i18n", "-locales": "folder-i18n", __locales__: "folder-i18n", l10n: "folder-i18n", ".l10n": "folder-i18n", _l10n: "folder-i18n", "-l10n": "folder-i18n", __l10n__: "folder-i18n", localization: "folder-i18n", ".localization": "folder-i18n", _localization: "folder-i18n", "-localization": "folder-i18n", __localization__: "folder-i18n", translation: "folder-i18n", ".translation": "folder-i18n", _translation: "folder-i18n", "-translation": "folder-i18n", __translation__: "folder-i18n", translate: "folder-i18n", ".translate": "folder-i18n", _translate: "folder-i18n", "-translate": "folder-i18n", __translate__: "folder-i18n", translations: "folder-i18n", ".translations": "folder-i18n", _translations: "folder-i18n", "-translations": "folder-i18n", __translations__: "folder-i18n", tx: "folder-i18n", ".tx": "folder-i18n", _tx: "folder-i18n", "-tx": "folder-i18n", __tx__: "folder-i18n", components: "folder-components", ".components": "folder-components", _components: "folder-components", "-components": "folder-components", __components__: "folder-components", widget: "folder-components", ".widget": "folder-components", _widget: "folder-components", "-widget": "folder-components", __widget__: "folder-components", widgets: "folder-components", ".widgets": "folder-components", _widgets: "folder-components", "-widgets": "folder-components", __widgets__: "folder-components", fragments: "folder-components", ".fragments": "folder-components", _fragments: "folder-components", "-fragments": "folder-components", __fragments__: "folder-components", verdaccio: "folder-verdaccio", ".verdaccio": "folder-verdaccio", _verdaccio: "folder-verdaccio", "-verdaccio": "folder-verdaccio", __verdaccio__: "folder-verdaccio", aurelia_project: "folder-aurelia", ".aurelia_project": "folder-aurelia", _aurelia_project: "folder-aurelia", "-aurelia_project": "folder-aurelia", __aurelia_project__: "folder-aurelia", resource: "folder-resource", ".resource": "folder-resource", _resource: "folder-resource", "-resource": "folder-resource", __resource__: "folder-resource", resources: "folder-resource", ".resources": "folder-resource", _resources: "folder-resource", "-resources": "folder-resource", __resources__: "folder-resource", res: "folder-resource", ".res": "folder-resource", _res: "folder-resource", "-res": "folder-resource", __res__: "folder-resource", asset: "folder-resource", ".asset": "folder-resource", _asset: "folder-resource", "-asset": "folder-resource", __asset__: "folder-resource", assets: "folder-resource", ".assets": "folder-resource", _assets: "folder-resource", "-assets": "folder-resource", __assets__: "folder-resource", static: "folder-resource", ".static": "folder-resource", _static: "folder-resource", "-static": "folder-resource", __static__: "folder-resource", report: "folder-resource", ".report": "folder-resource", _report: "folder-resource", "-report": "folder-resource", __report__: "folder-resource", reports: "folder-resource", ".reports": "folder-resource", _reports: "folder-resource", "-reports": "folder-resource", __reports__: "folder-resource", lib: "folder-lib", ".lib": "folder-lib", _lib: "folder-lib", "-lib": "folder-lib", __lib__: "folder-lib", libs: "folder-lib", ".libs": "folder-lib", _libs: "folder-lib", "-libs": "folder-lib", __libs__: "folder-lib", library: "folder-lib", ".library": "folder-lib", _library: "folder-lib", "-library": "folder-lib", __library__: "folder-lib", libraries: "folder-lib", ".libraries": "folder-lib", _libraries: "folder-lib", "-libraries": "folder-lib", __libraries__: "folder-lib", vendor: "folder-lib", ".vendor": "folder-lib", _vendor: "folder-lib", "-vendor": "folder-lib", __vendor__: "folder-lib", vendors: "folder-lib", ".vendors": "folder-lib", _vendors: "folder-lib", "-vendors": "folder-lib", __vendors__: "folder-lib", thirdparty: "folder-lib", ".thirdparty": "folder-lib", _thirdparty: "folder-lib", "-thirdparty": "folder-lib", __thirdparty__: "folder-lib", "third-party": "folder-lib", ".third-party": "folder-lib", "_third-party": "folder-lib", "-third-party": "folder-lib", "__third-party__": "folder-lib", lib64: "folder-lib", ".lib64": "folder-lib", _lib64: "folder-lib", "-lib64": "folder-lib", __lib64__: "folder-lib", external: "folder-lib", ".external": "folder-lib", _external: "folder-lib", "-external": "folder-lib", __external__: "folder-lib", externals: "folder-lib", ".externals": "folder-lib", _externals: "folder-lib", "-externals": "folder-lib", __externals__: "folder-lib", crates: "folder-lib", ".crates": "folder-lib", _crates: "folder-lib", "-crates": "folder-lib", __crates__: "folder-lib", themes: "folder-theme", ".themes": "folder-theme", _themes: "folder-theme", "-themes": "folder-theme", __themes__: "folder-theme", theme: "folder-theme", ".theme": "folder-theme", _theme: "folder-theme", "-theme": "folder-theme", __theme__: "folder-theme", color: "folder-theme", ".color": "folder-theme", _color: "folder-theme", "-color": "folder-theme", __color__: "folder-theme", colors: "folder-theme", ".colors": "folder-theme", _colors: "folder-theme", "-colors": "folder-theme", __colors__: "folder-theme", colour: "folder-theme", ".colour": "folder-theme", _colour: "folder-theme", "-colour": "folder-theme", __colour__: "folder-theme", colours: "folder-theme", ".colours": "folder-theme", _colours: "folder-theme", "-colours": "folder-theme", __colours__: "folder-theme", design: "folder-theme", ".design": "folder-theme", _design: "folder-theme", "-design": "folder-theme", __design__: "folder-theme", designs: "folder-theme", ".designs": "folder-theme", _designs: "folder-theme", "-designs": "folder-theme", __designs__: "folder-theme", palette: "folder-theme", ".palette": "folder-theme", _palette: "folder-theme", "-palette": "folder-theme", __palette__: "folder-theme", palettes: "folder-theme", ".palettes": "folder-theme", _palettes: "folder-theme", "-palettes": "folder-theme", __palettes__: "folder-theme", webpack: "folder-webpack", ".webpack": "folder-webpack", _webpack: "folder-webpack", "-webpack": "folder-webpack", __webpack__: "folder-webpack", global: "folder-global", ".global": "folder-global", _global: "folder-global", "-global": "folder-global", __global__: "folder-global", public: "folder-public", ".public": "folder-public", _public: "folder-public", "-public": "folder-public", __public__: "folder-public", www: "folder-public", ".www": "folder-public", _www: "folder-public", "-www": "folder-public", __www__: "folder-public", wwwroot: "folder-public", ".wwwroot": "folder-public", _wwwroot: "folder-public", "-wwwroot": "folder-public", __wwwroot__: "folder-public", web: "folder-public", ".web": "folder-public", _web: "folder-public", "-web": "folder-public", __web__: "folder-public", website: "folder-public", ".website": "folder-public", _website: "folder-public", "-website": "folder-public", __website__: "folder-public", websites: "folder-public", ".websites": "folder-public", _websites: "folder-public", "-websites": "folder-public", __websites__: "folder-public", site: "folder-public", ".site": "folder-public", _site: "folder-public", "-site": "folder-public", __site__: "folder-public", browser: "folder-public", ".browser": "folder-public", _browser: "folder-public", "-browser": "folder-public", __browser__: "folder-public", browsers: "folder-public", ".browsers": "folder-public", _browsers: "folder-public", "-browsers": "folder-public", __browsers__: "folder-public", proxy: "folder-public", ".proxy": "folder-public", _proxy: "folder-public", "-proxy": "folder-public", __proxy__: "folder-public", inc: "folder-include", ".inc": "folder-include", _inc: "folder-include", "-inc": "folder-include", __inc__: "folder-include", include: "folder-include", ".include": "folder-include", _include: "folder-include", "-include": "folder-include", __include__: "folder-include", includes: "folder-include", ".includes": "folder-include", _includes: "folder-include", "-includes": "folder-include", __includes__: "folder-include", partial: "folder-include", ".partial": "folder-include", _partial: "folder-include", "-partial": "folder-include", __partial__: "folder-include", partials: "folder-include", ".partials": "folder-include", _partials: "folder-include", "-partials": "folder-include", __partials__: "folder-include", inc64: "folder-include", ".inc64": "folder-include", _inc64: "folder-include", "-inc64": "folder-include", __inc64__: "folder-include", docker: "folder-docker", ".docker": "folder-docker", _docker: "folder-docker", "-docker": "folder-docker", __docker__: "folder-docker", dockerfiles: "folder-docker", ".dockerfiles": "folder-docker", _dockerfiles: "folder-docker", "-dockerfiles": "folder-docker", __dockerfiles__: "folder-docker", dockerhub: "folder-docker", ".dockerhub": "folder-docker", _dockerhub: "folder-docker", "-dockerhub": "folder-docker", __dockerhub__: "folder-docker", nginx: "folder-nginx", ".nginx": "folder-nginx", _nginx: "folder-nginx", "-nginx": "folder-nginx", __nginx__: "folder-nginx", astro: "folder-astro", ".astro": "folder-astro", _astro: "folder-astro", "-astro": "folder-astro", __astro__: "folder-astro", db: "folder-database", ".db": "folder-database", _db: "folder-database", "-db": "folder-database", __db__: "folder-database", data: "folder-database", ".data": "folder-database", _data: "folder-database", "-data": "folder-database", __data__: "folder-database", database: "folder-database", ".database": "folder-database", _database: "folder-database", "-database": "folder-database", __database__: "folder-database", databases: "folder-database", ".databases": "folder-database", _databases: "folder-database", "-databases": "folder-database", __databases__: "folder-database", sql: "folder-database", ".sql": "folder-database", _sql: "folder-database", "-sql": "folder-database", __sql__: "folder-database", storage: "folder-database", ".storage": "folder-database", _storage: "folder-database", "-storage": "folder-database", __storage__: "folder-database", migrations: "folder-migrations", ".migrations": "folder-migrations", _migrations: "folder-migrations", "-migrations": "folder-migrations", __migrations__: "folder-migrations", migration: "folder-migrations", ".migration": "folder-migrations", _migration: "folder-migrations", "-migration": "folder-migrations", __migration__: "folder-migrations", log: "folder-log", ".log": "folder-log", _log: "folder-log", "-log": "folder-log", __log__: "folder-log", logs: "folder-log", ".logs": "folder-log", _logs: "folder-log", "-logs": "folder-log", __logs__: "folder-log", logging: "folder-log", ".logging": "folder-log", _logging: "folder-log", "-logging": "folder-log", __logging__: "folder-log", target: "folder-target", ".target": "folder-target", _target: "folder-target", "-target": "folder-target", __target__: "folder-target", temp: "folder-temp", ".temp": "folder-temp", _temp: "folder-temp", "-temp": "folder-temp", __temp__: "folder-temp", tmp: "folder-temp", ".tmp": "folder-temp", _tmp: "folder-temp", "-tmp": "folder-temp", __tmp__: "folder-temp", cached: "folder-temp", ".cached": "folder-temp", _cached: "folder-temp", "-cached": "folder-temp", __cached__: "folder-temp", cache: "folder-temp", ".cache": "folder-temp", _cache: "folder-temp", "-cache": "folder-temp", __cache__: "folder-temp", aws: "folder-aws", ".aws": "folder-aws", _aws: "folder-aws", "-aws": "folder-aws", __aws__: "folder-aws", azure: "folder-aws", ".azure": "folder-aws", _azure: "folder-aws", "-azure": "folder-aws", __azure__: "folder-aws", gcp: "folder-aws", ".gcp": "folder-aws", _gcp: "folder-aws", "-gcp": "folder-aws", __gcp__: "folder-aws", aud: "folder-audio", ".aud": "folder-audio", _aud: "folder-audio", "-aud": "folder-audio", __aud__: "folder-audio", auds: "folder-audio", ".auds": "folder-audio", _auds: "folder-audio", "-auds": "folder-audio", __auds__: "folder-audio", audio: "folder-audio", ".audio": "folder-audio", _audio: "folder-audio", "-audio": "folder-audio", __audio__: "folder-audio", audios: "folder-audio", ".audios": "folder-audio", _audios: "folder-audio", "-audios": "folder-audio", __audios__: "folder-audio", music: "folder-audio", ".music": "folder-audio", _music: "folder-audio", "-music": "folder-audio", __music__: "folder-audio", song: "folder-audio", ".song": "folder-audio", _song: "folder-audio", "-song": "folder-audio", __song__: "folder-audio", songs: "folder-audio", ".songs": "folder-audio", _songs: "folder-audio", "-songs": "folder-audio", __songs__: "folder-audio", sound: "folder-audio", ".sound": "folder-audio", _sound: "folder-audio", "-sound": "folder-audio", __sound__: "folder-audio", sounds: "folder-audio", ".sounds": "folder-audio", _sounds: "folder-audio", "-sounds": "folder-audio", __sounds__: "folder-audio", voice: "folder-audio", ".voice": "folder-audio", _voice: "folder-audio", "-voice": "folder-audio", __voice__: "folder-audio", voices: "folder-audio", ".voices": "folder-audio", _voices: "folder-audio", "-voices": "folder-audio", __voices__: "folder-audio", recordings: "folder-audio", ".recordings": "folder-audio", _recordings: "folder-audio", "-recordings": "folder-audio", __recordings__: "folder-audio", playlist: "folder-audio", ".playlist": "folder-audio", _playlist: "folder-audio", "-playlist": "folder-audio", __playlist__: "folder-audio", playlists: "folder-audio", ".playlists": "folder-audio", _playlists: "folder-audio", "-playlists": "folder-audio", __playlists__: "folder-audio", vid: "folder-video", ".vid": "folder-video", _vid: "folder-video", "-vid": "folder-video", __vid__: "folder-video", vids: "folder-video", ".vids": "folder-video", _vids: "folder-video", "-vids": "folder-video", __vids__: "folder-video", video: "folder-video", ".video": "folder-video", _video: "folder-video", "-video": "folder-video", __video__: "folder-video", videos: "folder-video", ".videos": "folder-video", _videos: "folder-video", "-videos": "folder-video", __videos__: "folder-video", movie: "folder-video", ".movie": "folder-video", _movie: "folder-video", "-movie": "folder-video", __movie__: "folder-video", movies: "folder-video", ".movies": "folder-video", _movies: "folder-video", "-movies": "folder-video", __movies__: "folder-video", media: "folder-video", ".media": "folder-video", _media: "folder-video", "-media": "folder-video", __media__: "folder-video", kubernetes: "folder-kubernetes", ".kubernetes": "folder-kubernetes", _kubernetes: "folder-kubernetes", "-kubernetes": "folder-kubernetes", __kubernetes__: "folder-kubernetes", k8s: "folder-kubernetes", ".k8s": "folder-kubernetes", _k8s: "folder-kubernetes", "-k8s": "folder-kubernetes", __k8s__: "folder-kubernetes", import: "folder-import", ".import": "folder-import", _import: "folder-import", "-import": "folder-import", __import__: "folder-import", imports: "folder-import", ".imports": "folder-import", _imports: "folder-import", "-imports": "folder-import", __imports__: "folder-import", imported: "folder-import", ".imported": "folder-import", _imported: "folder-import", "-imported": "folder-import", __imported__: "folder-import", export: "folder-export", ".export": "folder-export", _export: "folder-export", "-export": "folder-export", __export__: "folder-export", exports: "folder-export", ".exports": "folder-export", _exports: "folder-export", "-exports": "folder-export", __exports__: "folder-export", exported: "folder-export", ".exported": "folder-export", _exported: "folder-export", "-exported": "folder-export", __exported__: "folder-export", wakatime: "folder-wakatime", ".wakatime": "folder-wakatime", _wakatime: "folder-wakatime", "-wakatime": "folder-wakatime", __wakatime__: "folder-wakatime", circleci: "folder-circleci", ".circleci": "folder-circleci", _circleci: "folder-circleci", "-circleci": "folder-circleci", __circleci__: "folder-circleci", "wordpress-org": "folder-wordpress", ".wordpress-org": "folder-wordpress", "_wordpress-org": "folder-wordpress", "-wordpress-org": "folder-wordpress", "__wordpress-org__": "folder-wordpress", "wp-content": "folder-wordpress", ".wp-content": "folder-wordpress", "_wp-content": "folder-wordpress", "-wp-content": "folder-wordpress", "__wp-content__": "folder-wordpress", gradle: "folder-gradle", ".gradle": "folder-gradle", _gradle: "folder-gradle", "-gradle": "folder-gradle", __gradle__: "folder-gradle", coverage: "folder-coverage", ".coverage": "folder-coverage", _coverage: "folder-coverage", "-coverage": "folder-coverage", __coverage__: "folder-coverage", "nyc-output": "folder-coverage", ".nyc-output": "folder-coverage", "_nyc-output": "folder-coverage", "-nyc-output": "folder-coverage", "__nyc-output__": "folder-coverage", nyc_output: "folder-coverage", ".nyc_output": "folder-coverage", _nyc_output: "folder-coverage", "-nyc_output": "folder-coverage", __nyc_output__: "folder-coverage", e2e: "folder-coverage", ".e2e": "folder-coverage", _e2e: "folder-coverage", "-e2e": "folder-coverage", __e2e__: "folder-coverage", it: "folder-coverage", ".it": "folder-coverage", _it: "folder-coverage", "-it": "folder-coverage", __it__: "folder-coverage", "integration-test": "folder-coverage", ".integration-test": "folder-coverage", "_integration-test": "folder-coverage", "-integration-test": "folder-coverage", "__integration-test__": "folder-coverage", "integration-tests": "folder-coverage", ".integration-tests": "folder-coverage", "_integration-tests": "folder-coverage", "-integration-tests": "folder-coverage", "__integration-tests__": "folder-coverage", class: "folder-class", ".class": "folder-class", _class: "folder-class", "-class": "folder-class", __class__: "folder-class", classes: "folder-class", ".classes": "folder-class", _classes: "folder-class", "-classes": "folder-class", __classes__: "folder-class", model: "folder-class", ".model": "folder-class", _model: "folder-class", "-model": "folder-class", __model__: "folder-class", models: "folder-class", ".models": "folder-class", _models: "folder-class", "-models": "folder-class", __models__: "folder-class", schemas: "folder-class", ".schemas": "folder-class", _schemas: "folder-class", "-schemas": "folder-class", __schemas__: "folder-class", schema: "folder-class", ".schema": "folder-class", _schema: "folder-class", "-schema": "folder-class", __schema__: "folder-class", other: "folder-other", ".other": "folder-other", _other: "folder-other", "-other": "folder-other", __other__: "folder-other", others: "folder-other", ".others": "folder-other", _others: "folder-other", "-others": "folder-other", __others__: "folder-other", misc: "folder-other", ".misc": "folder-other", _misc: "folder-other", "-misc": "folder-other", __misc__: "folder-other", miscellaneous: "folder-other", ".miscellaneous": "folder-other", _miscellaneous: "folder-other", "-miscellaneous": "folder-other", __miscellaneous__: "folder-other", extra: "folder-other", ".extra": "folder-other", _extra: "folder-other", "-extra": "folder-other", __extra__: "folder-other", extras: "folder-other", ".extras": "folder-other", _extras: "folder-other", "-extras": "folder-other", __extras__: "folder-other", etc: "folder-other", ".etc": "folder-other", _etc: "folder-other", "-etc": "folder-other", __etc__: "folder-other", lua: "folder-lua", ".lua": "folder-lua", _lua: "folder-lua", "-lua": "folder-lua", __lua__: "folder-lua", turbo: "folder-turborepo", ".turbo": "folder-turborepo", _turbo: "folder-turborepo", "-turbo": "folder-turborepo", __turbo__: "folder-turborepo", typescript: "folder-typescript", ".typescript": "folder-typescript", _typescript: "folder-typescript", "-typescript": "folder-typescript", __typescript__: "folder-typescript", ts: "folder-typescript", ".ts": "folder-typescript", _ts: "folder-typescript", "-ts": "folder-typescript", __ts__: "folder-typescript", typings: "folder-typescript", ".typings": "folder-typescript", _typings: "folder-typescript", "-typings": "folder-typescript", __typings__: "folder-typescript", "@types": "folder-typescript", ".@types": "folder-typescript", "_@types": "folder-typescript", "-@types": "folder-typescript", "__@types__": "folder-typescript", types: "folder-typescript", ".types": "folder-typescript", _types: "folder-typescript", "-types": "folder-typescript", __types__: "folder-typescript", cts: "folder-typescript", ".cts": "folder-typescript", _cts: "folder-typescript", "-cts": "folder-typescript", __cts__: "folder-typescript", mts: "folder-typescript", ".mts": "folder-typescript", _mts: "folder-typescript", "-mts": "folder-typescript", __mts__: "folder-typescript", graphql: "folder-graphql", ".graphql": "folder-graphql", _graphql: "folder-graphql", "-graphql": "folder-graphql", __graphql__: "folder-graphql", gql: "folder-graphql", ".gql": "folder-graphql", _gql: "folder-graphql", "-gql": "folder-graphql", __gql__: "folder-graphql", routes: "folder-routes", ".routes": "folder-routes", _routes: "folder-routes", "-routes": "folder-routes", __routes__: "folder-routes", router: "folder-routes", ".router": "folder-routes", _router: "folder-routes", "-router": "folder-routes", __router__: "folder-routes", routers: "folder-routes", ".routers": "folder-routes", _routers: "folder-routes", "-routers": "folder-routes", __routers__: "folder-routes", navigation: "folder-routes", ".navigation": "folder-routes", _navigation: "folder-routes", "-navigation": "folder-routes", __navigation__: "folder-routes", navigations: "folder-routes", ".navigations": "folder-routes", _navigations: "folder-routes", "-navigations": "folder-routes", __navigations__: "folder-routes", routing: "folder-routes", ".routing": "folder-routes", _routing: "folder-routes", "-routing": "folder-routes", __routing__: "folder-routes", ci: "folder-ci", ".ci": "folder-ci", _ci: "folder-ci", "-ci": "folder-ci", __ci__: "folder-ci", eslint: "folder-eslint", ".eslint": "folder-eslint", _eslint: "folder-eslint", "-eslint": "folder-eslint", __eslint__: "folder-eslint", "eslint-plugin": "folder-eslint", ".eslint-plugin": "folder-eslint", "_eslint-plugin": "folder-eslint", "-eslint-plugin": "folder-eslint", "__eslint-plugin__": "folder-eslint", "eslint-plugins": "folder-eslint", ".eslint-plugins": "folder-eslint", "_eslint-plugins": "folder-eslint", "-eslint-plugins": "folder-eslint", "__eslint-plugins__": "folder-eslint", "eslint-config": "folder-eslint", ".eslint-config": "folder-eslint", "_eslint-config": "folder-eslint", "-eslint-config": "folder-eslint", "__eslint-config__": "folder-eslint", "eslint-configs": "folder-eslint", ".eslint-configs": "folder-eslint", "_eslint-configs": "folder-eslint", "-eslint-configs": "folder-eslint", "__eslint-configs__": "folder-eslint", benchmark: "folder-benchmark", ".benchmark": "folder-benchmark", _benchmark: "folder-benchmark", "-benchmark": "folder-benchmark", __benchmark__: "folder-benchmark", benchmarks: "folder-benchmark", ".benchmarks": "folder-benchmark", _benchmarks: "folder-benchmark", "-benchmarks": "folder-benchmark", __benchmarks__: "folder-benchmark", bench: "folder-benchmark", ".bench": "folder-benchmark", _bench: "folder-benchmark", "-bench": "folder-benchmark", __bench__: "folder-benchmark", benches: "folder-benchmark", ".benches": "folder-benchmark", _benches: "folder-benchmark", "-benches": "folder-benchmark", __benches__: "folder-benchmark", performance: "folder-benchmark", ".performance": "folder-benchmark", _performance: "folder-benchmark", "-performance": "folder-benchmark", __performance__: "folder-benchmark", perf: "folder-benchmark", ".perf": "folder-benchmark", _perf: "folder-benchmark", "-perf": "folder-benchmark", __perf__: "folder-benchmark", profiling: "folder-benchmark", ".profiling": "folder-benchmark", _profiling: "folder-benchmark", "-profiling": "folder-benchmark", __profiling__: "folder-benchmark", measure: "folder-benchmark", ".measure": "folder-benchmark", _measure: "folder-benchmark", "-measure": "folder-benchmark", __measure__: "folder-benchmark", measures: "folder-benchmark", ".measures": "folder-benchmark", _measures: "folder-benchmark", "-measures": "folder-benchmark", __measures__: "folder-benchmark", measurement: "folder-benchmark", ".measurement": "folder-benchmark", _measurement: "folder-benchmark", "-measurement": "folder-benchmark", __measurement__: "folder-benchmark", message: "folder-messages", ".message": "folder-messages", _message: "folder-messages", "-message": "folder-messages", __message__: "folder-messages", messages: "folder-messages", ".messages": "folder-messages", _messages: "folder-messages", "-messages": "folder-messages", __messages__: "folder-messages", messaging: "folder-messages", ".messaging": "folder-messages", _messaging: "folder-messages", "-messaging": "folder-messages", __messaging__: "folder-messages", forum: "folder-messages", ".forum": "folder-messages", _forum: "folder-messages", "-forum": "folder-messages", __forum__: "folder-messages", chat: "folder-messages", ".chat": "folder-messages", _chat: "folder-messages", "-chat": "folder-messages", __chat__: "folder-messages", chats: "folder-messages", ".chats": "folder-messages", _chats: "folder-messages", "-chats": "folder-messages", __chats__: "folder-messages", conversation: "folder-messages", ".conversation": "folder-messages", _conversation: "folder-messages", "-conversation": "folder-messages", __conversation__: "folder-messages", conversations: "folder-messages", ".conversations": "folder-messages", _conversations: "folder-messages", "-conversations": "folder-messages", __conversations__: "folder-messages", dialog: "folder-messages", ".dialog": "folder-messages", _dialog: "folder-messages", "-dialog": "folder-messages", __dialog__: "folder-messages", dialogs: "folder-messages", ".dialogs": "folder-messages", _dialogs: "folder-messages", "-dialogs": "folder-messages", __dialogs__: "folder-messages", less: "folder-less", ".less": "folder-less", _less: "folder-less", "-less": "folder-less", __less__: "folder-less", gulp: "folder-gulp", ".gulp": "folder-gulp", _gulp: "folder-gulp", "-gulp": "folder-gulp", __gulp__: "folder-gulp", "gulp-tasks": "folder-gulp", ".gulp-tasks": "folder-gulp", "_gulp-tasks": "folder-gulp", "-gulp-tasks": "folder-gulp", "__gulp-tasks__": "folder-gulp", "gulpfile.js": "folder-gulp", ".gulpfile.js": "folder-gulp", "_gulpfile.js": "folder-gulp", "-gulpfile.js": "folder-gulp", "__gulpfile.js__": "folder-gulp", "gulpfile.mjs": "folder-gulp", ".gulpfile.mjs": "folder-gulp", "_gulpfile.mjs": "folder-gulp", "-gulpfile.mjs": "folder-gulp", "__gulpfile.mjs__": "folder-gulp", "gulpfile.ts": "folder-gulp", ".gulpfile.ts": "folder-gulp", "_gulpfile.ts": "folder-gulp", "-gulpfile.ts": "folder-gulp", "__gulpfile.ts__": "folder-gulp", "gulpfile.babel.js": "folder-gulp", ".gulpfile.babel.js": "folder-gulp", "_gulpfile.babel.js": "folder-gulp", "-gulpfile.babel.js": "folder-gulp", "__gulpfile.babel.js__": "folder-gulp", gulpfiles: "folder-gulp", ".gulpfiles": "folder-gulp", _gulpfiles: "folder-gulp", "-gulpfiles": "folder-gulp", __gulpfiles__: "folder-gulp", python: "folder-python", ".python": "folder-python", _python: "folder-python", "-python": "folder-python", __python__: "folder-python", pycache: "folder-python", ".pycache": "folder-python", _pycache: "folder-python", "-pycache": "folder-python", __pycache__: "folder-python", pytest_cache: "folder-python", ".pytest_cache": "folder-python", _pytest_cache: "folder-python", "-pytest_cache": "folder-python", __pytest_cache__: "folder-python", r: "folder-r", ".r": "folder-r", _r: "folder-r", "-r": "folder-r", __r__: "folder-r", sandbox: "folder-sandbox", ".sandbox": "folder-sandbox", _sandbox: "folder-sandbox", "-sandbox": "folder-sandbox", __sandbox__: "folder-sandbox", sandboxes: "folder-sandbox", ".sandboxes": "folder-sandbox", _sandboxes: "folder-sandbox", "-sandboxes": "folder-sandbox", __sandboxes__: "folder-sandbox", playground: "folder-sandbox", ".playground": "folder-sandbox", _playground: "folder-sandbox", "-playground": "folder-sandbox", __playground__: "folder-sandbox", playgrounds: "folder-sandbox", ".playgrounds": "folder-sandbox", _playgrounds: "folder-sandbox", "-playgrounds": "folder-sandbox", __playgrounds__: "folder-sandbox", scons: "folder-scons", ".scons": "folder-scons", _scons: "folder-scons", "-scons": "folder-scons", __scons__: "folder-scons", sconf_temp: "folder-scons", ".sconf_temp": "folder-scons", _sconf_temp: "folder-scons", "-sconf_temp": "folder-scons", __sconf_temp__: "folder-scons", scons_cache: "folder-scons", ".scons_cache": "folder-scons", _scons_cache: "folder-scons", "-scons_cache": "folder-scons", __scons_cache__: "folder-scons", mojo: "folder-mojo", ".mojo": "folder-mojo", _mojo: "folder-mojo", "-mojo": "folder-mojo", __mojo__: "folder-mojo", moon: "folder-moon", ".moon": "folder-moon", _moon: "folder-moon", "-moon": "folder-moon", __moon__: "folder-moon", debug: "folder-debug", ".debug": "folder-debug", _debug: "folder-debug", "-debug": "folder-debug", __debug__: "folder-debug", debugger: "folder-debug", ".debugger": "folder-debug", _debugger: "folder-debug", "-debugger": "folder-debug", __debugger__: "folder-debug", debugging: "folder-debug", ".debugging": "folder-debug", _debugging: "folder-debug", "-debugging": "folder-debug", __debugging__: "folder-debug", fastlane: "folder-fastlane", ".fastlane": "folder-fastlane", _fastlane: "folder-fastlane", "-fastlane": "folder-fastlane", __fastlane__: "folder-fastlane", plugin: "folder-plugin", ".plugin": "folder-plugin", _plugin: "folder-plugin", "-plugin": "folder-plugin", __plugin__: "folder-plugin", plugins: "folder-plugin", ".plugins": "folder-plugin", _plugins: "folder-plugin", "-plugins": "folder-plugin", __plugins__: "folder-plugin", mod: "folder-plugin", ".mod": "folder-plugin", _mod: "folder-plugin", "-mod": "folder-plugin", __mod__: "folder-plugin", mods: "folder-plugin", ".mods": "folder-plugin", _mods: "folder-plugin", "-mods": "folder-plugin", __mods__: "folder-plugin", modding: "folder-plugin", ".modding": "folder-plugin", _modding: "folder-plugin", "-modding": "folder-plugin", __modding__: "folder-plugin", extension: "folder-plugin", ".extension": "folder-plugin", _extension: "folder-plugin", "-extension": "folder-plugin", __extension__: "folder-plugin", extensions: "folder-plugin", ".extensions": "folder-plugin", _extensions: "folder-plugin", "-extensions": "folder-plugin", __extensions__: "folder-plugin", addon: "folder-plugin", ".addon": "folder-plugin", _addon: "folder-plugin", "-addon": "folder-plugin", __addon__: "folder-plugin", addons: "folder-plugin", ".addons": "folder-plugin", _addons: "folder-plugin", "-addons": "folder-plugin", __addons__: "folder-plugin", addin: "folder-plugin", ".addin": "folder-plugin", _addin: "folder-plugin", "-addin": "folder-plugin", __addin__: "folder-plugin", addins: "folder-plugin", ".addins": "folder-plugin", _addins: "folder-plugin", "-addins": "folder-plugin", __addins__: "folder-plugin", module: "folder-plugin", ".module": "folder-plugin", _module: "folder-plugin", "-module": "folder-plugin", __module__: "folder-plugin", modules: "folder-plugin", ".modules": "folder-plugin", _modules: "folder-plugin", "-modules": "folder-plugin", __modules__: "folder-plugin", middleware: "folder-middleware", ".middleware": "folder-middleware", _middleware: "folder-middleware", "-middleware": "folder-middleware", __middleware__: "folder-middleware", middlewares: "folder-middleware", ".middlewares": "folder-middleware", _middlewares: "folder-middleware", "-middlewares": "folder-middleware", __middlewares__: "folder-middleware", controller: "folder-controller", ".controller": "folder-controller", _controller: "folder-controller", "-controller": "folder-controller", __controller__: "folder-controller", controllers: "folder-controller", ".controllers": "folder-controller", _controllers: "folder-controller", "-controllers": "folder-controller", __controllers__: "folder-controller", controls: "folder-controller", ".controls": "folder-controller", _controls: "folder-controller", "-controls": "folder-controller", __controls__: "folder-controller", service: "folder-controller", ".service": "folder-controller", _service: "folder-controller", "-service": "folder-controller", __service__: "folder-controller", services: "folder-controller", ".services": "folder-controller", _services: "folder-controller", "-services": "folder-controller", __services__: "folder-controller", provider: "folder-controller", ".provider": "folder-controller", _provider: "folder-controller", "-provider": "folder-controller", __provider__: "folder-controller", providers: "folder-controller", ".providers": "folder-controller", _providers: "folder-controller", "-providers": "folder-controller", __providers__: "folder-controller", handler: "folder-controller", ".handler": "folder-controller", _handler: "folder-controller", "-handler": "folder-controller", __handler__: "folder-controller", handlers: "folder-controller", ".handlers": "folder-controller", _handlers: "folder-controller", "-handlers": "folder-controller", __handlers__: "folder-controller", ansible: "folder-ansible", ".ansible": "folder-ansible", _ansible: "folder-ansible", "-ansible": "folder-ansible", __ansible__: "folder-ansible", server: "folder-server", ".server": "folder-server", _server: "folder-server", "-server": "folder-server", __server__: "folder-server", servers: "folder-server", ".servers": "folder-server", _servers: "folder-server", "-servers": "folder-server", __servers__: "folder-server", backend: "folder-server", ".backend": "folder-server", _backend: "folder-server", "-backend": "folder-server", __backend__: "folder-server", backends: "folder-server", ".backends": "folder-server", _backends: "folder-server", "-backends": "folder-server", __backends__: "folder-server", inventory: "folder-server", ".inventory": "folder-server", _inventory: "folder-server", "-inventory": "folder-server", __inventory__: "folder-server", inventories: "folder-server", ".inventories": "folder-server", _inventories: "folder-server", "-inventories": "folder-server", __inventories__: "folder-server", infrastructure: "folder-server", ".infrastructure": "folder-server", _infrastructure: "folder-server", "-infrastructure": "folder-server", __infrastructure__: "folder-server", infra: "folder-server", ".infra": "folder-server", _infra: "folder-server", "-infra": "folder-server", __infra__: "folder-server", client: "folder-client", ".client": "folder-client", _client: "folder-client", "-client": "folder-client", __client__: "folder-client", clients: "folder-client", ".clients": "folder-client", _clients: "folder-client", "-clients": "folder-client", __clients__: "folder-client", frontend: "folder-client", ".frontend": "folder-client", _frontend: "folder-client", "-frontend": "folder-client", __frontend__: "folder-client", frontends: "folder-client", ".frontends": "folder-client", _frontends: "folder-client", "-frontends": "folder-client", __frontends__: "folder-client", pwa: "folder-client", ".pwa": "folder-client", _pwa: "folder-client", "-pwa": "folder-client", __pwa__: "folder-client", spa: "folder-client", ".spa": "folder-client", _spa: "folder-client", "-spa": "folder-client", __spa__: "folder-client", tasks: "folder-tasks", ".tasks": "folder-tasks", _tasks: "folder-tasks", "-tasks": "folder-tasks", __tasks__: "folder-tasks", tickets: "folder-tasks", ".tickets": "folder-tasks", _tickets: "folder-tasks", "-tickets": "folder-tasks", __tickets__: "folder-tasks", android: "folder-android", ".android": "folder-android", _android: "folder-android", "-android": "folder-android", __android__: "folder-android", ios: "folder-ios", ".ios": "folder-ios", _ios: "folder-ios", "-ios": "folder-ios", __ios__: "folder-ios", presentation: "folder-ui", ".presentation": "folder-ui", _presentation: "folder-ui", "-presentation": "folder-ui", __presentation__: "folder-ui", gui: "folder-ui", ".gui": "folder-ui", _gui: "folder-ui", "-gui": "folder-ui", __gui__: "folder-ui", ui: "folder-ui", ".ui": "folder-ui", _ui: "folder-ui", "-ui": "folder-ui", __ui__: "folder-ui", ux: "folder-ui", ".ux": "folder-ui", _ux: "folder-ui", "-ux": "folder-ui", __ux__: "folder-ui", uploads: "folder-upload", ".uploads": "folder-upload", _uploads: "folder-upload", "-uploads": "folder-upload", __uploads__: "folder-upload", upload: "folder-upload", ".upload": "folder-upload", _upload: "folder-upload", "-upload": "folder-upload", __upload__: "folder-upload", downloads: "folder-download", ".downloads": "folder-download", _downloads: "folder-download", "-downloads": "folder-download", __downloads__: "folder-download", download: "folder-download", ".download": "folder-download", _download: "folder-download", "-download": "folder-download", __download__: "folder-download", downloader: "folder-download", ".downloader": "folder-download", _downloader: "folder-download", "-downloader": "folder-download", __downloader__: "folder-download", downloaders: "folder-download", ".downloaders": "folder-download", _downloaders: "folder-download", "-downloaders": "folder-download", __downloaders__: "folder-download", tools: "folder-tools", ".tools": "folder-tools", _tools: "folder-tools", "-tools": "folder-tools", __tools__: "folder-tools", toolkit: "folder-tools", ".toolkit": "folder-tools", _toolkit: "folder-tools", "-toolkit": "folder-tools", __toolkit__: "folder-tools", toolkits: "folder-tools", ".toolkits": "folder-tools", _toolkits: "folder-tools", "-toolkits": "folder-tools", __toolkits__: "folder-tools", toolbox: "folder-tools", ".toolbox": "folder-tools", _toolbox: "folder-tools", "-toolbox": "folder-tools", __toolbox__: "folder-tools", toolboxes: "folder-tools", ".toolboxes": "folder-tools", _toolboxes: "folder-tools", "-toolboxes": "folder-tools", __toolboxes__: "folder-tools", tooling: "folder-tools", ".tooling": "folder-tools", _tooling: "folder-tools", "-tooling": "folder-tools", __tooling__: "folder-tools", devtools: "folder-tools", ".devtools": "folder-tools", _devtools: "folder-tools", "-devtools": "folder-tools", __devtools__: "folder-tools", kit: "folder-tools", ".kit": "folder-tools", _kit: "folder-tools", "-kit": "folder-tools", __kit__: "folder-tools", kits: "folder-tools", ".kits": "folder-tools", _kits: "folder-tools", "-kits": "folder-tools", __kits__: "folder-tools", helpers: "folder-helper", ".helpers": "folder-helper", _helpers: "folder-helper", "-helpers": "folder-helper", __helpers__: "folder-helper", helper: "folder-helper", ".helper": "folder-helper", _helper: "folder-helper", "-helper": "folder-helper", __helper__: "folder-helper", serverless: "folder-serverless", ".serverless": "folder-serverless", _serverless: "folder-serverless", "-serverless": "folder-serverless", __serverless__: "folder-serverless", api: "folder-api", ".api": "folder-api", _api: "folder-api", "-api": "folder-api", __api__: "folder-api", apis: "folder-api", ".apis": "folder-api", _apis: "folder-api", "-apis": "folder-api", __apis__: "folder-api", restapi: "folder-api", ".restapi": "folder-api", _restapi: "folder-api", "-restapi": "folder-api", __restapi__: "folder-api", app: "folder-app", ".app": "folder-app", _app: "folder-app", "-app": "folder-app", __app__: "folder-app", apps: "folder-app", ".apps": "folder-app", _apps: "folder-app", "-apps": "folder-app", __apps__: "folder-app", application: "folder-app", ".application": "folder-app", _application: "folder-app", "-application": "folder-app", __application__: "folder-app", applications: "folder-app", ".applications": "folder-app", _applications: "folder-app", "-applications": "folder-app", __applications__: "folder-app", apollo: "folder-apollo", ".apollo": "folder-apollo", _apollo: "folder-apollo", "-apollo": "folder-apollo", __apollo__: "folder-apollo", "apollo-client": "folder-apollo", ".apollo-client": "folder-apollo", "_apollo-client": "folder-apollo", "-apollo-client": "folder-apollo", "__apollo-client__": "folder-apollo", "apollo-cache": "folder-apollo", ".apollo-cache": "folder-apollo", "_apollo-cache": "folder-apollo", "-apollo-cache": "folder-apollo", "__apollo-cache__": "folder-apollo", "apollo-config": "folder-apollo", ".apollo-config": "folder-apollo", "_apollo-config": "folder-apollo", "-apollo-config": "folder-apollo", "__apollo-config__": "folder-apollo", arc: "folder-archive", ".arc": "folder-archive", _arc: "folder-archive", "-arc": "folder-archive", __arc__: "folder-archive", arcs: "folder-archive", ".arcs": "folder-archive", _arcs: "folder-archive", "-arcs": "folder-archive", __arcs__: "folder-archive", archive: "folder-archive", ".archive": "folder-archive", _archive: "folder-archive", "-archive": "folder-archive", __archive__: "folder-archive", archives: "folder-archive", ".archives": "folder-archive", _archives: "folder-archive", "-archives": "folder-archive", __archives__: "folder-archive", archival: "folder-archive", ".archival": "folder-archive", _archival: "folder-archive", "-archival": "folder-archive", __archival__: "folder-archive", bkp: "folder-backup", ".bkp": "folder-backup", _bkp: "folder-backup", "-bkp": "folder-backup", __bkp__: "folder-backup", bkps: "folder-backup", ".bkps": "folder-backup", _bkps: "folder-backup", "-bkps": "folder-backup", __bkps__: "folder-backup", bak: "folder-backup", ".bak": "folder-backup", _bak: "folder-backup", "-bak": "folder-backup", __bak__: "folder-backup", baks: "folder-backup", ".baks": "folder-backup", _baks: "folder-backup", "-baks": "folder-backup", __baks__: "folder-backup", backup: "folder-backup", ".backup": "folder-backup", _backup: "folder-backup", "-backup": "folder-backup", __backup__: "folder-backup", backups: "folder-backup", ".backups": "folder-backup", _backups: "folder-backup", "-backups": "folder-backup", __backups__: "folder-backup", "back-up": "folder-backup", ".back-up": "folder-backup", "_back-up": "folder-backup", "-back-up": "folder-backup", "__back-up__": "folder-backup", "back-ups": "folder-backup", ".back-ups": "folder-backup", "_back-ups": "folder-backup", "-back-ups": "folder-backup", "__back-ups__": "folder-backup", history: "folder-backup", ".history": "folder-backup", _history: "folder-backup", "-history": "folder-backup", __history__: "folder-backup", histories: "folder-backup", ".histories": "folder-backup", _histories: "folder-backup", "-histories": "folder-backup", __histories__: "folder-backup", batch: "folder-batch", ".batch": "folder-batch", _batch: "folder-batch", "-batch": "folder-batch", __batch__: "folder-batch", batchs: "folder-batch", ".batchs": "folder-batch", _batchs: "folder-batch", "-batchs": "folder-batch", __batchs__: "folder-batch", batches: "folder-batch", ".batches": "folder-batch", _batches: "folder-batch", "-batches": "folder-batch", __batches__: "folder-batch", buildkite: "folder-buildkite", ".buildkite": "folder-buildkite", _buildkite: "folder-buildkite", "-buildkite": "folder-buildkite", __buildkite__: "folder-buildkite", cluster: "folder-cluster", ".cluster": "folder-cluster", _cluster: "folder-cluster", "-cluster": "folder-cluster", __cluster__: "folder-cluster", clusters: "folder-cluster", ".clusters": "folder-cluster", _clusters: "folder-cluster", "-clusters": "folder-cluster", __clusters__: "folder-cluster", command: "folder-command", ".command": "folder-command", _command: "folder-command", "-command": "folder-command", __command__: "folder-command", commands: "folder-command", ".commands": "folder-command", _commands: "folder-command", "-commands": "folder-command", __commands__: "folder-command", commandline: "folder-command", ".commandline": "folder-command", _commandline: "folder-command", "-commandline": "folder-command", __commandline__: "folder-command", cmd: "folder-command", ".cmd": "folder-command", _cmd: "folder-command", "-cmd": "folder-command", __cmd__: "folder-command", cli: "folder-command", ".cli": "folder-command", _cli: "folder-command", "-cli": "folder-command", __cli__: "folder-command", clis: "folder-command", ".clis": "folder-command", _clis: "folder-command", "-clis": "folder-command", __clis__: "folder-command", constant: "folder-constant", ".constant": "folder-constant", _constant: "folder-constant", "-constant": "folder-constant", __constant__: "folder-constant", constants: "folder-constant", ".constants": "folder-constant", _constants: "folder-constant", "-constants": "folder-constant", __constants__: "folder-constant", const: "folder-constant", ".const": "folder-constant", _const: "folder-constant", "-const": "folder-constant", __const__: "folder-constant", consts: "folder-constant", ".consts": "folder-constant", _consts: "folder-constant", "-consts": "folder-constant", __consts__: "folder-constant", container: "folder-container", ".container": "folder-container", _container: "folder-container", "-container": "folder-container", __container__: "folder-container", containers: "folder-container", ".containers": "folder-container", _containers: "folder-container", "-containers": "folder-container", __containers__: "folder-container", devcontainer: "folder-container", ".devcontainer": "folder-container", _devcontainer: "folder-container", "-devcontainer": "folder-container", __devcontainer__: "folder-container", content: "folder-content", ".content": "folder-content", _content: "folder-content", "-content": "folder-content", __content__: "folder-content", contents: "folder-content", ".contents": "folder-content", _contents: "folder-content", "-contents": "folder-content", __contents__: "folder-content", context: "folder-context", ".context": "folder-context", _context: "folder-context", "-context": "folder-context", __context__: "folder-context", contexts: "folder-context", ".contexts": "folder-context", _contexts: "folder-context", "-contexts": "folder-context", __contexts__: "folder-context", core: "folder-core", ".core": "folder-core", _core: "folder-core", "-core": "folder-core", __core__: "folder-core", delta: "folder-delta", ".delta": "folder-delta", _delta: "folder-delta", "-delta": "folder-delta", __delta__: "folder-delta", deltas: "folder-delta", ".deltas": "folder-delta", _deltas: "folder-delta", "-deltas": "folder-delta", __deltas__: "folder-delta", changes: "folder-delta", ".changes": "folder-delta", _changes: "folder-delta", "-changes": "folder-delta", __changes__: "folder-delta", dump: "folder-dump", ".dump": "folder-dump", _dump: "folder-dump", "-dump": "folder-dump", __dump__: "folder-dump", dumps: "folder-dump", ".dumps": "folder-dump", _dumps: "folder-dump", "-dumps": "folder-dump", __dumps__: "folder-dump", demo: "folder-examples", ".demo": "folder-examples", _demo: "folder-examples", "-demo": "folder-examples", __demo__: "folder-examples", demos: "folder-examples", ".demos": "folder-examples", _demos: "folder-examples", "-demos": "folder-examples", __demos__: "folder-examples", example: "folder-examples", ".example": "folder-examples", _example: "folder-examples", "-example": "folder-examples", __example__: "folder-examples", examples: "folder-examples", ".examples": "folder-examples", _examples: "folder-examples", "-examples": "folder-examples", __examples__: "folder-examples", sample: "folder-examples", ".sample": "folder-examples", _sample: "folder-examples", "-sample": "folder-examples", __sample__: "folder-examples", samples: "folder-examples", ".samples": "folder-examples", _samples: "folder-examples", "-samples": "folder-examples", __samples__: "folder-examples", "sample-data": "folder-examples", ".sample-data": "folder-examples", "_sample-data": "folder-examples", "-sample-data": "folder-examples", "__sample-data__": "folder-examples", env: "folder-environment", ".env": "folder-environment", _env: "folder-environment", "-env": "folder-environment", __env__: "folder-environment", envs: "folder-environment", ".envs": "folder-environment", _envs: "folder-environment", "-envs": "folder-environment", __envs__: "folder-environment", environment: "folder-environment", ".environment": "folder-environment", _environment: "folder-environment", "-environment": "folder-environment", __environment__: "folder-environment", environments: "folder-environment", ".environments": "folder-environment", _environments: "folder-environment", "-environments": "folder-environment", __environments__: "folder-environment", venv: "folder-environment", ".venv": "folder-environment", _venv: "folder-environment", "-venv": "folder-environment", __venv__: "folder-environment", func: "folder-functions", ".func": "folder-functions", _func: "folder-functions", "-func": "folder-functions", __func__: "folder-functions", funcs: "folder-functions", ".funcs": "folder-functions", _funcs: "folder-functions", "-funcs": "folder-functions", __funcs__: "folder-functions", function: "folder-functions", ".function": "folder-functions", _function: "folder-functions", "-function": "folder-functions", __function__: "folder-functions", functions: "folder-functions", ".functions": "folder-functions", _functions: "folder-functions", "-functions": "folder-functions", __functions__: "folder-functions", lambda: "folder-functions", ".lambda": "folder-functions", _lambda: "folder-functions", "-lambda": "folder-functions", __lambda__: "folder-functions", lambdas: "folder-functions", ".lambdas": "folder-functions", _lambdas: "folder-functions", "-lambdas": "folder-functions", __lambdas__: "folder-functions", logic: "folder-functions", ".logic": "folder-functions", _logic: "folder-functions", "-logic": "folder-functions", __logic__: "folder-functions", math: "folder-functions", ".math": "folder-functions", _math: "folder-functions", "-math": "folder-functions", __math__: "folder-functions", maths: "folder-functions", ".maths": "folder-functions", _maths: "folder-functions", "-maths": "folder-functions", __maths__: "folder-functions", calc: "folder-functions", ".calc": "folder-functions", _calc: "folder-functions", "-calc": "folder-functions", __calc__: "folder-functions", calcs: "folder-functions", ".calcs": "folder-functions", _calcs: "folder-functions", "-calcs": "folder-functions", __calcs__: "folder-functions", calculation: "folder-functions", ".calculation": "folder-functions", _calculation: "folder-functions", "-calculation": "folder-functions", __calculation__: "folder-functions", calculations: "folder-functions", ".calculations": "folder-functions", _calculations: "folder-functions", "-calculations": "folder-functions", __calculations__: "folder-functions", composable: "folder-functions", ".composable": "folder-functions", _composable: "folder-functions", "-composable": "folder-functions", __composable__: "folder-functions", composables: "folder-functions", ".composables": "folder-functions", _composables: "folder-functions", "-composables": "folder-functions", __composables__: "folder-functions", generator: "folder-generator", ".generator": "folder-generator", _generator: "folder-generator", "-generator": "folder-generator", __generator__: "folder-generator", generators: "folder-generator", ".generators": "folder-generator", _generators: "folder-generator", "-generators": "folder-generator", __generators__: "folder-generator", generated: "folder-generator", ".generated": "folder-generator", _generated: "folder-generator", "-generated": "folder-generator", __generated__: "folder-generator", "cfn-gen": "folder-generator", ".cfn-gen": "folder-generator", "_cfn-gen": "folder-generator", "-cfn-gen": "folder-generator", "__cfn-gen__": "folder-generator", gen: "folder-generator", ".gen": "folder-generator", _gen: "folder-generator", "-gen": "folder-generator", __gen__: "folder-generator", gens: "folder-generator", ".gens": "folder-generator", _gens: "folder-generator", "-gens": "folder-generator", __gens__: "folder-generator", auto: "folder-generator", ".auto": "folder-generator", _auto: "folder-generator", "-auto": "folder-generator", __auto__: "folder-generator", hook: "folder-hook", ".hook": "folder-hook", _hook: "folder-hook", "-hook": "folder-hook", __hook__: "folder-hook", hooks: "folder-hook", ".hooks": "folder-hook", _hooks: "folder-hook", "-hooks": "folder-hook", __hooks__: "folder-hook", trigger: "folder-trigger", ".trigger": "folder-trigger", _trigger: "folder-trigger", "-trigger": "folder-trigger", __trigger__: "folder-trigger", triggers: "folder-trigger", ".triggers": "folder-trigger", _triggers: "folder-trigger", "-triggers": "folder-trigger", __triggers__: "folder-trigger", job: "folder-job", ".job": "folder-job", _job: "folder-job", "-job": "folder-job", __job__: "folder-job", jobs: "folder-job", ".jobs": "folder-job", _jobs: "folder-job", "-jobs": "folder-job", __jobs__: "folder-job", key: "folder-keys", ".key": "folder-keys", _key: "folder-keys", "-key": "folder-keys", __key__: "folder-keys", keys: "folder-keys", ".keys": "folder-keys", _keys: "folder-keys", "-keys": "folder-keys", __keys__: "folder-keys", token: "folder-keys", ".token": "folder-keys", _token: "folder-keys", "-token": "folder-keys", __token__: "folder-keys", tokens: "folder-keys", ".tokens": "folder-keys", _tokens: "folder-keys", "-tokens": "folder-keys", __tokens__: "folder-keys", jwt: "folder-keys", ".jwt": "folder-keys", _jwt: "folder-keys", "-jwt": "folder-keys", __jwt__: "folder-keys", secret: "folder-keys", ".secret": "folder-keys", _secret: "folder-keys", "-secret": "folder-keys", __secret__: "folder-keys", secrets: "folder-keys", ".secrets": "folder-keys", _secrets: "folder-keys", "-secrets": "folder-keys", __secrets__: "folder-keys", layout: "folder-layout", ".layout": "folder-layout", _layout: "folder-layout", "-layout": "folder-layout", __layout__: "folder-layout", layouts: "folder-layout", ".layouts": "folder-layout", _layouts: "folder-layout", "-layouts": "folder-layout", __layouts__: "folder-layout", mail: "folder-mail", ".mail": "folder-mail", _mail: "folder-mail", "-mail": "folder-mail", __mail__: "folder-mail", mails: "folder-mail", ".mails": "folder-mail", _mails: "folder-mail", "-mails": "folder-mail", __mails__: "folder-mail", email: "folder-mail", ".email": "folder-mail", _email: "folder-mail", "-email": "folder-mail", __email__: "folder-mail", emails: "folder-mail", ".emails": "folder-mail", _emails: "folder-mail", "-emails": "folder-mail", __emails__: "folder-mail", smtp: "folder-mail", ".smtp": "folder-mail", _smtp: "folder-mail", "-smtp": "folder-mail", __smtp__: "folder-mail", mailers: "folder-mail", ".mailers": "folder-mail", _mailers: "folder-mail", "-mailers": "folder-mail", __mailers__: "folder-mail", mappings: "folder-mappings", ".mappings": "folder-mappings", _mappings: "folder-mappings", "-mappings": "folder-mappings", __mappings__: "folder-mappings", mapping: "folder-mappings", ".mapping": "folder-mappings", _mapping: "folder-mappings", "-mapping": "folder-mappings", __mapping__: "folder-mappings", meta: "folder-meta", ".meta": "folder-meta", _meta: "folder-meta", "-meta": "folder-meta", __meta__: "folder-meta", metadata: "folder-meta", ".metadata": "folder-meta", _metadata: "folder-meta", "-metadata": "folder-meta", __metadata__: "folder-meta", changesets: "folder-changesets", ".changesets": "folder-changesets", _changesets: "folder-changesets", "-changesets": "folder-changesets", __changesets__: "folder-changesets", changeset: "folder-changesets", ".changeset": "folder-changesets", _changeset: "folder-changesets", "-changeset": "folder-changesets", __changeset__: "folder-changesets", package: "folder-packages", ".package": "folder-packages", _package: "folder-packages", "-package": "folder-packages", __package__: "folder-packages", packages: "folder-packages", ".packages": "folder-packages", _packages: "folder-packages", "-packages": "folder-packages", __packages__: "folder-packages", pkg: "folder-packages", ".pkg": "folder-packages", _pkg: "folder-packages", "-pkg": "folder-packages", __pkg__: "folder-packages", pkgs: "folder-packages", ".pkgs": "folder-packages", _pkgs: "folder-packages", "-pkgs": "folder-packages", __pkgs__: "folder-packages", serverpackages: "folder-packages", ".serverpackages": "folder-packages", _serverpackages: "folder-packages", "-serverpackages": "folder-packages", __serverpackages__: "folder-packages", devpackages: "folder-packages", ".devpackages": "folder-packages", _devpackages: "folder-packages", "-devpackages": "folder-packages", __devpackages__: "folder-packages", dependencies: "folder-packages", ".dependencies": "folder-packages", _dependencies: "folder-packages", "-dependencies": "folder-packages", __dependencies__: "folder-packages", shared: "folder-shared", ".shared": "folder-shared", _shared: "folder-shared", "-shared": "folder-shared", __shared__: "folder-shared", common: "folder-shared", ".common": "folder-shared", _common: "folder-shared", "-common": "folder-shared", __common__: "folder-shared", glsl: "folder-shader", ".glsl": "folder-shader", _glsl: "folder-shader", "-glsl": "folder-shader", __glsl__: "folder-shader", hlsl: "folder-shader", ".hlsl": "folder-shader", _hlsl: "folder-shader", "-hlsl": "folder-shader", __hlsl__: "folder-shader", shader: "folder-shader", ".shader": "folder-shader", _shader: "folder-shader", "-shader": "folder-shader", __shader__: "folder-shader", shaders: "folder-shader", ".shaders": "folder-shader", _shaders: "folder-shader", "-shaders": "folder-shader", __shaders__: "folder-shader", stack: "folder-stack", ".stack": "folder-stack", _stack: "folder-stack", "-stack": "folder-stack", __stack__: "folder-stack", stacks: "folder-stack", ".stacks": "folder-stack", _stacks: "folder-stack", "-stacks": "folder-stack", __stacks__: "folder-stack", template: "folder-template", ".template": "folder-template", _template: "folder-template", "-template": "folder-template", __template__: "folder-template", templates: "folder-template", ".templates": "folder-template", _templates: "folder-template", "-templates": "folder-template", __templates__: "folder-template", "github/ISSUE_TEMPLATE": "folder-template", ".github/ISSUE_TEMPLATE": "folder-template", "_github/ISSUE_TEMPLATE": "folder-template", "-github/ISSUE_TEMPLATE": "folder-template", "__github/ISSUE_TEMPLATE__": "folder-template", "github/PULL_REQUEST_TEMPLATE": "folder-template", ".github/PULL_REQUEST_TEMPLATE": "folder-template", "_github/PULL_REQUEST_TEMPLATE": "folder-template", "-github/PULL_REQUEST_TEMPLATE": "folder-template", "__github/PULL_REQUEST_TEMPLATE__": "folder-template", util: "folder-utils", ".util": "folder-utils", _util: "folder-utils", "-util": "folder-utils", __util__: "folder-utils", utils: "folder-utils", ".utils": "folder-utils", _utils: "folder-utils", "-utils": "folder-utils", __utils__: "folder-utils", utility: "folder-utils", ".utility": "folder-utils", _utility: "folder-utils", "-utility": "folder-utils", __utility__: "folder-utils", utilities: "folder-utils", ".utilities": "folder-utils", _utilities: "folder-utils", "-utilities": "folder-utils", __utilities__: "folder-utils", supabase: "folder-supabase", ".supabase": "folder-supabase", _supabase: "folder-supabase", "-supabase": "folder-supabase", __supabase__: "folder-supabase", private: "folder-private", ".private": "folder-private", _private: "folder-private", "-private": "folder-private", __private__: "folder-private", linux: "folder-linux", ".linux": "folder-linux", _linux: "folder-linux", "-linux": "folder-linux", __linux__: "folder-linux", linuxbsd: "folder-linux", ".linuxbsd": "folder-linux", _linuxbsd: "folder-linux", "-linuxbsd": "folder-linux", __linuxbsd__: "folder-linux", unix: "folder-linux", ".unix": "folder-linux", _unix: "folder-linux", "-unix": "folder-linux", __unix__: "folder-linux", wsl: "folder-linux", ".wsl": "folder-linux", _wsl: "folder-linux", "-wsl": "folder-linux", __wsl__: "folder-linux", ubuntu: "folder-linux", ".ubuntu": "folder-linux", _ubuntu: "folder-linux", "-ubuntu": "folder-linux", __ubuntu__: "folder-linux", deb: "folder-linux", ".deb": "folder-linux", _deb: "folder-linux", "-deb": "folder-linux", __deb__: "folder-linux", debian: "folder-linux", ".debian": "folder-linux", _debian: "folder-linux", "-debian": "folder-linux", __debian__: "folder-linux", deepin: "folder-linux", ".deepin": "folder-linux", _deepin: "folder-linux", "-deepin": "folder-linux", __deepin__: "folder-linux", centos: "folder-linux", ".centos": "folder-linux", _centos: "folder-linux", "-centos": "folder-linux", __centos__: "folder-linux", popos: "folder-linux", ".popos": "folder-linux", _popos: "folder-linux", "-popos": "folder-linux", __popos__: "folder-linux", mint: "folder-linux", ".mint": "folder-linux", _mint: "folder-linux", "-mint": "folder-linux", __mint__: "folder-linux", windows: "folder-windows", ".windows": "folder-windows", _windows: "folder-windows", "-windows": "folder-windows", __windows__: "folder-windows", win: "folder-windows", ".win": "folder-windows", _win: "folder-windows", "-win": "folder-windows", __win__: "folder-windows", win32: "folder-windows", ".win32": "folder-windows", _win32: "folder-windows", "-win32": "folder-windows", __win32__: "folder-windows", windows11: "folder-windows", ".windows11": "folder-windows", _windows11: "folder-windows", "-windows11": "folder-windows", __windows11__: "folder-windows", windows10: "folder-windows", ".windows10": "folder-windows", _windows10: "folder-windows", "-windows10": "folder-windows", __windows10__: "folder-windows", windowsxp: "folder-windows", ".windowsxp": "folder-windows", _windowsxp: "folder-windows", "-windowsxp": "folder-windows", __windowsxp__: "folder-windows", windowsnt: "folder-windows", ".windowsnt": "folder-windows", _windowsnt: "folder-windows", "-windowsnt": "folder-windows", __windowsnt__: "folder-windows", win11: "folder-windows", ".win11": "folder-windows", _win11: "folder-windows", "-win11": "folder-windows", __win11__: "folder-windows", win10: "folder-windows", ".win10": "folder-windows", _win10: "folder-windows", "-win10": "folder-windows", __win10__: "folder-windows", winxp: "folder-windows", ".winxp": "folder-windows", _winxp: "folder-windows", "-winxp": "folder-windows", __winxp__: "folder-windows", winnt: "folder-windows", ".winnt": "folder-windows", _winnt: "folder-windows", "-winnt": "folder-windows", __winnt__: "folder-windows", macos: "folder-macos", ".macos": "folder-macos", _macos: "folder-macos", "-macos": "folder-macos", __macos__: "folder-macos", mac: "folder-macos", ".mac": "folder-macos", _mac: "folder-macos", "-mac": "folder-macos", __mac__: "folder-macos", osx: "folder-macos", ".osx": "folder-macos", _osx: "folder-macos", "-osx": "folder-macos", __osx__: "folder-macos", DS_Store: "folder-macos", ".DS_Store": "folder-macos", _DS_Store: "folder-macos", "-DS_Store": "folder-macos", __DS_Store__: "folder-macos", iPhone: "folder-macos", ".iPhone": "folder-macos", _iPhone: "folder-macos", "-iPhone": "folder-macos", __iPhone__: "folder-macos", iPad: "folder-macos", ".iPad": "folder-macos", _iPad: "folder-macos", "-iPad": "folder-macos", __iPad__: "folder-macos", iPod: "folder-macos", ".iPod": "folder-macos", _iPod: "folder-macos", "-iPod": "folder-macos", __iPod__: "folder-macos", macbook: "folder-macos", ".macbook": "folder-macos", _macbook: "folder-macos", "-macbook": "folder-macos", __macbook__: "folder-macos", "macbook-air": "folder-macos", ".macbook-air": "folder-macos", "_macbook-air": "folder-macos", "-macbook-air": "folder-macos", "__macbook-air__": "folder-macos", macosx: "folder-macos", ".macosx": "folder-macos", _macosx: "folder-macos", "-macosx": "folder-macos", __macosx__: "folder-macos", apple: "folder-macos", ".apple": "folder-macos", _apple: "folder-macos", "-apple": "folder-macos", __apple__: "folder-macos", error: "folder-error", ".error": "folder-error", _error: "folder-error", "-error": "folder-error", __error__: "folder-error", errors: "folder-error", ".errors": "folder-error", _errors: "folder-error", "-errors": "folder-error", __errors__: "folder-error", err: "folder-error", ".err": "folder-error", _err: "folder-error", "-err": "folder-error", __err__: "folder-error", errs: "folder-error", ".errs": "folder-error", _errs: "folder-error", "-errs": "folder-error", __errs__: "folder-error", crash: "folder-error", ".crash": "folder-error", _crash: "folder-error", "-crash": "folder-error", __crash__: "folder-error", crashes: "folder-error", ".crashes": "folder-error", _crashes: "folder-error", "-crashes": "folder-error", __crashes__: "folder-error", event: "folder-event", ".event": "folder-event", _event: "folder-event", "-event": "folder-event", __event__: "folder-event", events: "folder-event", ".events": "folder-event", _events: "folder-event", "-events": "folder-event", __events__: "folder-event", auth: "folder-secure", ".auth": "folder-secure", _auth: "folder-secure", "-auth": "folder-secure", __auth__: "folder-secure", authentication: "folder-secure", ".authentication": "folder-secure", _authentication: "folder-secure", "-authentication": "folder-secure", __authentication__: "folder-secure", secure: "folder-secure", ".secure": "folder-secure", _secure: "folder-secure", "-secure": "folder-secure", __secure__: "folder-secure", security: "folder-secure", ".security": "folder-secure", _security: "folder-secure", "-security": "folder-secure", __security__: "folder-secure", cert: "folder-secure", ".cert": "folder-secure", _cert: "folder-secure", "-cert": "folder-secure", __cert__: "folder-secure", certs: "folder-secure", ".certs": "folder-secure", _certs: "folder-secure", "-certs": "folder-secure", __certs__: "folder-secure", certificate: "folder-secure", ".certificate": "folder-secure", _certificate: "folder-secure", "-certificate": "folder-secure", __certificate__: "folder-secure", certificates: "folder-secure", ".certificates": "folder-secure", _certificates: "folder-secure", "-certificates": "folder-secure", __certificates__: "folder-secure", ssl: "folder-secure", ".ssl": "folder-secure", _ssl: "folder-secure", "-ssl": "folder-secure", __ssl__: "folder-secure", cipher: "folder-secure", ".cipher": "folder-secure", _cipher: "folder-secure", "-cipher": "folder-secure", __cipher__: "folder-secure", cypher: "folder-secure", ".cypher": "folder-secure", _cypher: "folder-secure", "-cypher": "folder-secure", __cypher__: "folder-secure", tls: "folder-secure", ".tls": "folder-secure", _tls: "folder-secure", "-tls": "folder-secure", __tls__: "folder-secure", custom: "folder-custom", ".custom": "folder-custom", _custom: "folder-custom", "-custom": "folder-custom", __custom__: "folder-custom", customs: "folder-custom", ".customs": "folder-custom", _customs: "folder-custom", "-customs": "folder-custom", __customs__: "folder-custom", draft: "folder-mock", ".draft": "folder-mock", _draft: "folder-mock", "-draft": "folder-mock", __draft__: "folder-mock", drafts: "folder-mock", ".drafts": "folder-mock", _drafts: "folder-mock", "-drafts": "folder-mock", __drafts__: "folder-mock", mock: "folder-mock", ".mock": "folder-mock", _mock: "folder-mock", "-mock": "folder-mock", __mock__: "folder-mock", mocks: "folder-mock", ".mocks": "folder-mock", _mocks: "folder-mock", "-mocks": "folder-mock", __mocks__: "folder-mock", fixture: "folder-mock", ".fixture": "folder-mock", _fixture: "folder-mock", "-fixture": "folder-mock", __fixture__: "folder-mock", fixtures: "folder-mock", ".fixtures": "folder-mock", _fixtures: "folder-mock", "-fixtures": "folder-mock", __fixtures__: "folder-mock", concept: "folder-mock", ".concept": "folder-mock", _concept: "folder-mock", "-concept": "folder-mock", __concept__: "folder-mock", concepts: "folder-mock", ".concepts": "folder-mock", _concepts: "folder-mock", "-concepts": "folder-mock", __concepts__: "folder-mock", sketch: "folder-mock", ".sketch": "folder-mock", _sketch: "folder-mock", "-sketch": "folder-mock", __sketch__: "folder-mock", sketches: "folder-mock", ".sketches": "folder-mock", _sketches: "folder-mock", "-sketches": "folder-mock", __sketches__: "folder-mock", syntax: "folder-syntax", ".syntax": "folder-syntax", _syntax: "folder-syntax", "-syntax": "folder-syntax", __syntax__: "folder-syntax", syntaxes: "folder-syntax", ".syntaxes": "folder-syntax", _syntaxes: "folder-syntax", "-syntaxes": "folder-syntax", __syntaxes__: "folder-syntax", spellcheck: "folder-syntax", ".spellcheck": "folder-syntax", _spellcheck: "folder-syntax", "-spellcheck": "folder-syntax", __spellcheck__: "folder-syntax", spellcheckers: "folder-syntax", ".spellcheckers": "folder-syntax", _spellcheckers: "folder-syntax", "-spellcheckers": "folder-syntax", __spellcheckers__: "folder-syntax", vm: "folder-vm", ".vm": "folder-vm", _vm: "folder-vm", "-vm": "folder-vm", __vm__: "folder-vm", vms: "folder-vm", ".vms": "folder-vm", _vms: "folder-vm", "-vms": "folder-vm", __vms__: "folder-vm", stylus: "folder-stylus", ".stylus": "folder-stylus", _stylus: "folder-stylus", "-stylus": "folder-stylus", __stylus__: "folder-stylus", "flow-typed": "folder-flow", ".flow-typed": "folder-flow", "_flow-typed": "folder-flow", "-flow-typed": "folder-flow", "__flow-typed__": "folder-flow", rule: "folder-rules", ".rule": "folder-rules", _rule: "folder-rules", "-rule": "folder-rules", __rule__: "folder-rules", rules: "folder-rules", ".rules": "folder-rules", _rules: "folder-rules", "-rules": "folder-rules", __rules__: "folder-rules", validation: "folder-rules", ".validation": "folder-rules", _validation: "folder-rules", "-validation": "folder-rules", __validation__: "folder-rules", validations: "folder-rules", ".validations": "folder-rules", _validations: "folder-rules", "-validations": "folder-rules", __validations__: "folder-rules", validator: "folder-rules", ".validator": "folder-rules", _validator: "folder-rules", "-validator": "folder-rules", __validator__: "folder-rules", validators: "folder-rules", ".validators": "folder-rules", _validators: "folder-rules", "-validators": "folder-rules", __validators__: "folder-rules", review: "folder-review", ".review": "folder-review", _review: "folder-review", "-review": "folder-review", __review__: "folder-review", reviews: "folder-review", ".reviews": "folder-review", _reviews: "folder-review", "-reviews": "folder-review", __reviews__: "folder-review", revisal: "folder-review", ".revisal": "folder-review", _revisal: "folder-review", "-revisal": "folder-review", __revisal__: "folder-review", revisals: "folder-review", ".revisals": "folder-review", _revisals: "folder-review", "-revisals": "folder-review", __revisals__: "folder-review", reviewed: "folder-review", ".reviewed": "folder-review", _reviewed: "folder-review", "-reviewed": "folder-review", __reviewed__: "folder-review", preview: "folder-review", ".preview": "folder-review", _preview: "folder-review", "-preview": "folder-review", __preview__: "folder-review", previews: "folder-review", ".previews": "folder-review", _previews: "folder-review", "-previews": "folder-review", __previews__: "folder-review", anim: "folder-animation", ".anim": "folder-animation", _anim: "folder-animation", "-anim": "folder-animation", __anim__: "folder-animation", anims: "folder-animation", ".anims": "folder-animation", _anims: "folder-animation", "-anims": "folder-animation", __anims__: "folder-animation", animation: "folder-animation", ".animation": "folder-animation", _animation: "folder-animation", "-animation": "folder-animation", __animation__: "folder-animation", animations: "folder-animation", ".animations": "folder-animation", _animations: "folder-animation", "-animations": "folder-animation", __animations__: "folder-animation", animated: "folder-animation", ".animated": "folder-animation", _animated: "folder-animation", "-animated": "folder-animation", __animated__: "folder-animation", motion: "folder-animation", ".motion": "folder-animation", _motion: "folder-animation", "-motion": "folder-animation", __motion__: "folder-animation", motions: "folder-animation", ".motions": "folder-animation", _motions: "folder-animation", "-motions": "folder-animation", __motions__: "folder-animation", transition: "folder-animation", ".transition": "folder-animation", _transition: "folder-animation", "-transition": "folder-animation", __transition__: "folder-animation", transitions: "folder-animation", ".transitions": "folder-animation", _transitions: "folder-animation", "-transitions": "folder-animation", __transitions__: "folder-animation", easing: "folder-animation", ".easing": "folder-animation", _easing: "folder-animation", "-easing": "folder-animation", __easing__: "folder-animation", easings: "folder-animation", ".easings": "folder-animation", _easings: "folder-animation", "-easings": "folder-animation", __easings__: "folder-animation", guard: "folder-guard", ".guard": "folder-guard", _guard: "folder-guard", "-guard": "folder-guard", __guard__: "folder-guard", guards: "folder-guard", ".guards": "folder-guard", _guards: "folder-guard", "-guards": "folder-guard", __guards__: "folder-guard", prisma: "folder-prisma", ".prisma": "folder-prisma", _prisma: "folder-prisma", "-prisma": "folder-prisma", __prisma__: "folder-prisma", "prisma/schema": "folder-prisma", ".prisma/schema": "folder-prisma", "_prisma/schema": "folder-prisma", "-prisma/schema": "folder-prisma", "__prisma/schema__": "folder-prisma", pipe: "folder-pipe", ".pipe": "folder-pipe", _pipe: "folder-pipe", "-pipe": "folder-pipe", __pipe__: "folder-pipe", pipes: "folder-pipe", ".pipes": "folder-pipe", _pipes: "folder-pipe", "-pipes": "folder-pipe", __pipes__: "folder-pipe", pipeline: "folder-pipe", ".pipeline": "folder-pipe", _pipeline: "folder-pipe", "-pipeline": "folder-pipe", __pipeline__: "folder-pipe", pipelines: "folder-pipe", ".pipelines": "folder-pipe", _pipelines: "folder-pipe", "-pipelines": "folder-pipe", __pipelines__: "folder-pipe", interceptor: "folder-interceptor", ".interceptor": "folder-interceptor", _interceptor: "folder-interceptor", "-interceptor": "folder-interceptor", __interceptor__: "folder-interceptor", interceptors: "folder-interceptor", ".interceptors": "folder-interceptor", _interceptors: "folder-interceptor", "-interceptors": "folder-interceptor", __interceptors__: "folder-interceptor", svg: "folder-svg", ".svg": "folder-svg", _svg: "folder-svg", "-svg": "folder-svg", __svg__: "folder-svg", svgs: "folder-svg", ".svgs": "folder-svg", _svgs: "folder-svg", "-svgs": "folder-svg", __svgs__: "folder-svg", vector: "folder-svg", ".vector": "folder-svg", _vector: "folder-svg", "-vector": "folder-svg", __vector__: "folder-svg", vectors: "folder-svg", ".vectors": "folder-svg", _vectors: "folder-svg", "-vectors": "folder-svg", __vectors__: "folder-svg", nuxt: "folder-nuxt", ".nuxt": "folder-nuxt", _nuxt: "folder-nuxt", "-nuxt": "folder-nuxt", __nuxt__: "folder-nuxt", terraform: "folder-terraform", ".terraform": "folder-terraform", _terraform: "folder-terraform", "-terraform": "folder-terraform", __terraform__: "folder-terraform", mobile: "folder-mobile", ".mobile": "folder-mobile", _mobile: "folder-mobile", "-mobile": "folder-mobile", __mobile__: "folder-mobile", mobiles: "folder-mobile", ".mobiles": "folder-mobile", _mobiles: "folder-mobile", "-mobiles": "folder-mobile", __mobiles__: "folder-mobile", portable: "folder-mobile", ".portable": "folder-mobile", _portable: "folder-mobile", "-portable": "folder-mobile", __portable__: "folder-mobile", portability: "folder-mobile", ".portability": "folder-mobile", _portability: "folder-mobile", "-portability": "folder-mobile", __portability__: "folder-mobile", phone: "folder-mobile", ".phone": "folder-mobile", _phone: "folder-mobile", "-phone": "folder-mobile", __phone__: "folder-mobile", phones: "folder-mobile", ".phones": "folder-mobile", _phones: "folder-mobile", "-phones": "folder-mobile", __phones__: "folder-mobile", stencil: "folder-stencil", ".stencil": "folder-stencil", _stencil: "folder-stencil", "-stencil": "folder-stencil", __stencil__: "folder-stencil", firebase: "folder-firebase", ".firebase": "folder-firebase", _firebase: "folder-firebase", "-firebase": "folder-firebase", __firebase__: "folder-firebase", firestore: "folder-firestore", ".firestore": "folder-firestore", _firestore: "folder-firestore", "-firestore": "folder-firestore", __firestore__: "folder-firestore", "cloud-firestore": "folder-firestore", ".cloud-firestore": "folder-firestore", "_cloud-firestore": "folder-firestore", "-cloud-firestore": "folder-firestore", "__cloud-firestore__": "folder-firestore", "firebase-firestore": "folder-firestore", ".firebase-firestore": "folder-firestore", "_firebase-firestore": "folder-firestore", "-firebase-firestore": "folder-firestore", "__firebase-firestore__": "folder-firestore", "cloud-functions": "folder-cloud-functions", ".cloud-functions": "folder-cloud-functions", "_cloud-functions": "folder-cloud-functions", "-cloud-functions": "folder-cloud-functions", "__cloud-functions__": "folder-cloud-functions", cloudfunctions: "folder-cloud-functions", ".cloudfunctions": "folder-cloud-functions", _cloudfunctions: "folder-cloud-functions", "-cloudfunctions": "folder-cloud-functions", __cloudfunctions__: "folder-cloud-functions", "firebase-cloud-functions": "folder-cloud-functions", ".firebase-cloud-functions": "folder-cloud-functions", "_firebase-cloud-functions": "folder-cloud-functions", "-firebase-cloud-functions": "folder-cloud-functions", "__firebase-cloud-functions__": "folder-cloud-functions", "firebase-cloudfunctions": "folder-cloud-functions", ".firebase-cloudfunctions": "folder-cloud-functions", "_firebase-cloudfunctions": "folder-cloud-functions", "-firebase-cloudfunctions": "folder-cloud-functions", "__firebase-cloudfunctions__": "folder-cloud-functions", svelte: "folder-svelte", ".svelte": "folder-svelte", _svelte: "folder-svelte", "-svelte": "folder-svelte", __svelte__: "folder-svelte", "svelte-kit": "folder-svelte", ".svelte-kit": "folder-svelte", "_svelte-kit": "folder-svelte", "-svelte-kit": "folder-svelte", "__svelte-kit__": "folder-svelte", update: "folder-update", ".update": "folder-update", _update: "folder-update", "-update": "folder-update", __update__: "folder-update", updates: "folder-update", ".updates": "folder-update", _updates: "folder-update", "-updates": "folder-update", __updates__: "folder-update", upgrade: "folder-update", ".upgrade": "folder-update", _upgrade: "folder-update", "-upgrade": "folder-update", __upgrade__: "folder-update", upgrades: "folder-update", ".upgrades": "folder-update", _upgrades: "folder-update", "-upgrades": "folder-update", __upgrades__: "folder-update", idea: "folder-intellij", ".idea": "folder-intellij", _idea: "folder-intellij", "-idea": "folder-intellij", __idea__: "folder-intellij", "azure-pipelines": "folder-azure-pipelines", ".azure-pipelines": "folder-azure-pipelines", "_azure-pipelines": "folder-azure-pipelines", "-azure-pipelines": "folder-azure-pipelines", "__azure-pipelines__": "folder-azure-pipelines", "azure-pipelines-ci": "folder-azure-pipelines", ".azure-pipelines-ci": "folder-azure-pipelines", "_azure-pipelines-ci": "folder-azure-pipelines", "-azure-pipelines-ci": "folder-azure-pipelines", "__azure-pipelines-ci__": "folder-azure-pipelines", mjml: "folder-mjml", ".mjml": "folder-mjml", _mjml: "folder-mjml", "-mjml": "folder-mjml", __mjml__: "folder-mjml", admin: "folder-admin", ".admin": "folder-admin", _admin: "folder-admin", "-admin": "folder-admin", __admin__: "folder-admin", admins: "folder-admin", ".admins": "folder-admin", _admins: "folder-admin", "-admins": "folder-admin", __admins__: "folder-admin", manager: "folder-admin", ".manager": "folder-admin", _manager: "folder-admin", "-manager": "folder-admin", __manager__: "folder-admin", managers: "folder-admin", ".managers": "folder-admin", _managers: "folder-admin", "-managers": "folder-admin", __managers__: "folder-admin", moderator: "folder-admin", ".moderator": "folder-admin", _moderator: "folder-admin", "-moderator": "folder-admin", __moderator__: "folder-admin", moderators: "folder-admin", ".moderators": "folder-admin", _moderators: "folder-admin", "-moderators": "folder-admin", __moderators__: "folder-admin", jupyter: "folder-jupyter", ".jupyter": "folder-jupyter", _jupyter: "folder-jupyter", "-jupyter": "folder-jupyter", __jupyter__: "folder-jupyter", notebook: "folder-jupyter", ".notebook": "folder-jupyter", _notebook: "folder-jupyter", "-notebook": "folder-jupyter", __notebook__: "folder-jupyter", notebooks: "folder-jupyter", ".notebooks": "folder-jupyter", _notebooks: "folder-jupyter", "-notebooks": "folder-jupyter", __notebooks__: "folder-jupyter", ipynb: "folder-jupyter", ".ipynb": "folder-jupyter", _ipynb: "folder-jupyter", "-ipynb": "folder-jupyter", __ipynb__: "folder-jupyter", scala: "folder-scala", ".scala": "folder-scala", _scala: "folder-scala", "-scala": "folder-scala", __scala__: "folder-scala", connection: "folder-connection", ".connection": "folder-connection", _connection: "folder-connection", "-connection": "folder-connection", __connection__: "folder-connection", connections: "folder-connection", ".connections": "folder-connection", _connections: "folder-connection", "-connections": "folder-connection", __connections__: "folder-connection", integration: "folder-connection", ".integration": "folder-connection", _integration: "folder-connection", "-integration": "folder-connection", __integration__: "folder-connection", integrations: "folder-connection", ".integrations": "folder-connection", _integrations: "folder-connection", "-integrations": "folder-connection", __integrations__: "folder-connection", remote: "folder-connection", ".remote": "folder-connection", _remote: "folder-connection", "-remote": "folder-connection", __remote__: "folder-connection", remotes: "folder-connection", ".remotes": "folder-connection", _remotes: "folder-connection", "-remotes": "folder-connection", __remotes__: "folder-connection", quasar: "folder-quasar", ".quasar": "folder-quasar", _quasar: "folder-quasar", "-quasar": "folder-quasar", __quasar__: "folder-quasar", next: "folder-next", ".next": "folder-next", _next: "folder-next", "-next": "folder-next", __next__: "folder-next", dal: "folder-dal", ".dal": "folder-dal", _dal: "folder-dal", "-dal": "folder-dal", __dal__: "folder-dal", "data-access": "folder-dal", ".data-access": "folder-dal", "_data-access": "folder-dal", "-data-access": "folder-dal", "__data-access__": "folder-dal", "data-access-layer": "folder-dal", ".data-access-layer": "folder-dal", "_data-access-layer": "folder-dal", "-data-access-layer": "folder-dal", "__data-access-layer__": "folder-dal", cobol: "folder-cobol", ".cobol": "folder-cobol", _cobol: "folder-cobol", "-cobol": "folder-cobol", __cobol__: "folder-cobol", yarn: "folder-yarn", ".yarn": "folder-yarn", _yarn: "folder-yarn", "-yarn": "folder-yarn", __yarn__: "folder-yarn", husky: "folder-husky", ".husky": "folder-husky", _husky: "folder-husky", "-husky": "folder-husky", __husky__: "folder-husky", storybook: "folder-storybook", ".storybook": "folder-storybook", _storybook: "folder-storybook", "-storybook": "folder-storybook", __storybook__: "folder-storybook", stories: "folder-storybook", ".stories": "folder-storybook", _stories: "folder-storybook", "-stories": "folder-storybook", __stories__: "folder-storybook", base: "folder-base", ".base": "folder-base", _base: "folder-base", "-base": "folder-base", __base__: "folder-base", bases: "folder-base", ".bases": "folder-base", _bases: "folder-base", "-bases": "folder-base", __bases__: "folder-base", cart: "folder-cart", ".cart": "folder-cart", _cart: "folder-cart", "-cart": "folder-cart", __cart__: "folder-cart", "shopping-cart": "folder-cart", ".shopping-cart": "folder-cart", "_shopping-cart": "folder-cart", "-shopping-cart": "folder-cart", "__shopping-cart__": "folder-cart", shopping: "folder-cart", ".shopping": "folder-cart", _shopping: "folder-cart", "-shopping": "folder-cart", __shopping__: "folder-cart", shop: "folder-cart", ".shop": "folder-cart", _shop: "folder-cart", "-shop": "folder-cart", __shop__: "folder-cart", home: "folder-home", ".home": "folder-home", _home: "folder-home", "-home": "folder-home", __home__: "folder-home", start: "folder-home", ".start": "folder-home", _start: "folder-home", "-start": "folder-home", __start__: "folder-home", main: "folder-home", ".main": "folder-home", _main: "folder-home", "-main": "folder-home", __main__: "folder-home", landing: "folder-home", ".landing": "folder-home", _landing: "folder-home", "-landing": "folder-home", __landing__: "folder-home", project: "folder-project", ".project": "folder-project", _project: "folder-project", "-project": "folder-project", __project__: "folder-project", projects: "folder-project", ".projects": "folder-project", _projects: "folder-project", "-projects": "folder-project", __projects__: "folder-project", proj: "folder-project", ".proj": "folder-project", _proj: "folder-project", "-proj": "folder-project", __proj__: "folder-project", projs: "folder-project", ".projs": "folder-project", _projs: "folder-project", "-projs": "folder-project", __projs__: "folder-project", prompt: "folder-prompts", ".prompt": "folder-prompts", _prompt: "folder-prompts", "-prompt": "folder-prompts", __prompt__: "folder-prompts", prompts: "folder-prompts", ".prompts": "folder-prompts", _prompts: "folder-prompts", "-prompts": "folder-prompts", __prompts__: "folder-prompts", interface: "folder-interface", ".interface": "folder-interface", _interface: "folder-interface", "-interface": "folder-interface", __interface__: "folder-interface", interfaces: "folder-interface", ".interfaces": "folder-interface", _interfaces: "folder-interface", "-interfaces": "folder-interface", __interfaces__: "folder-interface", netlify: "folder-netlify", ".netlify": "folder-netlify", _netlify: "folder-netlify", "-netlify": "folder-netlify", __netlify__: "folder-netlify", enum: "folder-enum", ".enum": "folder-enum", _enum: "folder-enum", "-enum": "folder-enum", __enum__: "folder-enum", enums: "folder-enum", ".enums": "folder-enum", _enums: "folder-enum", "-enums": "folder-enum", __enums__: "folder-enum", pact: "folder-contract", ".pact": "folder-contract", _pact: "folder-contract", "-pact": "folder-contract", __pact__: "folder-contract", pacts: "folder-contract", ".pacts": "folder-contract", _pacts: "folder-contract", "-pacts": "folder-contract", __pacts__: "folder-contract", contract: "folder-contract", ".contract": "folder-contract", _contract: "folder-contract", "-contract": "folder-contract", __contract__: "folder-contract", contracts: "folder-contract", ".contracts": "folder-contract", _contracts: "folder-contract", "-contracts": "folder-contract", __contracts__: "folder-contract", "contract-testing": "folder-contract", ".contract-testing": "folder-contract", "_contract-testing": "folder-contract", "-contract-testing": "folder-contract", "__contract-testing__": "folder-contract", "contract-test": "folder-contract", ".contract-test": "folder-contract", "_contract-test": "folder-contract", "-contract-test": "folder-contract", "__contract-test__": "folder-contract", "contract-tests": "folder-contract", ".contract-tests": "folder-contract", "_contract-tests": "folder-contract", "-contract-tests": "folder-contract", "__contract-tests__": "folder-contract", helm: "folder-helm", ".helm": "folder-helm", _helm: "folder-helm", "-helm": "folder-helm", __helm__: "folder-helm", helmchart: "folder-helm", ".helmchart": "folder-helm", _helmchart: "folder-helm", "-helmchart": "folder-helm", __helmchart__: "folder-helm", helmcharts: "folder-helm", ".helmcharts": "folder-helm", _helmcharts: "folder-helm", "-helmcharts": "folder-helm", __helmcharts__: "folder-helm", queue: "folder-queue", ".queue": "folder-queue", _queue: "folder-queue", "-queue": "folder-queue", __queue__: "folder-queue", queues: "folder-queue", ".queues": "folder-queue", _queues: "folder-queue", "-queues": "folder-queue", __queues__: "folder-queue", bull: "folder-queue", ".bull": "folder-queue", _bull: "folder-queue", "-bull": "folder-queue", __bull__: "folder-queue", mq: "folder-queue", ".mq": "folder-queue", _mq: "folder-queue", "-mq": "folder-queue", __mq__: "folder-queue", vercel: "folder-vercel", ".vercel": "folder-vercel", _vercel: "folder-vercel", "-vercel": "folder-vercel", __vercel__: "folder-vercel", now: "folder-vercel", ".now": "folder-vercel", _now: "folder-vercel", "-now": "folder-vercel", __now__: "folder-vercel", cypress: "folder-cypress", ".cypress": "folder-cypress", _cypress: "folder-cypress", "-cypress": "folder-cypress", __cypress__: "folder-cypress", decorator: "folder-decorators", ".decorator": "folder-decorators", _decorator: "folder-decorators", "-decorator": "folder-decorators", __decorator__: "folder-decorators", decorators: "folder-decorators", ".decorators": "folder-decorators", _decorators: "folder-decorators", "-decorators": "folder-decorators", __decorators__: "folder-decorators", java: "folder-java", ".java": "folder-java", _java: "folder-java", "-java": "folder-java", __java__: "folder-java", resolver: "folder-resolver", ".resolver": "folder-resolver", _resolver: "folder-resolver", "-resolver": "folder-resolver", __resolver__: "folder-resolver", resolvers: "folder-resolver", ".resolvers": "folder-resolver", _resolvers: "folder-resolver", "-resolvers": "folder-resolver", __resolvers__: "folder-resolver", angular: "folder-angular", ".angular": "folder-angular", _angular: "folder-angular", "-angular": "folder-angular", __angular__: "folder-angular", unity: "folder-unity", ".unity": "folder-unity", _unity: "folder-unity", "-unity": "folder-unity", __unity__: "folder-unity", pdf: "folder-pdf", ".pdf": "folder-pdf", _pdf: "folder-pdf", "-pdf": "folder-pdf", __pdf__: "folder-pdf", pdfs: "folder-pdf", ".pdfs": "folder-pdf", _pdfs: "folder-pdf", "-pdfs": "folder-pdf", __pdfs__: "folder-pdf", protobuf: "folder-proto", ".protobuf": "folder-proto", _protobuf: "folder-proto", "-protobuf": "folder-proto", __protobuf__: "folder-proto", protobufs: "folder-proto", ".protobufs": "folder-proto", _protobufs: "folder-proto", "-protobufs": "folder-proto", __protobufs__: "folder-proto", proto: "folder-proto", ".proto": "folder-proto", _proto: "folder-proto", "-proto": "folder-proto", protos: "folder-proto", ".protos": "folder-proto", _protos: "folder-proto", "-protos": "folder-proto", __protos__: "folder-proto", plastic: "folder-plastic", ".plastic": "folder-plastic", _plastic: "folder-plastic", "-plastic": "folder-plastic", __plastic__: "folder-plastic", gamemaker: "folder-gamemaker", ".gamemaker": "folder-gamemaker", _gamemaker: "folder-gamemaker", "-gamemaker": "folder-gamemaker", __gamemaker__: "folder-gamemaker", gamemaker2: "folder-gamemaker", ".gamemaker2": "folder-gamemaker", _gamemaker2: "folder-gamemaker", "-gamemaker2": "folder-gamemaker", __gamemaker2__: "folder-gamemaker", hg: "folder-mercurial", ".hg": "folder-mercurial", _hg: "folder-mercurial", "-hg": "folder-mercurial", __hg__: "folder-mercurial", hghooks: "folder-mercurial", ".hghooks": "folder-mercurial", _hghooks: "folder-mercurial", "-hghooks": "folder-mercurial", __hghooks__: "folder-mercurial", hgext: "folder-mercurial", ".hgext": "folder-mercurial", _hgext: "folder-mercurial", "-hgext": "folder-mercurial", __hgext__: "folder-mercurial", godot: "folder-godot", ".godot": "folder-godot", _godot: "folder-godot", "-godot": "folder-godot", __godot__: "folder-godot", "godot-cpp": "folder-godot", ".godot-cpp": "folder-godot", "_godot-cpp": "folder-godot", "-godot-cpp": "folder-godot", "__godot-cpp__": "folder-godot", lottie: "folder-lottie", ".lottie": "folder-lottie", _lottie: "folder-lottie", "-lottie": "folder-lottie", __lottie__: "folder-lottie", lotties: "folder-lottie", ".lotties": "folder-lottie", _lotties: "folder-lottie", "-lotties": "folder-lottie", __lotties__: "folder-lottie", lottiefiles: "folder-lottie", ".lottiefiles": "folder-lottie", _lottiefiles: "folder-lottie", "-lottiefiles": "folder-lottie", __lottiefiles__: "folder-lottie", taskfile: "folder-taskfile", ".taskfile": "folder-taskfile", _taskfile: "folder-taskfile", "-taskfile": "folder-taskfile", __taskfile__: "folder-taskfile", taskfiles: "folder-taskfile", ".taskfiles": "folder-taskfile", _taskfiles: "folder-taskfile", "-taskfiles": "folder-taskfile", __taskfiles__: "folder-taskfile", drizzle: "folder-drizzle", ".drizzle": "folder-drizzle", _drizzle: "folder-drizzle", "-drizzle": "folder-drizzle", __drizzle__: "folder-drizzle", cloudflare: "folder-cloudflare", ".cloudflare": "folder-cloudflare", _cloudflare: "folder-cloudflare", "-cloudflare": "folder-cloudflare", __cloudflare__: "folder-cloudflare", seeds: "folder-seeders", ".seeds": "folder-seeders", _seeds: "folder-seeders", "-seeds": "folder-seeders", __seeds__: "folder-seeders", seeders: "folder-seeders", ".seeders": "folder-seeders", _seeders: "folder-seeders", "-seeders": "folder-seeders", __seeders__: "folder-seeders", seed: "folder-seeders", ".seed": "folder-seeders", _seed: "folder-seeders", "-seed": "folder-seeders", __seed__: "folder-seeders", seeding: "folder-seeders", ".seeding": "folder-seeders", _seeding: "folder-seeders", "-seeding": "folder-seeders", __seeding__: "folder-seeders", store: "folder-store", ".store": "folder-store", _store: "folder-store", "-store": "folder-store", __store__: "folder-store", stores: "folder-store", ".stores": "folder-store", _stores: "folder-store", "-stores": "folder-store", __stores__: "folder-store", bicep: "folder-bicep", ".bicep": "folder-bicep", _bicep: "folder-bicep", "-bicep": "folder-bicep", __bicep__: "folder-bicep", snap: "folder-snapcraft", ".snap": "folder-snapcraft", _snap: "folder-snapcraft", "-snap": "folder-snapcraft", __snap__: "folder-snapcraft", snapcraft: "folder-snapcraft", ".snapcraft": "folder-snapcraft", _snapcraft: "folder-snapcraft", "-snapcraft": "folder-snapcraft", __snapcraft__: "folder-snapcraft", dev: "folder-development", ".dev": "folder-development", _dev: "folder-development", "-dev": "folder-development", __dev__: "folder-development", development: "folder-development", ".development": "folder-development", _development: "folder-development", "-development": "folder-development", __development__: "folder-development", flutter: "folder-flutter", ".flutter": "folder-flutter", _flutter: "folder-flutter", "-flutter": "folder-flutter", __flutter__: "folder-flutter", snippet: "folder-snippet", ".snippet": "folder-snippet", _snippet: "folder-snippet", "-snippet": "folder-snippet", __snippet__: "folder-snippet", snippets: "folder-snippet", ".snippets": "folder-snippet", _snippets: "folder-snippet", "-snippets": "folder-snippet", __snippets__: "folder-snippet", element: "folder-element", ".element": "folder-element", _element: "folder-element", "-element": "folder-element", __element__: "folder-element", elements: "folder-element", ".elements": "folder-element", _elements: "folder-element", "-elements": "folder-element", __elements__: "folder-element", "src-tauri": "folder-src-tauri", ".src-tauri": "folder-src-tauri", "_src-tauri": "folder-src-tauri", "-src-tauri": "folder-src-tauri", "__src-tauri__": "folder-src-tauri", favicon: "folder-favicon", ".favicon": "folder-favicon", _favicon: "folder-favicon", "-favicon": "folder-favicon", __favicon__: "folder-favicon", favicons: "folder-favicon", ".favicons": "folder-favicon", _favicons: "folder-favicon", "-favicons": "folder-favicon", __favicons__: "folder-favicon", feature: "folder-features", ".feature": "folder-features", _feature: "folder-features", "-feature": "folder-features", __feature__: "folder-features", features: "folder-features", ".features": "folder-features", _features: "folder-features", "-features": "folder-features", __features__: "folder-features", feat: "folder-features", ".feat": "folder-features", _feat: "folder-features", "-feat": "folder-features", __feat__: "folder-features", feats: "folder-features", ".feats": "folder-features", _feats: "folder-features", "-feats": "folder-features", __feats__: "folder-features", lefthook: "folder-lefthook", ".lefthook": "folder-lefthook", _lefthook: "folder-lefthook", "-lefthook": "folder-lefthook", __lefthook__: "folder-lefthook", "lefthook-local": "folder-lefthook", ".lefthook-local": "folder-lefthook", "_lefthook-local": "folder-lefthook", "-lefthook-local": "folder-lefthook", "__lefthook-local__": "folder-lefthook", bloc: "folder-bloc", ".bloc": "folder-bloc", _bloc: "folder-bloc", "-bloc": "folder-bloc", __bloc__: "folder-bloc", cubit: "folder-bloc", ".cubit": "folder-bloc", _cubit: "folder-bloc", "-cubit": "folder-bloc", __cubit__: "folder-bloc", blocs: "folder-bloc", ".blocs": "folder-bloc", _blocs: "folder-bloc", "-blocs": "folder-bloc", __blocs__: "folder-bloc", cubits: "folder-bloc", ".cubits": "folder-bloc", _cubits: "folder-bloc", "-cubits": "folder-bloc", __cubits__: "folder-bloc", powershell: "folder-powershell", ".powershell": "folder-powershell", _powershell: "folder-powershell", "-powershell": "folder-powershell", __powershell__: "folder-powershell", ps: "folder-powershell", ".ps": "folder-powershell", _ps: "folder-powershell", "-ps": "folder-powershell", __ps__: "folder-powershell", ps1: "folder-powershell", ".ps1": "folder-powershell", _ps1: "folder-powershell", "-ps1": "folder-powershell", __ps1__: "folder-powershell", repository: "folder-repository", ".repository": "folder-repository", _repository: "folder-repository", "-repository": "folder-repository", __repository__: "folder-repository", repositories: "folder-repository", ".repositories": "folder-repository", _repositories: "folder-repository", "-repositories": "folder-repository", __repositories__: "folder-repository", repo: "folder-repository", ".repo": "folder-repository", _repo: "folder-repository", "-repo": "folder-repository", __repo__: "folder-repository", repos: "folder-repository", ".repos": "folder-repository", _repos: "folder-repository", "-repos": "folder-repository", __repos__: "folder-repository", luau: "folder-luau", ".luau": "folder-luau", _luau: "folder-luau", "-luau": "folder-luau", __luau__: "folder-luau", obsidian: "folder-obsidian", ".obsidian": "folder-obsidian", _obsidian: "folder-obsidian", "-obsidian": "folder-obsidian", __obsidian__: "folder-obsidian", trash: "folder-trash", ".trash": "folder-trash", _trash: "folder-trash", "-trash": "folder-trash", __trash__: "folder-trash", cline_docs: "folder-cline", ".cline_docs": "folder-cline", _cline_docs: "folder-cline", "-cline_docs": "folder-cline", __cline_docs__: "folder-cline", liquibase: "folder-liquibase", ".liquibase": "folder-liquibase", _liquibase: "folder-liquibase", "-liquibase": "folder-liquibase", __liquibase__: "folder-liquibase", dart: "folder-dart", ".dart": "folder-dart", _dart: "folder-dart", "-dart": "folder-dart", __dart__: "folder-dart", dart_tool: "folder-dart", ".dart_tool": "folder-dart", _dart_tool: "folder-dart", "-dart_tool": "folder-dart", __dart_tool__: "folder-dart", dart_tools: "folder-dart", ".dart_tools": "folder-dart", _dart_tools: "folder-dart", "-dart_tools": "folder-dart", __dart_tools__: "folder-dart", zeabur: "folder-zeabur", ".zeabur": "folder-zeabur", _zeabur: "folder-zeabur", "-zeabur": "folder-zeabur", __zeabur__: "folder-zeabur", kusto: "folder-kusto", ".kusto": "folder-kusto", _kusto: "folder-kusto", "-kusto": "folder-kusto", __kusto__: "folder-kusto", kql: "folder-kusto", ".kql": "folder-kusto", _kql: "folder-kusto", "-kql": "folder-kusto", __kql__: "folder-kusto", policy: "folder-policy", ".policy": "folder-policy", _policy: "folder-policy", "-policy": "folder-policy", __policy__: "folder-policy", policies: "folder-policy", ".policies": "folder-policy", _policies: "folder-policy", "-policies": "folder-policy", __policies__: "folder-policy", attachment: "folder-attachment", ".attachment": "folder-attachment", _attachment: "folder-attachment", "-attachment": "folder-attachment", __attachment__: "folder-attachment", attachments: "folder-attachment", ".attachments": "folder-attachment", _attachments: "folder-attachment", "-attachments": "folder-attachment", __attachments__: "folder-attachment", bibliography: "folder-bibliography", ".bibliography": "folder-bibliography", _bibliography: "folder-bibliography", "-bibliography": "folder-bibliography", __bibliography__: "folder-bibliography", bibliographies: "folder-bibliography", ".bibliographies": "folder-bibliography", _bibliographies: "folder-bibliography", "-bibliographies": "folder-bibliography", __bibliographies__: "folder-bibliography", book: "folder-bibliography", ".book": "folder-bibliography", _book: "folder-bibliography", "-book": "folder-bibliography", __book__: "folder-bibliography", books: "folder-bibliography", ".books": "folder-bibliography", _books: "folder-bibliography", "-books": "folder-bibliography", __books__: "folder-bibliography", link: "folder-link", ".link": "folder-link", _link: "folder-link", "-link": "folder-link", __link__: "folder-link", links: "folder-link", ".links": "folder-link", _links: "folder-link", "-links": "folder-link", __links__: "folder-link", pytorch: "folder-pytorch", ".pytorch": "folder-pytorch", _pytorch: "folder-pytorch", "-pytorch": "folder-pytorch", __pytorch__: "folder-pytorch", torch: "folder-pytorch", ".torch": "folder-pytorch", _torch: "folder-pytorch", "-torch": "folder-pytorch", __torch__: "folder-pytorch", blender: "folder-blender", ".blender": "folder-blender", _blender: "folder-blender", "-blender": "folder-blender", __blender__: "folder-blender", "blender-assets": "folder-blender", ".blender-assets": "folder-blender", "_blender-assets": "folder-blender", "-blender-assets": "folder-blender", "__blender-assets__": "folder-blender", "blender-files": "folder-blender", ".blender-files": "folder-blender", "_blender-files": "folder-blender", "-blender-files": "folder-blender", "__blender-files__": "folder-blender", "blender-project": "folder-blender", ".blender-project": "folder-blender", "_blender-project": "folder-blender", "-blender-project": "folder-blender", "__blender-project__": "folder-blender", "blender-models": "folder-blender", ".blender-models": "folder-blender", "_blender-models": "folder-blender", "-blender-models": "folder-blender", "__blender-models__": "folder-blender", atoms: "folder-atom", ".atoms": "folder-atom", _atoms: "folder-atom", "-atoms": "folder-atom", __atoms__: "folder-atom", atom: "folder-atom", ".atom": "folder-atom", _atom: "folder-atom", "-atom": "folder-atom", __atom__: "folder-atom", molecules: "folder-molecule", ".molecules": "folder-molecule", _molecules: "folder-molecule", "-molecules": "folder-molecule", __molecules__: "folder-molecule", molecule: "folder-molecule", ".molecule": "folder-molecule", _molecule: "folder-molecule", "-molecule": "folder-molecule", __molecule__: "folder-molecule", organisms: "folder-organism", ".organisms": "folder-organism", _organisms: "folder-organism", "-organisms": "folder-organism", __organisms__: "folder-organism", organism: "folder-organism", ".organism": "folder-organism", _organism: "folder-organism", "-organism": "folder-organism", __organism__: "folder-organism", claude: "folder-claude", ".claude": "folder-claude", _claude: "folder-claude", "-claude": "folder-claude", __claude__: "folder-claude", cursor: "folder-cursor", ".cursor": "folder-cursor", _cursor: "folder-cursor", "-cursor": "folder-cursor", __cursor__: "folder-cursor", gemini: "folder-gemini-ai", ".gemini": "folder-gemini-ai", _gemini: "folder-gemini-ai", "-gemini": "folder-gemini-ai", __gemini__: "folder-gemini-ai", "gemini-ai": "folder-gemini-ai", ".gemini-ai": "folder-gemini-ai", "_gemini-ai": "folder-gemini-ai", "-gemini-ai": "folder-gemini-ai", "__gemini-ai__": "folder-gemini-ai", geminiai: "folder-gemini-ai", ".geminiai": "folder-gemini-ai", _geminiai: "folder-gemini-ai", "-geminiai": "folder-gemini-ai", __geminiai__: "folder-gemini-ai", opencode: "folder-opencode", ".opencode": "folder-opencode", _opencode: "folder-opencode", "-opencode": "folder-opencode", __opencode__: "folder-opencode", input: "folder-input", ".input": "folder-input", _input: "folder-input", "-input": "folder-input", __input__: "folder-input", inputs: "folder-input", ".inputs": "folder-input", _inputs: "folder-input", "-inputs": "folder-input", __inputs__: "folder-input", io: "folder-input", ".io": "folder-input", _io: "folder-input", "-io": "folder-input", __io__: "folder-input", in: "folder-input", ".in": "folder-input", _in: "folder-input", "-in": "folder-input", __in__: "folder-input", salt: "folder-salt", ".salt": "folder-salt", _salt: "folder-salt", "-salt": "folder-salt", __salt__: "folder-salt", saltstack: "folder-salt", ".saltstack": "folder-salt", _saltstack: "folder-salt", "-saltstack": "folder-salt", __saltstack__: "folder-salt", simulations: "folder-simulations", ".simulations": "folder-simulations", _simulations: "folder-simulations", "-simulations": "folder-simulations", __simulations__: "folder-simulations", simulation: "folder-simulations", ".simulation": "folder-simulations", _simulation: "folder-simulations", "-simulation": "folder-simulations", __simulation__: "folder-simulations", sim: "folder-simulations", ".sim": "folder-simulations", _sim: "folder-simulations", "-sim": "folder-simulations", __sim__: "folder-simulations", sims: "folder-simulations", ".sims": "folder-simulations", _sims: "folder-simulations", "-sims": "folder-simulations", __sims__: "folder-simulations", metro: "folder-metro", ".metro": "folder-metro", _metro: "folder-metro", "-metro": "folder-metro", __metro__: "folder-metro", filter: "folder-filter", ".filter": "folder-filter", _filter: "folder-filter", "-filter": "folder-filter", __filter__: "folder-filter", filters: "folder-filter", ".filters": "folder-filter", _filters: "folder-filter", "-filters": "folder-filter", __filters__: "folder-filter", toc: "folder-toc", ".toc": "folder-toc", _toc: "folder-toc", "-toc": "folder-toc", __toc__: "folder-toc", "table-of-contents": "folder-toc", ".table-of-contents": "folder-toc", "_table-of-contents": "folder-toc", "-table-of-contents": "folder-toc", "__table-of-contents__": "folder-toc", cue: "folder-cue", ".cue": "folder-cue", _cue: "folder-cue", "-cue": "folder-cue", __cue__: "folder-cue", cues: "folder-cue", ".cues": "folder-cue", _cues: "folder-cue", "-cues": "folder-cue", __cues__: "folder-cue", license: "folder-license", ".license": "folder-license", _license: "folder-license", "-license": "folder-license", __license__: "folder-license", licenses: "folder-license", ".licenses": "folder-license", _licenses: "folder-license", "-licenses": "folder-license", __licenses__: "folder-license", form: "folder-form", ".form": "folder-form", _form: "folder-form", "-form": "folder-form", __form__: "folder-form", forms: "folder-form", ".forms": "folder-form", _forms: "folder-form", "-forms": "folder-form", __forms__: "folder-form", deprecated: "folder-deprecated", ".deprecated": "folder-deprecated", _deprecated: "folder-deprecated", "-deprecated": "folder-deprecated", __deprecated__: "folder-deprecated", scrap: "folder-scrap", ".scrap": "folder-scrap", _scrap: "folder-scrap", "-scrap": "folder-scrap", __scrap__: "folder-scrap", postman: "folder-postman", ".postman": "folder-postman", _postman: "folder-postman", "-postman": "folder-postman", __postman__: "folder-postman", bruno: "folder-bruno", ".bruno": "folder-bruno", _bruno: "folder-bruno", "-bruno": "folder-bruno", __bruno__: "folder-bruno", skill: "folder-skills", ".skill": "folder-skills", _skill: "folder-skills", "-skill": "folder-skills", __skill__: "folder-skills", skills: "folder-skills", ".skills": "folder-skills", _skills: "folder-skills", "-skills": "folder-skills", __skills__: "folder-skills", instruction: "folder-instructions", ".instruction": "folder-instructions", _instruction: "folder-instructions", "-instruction": "folder-instructions", __instruction__: "folder-instructions", instructions: "folder-instructions", ".instructions": "folder-instructions", _instructions: "folder-instructions", "-instructions": "folder-instructions", __instructions__: "folder-instructions", zed: "folder-zed", ".zed": "folder-zed", _zed: "folder-zed", "-zed": "folder-zed", __zed__: "folder-zed", appwrite: "folder-appwrite", ".appwrite": "folder-appwrite", _appwrite: "folder-appwrite", "-appwrite": "folder-appwrite", __appwrite__: "folder-appwrite", assembly: "folder-assembly", ".assembly": "folder-assembly", _assembly: "folder-assembly", "-assembly": "folder-assembly", __assembly__: "folder-assembly", asm: "folder-assembly", ".asm": "folder-assembly", _asm: "folder-assembly", "-asm": "folder-assembly", __asm__: "folder-assembly", go: "folder-go", ".go": "folder-go", _go: "folder-go", "-go": "folder-go", __go__: "folder-go", golang: "folder-go", ".golang": "folder-go", _golang: "folder-go", "-golang": "folder-go", __golang__: "folder-go", eas: "folder-eas", ".eas": "folder-eas", _eas: "folder-eas", "-eas": "folder-eas", __eas__: "folder-eas", kotlin: "folder-kotlin", ".kotlin": "folder-kotlin", _kotlin: "folder-kotlin", "-kotlin": "folder-kotlin", __kotlin__: "folder-kotlin", redis: "folder-redis", ".redis": "folder-redis", _redis: "folder-redis", "-redis": "folder-redis", __redis__: "folder-redis", "redis-db": "folder-redis", ".redis-db": "folder-redis", "_redis-db": "folder-redis", "-redis-db": "folder-redis", "__redis-db__": "folder-redis", redislabs: "folder-redis", ".redislabs": "folder-redis", _redislabs: "folder-redis", "-redislabs": "folder-redis", __redislabs__: "folder-redis" }, lfe: { blink: "blink_light", jinja: "jinja_light", jinja2: "jinja_light", j2: "jinja_light", "jinja-html": "jinja_light", toml: "toml_light", tosd: "toml_light", tofu: "opentofu_light", huff: "huff_light", cr: "crystal_light", ecr: "crystal_light", "drone.yml": "drone_light", ".wakatime-project": "wakatime_light", hcl: "hcl_light", ai: "adobe-illustrator_light", ait: "adobe-illustrator_light", psd: "adobe-photoshop_light", psb: "adobe-photoshop_light", psdt: "adobe-photoshop_light", iuml: "uml_light", pu: "uml_light", puml: "uml_light", plantuml: "uml_light", wsd: "uml_light", pgn: "chess_light", fen: "chess_light", "openapi.json": "openapi_light", "openapi.yml": "openapi_light", "openapi.yaml": "openapi_light", tldr: "tldraw_light", verse: "verse_light", zeabur: "zeabur_light" }, lfn: { sconstruct: "scons_light", sconscript: "scons_light", scsub: "scons_light", ".rubocop.yml": "rubocop_light", ".rubocop-todo.yml": "rubocop_light", ".rubocop_todo.yml": "rubocop_light", "vercel.json": "vercel_light", "vercel.ts": "vercel_light", ".vercelignore": "vercel_light", "now.json": "vercel_light", ".nowignore": "vercel_light", "payload.config.js": "payload_light", "payload.config.mjs": "payload_light", "payload.config.ts": "payload_light", "payload.config.mts": "payload_light", "next.config.js": "next_light", "next.config.mjs": "next_light", "next.config.ts": "next_light", "next.config.mts": "next_light", "remix.config.js": "remix_light", "remix.config.ts": "remix_light", "turbo.json": "turborepo_light", "turbo.jsonc": "turborepo_light", ".autorc": "auto_light", "auto.config.js": "auto_light", "auto.config.ts": "auto_light", "auto-config.json": "auto_light", "auto-config.yaml": "auto_light", "auto-config.yml": "auto_light", "auto-config.ts": "auto_light", "auto-config.js": "auto_light", ".stylelintrc": "stylelint_light", ".stylelintrc.json": "stylelint_light", ".stylelintrc.jsonc": "stylelint_light", ".stylelintrc.json5": "stylelint_light", ".stylelintrc.yaml": "stylelint_light", ".stylelintrc.yml": "stylelint_light", ".stylelintrc.toml": "stylelint_light", ".stylelintrc.js": "stylelint_light", ".stylelintrc.mjs": "stylelint_light", ".stylelintrc.cjs": "stylelint_light", ".stylelintrc.ts": "stylelint_light", ".stylelintrc.mts": "stylelint_light", ".stylelintrc.cts": "stylelint_light", ".config/stylelintrc": "stylelint_light", ".config/stylelintrc.json": "stylelint_light", ".config/stylelintrc.jsonc": "stylelint_light", ".config/stylelintrc.json5": "stylelint_light", ".config/stylelintrc.yaml": "stylelint_light", ".config/stylelintrc.yml": "stylelint_light", ".config/stylelintrc.toml": "stylelint_light", ".config/stylelintrc.js": "stylelint_light", ".config/stylelintrc.mjs": "stylelint_light", ".config/stylelintrc.cjs": "stylelint_light", ".config/stylelintrc.ts": "stylelint_light", ".config/stylelintrc.mts": "stylelint_light", ".config/stylelintrc.cts": "stylelint_light", "stylelint.config.json": "stylelint_light", "stylelint.config.jsonc": "stylelint_light", "stylelint.config.json5": "stylelint_light", "stylelint.config.yaml": "stylelint_light", "stylelint.config.yml": "stylelint_light", "stylelint.config.toml": "stylelint_light", "stylelint.config.js": "stylelint_light", "stylelint.config.mjs": "stylelint_light", "stylelint.config.cjs": "stylelint_light", "stylelint.config.ts": "stylelint_light", "stylelint.config.mts": "stylelint_light", "stylelint.config.cts": "stylelint_light", ".stylelintignore": "stylelint_light", ".stylelintcache": "stylelint_light", ".codeclimate.yml": "code-climate_light", browserslist: "browserlist_light", ".browserslistrc": "browserlist_light", ".drone.yml": "drone_light", "opencode.json": "opencode_light", "opencode.jsonc": "opencode_light", ".wakatime-project": "wakatime_light", "circle.yml": "circleci_light", ".releaserc": "semantic-release_light", ".releaserc.json": "semantic-release_light", ".releaserc.jsonc": "semantic-release_light", ".releaserc.json5": "semantic-release_light", ".releaserc.yaml": "semantic-release_light", ".releaserc.yml": "semantic-release_light", ".releaserc.toml": "semantic-release_light", ".releaserc.js": "semantic-release_light", ".releaserc.mjs": "semantic-release_light", ".releaserc.cjs": "semantic-release_light", ".releaserc.ts": "semantic-release_light", ".releaserc.mts": "semantic-release_light", ".releaserc.cts": "semantic-release_light", ".config/releaserc": "semantic-release_light", ".config/releaserc.json": "semantic-release_light", ".config/releaserc.jsonc": "semantic-release_light", ".config/releaserc.json5": "semantic-release_light", ".config/releaserc.yaml": "semantic-release_light", ".config/releaserc.yml": "semantic-release_light", ".config/releaserc.toml": "semantic-release_light", ".config/releaserc.js": "semantic-release_light", ".config/releaserc.mjs": "semantic-release_light", ".config/releaserc.cjs": "semantic-release_light", ".config/releaserc.ts": "semantic-release_light", ".config/releaserc.mts": "semantic-release_light", ".config/releaserc.cts": "semantic-release_light", "release.config.json": "semantic-release_light", "release.config.jsonc": "semantic-release_light", "release.config.json5": "semantic-release_light", "release.config.yaml": "semantic-release_light", "release.config.yml": "semantic-release_light", "release.config.toml": "semantic-release_light", "release.config.js": "semantic-release_light", "release.config.mjs": "semantic-release_light", "release.config.cjs": "semantic-release_light", "release.config.ts": "semantic-release_light", "release.config.mts": "semantic-release_light", "release.config.cts": "semantic-release_light", "netlify.json": "netlify_light", "netlify.yml": "netlify_light", "netlify.yaml": "netlify_light", "netlify.toml": "netlify_light", "stitches.config.js": "stitches_light", "stitches.config.ts": "stitches_light", "snowpack.config.js": "snowpack_light", "snowpack.config.cjs": "snowpack_light", "snowpack.config.mjs": "snowpack_light", "snowpack.config.ts": "snowpack_light", "snowpack.config.cts": "snowpack_light", "snowpack.config.mts": "snowpack_light", "snowpack.deps.json": "snowpack_light", "snowpack.config.json": "snowpack_light", "pnpm-lock.yaml": "pnpm_light", "pnpm-workspace.yaml": "pnpm_light", ".pnpmfile.cjs": "pnpm_light", "openapi.json": "openapi_light", "openapi.yml": "openapi_light", "openapi.yaml": "openapi_light", "bun.lockb": "bun_light", "bunfig.toml": "bun_light", ".bun-version": "bun_light", "bun.lock": "bun_light", ".nano-staged.js": "nano-staged_light", "nano-staged.js": "nano-staged_light", ".nano-staged.cjs": "nano-staged_light", "nano-staged.cjs": "nano-staged_light", ".nano-staged.mjs": "nano-staged_light", "nano-staged.mjs": "nano-staged_light", ".nano-staged.json": "nano-staged_light", "nano-staged.json": "nano-staged_light", ".nanostagedrc": "nano-staged_light", "deno.json": "deno_light", "deno.jsonc": "deno_light", "deno.lock": "deno_light", "jsr.json": "jsr_light", "jsr.jsonc": "jsr_light", "zeabur.json": "zeabur_light", "zeabur.jsonc": "zeabur_light", "zeabur.json5": "zeabur_light", "zeabur.yaml": "zeabur_light", "zeabur.yml": "zeabur_light", "zeabur.toml": "zeabur_light", "copilot-instructions.md": "copilot_light", ".copilotignore": "copilot_light", hosts: "hosts_light", ".cursorignore": "cursor_light", ".cursorindexingignore": "cursor_light", ".cursorrules": "cursor_light", ".cursor": "cursor_light", ".cursor.json": "cursor_light", ".cursorrc": "cursor_light", "bashly-settings.yaml": "bashly-settings_light", "bashly-settings.yml": "bashly-settings_light", "src/bashly-strings.yaml": "bashly-strings_light", "src/bashly-strings.yml": "bashly-strings_light", ".shellcheckrc": "shellcheck_light", shellcheckrc: "shellcheck_light", "warp.md": "warp_light", "eas.json": "expo_light", ".easignore": "expo_light" }, ldn: { jinja: "folder-jinja_light", ".jinja": "folder-jinja_light", _jinja: "folder-jinja_light", "-jinja": "folder-jinja_light", __jinja__: "folder-jinja_light", jinja2: "folder-jinja_light", ".jinja2": "folder-jinja_light", _jinja2: "folder-jinja_light", "-jinja2": "folder-jinja_light", __jinja2__: "folder-jinja_light", j2: "folder-jinja_light", ".j2": "folder-jinja_light", _j2: "folder-jinja_light", "-j2": "folder-jinja_light", __j2__: "folder-jinja_light", idea: "folder-intellij_light", ".idea": "folder-intellij_light", _idea: "folder-intellij_light", "-idea": "folder-intellij_light", __idea__: "folder-intellij_light", cursor: "folder-cursor_light", ".cursor": "folder-cursor_light", _cursor: "folder-cursor_light", "-cursor": "folder-cursor_light", __cursor__: "folder-cursor_light" } };
+
+// src/client/FileTypeIcon.tsx
 var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
-var FileTreeTab = (0, import_react5.memo)(function FileTreeTab2(props) {
+var MANIFEST = file_icon_manifest_default;
+function baseNameLower(nameOrPath) {
+  const idx = Math.max(nameOrPath.lastIndexOf("/"), nameOrPath.lastIndexOf("\\"));
+  return (idx >= 0 ? nameOrPath.slice(idx + 1) : nameOrPath).toLowerCase();
+}
+function resolveFileIconKey(fileName, isDark) {
+  const low = baseNameLower(fileName);
+  if (!low) return MANIFEST.f;
+  if (!isDark && MANIFEST.lfn[low]) return MANIFEST.lfn[low];
+  if (MANIFEST.fn[low]) return MANIFEST.fn[low];
+  let dot = low.indexOf(".");
+  while (dot !== -1) {
+    const ext = low.slice(dot + 1);
+    if (ext) {
+      if (!isDark && MANIFEST.lfe[ext]) return MANIFEST.lfe[ext];
+      if (MANIFEST.fe[ext]) return MANIFEST.fe[ext];
+    }
+    dot = low.indexOf(".", dot + 1);
+  }
+  if (low.startsWith(".env.")) return "tune";
+  return MANIFEST.f;
+}
+function resolveFolderIconKey(folderName, open, isDark) {
+  const low = baseNameLower(folderName);
+  const base = (!isDark ? MANIFEST.ldn[low] : void 0) ?? MANIFEST.dn[low] ?? MANIFEST.d;
+  if (!open) return base;
+  if (base === MANIFEST.d) return MANIFEST.do;
+  return base.endsWith("_light") ? `${base.slice(0, -6)}-open_light` : `${base}-open`;
+}
+var themeListeners = /* @__PURE__ */ new Set();
+var themeObserver = null;
+function subscribeTheme(listener) {
+  themeListeners.add(listener);
+  if (!themeObserver && typeof MutationObserver !== "undefined" && typeof document !== "undefined") {
+    themeObserver = new MutationObserver(() => {
+      for (const cb of themeListeners) cb();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-ds-dark-theme"]
+    });
+  }
+  return () => {
+    themeListeners.delete(listener);
+    if (themeListeners.size === 0 && themeObserver) {
+      themeObserver.disconnect();
+      themeObserver = null;
+    }
+  };
+}
+function getIsDarkTheme() {
+  return typeof document !== "undefined" && document.documentElement.hasAttribute("data-ds-dark-theme");
+}
+var FileTypeIcon = (0, import_react5.memo)(function FileTypeIcon2(props) {
+  const { name, kind = "file", open = false, size = 15 } = props;
+  const isDark = (0, import_react5.useSyncExternalStore)(subscribeTheme, getIsDarkTheme, () => false);
+  const iconKey = kind === "folder" ? resolveFolderIconKey(name, open, isDark) : resolveFileIconKey(name, isDark);
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+    "img",
+    {
+      src: `/file-icons/${iconKey}.svg`,
+      width: size,
+      height: size,
+      alt: "",
+      "aria-hidden": "true",
+      draggable: false,
+      decoding: "async",
+      style: {
+        display: "block",
+        flex: "none",
+        objectFit: "contain",
+        pointerEvents: "none",
+        userSelect: "none"
+      }
+    }
+  );
+});
+
+// src/client/FileTreeTab.tsx
+var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+var FileTreeTab = (0, import_react6.memo)(function FileTreeTab2(props) {
   const { cwd, api, changes, activeFile, onSelectFile } = props;
   const t2 = useT();
-  const [expanded, setExpanded] = (0, import_react5.useState)(() => /* @__PURE__ */ new Set([""]));
-  const [childrenByDir, setChildrenByDir] = (0, import_react5.useState)({});
-  const [loadingDirs, setLoadingDirs] = (0, import_react5.useState)(() => /* @__PURE__ */ new Set());
-  const [filter, setFilter] = (0, import_react5.useState)("");
-  const statusMap = (0, import_react5.useMemo)(() => {
+  const [expanded, setExpanded] = (0, import_react6.useState)(() => /* @__PURE__ */ new Set([""]));
+  const [childrenByDir, setChildrenByDir] = (0, import_react6.useState)({});
+  const [loadingDirs, setLoadingDirs] = (0, import_react6.useState)(() => /* @__PURE__ */ new Set());
+  const [filter, setFilter] = (0, import_react6.useState)("");
+  const statusMap = (0, import_react6.useMemo)(() => {
     const fileLetters = /* @__PURE__ */ new Map();
     const dirtyDirs = /* @__PURE__ */ new Set();
     for (const item of changes) {
@@ -28532,7 +28620,7 @@ var FileTreeTab = (0, import_react5.memo)(function FileTreeTab2(props) {
     }
     return { fileLetters, dirtyDirs };
   }, [changes]);
-  const loadDir = (0, import_react5.useCallback)(async (dir) => {
+  const loadDir = (0, import_react6.useCallback)(async (dir) => {
     if (!cwd) return;
     setLoadingDirs((prev) => new Set(prev).add(dir));
     const res = await api.listTree(cwd, dir);
@@ -28545,12 +28633,12 @@ var FileTreeTab = (0, import_react5.memo)(function FileTreeTab2(props) {
       setChildrenByDir((prev) => ({ ...prev, [dir]: res.value }));
     }
   }, [api, cwd]);
-  (0, import_react5.useEffect)(() => {
+  (0, import_react6.useEffect)(() => {
     setChildrenByDir({});
     setExpanded(/* @__PURE__ */ new Set([""]));
     if (cwd) void loadDir("");
   }, [cwd, loadDir]);
-  const toggleDir = (0, import_react5.useCallback)((dirPath) => {
+  const toggleDir = (0, import_react6.useCallback)((dirPath) => {
     setExpanded((prev) => {
       const next = new Set(prev);
       if (next.has(dirPath)) {
@@ -28569,7 +28657,7 @@ var FileTreeTab = (0, import_react5.memo)(function FileTreeTab2(props) {
     const entries = childrenByDir[dirPath];
     if (!entries) {
       if (loadingDirs.has(dirPath)) {
-        return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { padding: `4px 10px 4px ${12 + depth * 14}px`, fontSize: 11.5, color: "var(--muted)" }, children: t2("loading") }, `loading-${dirPath}`);
+        return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { padding: `4px 10px 4px ${12 + depth * 14}px`, fontSize: 11.5, color: "var(--muted)" }, children: t2("loading") }, `loading-${dirPath}`);
       }
       return null;
     }
@@ -28580,8 +28668,8 @@ var FileTreeTab = (0, import_react5.memo)(function FileTreeTab2(props) {
         if (q && !entry.name.toLowerCase().includes(q) && !hasDirty && !isOpen) {
           return null;
         }
-        return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+        return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
             "div",
             {
               className: "dsh-gp-ft-row",
@@ -28589,9 +28677,10 @@ var FileTreeTab = (0, import_react5.memo)(function FileTreeTab2(props) {
               onClick: () => toggleDir(entry.path),
               title: entry.path,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-gp-ft-chev", children: icon(isOpen ? "chevronDown" : "chevronRight", 11) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-gp-ft-name", style: { fontWeight: 500 }, children: entry.name }),
-                hasDirty ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-gp-ft-dot", style: { color: STATUS_COLORS["\u2022"] }, children: "\u2022" }) : null
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-ft-chev", children: icon(isOpen ? "chevronDown" : "chevronRight", 11) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-ft-ico", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(FileTypeIcon, { kind: "folder", name: entry.name, open: isOpen, size: 15 }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-ft-name", style: { fontWeight: 500 }, children: entry.name }),
+                hasDirty ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-ft-dot", style: { color: STATUS_COLORS["\u2022"] }, children: "\u2022" }) : null
               ]
             }
           ),
@@ -28602,26 +28691,26 @@ var FileTreeTab = (0, import_react5.memo)(function FileTreeTab2(props) {
       const letter = statusMap.fileLetters.get(entry.path);
       const color = letter ? STATUS_COLORS[letter] : void 0;
       const isActive = activeFile === entry.path;
-      return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "div",
         {
           className: `dsh-gp-ft-row${isActive ? " active" : ""}`,
-          style: { paddingLeft: 22 + depth * 14 },
+          style: { paddingLeft: 25 + depth * 14 },
           onClick: () => onSelectFile(entry.path, letter !== void 0),
           title: entry.path,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-gp-ft-ico", children: icon("file", 12) }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-gp-ft-name", style: color ? { color } : void 0, children: entry.name }),
-            letter ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-gp-ft-badge", style: { color }, children: letter }) : null
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-ft-ico", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(FileTypeIcon, { kind: "file", name: entry.name, size: 15 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-ft-name", style: color ? { color } : void 0, children: entry.name }),
+            letter ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-ft-badge", style: { color }, children: letter }) : null
           ]
         },
         entry.path
       );
     });
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 4, padding: "4px 8px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 4, padding: "4px 8px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
         "input",
         {
           className: "dsh-gp-branch-search",
@@ -28631,7 +28720,7 @@ var FileTreeTab = (0, import_react5.memo)(function FileTreeTab2(props) {
           onChange: (e) => setFilter(e.target.value)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
         "button",
         {
           type: "button",
@@ -28644,12 +28733,12 @@ var FileTreeTab = (0, import_react5.memo)(function FileTreeTab2(props) {
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { flex: 1, overflowY: "auto", paddingBottom: 8 }, children: renderDir("", 0) })
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { flex: 1, overflowY: "auto", paddingBottom: 8 }, children: renderDir("", 0) })
   ] });
 });
 
 // src/client/review/review-store.ts
-var import_react6 = __toESM(require_react(), 1);
+var import_react7 = __toESM(require_react(), 1);
 var ReviewStore = class {
   /** 纯内存存储：按会话隔离目标提交，不写入 localStorage/sessionStorage */
   targetsBySession = /* @__PURE__ */ new Map();
@@ -28836,44 +28925,44 @@ var ReviewStore = class {
 };
 var reviewStore = new ReviewStore();
 function useChangesFile(sessionId) {
-  return (0, import_react6.useSyncExternalStore)(
+  return (0, import_react7.useSyncExternalStore)(
     (cb) => reviewStore.subscribe(cb),
     () => reviewStore.getChangesFile(sessionId)
   );
 }
 function useHasChangesMode(sessionId) {
-  return (0, import_react6.useSyncExternalStore)(
+  return (0, import_react7.useSyncExternalStore)(
     (cb) => reviewStore.subscribe(cb),
     () => reviewStore.hasChangesMode(sessionId)
   );
 }
 function useChangesScope(sessionId) {
-  return (0, import_react6.useSyncExternalStore)(
+  return (0, import_react7.useSyncExternalStore)(
     (cb) => reviewStore.subscribe(cb),
     () => reviewStore.getChangesScope(sessionId)
   );
 }
 function useReviewTarget(sessionId) {
-  return (0, import_react6.useSyncExternalStore)(
+  return (0, import_react7.useSyncExternalStore)(
     (cb) => reviewStore.subscribe(cb),
     () => reviewStore.getTarget(sessionId)
   );
 }
 function usePreviewFile(sessionId) {
-  return (0, import_react6.useSyncExternalStore)(
+  return (0, import_react7.useSyncExternalStore)(
     (cb) => reviewStore.subscribe(cb),
     () => reviewStore.getPreviewFile(sessionId)
   );
 }
 function useGraphBranch(sessionId) {
-  return (0, import_react6.useSyncExternalStore)(
+  return (0, import_react7.useSyncExternalStore)(
     (cb) => reviewStore.subscribe(cb),
     () => reviewStore.getGraphBranch(sessionId)
   );
 }
 
 // src/client/Panel.tsx
-var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
 var STYLE = `
 .dsh-gp { --bg:var(--dsw-alias-bg-layer-2,#F8FAFC);
   --fg:var(--dsw-alias-label-primary,#0F172A);
@@ -29062,11 +29151,11 @@ body[data-ds-custom-theme] .dsh-gp-changes-pre {
   display:flex; align-items:center; justify-content:space-between; gap:6px; cursor:pointer; user-select:none; border-radius:5px; }
 .dsh-gp-changes-group-head:hover { background:var(--hover); color:var(--fg); }
 .dsh-gp-group-title { display:inline-flex; align-items:center; gap:4px; }
-.dsh-gp-ft-row { display:flex; align-items:center; gap:6px; height:24px; padding:0 8px; font-size:12px; cursor:pointer; border-radius:5px; margin:0 6px; color:var(--fg); user-select:none; transition:background .1s ease; }
+.dsh-gp-ft-row { display:flex; align-items:center; gap:5px; height:24px; padding:0 8px; font-size:12px; cursor:pointer; border-radius:5px; margin:0 6px; color:var(--fg); user-select:none; transition:background .1s ease; }
 .dsh-gp-ft-row:hover { background:var(--hover); }
 .dsh-gp-ft-row.active { background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); font-weight:500; }
-.dsh-gp-ft-chev, .dsh-gp-ft-ico { display:inline-flex; align-items:center; color:var(--muted); flex:none; }
-.dsh-gp-ft-row.active .dsh-gp-ft-ico { color:var(--accent); }
+.dsh-gp-ft-chev, .dsh-gp-ft-ico { display:inline-flex; align-items:center; justify-content:center; color:var(--muted); flex:none; }
+.dsh-gp-ft-chev { width:12px; }
 .dsh-gp-ft-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .dsh-gp-ft-badge { flex:none; font-size:10.5px; font-weight:700; font-family:var(--ds-font-family-code, ui-monospace, monospace); }
 .dsh-gp-ft-dot { flex:none; font-size:15px; line-height:1; }
@@ -29227,7 +29316,7 @@ function ensureStyle() {
 }
 var GLOBAL_GIT_BUSY_MAP = /* @__PURE__ */ new Map();
 function menuIcon(name) {
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-menu-ico", children: icon(name, 13) });
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-menu-ico", children: icon(name, 13) });
 }
 function tipProps(text) {
   return {
@@ -29250,7 +29339,7 @@ function ChangeBadge(props) {
   const letter = changeBadgeOf(props.code);
   const label = t2(BADGE_LABEL_KEY[letter] ?? "changes.mark.modified");
   const tip = letter === "C" ? `${label} (${props.code})` : label;
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-changes-code", "data-letter": letter, ...tipProps(tip), children: letter });
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-changes-code", "data-letter": letter, ...tipProps(tip), children: letter });
 }
 function FileStats(props) {
   const { insertions, deletions } = props;
@@ -29258,12 +29347,12 @@ function FileStats(props) {
   const hasDel = typeof deletions === "number" && deletions > 0;
   if (!hasIns && !hasDel) return null;
   const title = `${hasIns ? `+${insertions}` : ""}${hasIns && hasDel ? ", " : ""}${hasDel ? `-${deletions}` : ""}`;
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dsh-gp-changes-stat", ...tipProps(title), children: [
-    hasIns ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dsh-gp-stat-add", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "dsh-gp-changes-stat", ...tipProps(title), children: [
+    hasIns ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "dsh-gp-stat-add", children: [
       "+",
       insertions
     ] }) : null,
-    hasDel ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dsh-gp-stat-del", children: [
+    hasDel ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "dsh-gp-stat-del", children: [
       "-",
       deletions
     ] }) : null
@@ -29271,7 +29360,7 @@ function FileStats(props) {
 }
 function RowAction(props) {
   const { icon: name, label, danger, onClick } = props;
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
     "button",
     {
       type: "button",
@@ -29303,16 +29392,16 @@ function areBranchesEqual(a, b) {
   }
   return true;
 }
-var BranchRowView = (0, import_react7.memo)(function BranchRowView2(props) {
+var BranchRowView = (0, import_react8.memo)(function BranchRowView2(props) {
   const { row, isRemote, current, busy, onSelect, onActivate, onPull, onContextMenu } = props;
   const t2 = useT();
   const isCurrent = !isRemote && row.name === current;
   const badges = [
-    !isRemote && row.ahead ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dsh-gp-badge ahead", children: [
+    !isRemote && row.ahead ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "dsh-gp-badge ahead", children: [
       icon("arrowUp", 11),
       row.ahead
     ] }, "a") : null,
-    !isRemote && row.behind ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+    !isRemote && row.behind ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
       "span",
       {
         className: `dsh-gp-badge behind ${busy && isCurrent ? "busy" : ""}`,
@@ -29325,18 +29414,18 @@ var BranchRowView = (0, import_react7.memo)(function BranchRowView2(props) {
           }
         },
         children: [
-          busy && isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-spinner" }) : icon("arrowDown", 11),
+          busy && isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-spinner" }) : icon("arrowDown", 11),
           busy && isCurrent ? t2("panel.pullingNow") : row.behind
         ]
       },
       "b"
     ) : null,
-    isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-badge current", children: t2("badge.current") }, "c") : null
+    isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-badge current", children: t2("badge.current") }, "c") : null
   ];
   const dateText = row.date ? row.date.slice(5, 16).replace("T", " ") : "";
   const authorText = row.author ?? "";
   const commitFull = `${row.subject ?? ""}${authorText ? ` \xB7 ${authorText}` : ""}${dateText ? ` (${dateText})` : ""}`;
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
     "div",
     {
       className: "dsh-gp-row",
@@ -29356,14 +29445,14 @@ ${t2("row.clickToGraph")}` : ""}`,
         onContextMenu(event, row, isRemote);
       },
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-row-top", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "name", title: row.name, children: row.name }),
-          badges.some(Boolean) ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "badges", children: badges }) : null
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-row-top", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "name", title: row.name, children: row.name }),
+          badges.some(Boolean) ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "badges", children: badges }) : null
         ] }),
-        row.subject || dateText ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-row-bottom", title: commitFull, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "commit-msg", children: row.subject || "\u2014" }),
-          authorText ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "commit-author", title: authorText, children: authorText }) : null,
-          dateText ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "commit-date", children: dateText }) : null
+        row.subject || dateText ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-row-bottom", title: commitFull, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "commit-msg", children: row.subject || "\u2014" }),
+          authorText ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "commit-author", title: authorText, children: authorText }) : null,
+          dateText ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "commit-date", children: dateText }) : null
         ] }) : null
       ]
     }
@@ -29487,9 +29576,9 @@ function authorColumnWidth(authors, usableWidth) {
   const cap = Math.max(AUTHOR_MIN_WIDTH, Math.min(AUTHOR_MAX_WIDTH, Math.floor(usableWidth * AUTHOR_MAX_RATIO)));
   return Math.min(need, cap);
 }
-var GraphSvg = (0, import_react7.memo)(function GraphSvg2(props) {
+var GraphSvg = (0, import_react8.memo)(function GraphSvg2(props) {
   const { layout, graph, localBranchNames, colById, graphWidth, height, onSelect, onContextMenu } = props;
-  const rawClipId = (0, import_react7.useId)();
+  const rawClipId = (0, import_react8.useId)();
   const lanesClipId = `gp-lanes-${rawClipId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const lanesCol = colById.lanes;
   const commitCol = colById.commit;
@@ -29497,9 +29586,9 @@ var GraphSvg = (0, import_react7.memo)(function GraphSvg2(props) {
   const authorCol = colById.author;
   const dateCol = colById.date;
   const textX = commitCol.x + 8;
-  const rootRef = (0, import_react7.useRef)(null);
-  const [viewport, setViewport] = (0, import_react7.useState)({ first: 0, last: Infinity });
-  (0, import_react7.useLayoutEffect)(() => {
+  const rootRef = (0, import_react8.useRef)(null);
+  const [viewport, setViewport] = (0, import_react8.useState)({ first: 0, last: Infinity });
+  (0, import_react8.useLayoutEffect)(() => {
     const root = rootRef.current;
     if (!root) return;
     const scroller = root.closest(".dsh-gp-body");
@@ -29538,34 +29627,34 @@ var GraphSvg = (0, import_react7.memo)(function GraphSvg2(props) {
       if (raf !== 0) cancelAnimationFrame(raf);
     };
   }, [layout]);
-  const bySha = (0, import_react7.useMemo)(() => {
+  const bySha = (0, import_react8.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     for (const c2 of layout) map.set(c2.sha, c2);
     return map;
   }, [layout]);
   const xOf = (lane) => lanesCol.x + PAD_LEFT + lane * LANE_WIDTH;
   const yOf = (row) => PAD_TOP + row * ROW_HEIGHT;
-  const tipBranches = (0, import_react7.useMemo)(
+  const tipBranches = (0, import_react8.useMemo)(
     () => Object.entries(graph.tips).filter(([, sha]) => bySha.has(sha)),
     [graph.tips, bySha]
   );
-  const branchInfoByRow = (0, import_react7.useMemo)(
+  const branchInfoByRow = (0, import_react8.useMemo)(
     () => resolveBranchInfoByRow(layout, graph.tips, graph.current, graph.commits, localBranchNames),
     [layout, graph.tips, graph.current, graph.commits, localBranchNames]
   );
-  const subjects = (0, import_react7.useMemo)(
+  const subjects = (0, import_react8.useMemo)(
     () => new Map(layout.map((c2) => [c2.sha, fitByWidth(c2.subject, Math.max(16, commitCol.width - 14))])),
     [layout, commitCol.width]
   );
-  const branchTexts = (0, import_react7.useMemo)(
+  const branchTexts = (0, import_react8.useMemo)(
     () => new Map([...branchInfoByRow.entries()].map(([row, info]) => [row, fitByWidth(info.branch, Math.max(16, branchCol.width - 8))])),
     [branchInfoByRow, branchCol.width]
   );
-  const dates = (0, import_react7.useMemo)(
+  const dates = (0, import_react8.useMemo)(
     () => new Map(layout.map((c2) => [c2.sha, fitByWidth(formatCommitDate(c2.date), Math.max(16, dateCol.width - 8))])),
     [layout, dateCol.width]
   );
-  const authors = (0, import_react7.useMemo)(
+  const authors = (0, import_react8.useMemo)(
     () => new Map(layout.map((c2) => [c2.sha, fitByWidth(c2.author, Math.max(16, authorCol.width - 8))])),
     [layout, authorCol.width]
   );
@@ -29593,7 +29682,7 @@ var GraphSvg = (0, import_react7.memo)(function GraphSvg2(props) {
       const py = yOf(parent.row);
       const edge = graphEdgePath(x, y, px, py, ROW_HEIGHT);
       edges.push(
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
           "path",
           {
             d: edge.d,
@@ -29610,9 +29699,9 @@ var GraphSvg = (0, import_react7.memo)(function GraphSvg2(props) {
     });
     if (!inWindow(commit.row)) return;
     dots.push(
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("g", { style: { pointerEvents: "none" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: x, cy: y, r: NODE_RADIUS + 2, fill: "transparent" }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("g", { style: { pointerEvents: "none" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("circle", { cx: x, cy: y, r: NODE_RADIUS + 2, fill: "transparent" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
           "circle",
           {
             cx: x,
@@ -29626,7 +29715,7 @@ var GraphSvg = (0, import_react7.memo)(function GraphSvg2(props) {
       ] }, `d-${commit.sha}`)
     );
     rowRows.push(
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
         "g",
         {
           className: "dsh-gp-graph-row",
@@ -29637,12 +29726,12 @@ var GraphSvg = (0, import_react7.memo)(function GraphSvg2(props) {
           },
           style: { cursor: "pointer" },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("title", { children: `${commit.subject}
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("title", { children: `${commit.subject}
 
 SHA: ${commit.sha}
 Author: ${commit.author}
 Date: ${commit.date}` }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "rect",
               {
                 x: 0,
@@ -29653,20 +29742,20 @@ Date: ${commit.date}` }),
                 className: "dsh-gp-graph-row-bg"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("text", { x: textX, y: y + 3.5, fontSize: "12", fill: "var(--fg)", style: { pointerEvents: "none" }, children: subjects.get(commit.sha) ?? commit.subject })
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("text", { x: textX, y: y + 3.5, fontSize: "12", fill: "var(--fg)", style: { pointerEvents: "none" }, children: subjects.get(commit.sha) ?? commit.subject })
           ]
         },
         `n-${commit.sha}`
       )
     );
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("svg", { ref: rootRef, width: graphWidth, height, style: { display: "block", cursor: "default" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("clipPath", { id: lanesClipId, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("rect", { x: lanesCol.x, y: 0, width: lanesCol.width, height }) }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("g", { clipPath: `url(#${lanesClipId})`, children: edges }),
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("svg", { ref: rootRef, width: graphWidth, height, style: { display: "block", cursor: "default" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("clipPath", { id: lanesClipId, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("rect", { x: lanesCol.x, y: 0, width: lanesCol.width, height }) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("g", { clipPath: `url(#${lanesClipId})`, children: edges }),
     rowRows,
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("g", { clipPath: `url(#${lanesClipId})`, children: dots }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("g", { clipPath: `url(#${lanesClipId})`, children: dots }),
     [...branchInfoByRow.entries()].filter(([row]) => inWindow(row)).map(([row, info]) => {
-      return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
         "text",
         {
           x: branchCol.x + branchCol.width / 2,
@@ -29678,7 +29767,7 @@ Date: ${commit.date}` }),
           opacity: info.isTip ? 1 : 0.65,
           style: { cursor: "default", pointerEvents: "none" },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("title", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("title", { children: [
               info.branch,
               info.isTip ? info.isCurrentTip ? " (HEAD)" : " (Tip)" : ""
             ] }),
@@ -29688,7 +29777,7 @@ Date: ${commit.date}` }),
         `branch-${row}`
       );
     }),
-    layout.filter((commit) => inWindow(commit.row)).map((commit) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+    layout.filter((commit) => inWindow(commit.row)).map((commit) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
       "text",
       {
         x: authorCol.x + authorCol.width / 2,
@@ -29699,14 +29788,14 @@ Date: ${commit.date}` }),
         opacity: 0.8,
         style: { cursor: "default", pointerEvents: "none" },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("title", { children: commit.author }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("title", { children: commit.author }),
           authors.get(commit.sha) ?? commit.author
         ]
       },
       `author-${commit.sha}`
     )),
     layout.filter((commit) => inWindow(commit.row)).map((commit) => {
-      return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
         "text",
         {
           x: dateCol.x + dateCol.width / 2,
@@ -29717,7 +29806,7 @@ Date: ${commit.date}` }),
           opacity: 0.8,
           style: { cursor: "default", pointerEvents: "none", fontVariantNumeric: "tabular-nums" },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("title", { children: commit.date }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("title", { children: commit.date }),
             dates.get(commit.sha) ?? formatCommitDate(commit.date)
           ]
         },
@@ -29757,27 +29846,27 @@ var GRAPH_COL_LABEL_KEY = {
   author: "graph.col.author",
   date: "graph.col.date"
 };
-var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(props) {
+var GraphViewComponent = (0, import_react8.memo)(function GraphViewComponent2(props) {
   const { graph, width, layoutMode, branches, path, sessionId, filterBranch, onFilterBranchChange, onClearFilter, onCherryPick, onRevert, onCopyHash } = props;
   ensureStyle();
   const t2 = useT();
   const mode = layoutMode ?? "compact";
-  const [colPrefs, setColPrefs] = (0, import_react7.useState)(() => readGraphColPrefs(mode));
-  const [dragColId, setDragColId] = (0, import_react7.useState)(null);
-  const [dropHint, setDropHint] = (0, import_react7.useState)(null);
-  const resizingRef = (0, import_react7.useRef)(false);
-  (0, import_react7.useEffect)(() => {
+  const [colPrefs, setColPrefs] = (0, import_react8.useState)(() => readGraphColPrefs(mode));
+  const [dragColId, setDragColId] = (0, import_react8.useState)(null);
+  const [dropHint, setDropHint] = (0, import_react8.useState)(null);
+  const resizingRef = (0, import_react8.useRef)(false);
+  (0, import_react8.useEffect)(() => {
     setColPrefs(readGraphColPrefs(mode));
   }, [mode]);
-  const [selected, setSelected] = (0, import_react7.useState)(null);
-  const [contextMenu, setContextMenu] = (0, import_react7.useState)(null);
-  const [searchQuery, setSearchQuery] = (0, import_react7.useState)("");
-  const [selectedBranch, setSelectedBranch] = (0, import_react7.useState)(filterBranch ?? "");
+  const [selected, setSelected] = (0, import_react8.useState)(null);
+  const [contextMenu, setContextMenu] = (0, import_react8.useState)(null);
+  const [searchQuery, setSearchQuery] = (0, import_react8.useState)("");
+  const [selectedBranch, setSelectedBranch] = (0, import_react8.useState)(filterBranch ?? "");
   const activeBranch = onFilterBranchChange ? filterBranch ?? "" : selectedBranch;
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     if (!onFilterBranchChange) setSelectedBranch(filterBranch ?? "");
   }, [filterBranch, onFilterBranchChange]);
-  const handleContextMenu = (0, import_react7.useCallback)((event, commit) => {
+  const handleContextMenu = (0, import_react8.useCallback)((event, commit) => {
     event.preventDefault();
     event.stopPropagation();
     setSelected(commit);
@@ -29787,10 +29876,10 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
       commit
     });
   }, []);
-  const closeContextMenu = (0, import_react7.useCallback)(() => {
+  const closeContextMenu = (0, import_react8.useCallback)(() => {
     setContextMenu(null);
   }, []);
-  const displayCommits = (0, import_react7.useMemo)(() => {
+  const displayCommits = (0, import_react8.useMemo)(() => {
     let list = graph.commits;
     if (activeBranch) {
       list = filterCommitsByBranch(list, graph.tips, activeBranch);
@@ -29806,12 +29895,12 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
     }
     return list;
   }, [graph.commits, graph.tips, activeBranch, searchQuery]);
-  const layout = (0, import_react7.useMemo)(() => layoutGraph(displayCommits), [displayCommits]);
-  const localBranchNames = (0, import_react7.useMemo)(
+  const layout = (0, import_react8.useMemo)(() => layoutGraph(displayCommits), [displayCommits]);
+  const localBranchNames = (0, import_react8.useMemo)(
     () => branches?.local.map((b) => b.name),
     [branches?.local]
   );
-  const onSelect = (0, import_react7.useCallback)((commit) => {
+  const onSelect = (0, import_react8.useCallback)((commit) => {
     setSelected(commit);
     if (path && sessionId) {
       reviewStore.selectCommitAndActivate({
@@ -29827,9 +29916,9 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
   const lanes = Math.max(1, ...layout.map((c2) => c2.lane + 1));
   const lanesWidth = Math.max(52, PAD_LEFT + lanes * LANE_WIDTH + 8);
   const height = PAD_TOP + layout.length * ROW_HEIGHT + 12;
-  const graphBoxRef = (0, import_react7.useRef)(null);
-  const [innerBoxWidth, setInnerBoxWidth] = (0, import_react7.useState)(0);
-  (0, import_react7.useLayoutEffect)(() => {
+  const graphBoxRef = (0, import_react8.useRef)(null);
+  const [innerBoxWidth, setInnerBoxWidth] = (0, import_react8.useState)(0);
+  (0, import_react8.useLayoutEffect)(() => {
     const box = graphBoxRef.current;
     if (!box) return;
     const sync = () => {
@@ -29843,15 +29932,15 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
     return () => ro.disconnect();
   }, []);
   const usableWidth = Math.max(200, innerBoxWidth > 0 ? innerBoxWidth : width - 24);
-  const defaultBranchWidth = (0, import_react7.useMemo)(
+  const defaultBranchWidth = (0, import_react8.useMemo)(
     () => branchColumnWidth(graph.tips, usableWidth),
     [graph.tips, usableWidth]
   );
-  const defaultAuthorWidth = (0, import_react7.useMemo)(
+  const defaultAuthorWidth = (0, import_react8.useMemo)(
     () => authorColumnWidth(layout.map((c2) => c2.author), usableWidth),
     [layout, usableWidth]
   );
-  const colLayout = (0, import_react7.useMemo)(
+  const colLayout = (0, import_react8.useMemo)(
     () => resolveGraphColumnLayout({
       order: colPrefs.order,
       ratios: colPrefs.ratios,
@@ -29866,7 +29955,7 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
     [colPrefs, lanesWidth, defaultBranchWidth, defaultAuthorWidth, usableWidth]
   );
   const graphWidth = colLayout.totalWidth;
-  const startResizeCol = (0, import_react7.useCallback)((colIndex, e) => {
+  const startResizeCol = (0, import_react8.useCallback)((colIndex, e) => {
     e.preventDefault();
     e.stopPropagation();
     resizingRef.current = true;
@@ -29897,21 +29986,21 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
     document.addEventListener("mousemove", onMove);
     document.addEventListener("mouseup", onUp);
   }, [colLayout.columns, mode]);
-  const handleResetCols = (0, import_react7.useCallback)(() => {
+  const handleResetCols = (0, import_react8.useCallback)(() => {
     setColPrefs(resetGraphColPrefs(mode));
   }, [mode]);
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     try {
       localStorage.removeItem("dsh-gp-graph-col-commit");
       localStorage.removeItem("dsh-gp-graph-col-gap");
     } catch {
     }
   }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { padding: "0 8px", position: "relative", width: "100%", boxSizing: "border-box" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-graph-toolbar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-graph-search-wrap", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-graph-search-icon", children: icon("search", 12) }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { padding: "0 8px", position: "relative", width: "100%", boxSizing: "border-box" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-graph-toolbar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-graph-search-wrap", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-graph-search-icon", children: icon("search", 12) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
           "input",
           {
             type: "text",
@@ -29921,7 +30010,7 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
             onChange: (e) => setSearchQuery(e.target.value)
           }
         ),
-        searchQuery ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        searchQuery ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
           "button",
           {
             type: "button",
@@ -29932,7 +30021,7 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
           }
         ) : null
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-graph-branch-select-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-graph-branch-select-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
         "select",
         {
           className: "dsh-gp-graph-branch-select",
@@ -29947,21 +30036,21 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
             if (!val && onClearFilter) onClearFilter();
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "", children: t2("graph.filter.allBranches") }),
-            branches?.local && branches.local.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("optgroup", { label: t2("graph.filter.localBranches"), children: branches.local.map((b) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("option", { value: b.name, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "", children: t2("graph.filter.allBranches") }),
+            branches?.local && branches.local.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("optgroup", { label: t2("graph.filter.localBranches"), children: branches.local.map((b) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("option", { value: b.name, children: [
               b.name,
               b.current ? ` (${t2("badge.current")})` : ""
             ] }, b.name)) }),
-            branches?.remote && branches.remote.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("optgroup", { label: t2("graph.filter.remoteBranches"), children: branches.remote.map((b) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: b.name, children: b.name }, b.name)) })
+            branches?.remote && branches.remote.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("optgroup", { label: t2("graph.filter.remoteBranches"), children: branches.remote.map((b) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: b.name, children: b.name }, b.name)) })
           ]
         }
       ) })
     ] }),
-    activeBranch ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-filter-bar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-filter-ico", children: icon("branch", 12) }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-filter-label", children: t2("graph.filter.label") }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-filter-tag", title: activeBranch, children: activeBranch }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+    activeBranch ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-filter-bar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-filter-ico", children: icon("branch", 12) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-filter-label", children: t2("graph.filter.label") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-filter-tag", title: activeBranch, children: activeBranch }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
         "button",
         {
           type: "button",
@@ -29977,19 +30066,19 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
           },
           children: [
             icon("close", 11),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("graph.filter.clear") })
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t2("graph.filter.clear") })
           ]
         }
       )
     ] }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { ref: graphBoxRef, className: "dsh-gp-graph-wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-col-head-row", style: { width: graphWidth }, children: colLayout.columns.map((col, idx) => {
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { ref: graphBoxRef, className: "dsh-gp-graph-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-col-head-row", style: { width: graphWidth }, children: colLayout.columns.map((col, idx) => {
         const isDragging = dragColId === col.id;
         const isDropBefore = dropHint?.targetId === col.id && !dropHint.after;
         const isDropAfter = dropHint?.targetId === col.id && dropHint.after;
         const cls = `dsh-gp-col-cell${isDragging ? " dragging" : ""}${isDropBefore ? " drop-before" : ""}${isDropAfter ? " drop-after" : ""}`;
         const hasRightHandle = idx < colLayout.columns.length - 1;
-        return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
           "div",
           {
             "data-col-id": col.id,
@@ -30037,8 +30126,8 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
               setDropHint(null);
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-col-label", children: t2(GRAPH_COL_LABEL_KEY[col.id]) }),
-              hasRightHandle ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-col-label", children: t2(GRAPH_COL_LABEL_KEY[col.id]) }),
+              hasRightHandle ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                 "div",
                 {
                   className: "dsh-gp-col-resize",
@@ -30057,7 +30146,7 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
           col.id
         );
       }) }),
-      displayCommits.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-empty", style: { padding: "24px 8px" }, children: t2("graph.filter.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      displayCommits.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-empty", style: { padding: "24px 8px" }, children: t2("graph.filter.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
         GraphSvg,
         {
           layout,
@@ -30071,23 +30160,23 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
         }
       )
     ] }),
-    selected ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-detail", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: selected.subject }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+    selected ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-detail", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: selected.subject }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
         selected.sha,
         " \xB7 ",
         selected.author,
         " \xB7 ",
         selected.date
       ] }),
-      onCherryPick !== void 0 || onRevert !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-detail-actions", children: [
-        onCherryPick !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-gp-btn", onClick: () => onCherryPick(selected.sha), children: t2("op.cherryPick") }) : null,
-        onRevert !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-gp-btn", onClick: () => onRevert(selected.sha), children: t2("op.revert") }) : null
+      onCherryPick !== void 0 || onRevert !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-detail-actions", children: [
+        onCherryPick !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "dsh-gp-btn", onClick: () => onCherryPick(selected.sha), children: t2("op.cherryPick") }) : null,
+        onRevert !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "dsh-gp-btn", onClick: () => onRevert(selected.sha), children: t2("op.revert") }) : null
       ] }) : null
     ] }) : null,
     contextMenu && typeof document !== "undefined" ? (0, import_react_dom2.createPortal)(
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
           "div",
           {
             className: "dsh-gp-menu-backdrop",
@@ -30099,7 +30188,7 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
             }
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-menu", style: { left: contextMenu.x, top: contextMenu.y }, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-menu", style: { left: contextMenu.x, top: contextMenu.y }, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
           "div",
           {
             className: "dsh-gp-menu-item",
@@ -30127,25 +30216,25 @@ var GraphViewComponent = (0, import_react7.memo)(function GraphViewComponent2(pr
 function GitPanel(props) {
   const { path, api, sessionId, onOpenDiff, onRefreshStatus, statusCache, onOpenAiSettings } = props;
   const t2 = useT();
-  const [tab, setTab] = (0, import_react7.useState)("branches");
+  const [tab, setTab] = (0, import_react8.useState)("branches");
   const activeChangesFile = useChangesFile(sessionId);
   const activePreviewFile = usePreviewFile(sessionId);
-  const [branches, setBranches] = (0, import_react7.useState)(null);
-  const branchesRef = (0, import_react7.useRef)(null);
+  const [branches, setBranches] = (0, import_react8.useState)(null);
+  const branchesRef = (0, import_react8.useRef)(null);
   branchesRef.current = branches;
-  const [loading, setLoading] = (0, import_react7.useState)(false);
-  const loadSeq = (0, import_react7.useRef)(0);
-  const pathRef = (0, import_react7.useRef)(path);
+  const [loading, setLoading] = (0, import_react8.useState)(false);
+  const loadSeq = (0, import_react8.useRef)(0);
+  const pathRef = (0, import_react8.useRef)(path);
   pathRef.current = path;
-  const [busy, setBusyState] = (0, import_react7.useState)(() => GLOBAL_GIT_BUSY_MAP.get(path)?.busy ?? false);
-  const [message, setMessageState] = (0, import_react7.useState)(() => GLOBAL_GIT_BUSY_MAP.get(path)?.message ?? null);
-  const [rawErrorOpen, setRawErrorOpen] = (0, import_react7.useState)(false);
-  const [rawCopied, setRawCopied] = (0, import_react7.useState)(false);
-  const [selectedPushRemote, setSelectedPushRemote] = (0, import_react7.useState)(() => {
+  const [busy, setBusyState] = (0, import_react8.useState)(() => GLOBAL_GIT_BUSY_MAP.get(path)?.busy ?? false);
+  const [message, setMessageState] = (0, import_react8.useState)(() => GLOBAL_GIT_BUSY_MAP.get(path)?.message ?? null);
+  const [rawErrorOpen, setRawErrorOpen] = (0, import_react8.useState)(false);
+  const [rawCopied, setRawCopied] = (0, import_react8.useState)(false);
+  const [selectedPushRemote, setSelectedPushRemote] = (0, import_react8.useState)(() => {
     const qf = GLOBAL_GIT_BUSY_MAP.get(path)?.message?.quickFix;
     return qf?.kind === "push-upstream" ? qf.defaultRemote || qf.remotes[0] || "" : "";
   });
-  const [pendingOp, setPendingOpState] = (0, import_react7.useState)(() => GLOBAL_GIT_BUSY_MAP.get(path)?.pendingOp ?? null);
+  const [pendingOp, setPendingOpState] = (0, import_react8.useState)(() => GLOBAL_GIT_BUSY_MAP.get(path)?.pendingOp ?? null);
   const setBusy = (val) => {
     setBusyState(val);
     const cur = GLOBAL_GIT_BUSY_MAP.get(path) || {};
@@ -30166,7 +30255,7 @@ function GitPanel(props) {
     const cur = GLOBAL_GIT_BUSY_MAP.get(path) || {};
     GLOBAL_GIT_BUSY_MAP.set(path, { ...cur, message: msg });
   };
-  const buildErrorMessage = (0, import_react7.useCallback)((error, fallback) => {
+  const buildErrorMessage = (0, import_react8.useCallback)((error, fallback) => {
     const analyzed = analyzeError(error, fallback);
     let quickFix = analyzed.quickFix;
     if (quickFix?.kind === "push-upstream" && quickFix.remotes.length === 0) {
@@ -30194,14 +30283,14 @@ function GitPanel(props) {
       ...quickFix ? { quickFix } : {}
     };
   }, []);
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     if (!message || message.kind !== "ok" || busy || message.showAuthForm) return;
     const timer = setTimeout(() => {
       setMessage(null);
     }, 3e3);
     return () => clearTimeout(timer);
   }, [message, busy]);
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     setGenerating(false);
     setChanges([]);
     setStagedStats({});
@@ -30222,41 +30311,41 @@ function GitPanel(props) {
       }
     }
   }, [path]);
-  const [menu, setMenu] = (0, import_react7.useState)(null);
-  const [menuMode, setMenuMode] = (0, import_react7.useState)("main");
-  const [renameValue, setRenameValue] = (0, import_react7.useState)("");
-  const [commitMsg, setCommitMsg] = (0, import_react7.useState)("");
-  const [fallbackNotes, setFallbackNotes] = (0, import_react7.useState)([]);
-  (0, import_react7.useEffect)(() => {
+  const [menu, setMenu] = (0, import_react8.useState)(null);
+  const [menuMode, setMenuMode] = (0, import_react8.useState)("main");
+  const [renameValue, setRenameValue] = (0, import_react8.useState)("");
+  const [commitMsg, setCommitMsg] = (0, import_react8.useState)("");
+  const [fallbackNotes, setFallbackNotes] = (0, import_react8.useState)([]);
+  (0, import_react8.useEffect)(() => {
     if (pendingOp !== null) setFallbackNotes([]);
   }, [pendingOp]);
-  const [generating, setGenerating] = (0, import_react7.useState)(false);
-  const generateAbortRef = (0, import_react7.useRef)(null);
-  const fallbackCountRef = (0, import_react7.useRef)(0);
-  const commitRef = (0, import_react7.useRef)(null);
-  const appliedHeightRef = (0, import_react7.useRef)(null);
-  const [statusText, setStatusText] = (0, import_react7.useState)("");
-  const [stash, setStash] = (0, import_react7.useState)(null);
-  const [changes, setChanges] = (0, import_react7.useState)([]);
-  const [stagedStats, setStagedStats] = (0, import_react7.useState)({});
-  const [unstagedStats, setUnstagedStats] = (0, import_react7.useState)({});
-  const { conflicts, staged, unstaged } = (0, import_react7.useMemo)(
+  const [generating, setGenerating] = (0, import_react8.useState)(false);
+  const generateAbortRef = (0, import_react8.useRef)(null);
+  const fallbackCountRef = (0, import_react8.useRef)(0);
+  const commitRef = (0, import_react8.useRef)(null);
+  const appliedHeightRef = (0, import_react8.useRef)(null);
+  const [statusText, setStatusText] = (0, import_react8.useState)("");
+  const [stash, setStash] = (0, import_react8.useState)(null);
+  const [changes, setChanges] = (0, import_react8.useState)([]);
+  const [stagedStats, setStagedStats] = (0, import_react8.useState)({});
+  const [unstagedStats, setUnstagedStats] = (0, import_react8.useState)({});
+  const { conflicts, staged, unstaged } = (0, import_react8.useMemo)(
     () => classifyChanges(changes, { stagedStats, unstagedStats }),
     [changes, stagedStats, unstagedStats]
   );
-  const [diffState, setDiffState] = (0, import_react7.useState)(null);
+  const [diffState, setDiffState] = (0, import_react8.useState)(null);
   const isDiffActive = (file, scope) => diffState !== null && diffState.file === file && diffState.scope === scope;
-  const diffStateRef = (0, import_react7.useRef)(diffState);
+  const diffStateRef = (0, import_react8.useRef)(diffState);
   diffStateRef.current = diffState;
-  const [branchSearch, setBranchSearch] = (0, import_react7.useState)("");
-  const [collapsedGroups, setCollapsedGroups] = (0, import_react7.useState)({});
-  const toggleGroup = (0, import_react7.useCallback)((group) => {
+  const [branchSearch, setBranchSearch] = (0, import_react8.useState)("");
+  const [collapsedGroups, setCollapsedGroups] = (0, import_react8.useState)({});
+  const toggleGroup = (0, import_react8.useCallback)((group) => {
     setCollapsedGroups((prev) => ({ ...prev, [group]: !prev[group] }));
   }, []);
-  const [discardTarget, setDiscardTarget] = (0, import_react7.useState)(null);
-  const [discardAllOpen, setDiscardAllOpen] = (0, import_react7.useState)(false);
+  const [discardTarget, setDiscardTarget] = (0, import_react8.useState)(null);
+  const [discardAllOpen, setDiscardAllOpen] = (0, import_react8.useState)(false);
   ensureStyle();
-  (0, import_react7.useLayoutEffect)(() => {
+  (0, import_react8.useLayoutEffect)(() => {
     const el = commitRef.current;
     if (el === null) return;
     if (commitMsg === "") {
@@ -30271,11 +30360,11 @@ function GitPanel(props) {
     el.style.height = next;
     appliedHeightRef.current = next;
   }, [commitMsg]);
-  const loadInFlightRef = (0, import_react7.useRef)(false);
-  const statusInFlightRef = (0, import_react7.useRef)(false);
-  const stashInFlightRef = (0, import_react7.useRef)(false);
-  const lastAutoRefreshRef = (0, import_react7.useRef)(0);
-  const load = (0, import_react7.useCallback)(async (silent = false) => {
+  const loadInFlightRef = (0, import_react8.useRef)(false);
+  const statusInFlightRef = (0, import_react8.useRef)(false);
+  const stashInFlightRef = (0, import_react8.useRef)(false);
+  const lastAutoRefreshRef = (0, import_react8.useRef)(0);
+  const load = (0, import_react8.useCallback)(async (silent = false) => {
     if (!path || loadInFlightRef.current) return;
     loadInFlightRef.current = true;
     const seq = ++loadSeq.current;
@@ -30300,10 +30389,10 @@ function GitPanel(props) {
       loadInFlightRef.current = false;
     }
   }, [path, api]);
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     void load();
   }, [load]);
-  const refreshStatus = (0, import_react7.useCallback)(async () => {
+  const refreshStatus = (0, import_react8.useCallback)(async () => {
     if (!path || statusInFlightRef.current) return;
     statusInFlightRef.current = true;
     try {
@@ -30347,7 +30436,7 @@ function GitPanel(props) {
       statusInFlightRef.current = false;
     }
   }, [path, api]);
-  const refreshStash = (0, import_react7.useCallback)(async () => {
+  const refreshStash = (0, import_react8.useCallback)(async () => {
     if (!path || stashInFlightRef.current) return;
     stashInFlightRef.current = true;
     try {
@@ -30357,7 +30446,7 @@ function GitPanel(props) {
       stashInFlightRef.current = false;
     }
   }, [path, api]);
-  const loadDiff = (0, import_react7.useCallback)(async (file, scope = DEFAULT_DIFF_SCOPE) => {
+  const loadDiff = (0, import_react8.useCallback)(async (file, scope = DEFAULT_DIFF_SCOPE) => {
     if (!path) return;
     if (onOpenDiff !== void 0 && onOpenDiff(file, scope)) {
       if (diffStateRef.current !== null) setDiffState(null);
@@ -30372,25 +30461,25 @@ function GitPanel(props) {
     const result = await api.diffFile(path, file, scope);
     setDiffState({ file, scope, content: result.ok ? result.value.output : tError(result.error?.code, result.error?.message ?? ""), busy: false });
   }, [path, api, onOpenDiff]);
-  const openFileInEditor = (0, import_react7.useCallback)((file) => {
+  const openFileInEditor = (0, import_react8.useCallback)((file) => {
     if (diffStateRef.current !== null) setDiffState(null);
     const sid = sessionId ?? path;
     if (sid && file) reviewStore.selectPreviewFile(sid, file);
   }, [sessionId, path]);
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     void (async () => {
       await refreshStatus();
       await refreshStash();
     })();
   }, [refreshStatus, refreshStash]);
-  const refreshAll = (0, import_react7.useCallback)(async () => {
+  const refreshAll = (0, import_react8.useCallback)(async () => {
     if (!path || busy) return;
     onRefreshStatus?.();
     await load(false);
     await refreshStatus();
     await refreshStash();
   }, [path, busy, onRefreshStatus, load, refreshStatus, refreshStash]);
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     if (!statusCache || !path) return void 0;
     const unsubscribe = statusCache.subscribe(() => {
       if (busy) return;
@@ -30398,7 +30487,7 @@ function GitPanel(props) {
     });
     return unsubscribe;
   }, [statusCache, path, busy, refreshStatus]);
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     if (!path) return void 0;
     const timer = setInterval(() => {
       if (document.visibilityState === "visible" && !busy) {
@@ -30407,7 +30496,7 @@ function GitPanel(props) {
     }, 6e3);
     return () => clearInterval(timer);
   }, [path, busy, refreshStatus]);
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     if (!path) return void 0;
     const onFocus = () => {
       if (document.visibilityState === "visible" && !busy) {
@@ -30423,7 +30512,7 @@ function GitPanel(props) {
       document.removeEventListener("visibilitychange", onFocus);
     };
   }, [path, busy, refreshStatus, refreshStash, load]);
-  const runWrite = (0, import_react7.useCallback)(async (action, extra) => {
+  const runWrite = (0, import_react8.useCallback)(async (action, extra) => {
     if (!path || busy) return;
     setBusy(true);
     setPendingOp(action);
@@ -30471,7 +30560,7 @@ function GitPanel(props) {
     setPendingOp(null);
     setBusy(false);
   }, [path, api, busy, commitMsg, t2, refreshStatus, refreshStash, load, onRefreshStatus, staged.length, buildErrorMessage]);
-  const handleQuickPushUpstream = (0, import_react7.useCallback)(async (remote, branch) => {
+  const handleQuickPushUpstream = (0, import_react8.useCallback)(async (remote, branch) => {
     if (!path || busy || !remote) return;
     setBusy(true);
     setPendingOp("push");
@@ -30496,7 +30585,7 @@ function GitPanel(props) {
     setPendingOp(null);
     setBusy(false);
   }, [path, api, busy, t2, refreshStatus, refreshStash, load, onRefreshStatus, buildErrorMessage]);
-  const handleQuickStash = (0, import_react7.useCallback)(async () => {
+  const handleQuickStash = (0, import_react8.useCallback)(async () => {
     if (!path || busy) return;
     setBusy(true);
     setPendingOp("stash-push");
@@ -30520,13 +30609,13 @@ function GitPanel(props) {
     setPendingOp(null);
     setBusy(false);
   }, [path, api, busy, t2, refreshStatus, refreshStash, load, onRefreshStatus, buildErrorMessage]);
-  const confirmDiscard = (0, import_react7.useCallback)(async () => {
+  const confirmDiscard = (0, import_react8.useCallback)(async () => {
     if (!discardTarget) return;
     const { file, untracked } = discardTarget;
     setDiscardTarget(null);
     await runWrite("discard", `${file}|${untracked ? "untracked" : ""}`);
   }, [discardTarget, runWrite]);
-  const confirmDiscardAll = (0, import_react7.useCallback)(async () => {
+  const confirmDiscardAll = (0, import_react8.useCallback)(async () => {
     if (!path || busy || unstaged.length === 0) return;
     setDiscardAllOpen(false);
     setBusy(true);
@@ -30560,7 +30649,7 @@ function GitPanel(props) {
     setPendingOp(null);
     setBusy(false);
   }, [path, busy, unstaged, t2, api, refreshStatus, refreshStash, load, onRefreshStatus]);
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     if (!discardTarget && !discardAllOpen) return;
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
@@ -30572,7 +30661,7 @@ function GitPanel(props) {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [discardTarget, discardAllOpen]);
-  const runBatchStage = (0, import_react7.useCallback)(async (files, action) => {
+  const runBatchStage = (0, import_react8.useCallback)(async (files, action) => {
     if (!path || busy || files.length === 0) return;
     setBusy(true);
     setPendingOp(action);
@@ -30601,7 +30690,7 @@ function GitPanel(props) {
     setPendingOp(null);
     setBusy(false);
   }, [path, api, busy, t2, refreshStatus, load, onRefreshStatus]);
-  const generateMessage = (0, import_react7.useCallback)(async () => {
+  const generateMessage = (0, import_react8.useCallback)(async () => {
     if (!path || generating || busy) return;
     const target = path;
     const controller = new AbortController();
@@ -30678,13 +30767,13 @@ function GitPanel(props) {
     }
     setGenerating(false);
   }, [path, api, generating, busy, t2]);
-  const cancelGenerate = (0, import_react7.useCallback)(() => {
+  const cancelGenerate = (0, import_react8.useCallback)(() => {
     generateAbortRef.current?.abort();
     generateAbortRef.current = null;
     setGenerating(false);
     setMessage({ text: t2("write.commit.cancelled"), kind: "ok" });
   }, [t2]);
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     const onSwitched = () => {
       void refreshStatus();
       void refreshStash();
@@ -30694,12 +30783,12 @@ function GitPanel(props) {
     return () => window.removeEventListener("dsh-git-panel:switched", onSwitched);
   }, [load, refreshStatus, refreshStash]);
   if (!path) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-head", children: t2("panel.title") }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-empty", children: t2("panel.empty") })
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-head", children: t2("panel.title") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-empty", children: t2("panel.empty") })
     ] });
   }
-  const runOp = (0, import_react7.useCallback)(async (label, op, kind) => {
+  const runOp = (0, import_react8.useCallback)(async (label, op, kind) => {
     setBusy(true);
     setPendingOp(kind ?? label);
     setMessage({ text: t2("panel.running", { label }), kind: "ok" });
@@ -30722,7 +30811,7 @@ function GitPanel(props) {
     return t2("write.stash.drawer", { count: String(stash.files), entries: String(stash.entries) });
   })();
   const pendingOpLabel = pendingOp === "pull" ? t2("op.pulling") : pendingOp === "push" ? t2("op.pushing") : pendingOp === "sync" ? t2("op.syncing") : pendingOp === "fetch" ? t2("op.fetching") : pendingOp !== null ? t2("panel.running", { label: pendingOp }) : null;
-  const openMenu = (0, import_react7.useCallback)((event, row, isRemote) => {
+  const openMenu = (0, import_react8.useCallback)((event, row, isRemote) => {
     const pos = toFixedMenuPos(event.clientX, event.clientY, 190, 240);
     setMenu({
       ...pos,
@@ -30733,14 +30822,14 @@ function GitPanel(props) {
     setMenuMode("main");
     setRenameValue(row.name);
   }, [branches?.current]);
-  const activateLocal = (0, import_react7.useCallback)((branch) => {
+  const activateLocal = (0, import_react8.useCallback)((branch) => {
     if (branch === branches?.current) {
       void runOp(t2("op.pull"), () => api.pull(path), "pull");
     } else {
       void runOp(t2("op.switch"), () => api.switchBranch(path, branch));
     }
   }, [branches?.current, runOp, api, path]);
-  const activateRemote = (0, import_react7.useCallback)((branch) => {
+  const activateRemote = (0, import_react8.useCallback)((branch) => {
     void runOp(t2("op.checkout"), () => api.switchBranch(path, branch));
   }, [runOp, api, path]);
   const closeMenu = () => setMenu(null);
@@ -30780,28 +30869,28 @@ function GitPanel(props) {
     // diff 的容器只在 changes 非空时才渲染，因此判据必须同时要求 changes 非空：
     // 只看 diffState 时，任何「diff 打开、清单变空」的时序都会留下一个既没有
     // diff、也没有分支列表的白屏面板。
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `dsh-gp${diffState !== null && changes.length > 0 ? " has-diff" : ""}`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("panel.title") }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { style: { color: "var(--muted)", fontWeight: 400, fontSize: 11 }, children: repoName }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "spacer" }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "dsh-gp-btn", disabled: loading || busy, onClick: () => void refreshAll(), title: t2("op.refresh"), children: loading || busy ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-spinner", role: "status", "aria-label": busy && pendingOp === "pull" ? t2("op.pulling") : t2("op.refresh") }) : icon("refresh", 13) })
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `dsh-gp${diffState !== null && changes.length > 0 ? " has-diff" : ""}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t2("panel.title") }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: { color: "var(--muted)", fontWeight: 400, fontSize: 11 }, children: repoName }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "spacer" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { className: "dsh-gp-btn", disabled: loading || busy, onClick: () => void refreshAll(), title: t2("op.refresh"), children: loading || busy ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-spinner", role: "status", "aria-label": busy && pendingOp === "pull" ? t2("op.pulling") : t2("op.refresh") }) : icon("refresh", 13) })
       ] }),
-      busy ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-progress", role: "progressbar", "aria-label": pendingOpLabel ?? t2("op.refresh") }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-tabs", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: `dsh-gp-tab${tab === "branches" ? " active" : ""}`, onClick: () => {
+      busy ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-progress", role: "progressbar", "aria-label": pendingOpLabel ?? t2("op.refresh") }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-tabs", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: `dsh-gp-tab${tab === "branches" ? " active" : ""}`, onClick: () => {
           setDiffState(null);
           setTab("branches");
         }, children: t2("tab.branches") }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: `dsh-gp-tab${tab === "files" ? " active" : ""}`, onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: `dsh-gp-tab${tab === "files" ? " active" : ""}`, onClick: () => {
           setDiffState(null);
           setTab("files");
         }, children: t2("tab.files") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-write", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-write-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-input-wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-write", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-write-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-input-wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "textarea",
               {
                 ref: commitRef,
@@ -30818,7 +30907,7 @@ function GitPanel(props) {
                 }
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "button",
               {
                 type: "button",
@@ -30829,14 +30918,14 @@ function GitPanel(props) {
                 onClick: () => {
                   generating ? cancelGenerate() : void generateMessage();
                 },
-                children: generating ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-gen-spin", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-spinner", role: "status", "aria-label": t2("write.commit.generating") }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-gen-cancel", "aria-hidden": "true", children: icon("close", 13) })
+                children: generating ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-gen-spin", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-spinner", role: "status", "aria-label": t2("write.commit.generating") }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-gen-cancel", "aria-hidden": "true", children: icon("close", 13) })
                 ] }) : icon("sparkles", 13)
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "button",
             {
               className: "dsh-gp-btn",
@@ -30845,35 +30934,35 @@ function GitPanel(props) {
               children: t2("write.commit")
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "button",
             {
               className: "dsh-gp-btn",
               disabled: busy,
               onClick: () => void runWrite("push"),
-              children: pendingOp === "push" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-spinner" }),
+              children: pendingOp === "push" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-spinner" }),
                 " ",
                 t2("op.pushing")
               ] }) : t2("write.push")
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "button",
             {
               className: "dsh-gp-btn",
               disabled: busy,
               onClick: () => void runWrite("sync"),
-              children: pendingOp === "sync" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-spinner" }),
+              children: pendingOp === "sync" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-spinner" }),
                 " ",
                 t2("op.syncing")
               ] }) : t2("write.sync")
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-write-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-write-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "button",
             {
               className: "dsh-gp-btn",
@@ -30883,7 +30972,7 @@ function GitPanel(props) {
               children: t2("write.stash")
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "button",
             {
               className: "dsh-gp-btn",
@@ -30893,7 +30982,7 @@ function GitPanel(props) {
               children: t2("write.stashPop")
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "button",
             {
               className: "dsh-gp-btn",
@@ -30906,33 +30995,33 @@ function GitPanel(props) {
               children: t2("write.status")
             }
           ),
-          drawerSummary !== "" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-write-status", ...tipProps(drawerSummary), children: drawerSummary }) : null
+          drawerSummary !== "" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-write-status", ...tipProps(drawerSummary), children: drawerSummary }) : null
         ] }),
         (() => {
           if (changes.length === 0) return null;
-          return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-changes", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-changes-title", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
+          return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-changes", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-changes-title", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
               t2("changes.title"),
               " (",
               changes.length,
               ")"
             ] }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-changes-groups", children: [
-              conflicts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-conflict-banner", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-changes-groups", children: [
+              conflicts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-conflict-banner", children: [
                 icon("conflict", 13),
                 " ",
                 t2("changes.conflicts", { count: String(conflicts.length) })
               ] }) : null,
-              conflicts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-changes-group", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              conflicts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-changes-group", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                   "div",
                   {
                     className: "dsh-gp-changes-group-head",
                     style: { color: "var(--danger)" },
                     onClick: () => toggleGroup("conflicts"),
-                    children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-group-title", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-group-chevron", children: icon(collapsedGroups["conflicts"] ? "chevronRight" : "chevronDown", 11) }),
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
+                    children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-group-title", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-group-chevron", children: icon(collapsedGroups["conflicts"] ? "chevronRight" : "chevronDown", 11) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
                         t2("changes.conflictsGroup"),
                         " (",
                         conflicts.length,
@@ -30941,12 +31030,12 @@ function GitPanel(props) {
                     ] })
                   }
                 ),
-                !collapsedGroups["conflicts"] ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-changes-list", children: conflicts.map((c2) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `dsh-gp-changes-item${isDiffActive(c2.file, "worktree") ? " active" : ""}`, onClick: () => void loadDiff(c2.file, "worktree"), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ChangeBadge, { code: c2.code }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-changes-file", title: c2.file, children: c2.file }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(FileStats, { insertions: c2.insertions, deletions: c2.deletions }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-changes-spacer" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                !collapsedGroups["conflicts"] ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-changes-list", children: conflicts.map((c2) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `dsh-gp-changes-item${isDiffActive(c2.file, "worktree") ? " active" : ""}`, onClick: () => void loadDiff(c2.file, "worktree"), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ChangeBadge, { code: c2.code }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-changes-file", title: c2.file, children: c2.file }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(FileStats, { insertions: c2.insertions, deletions: c2.deletions }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-changes-spacer" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                     RowAction,
                     {
                       icon: "edit",
@@ -30959,23 +31048,23 @@ function GitPanel(props) {
                   )
                 ] }, c2.file)) }) : null
               ] }) : null,
-              staged.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-changes-group", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+              staged.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-changes-group", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
                   "div",
                   {
                     className: "dsh-gp-changes-group-head",
                     onClick: () => toggleGroup("staged"),
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-group-title", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-group-chevron", children: icon(collapsedGroups["staged"] ? "chevronRight" : "chevronDown", 11) }),
-                        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-group-title", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-group-chevron", children: icon(collapsedGroups["staged"] ? "chevronRight" : "chevronDown", 11) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
                           t2("changes.staged"),
                           " (",
                           staged.length,
                           ")"
                         ] })
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-group-actions", onClick: (e) => e.stopPropagation(), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-group-actions", onClick: (e) => e.stopPropagation(), children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                         RowAction,
                         {
                           icon: "minus",
@@ -30989,12 +31078,12 @@ function GitPanel(props) {
                     ]
                   }
                 ),
-                !collapsedGroups["staged"] ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-changes-list", children: staged.map((c2) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `dsh-gp-changes-item${isDiffActive(c2.file, "staged") ? " active" : ""}`, onClick: () => void loadDiff(c2.file, "staged"), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ChangeBadge, { code: c2.code }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-changes-file", title: c2.file, children: c2.file }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(FileStats, { insertions: c2.insertions, deletions: c2.deletions }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-changes-spacer" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                !collapsedGroups["staged"] ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-changes-list", children: staged.map((c2) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `dsh-gp-changes-item${isDiffActive(c2.file, "staged") ? " active" : ""}`, onClick: () => void loadDiff(c2.file, "staged"), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ChangeBadge, { code: c2.code }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-changes-file", title: c2.file, children: c2.file }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(FileStats, { insertions: c2.insertions, deletions: c2.deletions }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-changes-spacer" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                     RowAction,
                     {
                       icon: "copy",
@@ -31009,7 +31098,7 @@ function GitPanel(props) {
                       }
                     }
                   ),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                     RowAction,
                     {
                       icon: "edit",
@@ -31020,7 +31109,7 @@ function GitPanel(props) {
                       }
                     }
                   ),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                     RowAction,
                     {
                       icon: "minus",
@@ -31033,24 +31122,24 @@ function GitPanel(props) {
                   )
                 ] }, c2.file)) }) : null
               ] }) : null,
-              unstaged.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-changes-group", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+              unstaged.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-changes-group", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
                   "div",
                   {
                     className: "dsh-gp-changes-group-head",
                     onClick: () => toggleGroup("unstaged"),
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-group-title", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-group-chevron", children: icon(collapsedGroups["unstaged"] ? "chevronRight" : "chevronDown", 11) }),
-                        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-group-title", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-group-chevron", children: icon(collapsedGroups["unstaged"] ? "chevronRight" : "chevronDown", 11) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
                           t2("changes.unstaged"),
                           " (",
                           unstaged.length,
                           ")"
                         ] })
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-group-actions", onClick: (e) => e.stopPropagation(), children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-group-actions", onClick: (e) => e.stopPropagation(), children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                           RowAction,
                           {
                             icon: "plus",
@@ -31061,7 +31150,7 @@ function GitPanel(props) {
                             }
                           }
                         ),
-                        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                           RowAction,
                           {
                             icon: "undo",
@@ -31077,17 +31166,17 @@ function GitPanel(props) {
                     ]
                   }
                 ),
-                !collapsedGroups["unstaged"] ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-changes-list", children: unstaged.map((c2) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                !collapsedGroups["unstaged"] ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-changes-list", children: unstaged.map((c2) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
                   "div",
                   {
                     className: `dsh-gp-changes-item${isDiffActive(c2.file, "unstaged") ? " active" : ""}`,
                     onClick: () => void loadDiff(c2.file, "unstaged"),
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ChangeBadge, { code: c2.code }),
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-changes-file", title: c2.file, children: c2.file }),
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(FileStats, { insertions: c2.insertions, deletions: c2.deletions }),
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-changes-spacer" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ChangeBadge, { code: c2.code }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-changes-file", title: c2.file, children: c2.file }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(FileStats, { insertions: c2.insertions, deletions: c2.deletions }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-changes-spacer" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                         RowAction,
                         {
                           icon: "copy",
@@ -31102,7 +31191,7 @@ function GitPanel(props) {
                           }
                         }
                       ),
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                         RowAction,
                         {
                           icon: "edit",
@@ -31113,7 +31202,7 @@ function GitPanel(props) {
                           }
                         }
                       ),
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                         RowAction,
                         {
                           icon: "plus",
@@ -31124,7 +31213,7 @@ function GitPanel(props) {
                           }
                         }
                       ),
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                         RowAction,
                         {
                           icon: "undo",
@@ -31142,14 +31231,14 @@ function GitPanel(props) {
                 )) }) : null
               ] }) : null
             ] }),
-            diffState !== null ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-changes-diff", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-changes-head", style: { display: "flex", alignItems: "center", gap: 6 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: [
+            diffState !== null ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-changes-diff", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-changes-head", style: { display: "flex", alignItems: "center", gap: 6 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: [
                   t2("changes.diff"),
                   ": ",
                   diffState.file
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                   "button",
                   {
                     type: "button",
@@ -31160,7 +31249,7 @@ function GitPanel(props) {
                   }
                 )
               ] }),
-              diffState.busy ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-changes-empty", children: "\u2026" }) : diffState.content === "" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-changes-empty", children: t2("changes.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-changes-pre", children: (() => {
+              diffState.busy ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-changes-empty", children: "\u2026" }) : diffState.content === "" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-changes-empty", children: t2("changes.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-changes-pre", children: (() => {
                 let oldNum = 0;
                 let newNum = 0;
                 return diffState.content.slice(0, 3e4).split("\n").map((line, idx) => {
@@ -31184,9 +31273,9 @@ function GitPanel(props) {
                     numStr = String(newNum++);
                     oldNum++;
                   }
-                  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `dsh-gp-diff-line ${kind}`, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-diff-line-num", children: numStr }),
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-diff-line-text", children: line || " " })
+                  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `dsh-gp-diff-line ${kind}`, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-diff-line-num", children: numStr }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-diff-line-text", children: line || " " })
                   ] }, idx);
                 });
               })() })
@@ -31194,16 +31283,16 @@ function GitPanel(props) {
           ] });
         })()
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-body", children: [
-        loading && !branches ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-empty", children: t2("loading") }) : null,
-        !loading && message && !branches ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-warn", children: message.text }) : null,
-        message && branches ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `dsh-gp-msg ${message.kind}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-msg-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dsh-gp-msg-text", children: [
-              busy ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-spinner", "aria-hidden": "true" }) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: message.text })
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-body", children: [
+        loading && !branches ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-empty", children: t2("loading") }) : null,
+        !loading && message && !branches ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-warn", children: message.text }) : null,
+        message && branches ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `dsh-gp-msg ${message.kind}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-msg-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "dsh-gp-msg-text", children: [
+              busy ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-spinner", "aria-hidden": "true" }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: message.text })
             ] }),
-            busy ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            busy ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
               "button",
               {
                 type: "button",
@@ -31218,10 +31307,10 @@ function GitPanel(props) {
                 },
                 children: [
                   icon("close", 12),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("menu.cancel") })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t2("menu.cancel") })
                 ]
               }
-            ) : message.kind === "err" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            ) : message.kind === "err" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "button",
               {
                 type: "button",
@@ -31233,25 +31322,25 @@ function GitPanel(props) {
               }
             ) : null
           ] }),
-          !busy && message.kind === "err" && (message.quickFix || message.raw) ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-msg-actions", children: [
+          !busy && message.kind === "err" && (message.quickFix || message.raw) ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-msg-actions", children: [
             message.quickFix?.kind === "push-upstream" && message.quickFix.remotes.length > 0 ? (() => {
               const qf = message.quickFix;
               const chosen = qf.remotes.includes(selectedPushRemote) ? selectedPushRemote : qf.defaultRemote || qf.remotes[0] || "";
-              return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-                qf.remotes.length >= 2 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-msg-remote-label", children: t2("err.targetRemote") }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+                qf.remotes.length >= 2 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-msg-remote-label", children: t2("err.targetRemote") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                     "select",
                     {
                       className: "dsh-gp-msg-select",
                       "aria-label": t2("err.targetRemote"),
                       value: chosen,
                       onChange: (e) => setSelectedPushRemote(e.target.value),
-                      children: qf.remotes.map((r) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: r, children: r }, r))
+                      children: qf.remotes.map((r) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: r, children: r }, r))
                     }
                   )
                 ] }) : null,
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
                   "button",
                   {
                     type: "button",
@@ -31259,13 +31348,13 @@ function GitPanel(props) {
                     onClick: () => void handleQuickPushUpstream(chosen, qf.branch),
                     children: [
                       icon("arrowUp", 12),
-                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: qf.remotes.length === 1 ? t2("err.fixPushUpstreamTo", { remote: chosen }) : t2("err.fixPushUpstream") })
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: qf.remotes.length === 1 ? t2("err.fixPushUpstreamTo", { remote: chosen }) : t2("err.fixPushUpstream") })
                     ]
                   }
                 )
               ] });
             })() : null,
-            message.quickFix?.kind === "sync-before-push" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            message.quickFix?.kind === "sync-before-push" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
               "button",
               {
                 type: "button",
@@ -31273,11 +31362,11 @@ function GitPanel(props) {
                 onClick: () => void runWrite("sync"),
                 children: [
                   icon("sync", 12),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("err.fixSyncBeforePush") })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t2("err.fixSyncBeforePush") })
                 ]
               }
             ) : null,
-            message.quickFix?.kind === "stash-changes" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            message.quickFix?.kind === "stash-changes" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
               "button",
               {
                 type: "button",
@@ -31285,11 +31374,11 @@ function GitPanel(props) {
                 onClick: () => void handleQuickStash(),
                 children: [
                   icon("save", 12),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("err.fixStashChanges") })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t2("err.fixStashChanges") })
                 ]
               }
             ) : null,
-            message.quickFix?.kind === "view-conflicts" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            message.quickFix?.kind === "view-conflicts" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
               "button",
               {
                 type: "button",
@@ -31305,11 +31394,11 @@ function GitPanel(props) {
                 },
                 children: [
                   icon("conflict", 12),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("err.fixViewConflicts") })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t2("err.fixViewConflicts") })
                 ]
               }
             ) : null,
-            message.raw ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            message.raw ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
               "button",
               {
                 type: "button",
@@ -31318,15 +31407,15 @@ function GitPanel(props) {
                 onClick: () => setRawErrorOpen((prev) => !prev),
                 children: [
                   icon(rawErrorOpen ? "chevronDown" : "chevronRight", 11),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2(rawErrorOpen ? "err.hideRaw" : "err.showRaw") })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t2(rawErrorOpen ? "err.hideRaw" : "err.showRaw") })
                 ]
               }
             ) : null
           ] }) : null,
-          !busy && message.kind === "err" && message.raw && rawErrorOpen ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-msg-raw-wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-msg-raw-head", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Git stderr" }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+          !busy && message.kind === "err" && message.raw && rawErrorOpen ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-msg-raw-wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-msg-raw-head", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "Git stderr" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -31340,15 +31429,15 @@ function GitPanel(props) {
                   },
                   children: [
                     icon(rawCopied ? "check" : "copy", 11),
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2(rawCopied ? "err.copiedRaw" : "err.copyRaw") })
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t2(rawCopied ? "err.copiedRaw" : "err.copyRaw") })
                   ]
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("pre", { className: "dsh-gp-msg-raw", children: message.raw })
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("pre", { className: "dsh-gp-msg-raw", children: message.raw })
           ] }) : null,
-          fallbackNotes.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-fallbacks", children: fallbackNotes.map((note, i) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-fallback", title: note.detail ?? note.text, children: note.text }, i)) }) : null,
-          message.showAuthForm ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: {
+          fallbackNotes.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-fallbacks", children: fallbackNotes.map((note, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-fallback", title: note.detail ?? note.text, children: note.text }, i)) }) : null,
+          message.showAuthForm ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: {
             background: "rgba(128,128,128,0.12)",
             padding: 8,
             borderRadius: 6,
@@ -31357,11 +31446,11 @@ function GitPanel(props) {
             gap: 6,
             marginTop: 4
           }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 5, fontWeight: 600, fontSize: 11 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 5, fontWeight: 600, fontSize: 11 }, children: [
               icon("key", 13),
               t2("auth.title")
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "input",
               {
                 id: "dsh-git-auth-user",
@@ -31370,7 +31459,7 @@ function GitPanel(props) {
                 defaultValue: "jaden.tang"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "input",
               {
                 id: "dsh-git-auth-pass",
@@ -31379,8 +31468,8 @@ function GitPanel(props) {
                 placeholder: t2("auth.passwordPlaceholder")
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", gap: 6, justifyContent: "flex-end", marginTop: 2 }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", gap: 6, justifyContent: "flex-end", marginTop: 2 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -31408,7 +31497,7 @@ function GitPanel(props) {
                   ]
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                 "button",
                 {
                   type: "button",
@@ -31420,8 +31509,8 @@ function GitPanel(props) {
             ] })
           ] }) : null
         ] }) : null,
-        tab === "branches" && branches ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        tab === "branches" && branches ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "input",
             {
               className: "dsh-gp-branch-search",
@@ -31435,15 +31524,15 @@ function GitPanel(props) {
             const match = (name) => q === "" || name.toLowerCase().includes(q);
             const localFiltered = branches.local.filter((r) => match(r.name) || r.subject && r.subject.toLowerCase().includes(q));
             const remoteFiltered = branches.remote.filter((r) => match(r.name) || r.subject && r.subject.toLowerCase().includes(q));
-            return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-section", children: [
+            return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-section", children: [
                 t2("section.local"),
                 " (",
                 localFiltered.length,
                 ")"
               ] }),
-              localFiltered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-empty", children: t2("empty.local") }) : null,
-              localFiltered.map((row) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              localFiltered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-empty", children: t2("empty.local") }) : null,
+              localFiltered.map((row) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                 BranchRowView,
                 {
                   row,
@@ -31460,14 +31549,14 @@ function GitPanel(props) {
                 },
                 row.name
               )),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-section", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-section", children: [
                 t2("section.remote"),
                 " (",
                 remoteFiltered.length,
                 ")"
               ] }),
-              remoteFiltered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-empty", children: t2("empty.remote") }) : null,
-              remoteFiltered.map((row) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              remoteFiltered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-empty", children: t2("empty.remote") }) : null,
+              remoteFiltered.map((row) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                 BranchRowView,
                 {
                   row,
@@ -31485,9 +31574,9 @@ function GitPanel(props) {
               ))
             ] });
           })(),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { padding: 8 }, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "dsh-gp-btn", disabled: busy, onClick: () => void runOp(t2("fetch.all"), () => api.fetchAll(path), "fetch"), children: t2("fetch.all") }) })
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { style: { padding: 8 }, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { className: "dsh-gp-btn", disabled: busy, onClick: () => void runOp(t2("fetch.all"), () => api.fetchAll(path), "fetch"), children: t2("fetch.all") }) })
         ] }) : null,
-        tab === "files" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        tab === "files" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
           FileTreeTab,
           {
             cwd: path,
@@ -31499,8 +31588,8 @@ function GitPanel(props) {
         ) : null
       ] }),
       menu && typeof document !== "undefined" ? (0, import_react_dom2.createPortal)(
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "div",
             {
               className: "dsh-gp-menu-backdrop",
@@ -31512,9 +31601,9 @@ function GitPanel(props) {
               }
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-menu", style: { left: menu.x, top: menu.y }, children: menuMode === "rename" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-menu-title", children: t2("menu.title.rename", { name: menu.row.name }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-menu", style: { left: menu.x, top: menu.y }, children: menuMode === "rename" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-menu-title", children: t2("menu.title.rename", { name: menu.row.name }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "input",
               {
                 className: "dsh-gp-menu-input",
@@ -31527,14 +31616,14 @@ function GitPanel(props) {
                 }
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-menu-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "dsh-gp-btn", onClick: () => void confirmRename(), children: t2("menu.confirm") }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "dsh-gp-btn", onClick: () => setMenuMode("main"), children: t2("menu.cancel") })
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-menu-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { className: "dsh-gp-btn", onClick: () => void confirmRename(), children: t2("menu.confirm") }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { className: "dsh-gp-btn", onClick: () => setMenuMode("main"), children: t2("menu.cancel") })
             ] })
-          ] }) : menuMode === "confirm-delete" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-menu-title", children: menu.isRemote ? t2("menu.title.deleteRemote", { name: menu.row.name }) : t2("menu.title.delete", { name: menu.row.name }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-menu-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          ] }) : menuMode === "confirm-delete" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-menu-title", children: menu.isRemote ? t2("menu.title.deleteRemote", { name: menu.row.name }) : t2("menu.title.delete", { name: menu.row.name }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-menu-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                 "button",
                 {
                   className: "dsh-gp-btn",
@@ -31543,10 +31632,10 @@ function GitPanel(props) {
                   children: t2("menu.delete")
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "dsh-gp-btn", onClick: () => setMenuMode("main"), children: t2("menu.cancel") })
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { className: "dsh-gp-btn", onClick: () => setMenuMode("main"), children: t2("menu.cancel") })
             ] })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-            !menu.isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+            !menu.isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "div",
               {
                 className: `dsh-gp-menu-item ${busy ? "disabled" : ""}`,
@@ -31562,20 +31651,20 @@ function GitPanel(props) {
                     void runOp(t2("op.switch"), () => api.switchBranch(path, targetBranch));
                   }
                 },
-                children: busy ? t2("menu.busySyncing") : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+                children: busy ? t2("menu.busySyncing") : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
                   menuIcon("branch"),
                   menu.isRemote ? t2("menu.checkout") : t2("menu.switch")
                 ] })
               }
             ) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-menu-item", onClick: () => {
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-menu-item", onClick: () => {
               if (navigator?.clipboard?.writeText) {
                 void navigator.clipboard.writeText(menu.row.name);
                 setMessage({ text: `${t2("menu.copyName.done")}: ${menu.row.name}`, kind: "ok" });
               }
               closeMenu();
             }, children: t2("menu.copyName") }),
-            menu.isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            menu.isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "div",
               {
                 className: `dsh-gp-menu-item ${busy ? "disabled" : ""}`,
@@ -31585,17 +31674,17 @@ function GitPanel(props) {
                   closeMenu();
                   void runOp(t2("op.pull"), () => api.pull(path), "pull");
                 },
-                children: busy && pendingOp === "pull" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-spinner" }),
+                children: busy && pendingOp === "pull" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-spinner" }),
                   " ",
                   t2("op.pulling")
-                ] }) : busy ? t2("menu.busySyncing") : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+                ] }) : busy ? t2("menu.busySyncing") : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
                   menuIcon("arrowDown"),
                   t2("menu.pull")
                 ] })
               }
             ) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "div",
               {
                 className: `dsh-gp-menu-item ${busy ? "disabled" : ""}`,
@@ -31605,26 +31694,26 @@ function GitPanel(props) {
                   closeMenu();
                   void runOp(t2("fetch.all"), () => api.fetchAll(path), "fetch");
                 },
-                children: busy && pendingOp === "fetch" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-gp-spinner" }),
+                children: busy && pendingOp === "fetch" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-gp-spinner" }),
                   " ",
                   t2("op.fetching")
-                ] }) : busy ? t2("menu.busySyncing") : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+                ] }) : busy ? t2("menu.busySyncing") : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
                   menuIcon("fetch"),
                   t2("menu.fetchAll")
                 ] })
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-menu-item", onClick: () => setMenuMode("rename"), children: t2("menu.rename") }),
-            !menu.isCurrent && !menu.isRemote ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-menu-item danger", onClick: () => setMenuMode("confirm-delete"), children: t2("menu.delete") }) : null,
-            menu.isRemote ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-menu-item danger", onClick: () => setMenuMode("confirm-delete"), children: t2("menu.deleteRemote") }) : null,
-            !menu.isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-gp-menu-item", onClick: () => void mergeInto(), children: t2("menu.merge") }) : null
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-menu-item", onClick: () => setMenuMode("rename"), children: t2("menu.rename") }),
+            !menu.isCurrent && !menu.isRemote ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-menu-item danger", onClick: () => setMenuMode("confirm-delete"), children: t2("menu.delete") }) : null,
+            menu.isRemote ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-menu-item danger", onClick: () => setMenuMode("confirm-delete"), children: t2("menu.deleteRemote") }) : null,
+            !menu.isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-gp-menu-item", onClick: () => void mergeInto(), children: t2("menu.merge") }) : null
           ] }) })
         ] }),
         document.body
       ) : null,
       discardTarget && typeof document !== "undefined" ? (0, import_react_dom2.createPortal)(
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
           "div",
           {
             className: "dsh-gp-modal-backdrop",
@@ -31632,7 +31721,7 @@ function GitPanel(props) {
             onKeyDown: (event) => {
               if (event.key === "Enter") void confirmDiscard();
             },
-            children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
               "div",
               {
                 className: "dsh-gp-modal",
@@ -31642,13 +31731,13 @@ function GitPanel(props) {
                 "aria-describedby": "dsh-gp-discard-desc",
                 onClick: (event) => event.stopPropagation(),
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { id: "dsh-gp-discard-title", className: "dsh-gp-modal-title", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { style: { color: "var(--danger)", display: "inline-flex" }, children: icon("undo", 15) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("changes.discard") })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { id: "dsh-gp-discard-title", className: "dsh-gp-modal-title", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: { color: "var(--danger)", display: "inline-flex" }, children: icon("undo", 15) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t2("changes.discard") })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { id: "dsh-gp-discard-desc", className: "dsh-gp-modal-desc", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t2("changes.discardConfirm", { file: discardTarget.file }) }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-modal-actions", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { id: "dsh-gp-discard-desc", className: "dsh-gp-modal-desc", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { children: t2("changes.discardConfirm", { file: discardTarget.file }) }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-modal-actions", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                       "button",
                       {
                         type: "button",
@@ -31657,7 +31746,7 @@ function GitPanel(props) {
                         children: t2("menu.cancel")
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                       "button",
                       {
                         type: "button",
@@ -31676,7 +31765,7 @@ function GitPanel(props) {
         document.body
       ) : null,
       discardAllOpen && typeof document !== "undefined" ? (0, import_react_dom2.createPortal)(
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
           "div",
           {
             className: "dsh-gp-modal-backdrop",
@@ -31684,7 +31773,7 @@ function GitPanel(props) {
             onKeyDown: (event) => {
               if (event.key === "Enter") void confirmDiscardAll();
             },
-            children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
               "div",
               {
                 className: "dsh-gp-modal",
@@ -31694,13 +31783,13 @@ function GitPanel(props) {
                 "aria-describedby": "dsh-gp-discard-all-desc",
                 onClick: (event) => event.stopPropagation(),
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { id: "dsh-gp-discard-all-title", className: "dsh-gp-modal-title", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { style: { color: "var(--danger)", display: "inline-flex" }, children: icon("undo", 15) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t2("changes.discardAll") })
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { id: "dsh-gp-discard-all-title", className: "dsh-gp-modal-title", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: { color: "var(--danger)", display: "inline-flex" }, children: icon("undo", 15) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t2("changes.discardAll") })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { id: "dsh-gp-discard-all-desc", className: "dsh-gp-modal-desc", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t2("changes.discardAllConfirm", { count: String(unstaged.length) }) }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-gp-modal-actions", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { id: "dsh-gp-discard-all-desc", className: "dsh-gp-modal-desc", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { children: t2("changes.discardAllConfirm", { count: String(unstaged.length) }) }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-gp-modal-actions", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                       "button",
                       {
                         type: "button",
@@ -31709,7 +31798,7 @@ function GitPanel(props) {
                         children: t2("menu.cancel")
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                       "button",
                       {
                         type: "button",
@@ -31732,21 +31821,21 @@ function GitPanel(props) {
 }
 
 // src/client/RepoScanModal.tsx
-var import_react8 = __toESM(require_react(), 1);
+var import_react9 = __toESM(require_react(), 1);
 var import_react_dom3 = __toESM(require_react_dom(), 1);
-var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
 function RepoScanModal(props) {
   const { open, api, defaultDir, onClose, onImported } = props;
   const t2 = useT();
-  const [dirInput, setDirInput] = (0, import_react8.useState)("");
-  const [scannedRoot, setScannedRoot] = (0, import_react8.useState)("");
-  const [repos, setRepos] = (0, import_react8.useState)([]);
-  const [selected, setSelected] = (0, import_react8.useState)(() => /* @__PURE__ */ new Set());
-  const [scanning, setScanning] = (0, import_react8.useState)(false);
-  const [importing, setImporting] = (0, import_react8.useState)(false);
-  const [filter, setFilter] = (0, import_react8.useState)("");
-  const [error, setError] = (0, import_react8.useState)(null);
-  (0, import_react8.useEffect)(() => {
+  const [dirInput, setDirInput] = (0, import_react9.useState)("");
+  const [scannedRoot, setScannedRoot] = (0, import_react9.useState)("");
+  const [repos, setRepos] = (0, import_react9.useState)([]);
+  const [selected, setSelected] = (0, import_react9.useState)(() => /* @__PURE__ */ new Set());
+  const [scanning, setScanning] = (0, import_react9.useState)(false);
+  const [importing, setImporting] = (0, import_react9.useState)(false);
+  const [filter, setFilter] = (0, import_react9.useState)("");
+  const [error, setError] = (0, import_react9.useState)(null);
+  (0, import_react9.useEffect)(() => {
     if (!open) return;
     setError(null);
     setFilter("");
@@ -31807,18 +31896,18 @@ function RepoScanModal(props) {
     onClose();
   };
   return (0, import_react_dom3.createPortal)(
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "gp-modal-backdrop", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "gp-modal", onClick: (e) => e.stopPropagation(), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "gp-modal-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 600 }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gp-modal-backdrop", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-modal", onClick: (e) => e.stopPropagation(), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-modal-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 600 }, children: [
           icon("folder", 15),
           " ",
           t2("scan.title")
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "gp-icon-btn", onClick: onClose, children: icon("close", 14) })
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "gp-icon-btn", onClick: onClose, children: icon("close", 14) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "gp-modal-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", gap: 6, marginBottom: 10 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-modal-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", gap: 6, marginBottom: 10 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
             "input",
             {
               className: "gp-path-input",
@@ -31830,7 +31919,7 @@ function RepoScanModal(props) {
               }
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
             "button",
             {
               type: "button",
@@ -31840,7 +31929,7 @@ function RepoScanModal(props) {
               children: scanning ? t2("scan.scanning") : t2("scan.scanBtn")
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
             "button",
             {
               type: "button",
@@ -31851,16 +31940,16 @@ function RepoScanModal(props) {
             }
           )
         ] }),
-        error ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "gp-modal-msg err", style: { marginTop: 0, marginBottom: 10 }, children: error }) : null,
-        scannedRoot ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 8, fontSize: 12 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { style: { color: "var(--app-muted)" }, children: [
+        error ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gp-modal-msg err", style: { marginTop: 0, marginBottom: 10 }, children: error }) : null,
+        scannedRoot ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 8, fontSize: 12 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { style: { color: "var(--app-muted)" }, children: [
               t2("scan.foundPre"),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("code", { children: scannedRoot }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("code", { children: scannedRoot }),
               t2("scan.foundPost", { total: String(repos.length), selected: String(selected.size) })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: { flex: 1 } }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { style: { flex: 1 } }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
               "button",
               {
                 type: "button",
@@ -31869,7 +31958,7 @@ function RepoScanModal(props) {
                 children: t2("scan.selectAll")
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
               "button",
               {
                 type: "button",
@@ -31879,7 +31968,7 @@ function RepoScanModal(props) {
               }
             )
           ] }),
-          repos.length > 5 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          repos.length > 5 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
             "input",
             {
               className: "gp-path-input",
@@ -31889,14 +31978,14 @@ function RepoScanModal(props) {
               onChange: (e) => setFilter(e.target.value)
             }
           ) : null,
-          visible.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "gp-modal-empty", children: [
+          visible.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-modal-empty", children: [
             t2("scan.emptyPre"),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("code", { children: ".git" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("code", { children: ".git" }),
             t2("scan.emptyPost")
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "gp-scan-list", children: visible.map((item) => {
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gp-scan-list", children: visible.map((item) => {
             const checked = selected.has(item.path);
-            return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: `gp-scan-item${checked ? " checked" : ""}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: `gp-scan-item${checked ? " checked" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                 "input",
                 {
                   type: "checkbox",
@@ -31904,20 +31993,20 @@ function RepoScanModal(props) {
                   onChange: () => toggleOne(item.path)
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { minWidth: 0, flex: 1 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: { fontWeight: 600, fontSize: 12.5 }, children: item.name }),
-                  item.alreadyAdded ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "gp-tag-muted", children: t2("scan.alreadyAdded") }) : null
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { minWidth: 0, flex: 1 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { style: { fontWeight: 600, fontSize: 12.5 }, children: item.name }),
+                  item.alreadyAdded ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-tag-muted", children: t2("scan.alreadyAdded") }) : null
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "gp-scan-path", title: item.path, children: item.path })
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gp-scan-path", title: item.path, children: item.path })
               ] })
             ] }, item.path);
           }) })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "gp-modal-empty", children: t2("scan.hint") })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gp-modal-empty", children: t2("scan.hint") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "gp-modal-foot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "gp-btn", onClick: onClose, children: t2("menu.cancel") }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-modal-foot", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "gp-btn", onClick: onClose, children: t2("menu.cancel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
           "button",
           {
             type: "button",
@@ -31934,12 +32023,12 @@ function RepoScanModal(props) {
 }
 
 // src/client/RepoSidebar.tsx
-var import_react9 = __toESM(require_react(), 1);
-var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
+var import_react10 = __toESM(require_react(), 1);
+var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
 function defaultName(path) {
   return path.split(/[\\/]/).filter(Boolean).pop() ?? path;
 }
-var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
+var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
   const {
     api,
     entries,
@@ -31952,12 +32041,12 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
     onSnapshotChange
   } = props;
   const t2 = useT();
-  const [filter, setFilter] = (0, import_react9.useState)("");
-  const [summaries, setSummaries] = (0, import_react9.useState)({});
-  const [refreshing, setRefreshing] = (0, import_react9.useState)(false);
-  const [editingPath, setEditingPath] = (0, import_react9.useState)(null);
-  const [aliasDraft, setAliasDraft] = (0, import_react9.useState)("");
-  const refreshSummaries = (0, import_react9.useCallback)(async (paths) => {
+  const [filter, setFilter] = (0, import_react10.useState)("");
+  const [summaries, setSummaries] = (0, import_react10.useState)({});
+  const [refreshing, setRefreshing] = (0, import_react10.useState)(false);
+  const [editingPath, setEditingPath] = (0, import_react10.useState)(null);
+  const [aliasDraft, setAliasDraft] = (0, import_react10.useState)("");
+  const refreshSummaries = (0, import_react10.useCallback)(async (paths) => {
     if (entries.length === 0) {
       setSummaries({});
       return;
@@ -31969,17 +32058,17 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
       setSummaries((prev) => paths ? { ...prev, ...res.value } : res.value);
     }
   }, [api, entries.length]);
-  (0, import_react9.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     void refreshSummaries();
   }, [entries.length, refreshSummaries]);
-  (0, import_react9.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     const onSwitched = () => {
       if (activeRepo) void refreshSummaries([activeRepo]);
     };
     window.addEventListener("dsh-git-panel:switched", onSwitched);
     return () => window.removeEventListener("dsh-git-panel:switched", onSwitched);
   }, [activeRepo, refreshSummaries]);
-  (0, import_react9.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     const onStatusSync = (event) => {
       const detail = event.detail;
       const targetPath = detail?.path;
@@ -32027,11 +32116,11 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
     const title = (e.alias || defaultName(e.path)).toLowerCase();
     return title.includes(q) || e.path.toLowerCase().includes(q);
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repos", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repos-head", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repos-title", children: t2("repos.title", { count: String(entries.length) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { style: { flex: 1 } }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repos", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repos-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repos-title", children: t2("repos.title", { count: String(entries.length) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { style: { flex: 1 } }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "button",
         {
           type: "button",
@@ -32039,10 +32128,10 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
           disabled: refreshing || entries.length === 0,
           onClick: () => void refreshSummaries(),
           title: t2("repos.refreshAll"),
-          children: refreshing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-gp-spinner" }) : icon("refresh", 13)
+          children: refreshing ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dsh-gp-spinner" }) : icon("refresh", 13)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "button",
         {
           type: "button",
@@ -32052,7 +32141,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
           children: icon("edit", 13)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "button",
         {
           type: "button",
@@ -32060,12 +32149,12 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
           disabled: picking,
           onClick: onPickRepo,
           title: picking ? t2("repos.pickingWait") : t2("repos.pickSingle"),
-          children: picking ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-gp-spinner" }) : icon("plus", 13)
+          children: picking ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dsh-gp-spinner" }) : icon("plus", 13)
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repos-tools", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repos-tools", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "input",
         {
           className: "gp-repos-search",
@@ -32074,7 +32163,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
           onChange: (e) => setFilter(e.target.value)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "button",
         {
           type: "button",
@@ -32085,26 +32174,26 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
         }
       )
     ] }),
-    missingCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repos-prune", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t2("repos.missingCount", { count: String(missingCount) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "gp-mini-btn danger", onClick: () => void pruneMissing(), children: t2("repos.prune") })
+    missingCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repos-prune", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t2("repos.missingCount", { count: String(missingCount) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "gp-mini-btn danger", onClick: () => void pruneMissing(), children: t2("repos.prune") })
     ] }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gp-repos-list", children: entries.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repos-empty", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t2("repos.emptyTitle") }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { fontSize: 11.5, marginTop: 4 }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "gp-repos-list", children: entries.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repos-empty", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { children: t2("repos.emptyTitle") }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { style: { fontSize: 11.5, marginTop: 4 }, children: [
         t2("repos.emptyAddPre"),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: "+" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "+" }),
         t2("repos.emptyAddMid"),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: t2("repos.batchScan") }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: t2("repos.batchScan") }),
         t2("repos.emptyAddPost")
       ] })
-    ] }) : filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gp-repos-empty", children: t2("repos.noMatch") }) : filtered.map((entry) => {
+    ] }) : filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "gp-repos-empty", children: t2("repos.noMatch") }) : filtered.map((entry) => {
       const active = entry.path === activeRepo;
       const summary = summaries[entry.path];
       const missing = summary?.exists === false;
       const title = entry.alias || defaultName(entry.path);
       const isEditing = editingPath === entry.path;
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
         "div",
         {
           role: "button",
@@ -32121,9 +32210,9 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
           },
           title: entry.path,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repo-card-top", children: [
-              entry.pinned ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-pin", title: t2("repos.pinned"), children: icon("pin", 11) }) : null,
-              isEditing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repo-card-top", children: [
+              entry.pinned ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-pin", title: t2("repos.pinned"), children: icon("pin", 11) }) : null,
+              isEditing ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
                 "input",
                 {
                   className: "gp-repo-alias-input",
@@ -32137,9 +32226,9 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
                   },
                   onBlur: () => void commitRename()
                 }
-              ) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-name", children: title }),
-              !isEditing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repo-actions", onClick: (e) => e.stopPropagation(), children: [
-                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              ) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-name", children: title }),
+              !isEditing ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repo-actions", onClick: (e) => e.stopPropagation(), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
                   "button",
                   {
                     type: "button",
@@ -32149,7 +32238,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
                     children: icon("pin", 11)
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
                   "button",
                   {
                     type: "button",
@@ -32159,7 +32248,7 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
                     children: icon("edit", 11)
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
                   "button",
                   {
                     type: "button",
@@ -32171,14 +32260,14 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
                 )
               ] }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "gp-repo-card-sub", children: [
-              missing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-badge err", children: t2("repos.missingPath") }) : summary && !summary.isGit ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-badge", children: t2("repos.notGit") }) : summary?.branch ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "gp-repo-badge branch", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repo-card-sub", children: [
+              missing ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-badge err", children: t2("repos.missingPath") }) : summary && !summary.isGit ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-badge", children: t2("repos.notGit") }) : summary?.branch ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "gp-repo-badge branch", children: [
                 icon("branch", 10),
                 " ",
                 summary.branch
               ] }) : null,
-              summary && summary.changedCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-badge dirty", title: t2("repos.dirtyCount", { count: String(summary.changedCount) }), children: summary.changedCount }) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "gp-repo-path", children: entry.path })
+              summary && summary.changedCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-badge dirty", title: t2("repos.dirtyCount", { count: String(summary.changedCount) }), children: summary.changedCount }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-path", children: entry.path })
             ] })
           ]
         },
@@ -32189,10 +32278,10 @@ var RepoSidebar = (0, import_react9.memo)(function RepoSidebar2(props) {
 });
 
 // src/client/review/ReviewView.tsx
-var import_react18 = __toESM(require_react(), 1);
+var import_react19 = __toESM(require_react(), 1);
 
 // src/client/review/CommitDiffPanel.tsx
-var import_react11 = __toESM(require_react(), 1);
+var import_react12 = __toESM(require_react(), 1);
 
 // src/client/diff.ts
 var LCS_CELL_CAP = 32e6;
@@ -32350,8 +32439,8 @@ function diffStat(rows) {
 }
 
 // src/client/review/DiffTable.tsx
-var import_react10 = __toESM(require_react(), 1);
-var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+var import_react11 = __toESM(require_react(), 1);
+var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
 var DIFF_CONTEXT_LINES = 3;
 function buildDiffDisplay(rows, expanded, expandAll = false) {
   if (expandAll) return rows.map((row, index2) => ({ kind: "row", row, key: `r${index2}` }));
@@ -32388,15 +32477,15 @@ function buildDiffDisplay(rows, expanded, expandAll = false) {
   }
   return items;
 }
-var DiffTable = (0, import_react10.memo)(function DiffTable2(props) {
+var DiffTable = (0, import_react11.memo)(function DiffTable2(props) {
   const { items, mode, onExpandGap, gapLabel, fontSize, wrap = true } = props;
   const style = fontSize === void 0 ? void 0 : { fontSize: `${fontSize}px` };
   return (
     // 使用 <article> 而非 <div>：避开 dsh-perf-boost 的 querySelectorAll('div,ul,ol,section,main') 误扫，
     // 防止其每 2.5s 给高密度 diff 表注入 .dpb-cv (content-visibility:auto + 48px 错估行高) 引发闪烁。
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("article", { className: `dsh-review-table${wrap ? " wrap" : ""}`, style, children: items.map((item) => {
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("article", { className: `dsh-review-table${wrap ? " wrap" : ""}`, style, children: items.map((item) => {
       if (item.kind === "gap") {
-        return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+        return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
           "button",
           {
             type: "button",
@@ -32414,9 +32503,9 @@ var DiffTable = (0, import_react10.memo)(function DiffTable2(props) {
         const num = isDel2 ? row.left?.num : row.right?.num ?? row.left?.num;
         const text = isDel2 ? row.left?.text : row.right?.text ?? row.left?.text;
         const rowCls2 = isIns ? " dsh-review-row-u-add" : isDel2 ? " dsh-review-row-u-del" : "";
-        return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: `dsh-review-row-u${rowCls2}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dsh-review-cell-no-u", children: num ?? "" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dsh-review-cell-txt", children: text ?? "" })
+        return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: `dsh-review-row-u${rowCls2}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-review-cell-no-u", children: num ?? "" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-review-cell-txt", children: text ?? "" })
         ] }, item.key);
       }
       const isAdd = row.kind === "ins";
@@ -32425,18 +32514,18 @@ var DiffTable = (0, import_react10.memo)(function DiffTable2(props) {
       const rowCls = isAdd ? " dsh-review-row-add" : isDel ? " dsh-review-row-del" : isPair ? " dsh-review-row-pair" : "";
       const leftHatched = row.left === void 0;
       const rightHatched = row.right === void 0;
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: `dsh-review-row${rowCls}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: `dsh-review-cell-no${leftHatched ? " dsh-review-hatched" : ""}`, children: row.left ? row.left.num : "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: `dsh-review-cell-txt${leftHatched ? " dsh-review-hatched" : ""}`, children: row.left ? row.left.text : "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: `dsh-review-cell-no${rightHatched ? " dsh-review-hatched" : ""}`, children: row.right ? row.right.num : "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: `dsh-review-cell-txt${rightHatched ? " dsh-review-hatched" : ""}`, children: row.right ? row.right.text : "" })
+      return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: `dsh-review-row${rowCls}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: `dsh-review-cell-no${leftHatched ? " dsh-review-hatched" : ""}`, children: row.left ? row.left.num : "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: `dsh-review-cell-txt${leftHatched ? " dsh-review-hatched" : ""}`, children: row.left ? row.left.text : "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: `dsh-review-cell-no${rightHatched ? " dsh-review-hatched" : ""}`, children: row.right ? row.right.num : "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: `dsh-review-cell-txt${rightHatched ? " dsh-review-hatched" : ""}`, children: row.right ? row.right.text : "" })
       ] }, item.key);
     }) })
   );
 });
 
 // src/client/review/CommitDiffPanel.tsx
-var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
 var fileDiffCache = /* @__PURE__ */ new Map();
 var FILE_DIFF_CACHE_LIMIT = 120;
 var PREFETCH_CONCURRENCY = 4;
@@ -32455,17 +32544,17 @@ function fetchFileDiff(api, cwd, sha, file) {
     return res.value;
   });
 }
-var CommitDiffPanel = (0, import_react11.memo)(function CommitDiffPanel2(props) {
+var CommitDiffPanel = (0, import_react12.memo)(function CommitDiffPanel2(props) {
   const { api, cwd, sha, file, siblings } = props;
   const t2 = useT();
-  const [loading, setLoading] = (0, import_react11.useState)(false);
-  const [diffData, setDiffData] = (0, import_react11.useState)(null);
-  const [error, setError] = (0, import_react11.useState)(null);
-  const [mode, setMode] = (0, import_react11.useState)("split");
-  const [ignoreWhitespace, setIgnoreWhitespace] = (0, import_react11.useState)(false);
-  const [expandAll, setExpandAll] = (0, import_react11.useState)(false);
-  const [expandedGaps, setExpandedGaps] = (0, import_react11.useState)(() => /* @__PURE__ */ new Set());
-  (0, import_react11.useEffect)(() => {
+  const [loading, setLoading] = (0, import_react12.useState)(false);
+  const [diffData, setDiffData] = (0, import_react12.useState)(null);
+  const [error, setError] = (0, import_react12.useState)(null);
+  const [mode, setMode] = (0, import_react12.useState)("split");
+  const [ignoreWhitespace, setIgnoreWhitespace] = (0, import_react12.useState)(false);
+  const [expandAll, setExpandAll] = (0, import_react12.useState)(false);
+  const [expandedGaps, setExpandedGaps] = (0, import_react12.useState)(() => /* @__PURE__ */ new Set());
+  (0, import_react12.useEffect)(() => {
     if (!file || !cwd || !sha) {
       setDiffData(null);
       return;
@@ -32496,7 +32585,7 @@ var CommitDiffPanel = (0, import_react11.memo)(function CommitDiffPanel2(props) 
       cancelled = true;
     };
   }, [api, cwd, sha, file]);
-  (0, import_react11.useEffect)(() => {
+  (0, import_react12.useEffect)(() => {
     if (!cwd || !sha || !siblings || siblings.length === 0) return void 0;
     const pending = siblings.filter((f) => f.path !== file?.path).filter((f) => !fileDiffCache.has(fileDiffKey(cwd, sha, f.path))).slice(0, PREFETCH_MAX_FILES);
     if (pending.length === 0) return void 0;
@@ -32517,7 +32606,7 @@ var CommitDiffPanel = (0, import_react11.memo)(function CommitDiffPanel2(props) 
       cancelled = true;
     };
   }, [api, cwd, sha, siblings, file?.path]);
-  const rows = (0, import_react11.useMemo)(() => {
+  const rows = (0, import_react12.useMemo)(() => {
     if (!diffData || diffData.binary) return [];
     let oldText = diffData.oldContent;
     let newText = diffData.newContent;
@@ -32527,18 +32616,18 @@ var CommitDiffPanel = (0, import_react11.memo)(function CommitDiffPanel2(props) 
     }
     return diffRows(oldText, newText);
   }, [diffData, ignoreWhitespace]);
-  const displayItems = (0, import_react11.useMemo)(
+  const displayItems = (0, import_react12.useMemo)(
     () => buildDiffDisplay(rows, expandedGaps, expandAll),
     [rows, expandedGaps, expandAll]
   );
   if (!file) {
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { style: { flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("diff.empty") });
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("diff.empty") });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-review-diff-pane", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-review-diff-header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flex: 1, minWidth: 0 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { style: { color: "var(--review-muted)", display: "flex" }, children: icon("file", 14) }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "dsh-review-diff-pane", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "dsh-review-diff-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flex: 1, minWidth: 0 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { style: { color: "var(--review-muted)", display: "flex" }, children: icon("file", 14) }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           "span",
           {
             style: {
@@ -32553,19 +32642,19 @@ var CommitDiffPanel = (0, import_react11.memo)(function CommitDiffPanel2(props) 
             children: file.path
           }
         ),
-        (file.added > 0 || file.deleted > 0) && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { style: { fontSize: 11.5, display: "inline-flex", gap: 4, flexShrink: 0, fontFamily: "monospace" }, children: [
-          file.added > 0 && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { style: { color: "var(--review-add-color)" }, children: [
+        (file.added > 0 || file.deleted > 0) && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { style: { fontSize: 11.5, display: "inline-flex", gap: 4, flexShrink: 0, fontFamily: "monospace" }, children: [
+          file.added > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { style: { color: "var(--review-add-color)" }, children: [
             "+",
             file.added
           ] }),
-          file.deleted > 0 && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { style: { color: "var(--review-del-color)" }, children: [
+          file.deleted > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { style: { color: "var(--review-del-color)" }, children: [
             "-",
             file.deleted
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           "button",
           {
             type: "button",
@@ -32574,7 +32663,7 @@ var CommitDiffPanel = (0, import_react11.memo)(function CommitDiffPanel2(props) 
             children: t2("review.splitDiff")
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           "button",
           {
             type: "button",
@@ -32583,7 +32672,7 @@ var CommitDiffPanel = (0, import_react11.memo)(function CommitDiffPanel2(props) 
             children: t2("review.unifiedDiff")
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           "button",
           {
             type: "button",
@@ -32593,7 +32682,7 @@ var CommitDiffPanel = (0, import_react11.memo)(function CommitDiffPanel2(props) 
             children: t2("review.ignoreWhitespace")
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           "button",
           {
             type: "button",
@@ -32605,10 +32694,10 @@ var CommitDiffPanel = (0, import_react11.memo)(function CommitDiffPanel2(props) 
         )
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-review-diff-scroll", children: loading ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "var(--review-muted)", fontSize: 13, gap: 8 }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-gp-spinner lg" }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: t2("review.diffLoading") })
-    ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-del-color)", fontSize: 13 }, children: error }) : diffData?.binary ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("review.binary") }) : rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("diff.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dsh-review-diff-scroll", children: loading ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "var(--review-muted)", fontSize: 13, gap: 8 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "dsh-gp-spinner lg" }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: t2("review.diffLoading") })
+    ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-del-color)", fontSize: 13 }, children: error }) : diffData?.binary ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("review.binary") }) : rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("diff.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
       DiffTable,
       {
         items: displayItems,
@@ -32621,8 +32710,8 @@ var CommitDiffPanel = (0, import_react11.memo)(function CommitDiffPanel2(props) 
 });
 
 // src/client/review/CommitFileTree.tsx
-var import_react12 = __toESM(require_react(), 1);
-var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+var import_react13 = __toESM(require_react(), 1);
+var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
 function buildTree(files) {
   const root = { name: "", fullPath: "", isDir: true, children: [], totalFiles: 0 };
   for (const file of files) {
@@ -32664,76 +32753,25 @@ function buildTree(files) {
   countAndSort(root);
   return root.children;
 }
-function fileIcon(name) {
-  const ext = name.split(".").pop()?.toLowerCase() || "";
-  let label = ext.slice(0, 2);
-  let bg = "rgba(128,128,128,0.14)";
-  let color = "var(--review-muted)";
-  if (ext === "vue") {
-    label = "vu";
-    bg = "rgba(65, 184, 131, 0.16)";
-    color = "#41b883";
-  } else if (ext === "ts" || ext === "tsx") {
-    label = "ts";
-    bg = "rgba(49, 120, 198, 0.16)";
-    color = "#3178c6";
-  } else if (ext === "js" || ext === "jsx") {
-    label = "js";
-    bg = "rgba(229, 160, 13, 0.16)";
-    color = "#e5a00d";
-  } else if (ext === "json") {
-    label = "{}";
-    bg = "rgba(133, 234, 45, 0.16)";
-    color = "#70c922";
-  } else if (ext === "css" || ext === "scss") {
-    label = "#";
-    bg = "rgba(66, 165, 245, 0.16)";
-    color = "#42a5f5";
-  } else if (ext === "md") {
-    label = "md";
-    bg = "rgba(171, 71, 188, 0.16)";
-    color = "#ab47bc";
-  }
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-    "span",
-    {
-      style: {
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: 15,
-        height: 15,
-        fontSize: 9,
-        fontWeight: 700,
-        borderRadius: 3,
-        color,
-        background: bg,
-        flexShrink: 0,
-        textTransform: "lowercase"
-      },
-      children: label
-    }
-  );
-}
 function statusBadge(status) {
   const s = status.toUpperCase().slice(0, 1);
   let cls = "dsh-review-badge-m";
   if (s === "A") cls = "dsh-review-badge-a";
   else if (s === "D") cls = "dsh-review-badge-d";
   else if (s === "R") cls = "dsh-review-badge-r";
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `dsh-review-badge ${cls}`, title: `Status: ${status}`, children: s || "M" });
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: `dsh-review-badge ${cls}`, title: `Status: ${status}`, children: s || "M" });
 }
-var CommitFileTree = (0, import_react12.memo)(function CommitFileTree2(props) {
+var CommitFileTree = (0, import_react13.memo)(function CommitFileTree2(props) {
   const { files, selectedPath, onSelectFile } = props;
   const t2 = useT();
-  const [filterText, setFilterText] = (0, import_react12.useState)("");
-  const [collapsedDirs, setCollapsedDirs] = (0, import_react12.useState)(() => /* @__PURE__ */ new Set());
-  const filteredFiles = (0, import_react12.useMemo)(() => {
+  const [filterText, setFilterText] = (0, import_react13.useState)("");
+  const [collapsedDirs, setCollapsedDirs] = (0, import_react13.useState)(() => /* @__PURE__ */ new Set());
+  const filteredFiles = (0, import_react13.useMemo)(() => {
     const q = filterText.trim().toLowerCase();
     if (!q) return files;
     return files.filter((f) => f.path.toLowerCase().includes(q));
   }, [files, filterText]);
-  const tree = (0, import_react12.useMemo)(() => buildTree(filteredFiles), [filteredFiles]);
+  const tree = (0, import_react13.useMemo)(() => buildTree(filteredFiles), [filteredFiles]);
   const toggleDir = (dirPath) => {
     setCollapsedDirs((prev) => {
       const next = new Set(prev);
@@ -32745,8 +32783,8 @@ var CommitFileTree = (0, import_react12.memo)(function CommitFileTree2(props) {
   function renderNode(node2, depth) {
     if (node2.isDir) {
       const isCollapsed = collapsedDirs.has(node2.fullPath);
-      return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", flexDirection: "column" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { display: "flex", flexDirection: "column" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
           "button",
           {
             type: "button",
@@ -32754,43 +32792,44 @@ var CommitFileTree = (0, import_react12.memo)(function CommitFileTree2(props) {
             className: "dsh-review-dir-row",
             style: { paddingLeft: 8 + depth * 14 },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
                 "span",
                 {
                   style: {
                     display: "inline-flex",
                     alignItems: "center",
+                    justifyContent: "center",
                     color: "var(--review-muted)",
-                    fontSize: 11,
                     transform: isCollapsed ? "rotate(-90deg)" : "none",
                     transition: "transform 0.12s ease",
-                    width: 10,
+                    width: 12,
                     flexShrink: 0
                   },
-                  children: "\u2193"
+                  children: icon("chevronDown", 11)
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { style: { fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: node2.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { style: { fontSize: 11.5, color: "var(--review-muted)", marginLeft: 3 }, children: node2.totalFiles })
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(FileTypeIcon, { kind: "folder", name: node2.name, open: !isCollapsed, size: 15 }),
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { style: { fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: node2.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { style: { fontSize: 11.5, color: "var(--review-muted)", marginLeft: 3 }, children: node2.totalFiles })
             ]
           }
         ),
-        !isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { children: node2.children.map((child) => renderNode(child, depth + 1)) })
+        !isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { children: node2.children.map((child) => renderNode(child, depth + 1)) })
       ] }, node2.fullPath);
     }
     const isSelected = selectedPath === node2.fullPath;
     const f = node2.file;
-    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
       "button",
       {
         type: "button",
         onClick: () => onSelectFile(f),
         className: `dsh-review-file-row${isSelected ? " active" : ""}`,
-        style: { paddingLeft: 8 + depth * 14 },
+        style: { paddingLeft: 25 + depth * 14 },
         title: f.path,
         children: [
-          fileIcon(node2.name),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(FileTypeIcon, { kind: "file", name: node2.name, size: 15 }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
             "span",
             {
               style: {
@@ -32803,12 +32842,12 @@ var CommitFileTree = (0, import_react12.memo)(function CommitFileTree2(props) {
               children: node2.name
             }
           ),
-          (f.added > 0 || f.deleted > 0) && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "dsh-review-delta", children: [
-            f.added > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "dsh-review-delta-add", children: [
+          (f.added > 0 || f.deleted > 0) && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-review-delta", children: [
+            f.added > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-review-delta-add", children: [
               "+",
               f.added
             ] }),
-            f.deleted > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "dsh-review-delta-del", children: [
+            f.deleted > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-review-delta-del", children: [
               "-",
               f.deleted
             ] })
@@ -32819,10 +32858,10 @@ var CommitFileTree = (0, import_react12.memo)(function CommitFileTree2(props) {
       node2.fullPath
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", flexDirection: "column", height: "100%", minWidth: 180 }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dsh-review-tree-search", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { position: "relative", display: "flex", alignItems: "center" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { style: { position: "absolute", left: 7, color: "var(--review-muted)", display: "flex", pointerEvents: "none" }, children: icon("search", 11) }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { display: "flex", flexDirection: "column", height: "100%", minWidth: 180 }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-review-tree-search", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { position: "relative", display: "flex", alignItems: "center" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { style: { position: "absolute", left: 7, color: "var(--review-muted)", display: "flex", pointerEvents: "none" }, children: icon("search", 11) }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
         "input",
         {
           type: "text",
@@ -32832,7 +32871,7 @@ var CommitFileTree = (0, import_react12.memo)(function CommitFileTree2(props) {
           className: "dsh-review-tree-input"
         }
       ),
-      filterText && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      filterText && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
         "button",
         {
           type: "button",
@@ -32851,18 +32890,18 @@ var CommitFileTree = (0, import_react12.memo)(function CommitFileTree2(props) {
         }
       )
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dsh-review-tree-scroll", children: tree.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { padding: "24px 12px", textAlign: "center", color: "var(--review-muted)", fontSize: 12 }, children: filterText ? t2("graph.filter.empty") : t2("diff.empty") }) : tree.map((node2) => renderNode(node2, 0)) })
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-review-tree-scroll", children: tree.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { style: { padding: "24px 12px", textAlign: "center", color: "var(--review-muted)", fontSize: 12 }, children: filterText ? t2("graph.filter.empty") : t2("diff.empty") }) : tree.map((node2) => renderNode(node2, 0)) })
   ] });
 });
 
 // src/client/review/CommitHeader.tsx
-var import_react13 = __toESM(require_react(), 1);
-var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
-var CommitHeader = (0, import_react13.memo)(function CommitHeader2(props) {
+var import_react14 = __toESM(require_react(), 1);
+var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
+var CommitHeader = (0, import_react14.memo)(function CommitHeader2(props) {
   const { detail, onBack } = props;
   const t2 = useT();
-  const [expanded, setExpanded] = (0, import_react13.useState)(false);
-  const [copied, setCopied] = (0, import_react13.useState)(false);
+  const [expanded, setExpanded] = (0, import_react14.useState)(false);
+  const [copied, setCopied] = (0, import_react14.useState)(false);
   const copyHash = () => {
     if (navigator?.clipboard?.writeText) {
       void navigator.clipboard.writeText(detail.sha);
@@ -32870,9 +32909,9 @@ var CommitHeader = (0, import_react13.memo)(function CommitHeader2(props) {
       setTimeout(() => setCopied(false), 2e3);
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-review-header", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-review-header-top", children: [
-      onBack && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-header", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-header-top", children: [
+      onBack && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
         "button",
         {
           type: "button",
@@ -32896,7 +32935,7 @@ var CommitHeader = (0, import_react13.memo)(function CommitHeader2(props) {
           ]
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
         "button",
         {
           type: "button",
@@ -32904,28 +32943,28 @@ var CommitHeader = (0, import_react13.memo)(function CommitHeader2(props) {
           className: "dsh-review-toggle",
           title: expanded ? t2("review.collapseDetails") : t2("review.expandDetails"),
           "aria-expanded": expanded,
-          children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: `dsh-review-toggle-icon${expanded ? " dsh-review-toggle-open" : ""}`, children: icon("arrowRight", 11) })
+          children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: `dsh-review-toggle-icon${expanded ? " dsh-review-toggle-open" : ""}`, children: icon("arrowRight", 11) })
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-review-label", children: t2("review.description") }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-review-subject", title: detail.subject, children: detail.subject }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-review-stats", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-review-stat-add", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-label", children: t2("review.description") }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-subject", title: detail.subject, children: detail.subject }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-stats", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dsh-review-stat-add", children: [
           "+",
           detail.totals.added
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-review-stat-del", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dsh-review-stat-del", children: [
           "-",
           detail.totals.deleted
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-review-stat-count", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dsh-review-stat-count", children: [
           "\xB7 ",
           t2("review.filesCount", { count: String(detail.totals.fileCount) })
         ] })
       ] })
     ] }),
-    expanded && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-review-info-grid", children: [
-      detail.body && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    expanded && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-info-grid", children: [
+      detail.body && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
         "div",
         {
           style: {
@@ -32939,13 +32978,13 @@ var CommitHeader = (0, import_react13.memo)(function CommitHeader2(props) {
           children: detail.body
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
         t2("review.commit"),
         ":"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { style: { fontFamily: "var(--ds-font-family-code, monospace)" }, children: detail.sha }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { fontFamily: "var(--ds-font-family-code, monospace)" }, children: detail.sha }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           "button",
           {
             type: "button",
@@ -32956,33 +32995,33 @@ var CommitHeader = (0, import_react13.memo)(function CommitHeader2(props) {
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
         t2("review.author"),
         ":"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { children: [
         detail.authorName,
         " ",
         detail.authorEmail ? `<${detail.authorEmail}>` : ""
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
         t2("review.date"),
         ":"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: detail.date }),
-      detail.parents.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: detail.date }),
+      detail.parents.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
           t2("review.parents"),
           ":"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { style: { fontFamily: "var(--ds-font-family-code, monospace)" }, children: detail.parents.map((p) => p.slice(0, 7)).join(", ") })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { fontFamily: "var(--ds-font-family-code, monospace)" }, children: detail.parents.map((p) => p.slice(0, 7)).join(", ") })
       ] })
     ] })
   ] });
 });
 
 // src/client/review/FilePreviewPanel.tsx
-var import_react14 = __toESM(require_react(), 1);
+var import_react15 = __toESM(require_react(), 1);
 var import_react_dom4 = __toESM(require_react_dom(), 1);
 
 // node_modules/.pnpm/highlight.js@11.12.0/node_modules/highlight.js/es/core.js
@@ -44905,26 +44944,26 @@ function toggleBlockCommentLines(block, blockStart, blockEnd, selStart, selEnd, 
 }
 
 // src/client/review/FilePreviewPanel.tsx
-var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
 var unsavedDrafts = /* @__PURE__ */ new Map();
-var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props) {
+var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props) {
   const { sessionId, api, cwd, file, onBack } = props;
   ensureStyle();
   const t2 = useT();
-  const [baselineText, setBaselineText] = (0, import_react14.useState)("");
-  const [draft, setDraft] = (0, import_react14.useState)("");
-  const [binary, setBinary] = (0, import_react14.useState)(false);
-  const [truncated, setTruncated] = (0, import_react14.useState)(false);
-  const [loading, setLoading] = (0, import_react14.useState)(true);
-  const [error, setError] = (0, import_react14.useState)(null);
-  const [actionNote, setActionNote] = (0, import_react14.useState)(null);
-  const [saving, setSaving] = (0, import_react14.useState)(false);
-  const [wrap, setWrap] = (0, import_react14.useState)(false);
-  const [fontSize, setFontSize] = (0, import_react14.useState)(12.5);
-  const [confirmLeaveOpen, setConfirmLeaveOpen] = (0, import_react14.useState)(false);
-  const pendingLeaveActionRef = (0, import_react14.useRef)(null);
+  const [baselineText, setBaselineText] = (0, import_react15.useState)("");
+  const [draft, setDraft] = (0, import_react15.useState)("");
+  const [binary, setBinary] = (0, import_react15.useState)(false);
+  const [truncated, setTruncated] = (0, import_react15.useState)(false);
+  const [loading, setLoading] = (0, import_react15.useState)(true);
+  const [error, setError] = (0, import_react15.useState)(null);
+  const [actionNote, setActionNote] = (0, import_react15.useState)(null);
+  const [saving, setSaving] = (0, import_react15.useState)(false);
+  const [wrap, setWrap] = (0, import_react15.useState)(false);
+  const [fontSize, setFontSize] = (0, import_react15.useState)(12.5);
+  const [confirmLeaveOpen, setConfirmLeaveOpen] = (0, import_react15.useState)(false);
+  const pendingLeaveActionRef = (0, import_react15.useRef)(null);
   const draftKey = `${cwd}::${file}`;
-  (0, import_react14.useEffect)(() => {
+  (0, import_react15.useEffect)(() => {
     let cancelled = false;
     pendingLeaveActionRef.current = null;
     setConfirmLeaveOpen(false);
@@ -44959,13 +44998,13 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
       cancelled = true;
     };
   }, [api, cwd, file, t2]);
-  const normalizedBaseline = (0, import_react14.useMemo)(() => baselineText.replace(/\r\n?/gu, "\n"), [baselineText]);
-  const originalEol = (0, import_react14.useMemo)(() => detectEol(baselineText), [baselineText]);
+  const normalizedBaseline = (0, import_react15.useMemo)(() => baselineText.replace(/\r\n?/gu, "\n"), [baselineText]);
+  const originalEol = (0, import_react15.useMemo)(() => detectEol(baselineText), [baselineText]);
   const editable = !loading && error === null && !binary && !truncated;
   const dirty = editable && draft !== normalizedBaseline;
-  const dirtyRef = (0, import_react14.useRef)(dirty);
+  const dirtyRef = (0, import_react15.useRef)(dirty);
   dirtyRef.current = dirty;
-  (0, import_react14.useEffect)(() => {
+  (0, import_react15.useEffect)(() => {
     return reviewStore.setPreviewLeaveGuard(sessionId, (proceed) => {
       if (!dirtyRef.current) return false;
       pendingLeaveActionRef.current = proceed;
@@ -44973,7 +45012,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
       return true;
     });
   }, [sessionId]);
-  (0, import_react14.useEffect)(() => {
+  (0, import_react15.useEffect)(() => {
     if (!dirty) return;
     const onBeforeUnload = (e) => {
       e.preventDefault();
@@ -44982,7 +45021,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
     window.addEventListener("beforeunload", onBeforeUnload);
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [dirty]);
-  const handleChange = (0, import_react14.useCallback)((next) => {
+  const handleChange = (0, import_react15.useCallback)((next) => {
     setDraft(next);
     setActionNote(null);
     if (next === normalizedBaseline) {
@@ -44991,17 +45030,17 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
       unsavedDrafts.set(draftKey, next);
     }
   }, [draftKey, normalizedBaseline]);
-  const handleRevert = (0, import_react14.useCallback)(() => {
+  const handleRevert = (0, import_react15.useCallback)(() => {
     if (!dirty || saving) return;
     unsavedDrafts.delete(draftKey);
     setDraft(normalizedBaseline);
     setActionNote(null);
   }, [dirty, saving, draftKey, normalizedBaseline]);
-  const cancelLeaveConfirm = (0, import_react14.useCallback)(() => {
+  const cancelLeaveConfirm = (0, import_react15.useCallback)(() => {
     pendingLeaveActionRef.current = null;
     setConfirmLeaveOpen(false);
   }, []);
-  const handleBackClick = (0, import_react14.useCallback)(() => {
+  const handleBackClick = (0, import_react15.useCallback)(() => {
     if (!onBack) return;
     if (dirty) {
       pendingLeaveActionRef.current = null;
@@ -45010,7 +45049,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
     }
     onBack();
   }, [onBack, dirty]);
-  const confirmDiscardAndLeave = (0, import_react14.useCallback)(() => {
+  const confirmDiscardAndLeave = (0, import_react15.useCallback)(() => {
     unsavedDrafts.delete(draftKey);
     setDraft(normalizedBaseline);
     setActionNote(null);
@@ -45023,7 +45062,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
       onBack?.();
     }
   }, [draftKey, normalizedBaseline, onBack]);
-  (0, import_react14.useEffect)(() => {
+  (0, import_react15.useEffect)(() => {
     if (!confirmLeaveOpen) return;
     const onKey = (e) => {
       if (e.key === "Escape") cancelLeaveConfirm();
@@ -45031,7 +45070,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [confirmLeaveOpen, cancelLeaveConfirm]);
-  const save = (0, import_react14.useCallback)(async () => {
+  const save = (0, import_react15.useCallback)(async () => {
     if (!editable || !dirty || saving) return;
     setSaving(true);
     setActionNote(null);
@@ -45053,7 +45092,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
       setSaving(false);
     }
   }, [api, cwd, file, editable, dirty, saving, originalEol, draft, draftKey, t2]);
-  const replaceRange = (0, import_react14.useCallback)((el, replaceStart, replaceEnd, replacement, nextStart, nextEnd) => {
+  const replaceRange = (0, import_react15.useCallback)((el, replaceStart, replaceEnd, replacement, nextStart, nextEnd) => {
     el.focus();
     el.setSelectionRange(replaceStart, replaceEnd);
     let inserted = false;
@@ -45069,7 +45108,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
       el.setSelectionRange(nextStart, nextEnd);
     });
   }, [draft, handleChange]);
-  const handleKeyDown = (0, import_react14.useCallback)((e) => {
+  const handleKeyDown = (0, import_react15.useCallback)((e) => {
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "s") {
       e.preventDefault();
       void save();
@@ -45095,23 +45134,23 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
       replaceRange(el, start, el.selectionEnd, "  ", start + 2, start + 2);
     }
   }, [save, editable, file, replaceRange]);
-  const highlighted = (0, import_react14.useMemo)(
+  const highlighted = (0, import_react15.useMemo)(
     () => loading || error !== null || binary ? null : highlightPreviewHtml(draft, file),
     [loading, error, binary, draft, file]
   );
-  const lineCount = (0, import_react14.useMemo)(() => {
+  const lineCount = (0, import_react15.useMemo)(() => {
     let count = 1;
     for (let i = 0; i < draft.length; i += 1) {
       if (draft.charCodeAt(i) === 10) count += 1;
     }
     return count;
   }, [draft]);
-  const gutterText = (0, import_react14.useMemo)(
+  const gutterText = (0, import_react15.useMemo)(
     () => Array.from({ length: lineCount }, (_, i) => i + 1).join("\n"),
     [lineCount]
   );
   const gutterWidth = Math.max(48, String(lineCount).length * 9 + 18);
-  const textFlowStyle = (0, import_react14.useMemo)(
+  const textFlowStyle = (0, import_react15.useMemo)(
     () => ({
       fontSize,
       whiteSpace: wrap ? "pre-wrap" : "pre",
@@ -45121,10 +45160,10 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
     [fontSize, wrap]
   );
   const plainRender = draft === "" || draft.endsWith("\n") ? `${draft}\u200B` : draft;
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-root", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-wt-bar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: "1 1 240px" }, children: [
-        onBack ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-review-root", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-review-wt-bar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: "1 1 240px" }, children: [
+        onBack ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
           "button",
           {
             type: "button",
@@ -45139,8 +45178,8 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
             ]
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { display: "inline-flex", flex: "none", color: "var(--review-muted)" }, children: icon("file", 14) }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { style: { display: "inline-flex", flex: "none", color: "var(--review-muted)" }, children: icon("file", 14) }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
           "span",
           {
             className: "dsh-review-wt-title",
@@ -45149,10 +45188,10 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
             children: file
           }
         ),
-        highlighted?.languageLabel ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-lang-badge", children: highlighted.languageLabel }) : null,
-        highlighted?.skippedTooLarge ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.highlightSkipped", { limit: "200KB / 5000L" }) }) : null,
-        truncated ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.truncatedReadonly") }) : null,
-        actionNote ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+        highlighted?.languageLabel ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-review-lang-badge", children: highlighted.languageLabel }) : null,
+        highlighted?.skippedTooLarge ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.highlightSkipped", { limit: "200KB / 5000L" }) }) : null,
+        truncated ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.truncatedReadonly") }) : null,
+        actionNote ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
           "span",
           {
             className: "dsh-review-wt-meta",
@@ -45162,8 +45201,8 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
           }
         ) : null
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", maxWidth: "100%" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", maxWidth: "100%" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
           "button",
           {
             type: "button",
@@ -45177,7 +45216,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
           "button",
           {
             type: "button",
@@ -45187,7 +45226,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
             children: "A-"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
           "button",
           {
             type: "button",
@@ -45197,7 +45236,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
             children: "A+"
           }
         ),
-        dirty ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+        dirty ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
           "button",
           {
             type: "button",
@@ -45212,7 +45251,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
             ]
           }
         ) : null,
-        !truncated && !binary && error === null ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+        !truncated && !binary && error === null ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
           "button",
           {
             type: "button",
@@ -45227,7 +45266,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
             ]
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
           "button",
           {
             type: "button",
@@ -45241,7 +45280,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
           "button",
           {
             type: "button",
@@ -45257,11 +45296,11 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
         )
       ] })
     ] }),
-    loading ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-wt-empty", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-gp-spinner lg" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { children: t2("diff.loading") })
-    ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dsh-review-wt-empty", style: { color: "var(--review-del-color)" }, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { children: error }) }) : binary ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dsh-review-wt-empty", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { children: t2("diff.binary") }) }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dsh-review-editor-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: `dsh-review-editor-body${wrap ? " wrap" : ""}`, children: [
-      !wrap ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+    loading ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-review-wt-empty", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-gp-spinner lg" }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: t2("diff.loading") })
+    ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-review-wt-empty", style: { color: "var(--review-del-color)" }, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: error }) }) : binary ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-review-wt-empty", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: t2("diff.binary") }) }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-review-editor-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: `dsh-review-editor-body${wrap ? " wrap" : ""}`, children: [
+      !wrap ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
         "div",
         {
           className: "dsh-review-editor-gutter",
@@ -45270,17 +45309,17 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
           children: gutterText
         }
       ) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: `dsh-review-editor-stage${wrap ? " wrap" : ""}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: `dsh-review-editor-stage${wrap ? " wrap" : ""}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
           "pre",
           {
             className: "dsh-review-editor-layer dsh-review-editor-pre",
             "aria-hidden": "true",
             style: textFlowStyle,
-            children: highlighted?.html !== null && highlighted?.html !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("code", { className: "dsh-review-code-pre", dangerouslySetInnerHTML: { __html: highlighted.html } }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("code", { children: plainRender })
+            children: highlighted?.html !== null && highlighted?.html !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("code", { className: "dsh-review-code-pre", dangerouslySetInnerHTML: { __html: highlighted.html } }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("code", { children: plainRender })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
           "textarea",
           {
             className: "dsh-review-editor-layer dsh-review-editor-input",
@@ -45300,7 +45339,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
       ] })
     ] }) }),
     confirmLeaveOpen && typeof document !== "undefined" ? (0, import_react_dom4.createPortal)(
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
         "div",
         {
           className: "dsh-gp-modal-backdrop",
@@ -45308,7 +45347,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
           onKeyDown: (e) => {
             if (e.key === "Enter") confirmDiscardAndLeave();
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
             "div",
             {
               className: "dsh-gp-modal",
@@ -45318,13 +45357,13 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
               "aria-describedby": "dsh-gp-preview-leave-desc",
               onClick: (e) => e.stopPropagation(),
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { id: "dsh-gp-preview-leave-title", className: "dsh-gp-modal-title", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { color: "var(--danger)", display: "inline-flex" }, children: icon("undo", 15) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: t2("review.unsavedLeaveTitle") })
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { id: "dsh-gp-preview-leave-title", className: "dsh-gp-modal-title", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { style: { color: "var(--danger)", display: "inline-flex" }, children: icon("undo", 15) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: t2("review.unsavedLeaveTitle") })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { id: "dsh-gp-preview-leave-desc", className: "dsh-gp-modal-desc", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { children: t2("review.unsavedLeaveDesc", { file }) }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-gp-modal-actions", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { id: "dsh-gp-preview-leave-desc", className: "dsh-gp-modal-desc", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: t2("review.unsavedLeaveDesc", { file }) }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-gp-modal-actions", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
                     "button",
                     {
                       type: "button",
@@ -45333,7 +45372,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
                       children: t2("menu.cancel")
                     }
                   ),
-                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
                     "button",
                     {
                       type: "button",
@@ -45355,7 +45394,7 @@ var FilePreviewPanel = (0, import_react14.memo)(function FilePreviewPanel2(props
 });
 
 // src/client/review/ReviewGraphView.tsx
-var import_react15 = __toESM(require_react(), 1);
+var import_react16 = __toESM(require_react(), 1);
 
 // src/client/review/review.css.ts
 var REVIEW_STYLE = `
@@ -45604,7 +45643,7 @@ var REVIEW_STYLE = `
   border: none;
   flex-direction: row;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 0 8px;
   font-size: 12.5px;
   display: flex;
@@ -46079,31 +46118,31 @@ function ensureReviewStyle() {
 }
 
 // src/client/review/ReviewGraphView.tsx
-var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
 var graphDataCache = /* @__PURE__ */ new Map();
-var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) {
+var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) {
   const { cwd, sessionId, api, refreshSeq = 0, onRefreshingChange } = props;
   ensureStyle();
   ensureReviewStyle();
   const t2 = useT();
   const filterBranch = useGraphBranch(sessionId);
   const cached = cwd ? graphDataCache.get(cwd) : void 0;
-  const [graph, setGraph] = (0, import_react15.useState)(() => cached?.graph ?? null);
-  const [branches, setBranches] = (0, import_react15.useState)(() => cached?.branches ?? null);
-  const [loading, setLoading] = (0, import_react15.useState)(() => !cached);
-  const [error, setError] = (0, import_react15.useState)(null);
-  const [notRepo, setNotRepo] = (0, import_react15.useState)(false);
-  const loadSeqRef = (0, import_react15.useRef)(0);
-  const mountedRef = (0, import_react15.useRef)(true);
-  (0, import_react15.useEffect)(() => {
+  const [graph, setGraph] = (0, import_react16.useState)(() => cached?.graph ?? null);
+  const [branches, setBranches] = (0, import_react16.useState)(() => cached?.branches ?? null);
+  const [loading, setLoading] = (0, import_react16.useState)(() => !cached);
+  const [error, setError] = (0, import_react16.useState)(null);
+  const [notRepo, setNotRepo] = (0, import_react16.useState)(false);
+  const loadSeqRef = (0, import_react16.useRef)(0);
+  const mountedRef = (0, import_react16.useRef)(true);
+  (0, import_react16.useEffect)(() => {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
     };
   }, []);
-  const containerRef = (0, import_react15.useRef)(null);
-  const [width, setWidth] = (0, import_react15.useState)(() => typeof window !== "undefined" ? Math.round(window.innerWidth / getUiZoom()) - 300 : 800);
-  (0, import_react15.useEffect)(() => {
+  const containerRef = (0, import_react16.useRef)(null);
+  const [width, setWidth] = (0, import_react16.useState)(() => typeof window !== "undefined" ? Math.round(window.innerWidth / getUiZoom()) - 300 : 800);
+  (0, import_react16.useEffect)(() => {
     if (!containerRef.current || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -46115,7 +46154,7 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
     ro.observe(containerRef.current);
     return () => ro.disconnect();
   }, []);
-  (0, import_react15.useEffect)(() => {
+  (0, import_react16.useEffect)(() => {
     if (!cwd) return;
     const c2 = graphDataCache.get(cwd);
     if (c2) {
@@ -46124,7 +46163,7 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
       setLoading(false);
     }
   }, [cwd]);
-  const loadData = (0, import_react15.useCallback)(() => {
+  const loadData = (0, import_react16.useCallback)(() => {
     const seq = ++loadSeqRef.current;
     if (!cwd) {
       setGraph(null);
@@ -46164,10 +46203,10 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
       if (!hasCache) setError(String(err));
     });
   }, [api, cwd, onRefreshingChange]);
-  (0, import_react15.useEffect)(() => {
+  (0, import_react16.useEffect)(() => {
     loadData();
   }, [loadData, refreshSeq]);
-  (0, import_react15.useEffect)(() => {
+  (0, import_react16.useEffect)(() => {
     const onSwitched = () => {
       loadData();
     };
@@ -46175,7 +46214,7 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
     return () => window.removeEventListener("dsh-git-panel:switched", onSwitched);
   }, [loadData]);
   if (!cwd) {
-    return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
       "div",
       {
         className: "dsh-review-root",
@@ -46193,7 +46232,7 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
     "div",
     {
       ref: containerRef,
@@ -46210,7 +46249,7 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
         boxSizing: "border-box",
         padding: "6px 14px 20px"
       },
-      children: loading && !graph ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+      children: loading && !graph ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
         "div",
         {
           style: {
@@ -46223,11 +46262,11 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
             fontSize: 13
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-gp-spinner lg" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: t2("loading") })
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-gp-spinner lg" }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: t2("loading") })
           ]
         }
-      ) : notRepo ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+      ) : notRepo ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
         "div",
         {
           style: {
@@ -46243,11 +46282,11 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
             textAlign: "center"
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.notRepo") }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { style: { fontSize: 12.5 }, children: t2("panel.notRepoHint") })
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.notRepo") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { style: { fontSize: 12.5 }, children: t2("panel.notRepoHint") })
           ]
         }
-      ) : error && !graph ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+      ) : error && !graph ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
         "div",
         {
           style: {
@@ -46262,11 +46301,11 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
             fontSize: 13
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: error }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "dsh-gp-btn", onClick: loadData, children: t2("op.refresh") })
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { children: error }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "dsh-gp-btn", onClick: loadData, children: t2("op.refresh") })
           ]
         }
-      ) : graph ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+      ) : graph ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
         GraphViewComponent,
         {
           graph,
@@ -46285,10 +46324,10 @@ var ReviewGraphView = (0, import_react15.memo)(function ReviewGraphView2(props) 
 });
 
 // src/client/review/WorkingChangesView.tsx
-var import_react17 = __toESM(require_react(), 1);
+var import_react18 = __toESM(require_react(), 1);
 
 // src/client/GitDiffView.tsx
-var import_react16 = __toESM(require_react(), 1);
+var import_react17 = __toESM(require_react(), 1);
 
 // src/client/refs.ts
 var FILE_PREFIX = "dsh-resource://file/";
@@ -46392,7 +46431,7 @@ function glyph(kind) {
   return icon(GLYPH_MAP[kind] ?? "info", 15);
 }
 function iconButton(id, label, active, onClick, kind, danger = false) {
-  return (0, import_react16.createElement)("button", {
+  return (0, import_react17.createElement)("button", {
     type: "button",
     "data-gd-btn": id,
     className: `dsh-gd-ico-btn${active ? " on" : ""}${danger ? " danger" : ""}`,
@@ -46406,37 +46445,37 @@ function GitDiffView(props) {
   useT();
   ensureStyle2();
   const address = typeof props.resourceAddress === "string" ? props.resourceAddress : "";
-  const parsed = (0, import_react16.useMemo)(() => parseFileAddress(address), [address]);
+  const parsed = (0, import_react17.useMemo)(() => parseFileAddress(address), [address]);
   const sessionId = parsed?.sessionId ?? "";
   const file = parsed?.path ?? "";
   const scope = parsed?.scope ?? DEFAULT_DIFF_SCOPE;
-  const [api] = (0, import_react16.useState)(() => props.api ?? new GitPanelApi());
-  const [cwd, setCwd] = (0, import_react16.useState)(() => props.cwd || readCwd(props.sessions, sessionId));
-  const [head, setHead] = (0, import_react16.useState)("");
-  const [index, setIndex] = (0, import_react16.useState)("");
-  const [working, setWorking] = (0, import_react16.useState)("");
-  const [baseline, setBaseline] = (0, import_react16.useState)("");
-  const [status, setStatus] = (0, import_react16.useState)(void 0);
-  const [statusCode, setStatusCode] = (0, import_react16.useState)(void 0);
-  const [notInIndex, setNotInIndex] = (0, import_react16.useState)(false);
-  const [isNew, setIsNew] = (0, import_react16.useState)(false);
-  const [missing, setMissing] = (0, import_react16.useState)(false);
-  const [binary, setBinary] = (0, import_react16.useState)(false);
-  const [hostStat, setHostStat] = (0, import_react16.useState)(null);
-  const [error, setError] = (0, import_react16.useState)(null);
-  const [loading, setLoading] = (0, import_react16.useState)(true);
-  const [mode, setMode] = (0, import_react16.useState)("split");
-  const [wrap, setWrap] = (0, import_react16.useState)(true);
-  const [collapse, setCollapse] = (0, import_react16.useState)(true);
-  const [expanded, setExpanded] = (0, import_react16.useState)(() => /* @__PURE__ */ new Set());
-  const [busy, setBusy] = (0, import_react16.useState)(false);
-  const [note, setNote] = (0, import_react16.useState)(null);
-  const [fontSize, setFontSize] = (0, import_react16.useState)(12);
-  const scrollRef = (0, import_react16.useRef)(null);
-  const loadSeq = (0, import_react16.useRef)(0);
-  const lastGoodCwdRef = (0, import_react16.useRef)("");
-  const lastLoadRef = (0, import_react16.useRef)({ key: "", at: 0 });
-  (0, import_react16.useEffect)(() => {
+  const [api] = (0, import_react17.useState)(() => props.api ?? new GitPanelApi());
+  const [cwd, setCwd] = (0, import_react17.useState)(() => props.cwd || readCwd(props.sessions, sessionId));
+  const [head, setHead] = (0, import_react17.useState)("");
+  const [index, setIndex] = (0, import_react17.useState)("");
+  const [working, setWorking] = (0, import_react17.useState)("");
+  const [baseline, setBaseline] = (0, import_react17.useState)("");
+  const [status, setStatus] = (0, import_react17.useState)(void 0);
+  const [statusCode, setStatusCode] = (0, import_react17.useState)(void 0);
+  const [notInIndex, setNotInIndex] = (0, import_react17.useState)(false);
+  const [isNew, setIsNew] = (0, import_react17.useState)(false);
+  const [missing, setMissing] = (0, import_react17.useState)(false);
+  const [binary, setBinary] = (0, import_react17.useState)(false);
+  const [hostStat, setHostStat] = (0, import_react17.useState)(null);
+  const [error, setError] = (0, import_react17.useState)(null);
+  const [loading, setLoading] = (0, import_react17.useState)(true);
+  const [mode, setMode] = (0, import_react17.useState)("split");
+  const [wrap, setWrap] = (0, import_react17.useState)(true);
+  const [collapse, setCollapse] = (0, import_react17.useState)(true);
+  const [expanded, setExpanded] = (0, import_react17.useState)(() => /* @__PURE__ */ new Set());
+  const [busy, setBusy] = (0, import_react17.useState)(false);
+  const [note, setNote] = (0, import_react17.useState)(null);
+  const [fontSize, setFontSize] = (0, import_react17.useState)(12);
+  const scrollRef = (0, import_react17.useRef)(null);
+  const loadSeq = (0, import_react17.useRef)(0);
+  const lastGoodCwdRef = (0, import_react17.useRef)("");
+  const lastLoadRef = (0, import_react17.useRef)({ key: "", at: 0 });
+  (0, import_react17.useEffect)(() => {
     if (props.cwd !== void 0 && props.cwd !== "") {
       lastGoodCwdRef.current = props.cwd;
       setCwd((prev) => prev === props.cwd ? prev : props.cwd);
@@ -46444,7 +46483,7 @@ function GitDiffView(props) {
     }
     return void 0;
   }, [props.cwd, props.sessions, sessionId]);
-  const load = (0, import_react16.useCallback)(async () => {
+  const load = (0, import_react17.useCallback)(async () => {
     if (cwd === "" || file === "") return;
     const dedupKey = `${file}|${scope}|${cwd}`;
     if (lastLoadRef.current.key === dedupKey && Date.now() - lastLoadRef.current.at < 800) return;
@@ -46506,32 +46545,32 @@ function GitDiffView(props) {
       }
     }
   }, [api, cwd, file, scope]);
-  (0, import_react16.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     void load();
   }, [load]);
-  const sources = (0, import_react16.useMemo)(
+  const sources = (0, import_react17.useMemo)(
     () => resolveScopeSources({ scope, head, index, working, statusCode }),
     [scope, head, index, working, statusCode]
   );
-  const rows = (0, import_react16.useMemo)(() => diffRows(sources.left, sources.right), [sources]);
-  const localStat = (0, import_react16.useMemo)(() => diffStat(rows), [rows]);
+  const rows = (0, import_react17.useMemo)(() => diffRows(sources.left, sources.right), [sources]);
+  const localStat = (0, import_react17.useMemo)(() => diffStat(rows), [rows]);
   const stat = hostStat ?? localStat;
-  const conflicts = (0, import_react16.useMemo)(
+  const conflicts = (0, import_react17.useMemo)(
     () => sources.editable ? parseConflicts(sources.right).blocks : [],
     [sources]
   );
   const dirty = sources.editable && working !== baseline;
-  const display = (0, import_react16.useMemo)(
+  const display = (0, import_react17.useMemo)(
     () => buildDiffDisplay(rows, expanded, !collapse),
     [rows, collapse, expanded]
   );
-  (0, import_react16.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     if (conflicts.length > 0) setMode("conflict");
   }, [conflicts.length]);
-  (0, import_react16.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     if (!sources.editable && (mode === "edit" || mode === "conflict")) setMode("split");
   }, [sources.editable, mode]);
-  const save = (0, import_react16.useCallback)(async () => {
+  const save = (0, import_react17.useCallback)(async () => {
     if (busy) return;
     setBusy(true);
     setNote(null);
@@ -46550,7 +46589,7 @@ function GitDiffView(props) {
     }
   }, [api, busy, cwd, file, load, working]);
   const toggle = sources.toggle;
-  const stage = (0, import_react16.useCallback)(async () => {
+  const stage = (0, import_react17.useCallback)(async () => {
     if (busy) return;
     setBusy(true);
     setNote(null);
@@ -46572,46 +46611,46 @@ function GitDiffView(props) {
   }, [api, busy, cwd, file, toggle, load]);
   const color = status === void 0 ? void 0 : STATUS_COLORS[status];
   const name = basenameOf(file);
-  return (0, import_react16.createElement)(
+  return (0, import_react17.createElement)(
     "div",
     { className: "dsh-gd" },
-    (0, import_react16.createElement)(
+    (0, import_react17.createElement)(
       "div",
       { className: "dsh-gd-head" },
       // ---- 左：身份区（文件名 / 状态 / 完整路径 / 增删统计）----
-      (0, import_react16.createElement)(
+      (0, import_react17.createElement)(
         "div",
         { className: "dsh-gd-id" },
-        (0, import_react16.createElement)("span", { className: "dsh-gd-glyph", "aria-hidden": "true" }, glyph("file")),
-        (0, import_react16.createElement)("span", { className: "dsh-gd-name", title: file }, name),
-        status !== void 0 && (0, import_react16.createElement)("span", {
+        (0, import_react17.createElement)("span", { className: "dsh-gd-glyph", "aria-hidden": "true" }, glyph("file")),
+        (0, import_react17.createElement)("span", { className: "dsh-gd-name", title: file }, name),
+        status !== void 0 && (0, import_react17.createElement)("span", {
           className: "dsh-gd-badge",
           style: { color, borderColor: `${color}66`, background: `${color}1f` },
           title: t("diff.gitStatus", { status })
         }, status),
         // 作用域徽标：只在与默认总览不同的入口显示，说明当前比的是哪两份内容。
-        scope !== DEFAULT_DIFF_SCOPE && (0, import_react16.createElement)("span", {
+        scope !== DEFAULT_DIFF_SCOPE && (0, import_react17.createElement)("span", {
           className: "dsh-gd-tag",
           title: t(scope === "staged" ? "diff.scope.stagedHint" : "diff.scope.unstagedHint")
         }, t(scope === "staged" ? "diff.scope.staged" : "diff.scope.unstaged")),
-        isNew && (0, import_react16.createElement)("span", {
+        isNew && (0, import_react17.createElement)("span", {
           className: "dsh-gd-tag",
           title: t(scope === "unstaged" ? "diff.notInIndexHint" : "diff.notInHead")
         }, t(scope === "unstaged" ? "diff.notInIndex" : "diff.tagNew")),
-        (0, import_react16.createElement)("span", { className: "dsh-gd-path", title: file }, file),
-        (0, import_react16.createElement)(
+        (0, import_react17.createElement)("span", { className: "dsh-gd-path", title: file }, file),
+        (0, import_react17.createElement)(
           "span",
           { className: "dsh-gd-stat" },
-          (0, import_react16.createElement)("span", { className: "dsh-gd-add", title: t("diff.linesAdded", { count: String(stat.added) }) }, `+${stat.added}`),
-          (0, import_react16.createElement)("span", { className: "dsh-gd-del", title: t("diff.linesRemoved", { count: String(stat.removed) }) }, `\u2212${stat.removed}`)
+          (0, import_react17.createElement)("span", { className: "dsh-gd-add", title: t("diff.linesAdded", { count: String(stat.added) }) }, `+${stat.added}`),
+          (0, import_react17.createElement)("span", { className: "dsh-gd-del", title: t("diff.linesRemoved", { count: String(stat.removed) }) }, `\u2212${stat.removed}`)
         )
       ),
-      (0, import_react16.createElement)("span", { className: "dsh-gd-spacer" }),
+      (0, import_react17.createElement)("span", { className: "dsh-gd-spacer" }),
       // ---- 右：控件区（视图 / 选项 / 动作）----
-      (0, import_react16.createElement)(
+      (0, import_react17.createElement)(
         "div",
         { className: "dsh-gd-tools" },
-        (0, import_react16.createElement)(
+        (0, import_react17.createElement)(
           "div",
           { className: "dsh-gd-seg", role: "group", "aria-label": t("diff.viewSwitch") },
           iconButton("dsh-gd-split", t("diff.split"), mode === "split", () => setMode("split"), "split"),
@@ -46627,25 +46666,25 @@ function GitDiffView(props) {
             true
           )
         ),
-        (0, import_react16.createElement)("span", { className: "dsh-gd-sep", "aria-hidden": "true" }),
-        (0, import_react16.createElement)(
+        (0, import_react17.createElement)("span", { className: "dsh-gd-sep", "aria-hidden": "true" }),
+        (0, import_react17.createElement)(
           "div",
           { className: "dsh-gd-seg", role: "group", "aria-label": t("diff.displayOptions") },
           iconButton("dsh-gd-wrap", t("diff.wrap"), wrap, () => setWrap((value) => !value), "wrap"),
           iconButton("dsh-gd-fold", t("diff.fold"), collapse, () => setCollapse((value) => !value), "fold")
         ),
-        (0, import_react16.createElement)(
+        (0, import_react17.createElement)(
           "div",
           { className: "dsh-gd-stepper", role: "group", "aria-label": t("diff.fontSizeGroup") },
-          (0, import_react16.createElement)("button", {
+          (0, import_react17.createElement)("button", {
             type: "button",
             className: "dsh-gd-step",
             title: t("diff.fontSmaller"),
             "aria-label": t("diff.fontSmaller"),
             onClick: () => setFontSize((value) => Math.max(10, value - 1))
           }, "A\u2212"),
-          (0, import_react16.createElement)("span", { className: "dsh-gd-size", title: t("diff.fontCurrent", { size: String(fontSize) }) }, String(fontSize)),
-          (0, import_react16.createElement)("button", {
+          (0, import_react17.createElement)("span", { className: "dsh-gd-size", title: t("diff.fontCurrent", { size: String(fontSize) }) }, String(fontSize)),
+          (0, import_react17.createElement)("button", {
             type: "button",
             className: "dsh-gd-step",
             title: t("diff.fontLarger"),
@@ -46653,51 +46692,51 @@ function GitDiffView(props) {
             onClick: () => setFontSize((value) => Math.min(20, value + 1))
           }, "A+")
         ),
-        (0, import_react16.createElement)("span", { className: "dsh-gd-sep", "aria-hidden": "true" }),
-        (0, import_react16.createElement)(
+        (0, import_react17.createElement)("span", { className: "dsh-gd-sep", "aria-hidden": "true" }),
+        (0, import_react17.createElement)(
           "div",
           { className: "dsh-gd-actions" },
-          (0, import_react16.createElement)("button", {
+          (0, import_react17.createElement)("button", {
             type: "button",
             className: "dsh-gd-btn",
             title: toggle === "unstage" ? t("diff.unstageFile") : t("diff.stageFile"),
             disabled: busy,
             onClick: () => void stage()
-          }, glyph(toggle === "unstage" ? "undo" : "stage"), (0, import_react16.createElement)("span", null, toggle === "unstage" ? t("diff.unstage") : t("diff.stage"))),
-          sources.editable && (0, import_react16.createElement)("button", {
+          }, glyph(toggle === "unstage" ? "undo" : "stage"), (0, import_react17.createElement)("span", null, toggle === "unstage" ? t("diff.unstage") : t("diff.stage"))),
+          sources.editable && (0, import_react17.createElement)("button", {
             type: "button",
             "data-gd-btn": "save",
             className: `dsh-gd-btn${dirty ? " primary dirty" : " synced"}`,
             title: dirty ? t("diff.saveToWorkspace") : t("diff.inSync"),
             disabled: busy || !dirty,
             onClick: () => void save()
-          }, glyph(dirty ? "save" : "check"), (0, import_react16.createElement)("span", null, busy ? t("diff.processing") : dirty ? t("diff.save") : t("diff.synced")))
+          }, glyph(dirty ? "save" : "check"), (0, import_react17.createElement)("span", null, busy ? t("diff.processing") : dirty ? t("diff.save") : t("diff.synced")))
         )
       )
     ),
-    (note !== null || error !== null || binary || missing || isNew) && (0, import_react16.createElement)(
+    (note !== null || error !== null || binary || missing || isNew) && (0, import_react17.createElement)(
       "div",
       { className: "dsh-gd-notes" },
-      error !== null && (0, import_react16.createElement)("span", { className: "dsh-gd-note err" }, error),
-      binary && (0, import_react16.createElement)("span", { className: "dsh-gd-note" }, t("diff.binary")),
-      missing && (0, import_react16.createElement)("span", { className: "dsh-gd-note" }, t("diff.missing")),
-      isNew && (0, import_react16.createElement)("span", { className: "dsh-gd-note" }, t("diff.newFile")),
-      note !== null && (0, import_react16.createElement)("span", { className: `dsh-gd-note ${note.kind}` }, note.text)
+      error !== null && (0, import_react17.createElement)("span", { className: "dsh-gd-note err" }, error),
+      binary && (0, import_react17.createElement)("span", { className: "dsh-gd-note" }, t("diff.binary")),
+      missing && (0, import_react17.createElement)("span", { className: "dsh-gd-note" }, t("diff.missing")),
+      isNew && (0, import_react17.createElement)("span", { className: "dsh-gd-note" }, t("diff.newFile")),
+      note !== null && (0, import_react17.createElement)("span", { className: `dsh-gd-note ${note.kind}` }, note.text)
     ),
-    (0, import_react16.createElement)(
+    (0, import_react17.createElement)(
       "div",
       { className: "dsh-gd-body", ref: scrollRef },
       // 静默刷新：已有内容时即使正在加载也不遮住正文，避免周期性刷新时整块闪一下。
-      loading && rows.length === 0 ? (0, import_react16.createElement)("div", { className: "dsh-gd-empty" }, t("diff.loading")) : rows.length === 0 ? (0, import_react16.createElement)("div", { className: "dsh-gd-empty" }, t("diff.emptyScope")) : mode === "conflict" ? renderConflicts(conflicts, working, setWorking, setNote) : mode === "edit" ? (0, import_react16.createElement)("textarea", {
+      loading && rows.length === 0 ? (0, import_react17.createElement)("div", { className: "dsh-gd-empty" }, t("diff.loading")) : rows.length === 0 ? (0, import_react17.createElement)("div", { className: "dsh-gd-empty" }, t("diff.emptyScope")) : mode === "conflict" ? renderConflicts(conflicts, working, setWorking, setNote) : mode === "edit" ? (0, import_react17.createElement)("textarea", {
         className: "dsh-gd-editor",
         style: { fontSize: `${fontSize}px`, whiteSpace: wrap ? "pre-wrap" : "pre" },
         spellCheck: false,
         value: working,
         onChange: (event) => setWorking(event.target.value)
-      }) : (0, import_react16.createElement)(
+      }) : (0, import_react17.createElement)(
         "div",
         { className: "dsh-gd-scroll" },
-        (0, import_react16.createElement)(DiffTable, {
+        (0, import_react17.createElement)(DiffTable, {
           items: display,
           mode: mode === "unified" ? "unified" : "split",
           onExpandGap: (from) => setExpanded((held) => /* @__PURE__ */ new Set([...held, from])),
@@ -46711,14 +46750,14 @@ function GitDiffView(props) {
 }
 function renderConflicts(conflicts, working, setWorking, setNote) {
   if (conflicts.length === 0) {
-    return (0, import_react16.createElement)("div", { className: "dsh-gd-empty ok" }, icon("check", 14), t("diff.allResolved"));
+    return (0, import_react17.createElement)("div", { className: "dsh-gd-empty ok" }, icon("check", 14), t("diff.allResolved"));
   }
   const lines = working.split("\n");
   const CONTEXT_AROUND = 8;
   const elements = [];
   let lineIdx = 0;
   elements.push(
-    (0, import_react16.createElement)(
+    (0, import_react17.createElement)(
       "div",
       {
         className: "dsh-gd-conflict-hint",
@@ -46743,7 +46782,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
       const fromLine = lineIdx + 1;
       const toLine = contextStart;
       elements.push(
-        (0, import_react16.createElement)(
+        (0, import_react17.createElement)(
           "div",
           {
             className: "dsh-gd-gap",
@@ -46767,7 +46806,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
           icon("fold", 13),
           t("diff.foldedAbove", { from: String(fromLine), to: String(toLine), count: String(skippedCount) })
         ),
-        (0, import_react16.createElement)(
+        (0, import_react17.createElement)(
           "div",
           {
             id: `gap-body-${cIdx}`,
@@ -46776,12 +46815,12 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
           },
           lines.slice(lineIdx, contextStart).map((lText, i) => {
             const num = lineIdx + i + 1;
-            return (0, import_react16.createElement)(
+            return (0, import_react17.createElement)(
               "div",
               { className: "dsh-gd-row normal", key: `line-${num}` },
-              (0, import_react16.createElement)("span", { className: "dsh-gd-marker" }, " "),
-              (0, import_react16.createElement)("span", { className: "dsh-gd-num" }, String(num)),
-              (0, import_react16.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, lText)
+              (0, import_react17.createElement)("span", { className: "dsh-gd-marker" }, " "),
+              (0, import_react17.createElement)("span", { className: "dsh-gd-num" }, String(num)),
+              (0, import_react17.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, lText)
             );
           })
         )
@@ -46792,18 +46831,18 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
       const num = lineIdx + 1;
       const text = lines[lineIdx] ?? "";
       elements.push(
-        (0, import_react16.createElement)(
+        (0, import_react17.createElement)(
           "div",
           { className: "dsh-gd-row normal", key: `line-${num}` },
-          (0, import_react16.createElement)("span", { className: "dsh-gd-marker" }, " "),
-          (0, import_react16.createElement)("span", { className: "dsh-gd-num" }, String(num)),
-          (0, import_react16.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, text)
+          (0, import_react17.createElement)("span", { className: "dsh-gd-marker" }, " "),
+          (0, import_react17.createElement)("span", { className: "dsh-gd-num" }, String(num)),
+          (0, import_react17.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, text)
         )
       );
       lineIdx += 1;
     }
     elements.push(
-      (0, import_react16.createElement)(
+      (0, import_react17.createElement)(
         "div",
         {
           id: `conflict-block-${cIdx}`,
@@ -46817,7 +46856,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
             background: "rgba(239, 68, 68, 0.04)"
           }
         },
-        (0, import_react16.createElement)(
+        (0, import_react17.createElement)(
           "div",
           {
             className: "dsh-gd-conflict-head",
@@ -46831,9 +46870,9 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
               fontSize: 11.5
             }
           },
-          (0, import_react16.createElement)("span", { style: { display: "inline-flex", alignItems: "center", gap: 5, fontWeight: 600, color: "var(--danger, #ef4444)" } }, icon("conflict", 14), t("diff.conflictHeader", { index: String(cIdx + 1), total: String(conflicts.length), from: String(block.start + 1), to: String(block.end + 1) })),
-          (0, import_react16.createElement)("span", { className: "dsh-gd-spacer", style: { flex: 1 } }),
-          (0, import_react16.createElement)(
+          (0, import_react17.createElement)("span", { style: { display: "inline-flex", alignItems: "center", gap: 5, fontWeight: 600, color: "var(--danger, #ef4444)" } }, icon("conflict", 14), t("diff.conflictHeader", { index: String(cIdx + 1), total: String(conflicts.length), from: String(block.start + 1), to: String(block.end + 1) })),
+          (0, import_react17.createElement)("span", { className: "dsh-gd-spacer", style: { flex: 1 } }),
+          (0, import_react17.createElement)(
             "button",
             {
               type: "button",
@@ -46847,7 +46886,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
             icon("check", 13),
             t("diff.takeOurs")
           ),
-          (0, import_react16.createElement)(
+          (0, import_react17.createElement)(
             "button",
             {
               type: "button",
@@ -46861,7 +46900,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
             icon("check", 13),
             t("diff.takeTheirs", { label: block.label })
           ),
-          (0, import_react16.createElement)(
+          (0, import_react17.createElement)(
             "button",
             {
               type: "button",
@@ -46876,20 +46915,20 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
             t("diff.takeBoth")
           )
         ),
-        (0, import_react16.createElement)(
+        (0, import_react17.createElement)(
           "div",
           { className: "dsh-gd-conflict-panes", style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "rgba(128,128,128,0.15)" } },
-          (0, import_react16.createElement)(
+          (0, import_react17.createElement)(
             "div",
             { style: { padding: "8px 10px", background: "rgba(59, 130, 246, 0.08)" } },
-            (0, import_react16.createElement)("div", { style: { fontSize: 10.5, color: "var(--accent, #3b82f6)", marginBottom: 4, fontWeight: 600 } }, t("diff.oursLabel")),
-            (0, import_react16.createElement)("pre", { style: { margin: 0, fontSize: 12, fontFamily: "ui-monospace, monospace", whiteSpace: "pre-wrap" } }, block.ours || t("diff.empty"))
+            (0, import_react17.createElement)("div", { style: { fontSize: 10.5, color: "var(--accent, #3b82f6)", marginBottom: 4, fontWeight: 600 } }, t("diff.oursLabel")),
+            (0, import_react17.createElement)("pre", { style: { margin: 0, fontSize: 12, fontFamily: "ui-monospace, monospace", whiteSpace: "pre-wrap" } }, block.ours || t("diff.empty"))
           ),
-          (0, import_react16.createElement)(
+          (0, import_react17.createElement)(
             "div",
             { style: { padding: "8px 10px", background: "rgba(34, 197, 94, 0.08)" } },
-            (0, import_react16.createElement)("div", { style: { fontSize: 10.5, color: "var(--current, #22c55e)", marginBottom: 4, fontWeight: 600 } }, t("diff.theirsLabel", { label: block.label })),
-            (0, import_react16.createElement)("pre", { style: { margin: 0, fontSize: 12, fontFamily: "ui-monospace, monospace", whiteSpace: "pre-wrap" } }, block.theirs || t("diff.empty"))
+            (0, import_react17.createElement)("div", { style: { fontSize: 10.5, color: "var(--current, #22c55e)", marginBottom: 4, fontWeight: 600 } }, t("diff.theirsLabel", { label: block.label })),
+            (0, import_react17.createElement)("pre", { style: { margin: 0, fontSize: 12, fontFamily: "ui-monospace, monospace", whiteSpace: "pre-wrap" } }, block.theirs || t("diff.empty"))
           )
         )
       )
@@ -46900,12 +46939,12 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
       const num = lineIdx + 1;
       const text = lines[lineIdx] ?? "";
       elements.push(
-        (0, import_react16.createElement)(
+        (0, import_react17.createElement)(
           "div",
           { className: "dsh-gd-row normal", key: `line-${num}` },
-          (0, import_react16.createElement)("span", { className: "dsh-gd-marker" }, " "),
-          (0, import_react16.createElement)("span", { className: "dsh-gd-num" }, String(num)),
-          (0, import_react16.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, text)
+          (0, import_react17.createElement)("span", { className: "dsh-gd-marker" }, " "),
+          (0, import_react17.createElement)("span", { className: "dsh-gd-num" }, String(num)),
+          (0, import_react17.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, text)
         )
       );
       lineIdx += 1;
@@ -46916,7 +46955,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
     const fromLine = lineIdx + 1;
     const toLine = lines.length;
     elements.push(
-      (0, import_react16.createElement)(
+      (0, import_react17.createElement)(
         "div",
         {
           className: "dsh-gd-gap",
@@ -46940,7 +46979,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
         icon("fold", 13),
         t("diff.foldedBelow", { from: String(fromLine), to: String(toLine), count: String(remainingCount) })
       ),
-      (0, import_react16.createElement)(
+      (0, import_react17.createElement)(
         "div",
         {
           id: "gap-body-after-last",
@@ -46949,18 +46988,18 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
         },
         lines.slice(lineIdx).map((lText, i) => {
           const num = lineIdx + i + 1;
-          return (0, import_react16.createElement)(
+          return (0, import_react17.createElement)(
             "div",
             { className: "dsh-gd-row normal", key: `line-${num}` },
-            (0, import_react16.createElement)("span", { className: "dsh-gd-marker" }, " "),
-            (0, import_react16.createElement)("span", { className: "dsh-gd-num" }, String(num)),
-            (0, import_react16.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, lText)
+            (0, import_react17.createElement)("span", { className: "dsh-gd-marker" }, " "),
+            (0, import_react17.createElement)("span", { className: "dsh-gd-num" }, String(num)),
+            (0, import_react17.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, lText)
           );
         })
       )
     );
   }
-  return (0, import_react16.createElement)("div", { className: "dsh-gd-conflicts-flow", style: { padding: "8px 12px", overflowY: "auto" } }, elements);
+  return (0, import_react17.createElement)("div", { className: "dsh-gd-conflicts-flow", style: { padding: "8px 12px", overflowY: "auto" } }, elements);
 }
 var STYLE2 = `
 .dsh-gd { --gd-bg:var(--dsw-alias-bg-base, #FFFFFF); --gd-fg:var(--dsw-alias-label-primary, #0F172A);
@@ -47078,7 +47117,7 @@ var STYLE2 = `
 `;
 
 // src/client/review/WorkingChangesView.tsx
-var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
 var STORAGE_TREE_WIDTH_KEY = "dsh-git-panel.review.treeWidth";
 var DEFAULT_TREE_WIDTH = 220;
 var MIN_TREE_WIDTH = 160;
@@ -47091,17 +47130,17 @@ function readTreeWidth() {
   }
   return DEFAULT_TREE_WIDTH;
 }
-var WorkingChangesView = (0, import_react17.memo)(function WorkingChangesView2(props) {
+var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(props) {
   const t2 = useT();
-  const [api] = (0, import_react17.useState)(() => props.api ?? new GitPanelApi());
+  const [api] = (0, import_react18.useState)(() => props.api ?? new GitPanelApi());
   const selected = useChangesFile(props.sessionId);
   const scope = useChangesScope(props.sessionId);
-  const [files, setFiles] = (0, import_react17.useState)([]);
-  const [loading, setLoading] = (0, import_react17.useState)(true);
-  const [error, setError] = (0, import_react17.useState)(null);
-  const [treeWidth, setTreeWidth] = (0, import_react17.useState)(readTreeWidth);
+  const [files, setFiles] = (0, import_react18.useState)([]);
+  const [loading, setLoading] = (0, import_react18.useState)(true);
+  const [error, setError] = (0, import_react18.useState)(null);
+  const [treeWidth, setTreeWidth] = (0, import_react18.useState)(readTreeWidth);
   const cwd = props.cwd ?? "";
-  const load = (0, import_react17.useCallback)(async () => {
+  const load = (0, import_react18.useCallback)(async () => {
     if (!cwd || !props.sessionId) {
       setFiles([]);
       setLoading(false);
@@ -47142,27 +47181,27 @@ var WorkingChangesView = (0, import_react17.memo)(function WorkingChangesView2(p
     });
     window.dispatchEvent(new CustomEvent("dsh-git-panel:status-sync", { detail: { path: cwd, changedCount: nextFiles.length } }));
   }, [api, cwd, props.sessionId]);
-  (0, import_react17.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     void load();
   }, [load]);
-  (0, import_react17.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     const onSwitched = () => {
       void load();
     };
     window.addEventListener("dsh-git-panel:switched", onSwitched);
     return () => window.removeEventListener("dsh-git-panel:switched", onSwitched);
   }, [load]);
-  const current = (0, import_react17.useMemo)(() => {
+  const current = (0, import_react18.useMemo)(() => {
     if (selected !== null && files.some((file) => file.path === selected)) return selected;
     return files[0]?.path ?? null;
   }, [selected, files]);
-  (0, import_react17.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     if ((selected === null || selected === "") && current !== null) reviewStore.setChangesFile(props.sessionId, current, "worktree");
   }, [selected, current, props.sessionId]);
-  const onSelectFile = (0, import_react17.useCallback)((file) => {
+  const onSelectFile = (0, import_react18.useCallback)((file) => {
     reviewStore.setChangesFile(props.sessionId, file.path, "worktree");
   }, [props.sessionId]);
-  const handleMouseDown = (0, import_react17.useCallback)((event) => {
+  const handleMouseDown = (0, import_react18.useCallback)((event) => {
     event.preventDefault();
     const startX = event.clientX;
     const startWidth = treeWidth;
@@ -47184,9 +47223,9 @@ var WorkingChangesView = (0, import_react17.memo)(function WorkingChangesView2(p
     document.addEventListener("mousemove", onMove);
     document.addEventListener("mouseup", onUp);
   }, [treeWidth]);
-  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-review-root", "data-conversation-composer-overlay": "", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-review-wt-bar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dsh-review-root", "data-conversation-composer-overlay": "", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dsh-review-wt-bar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
         "button",
         {
           type: "button",
@@ -47200,24 +47239,24 @@ var WorkingChangesView = (0, import_react17.memo)(function WorkingChangesView2(p
           ]
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-review-wt-title", children: t2("review.workspace") }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-review-wt-meta", children: loading ? t2("review.loadingChanges") : t2("review.filesCount", { count: String(files.length) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { style: { flex: 1 } }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { type: "button", className: "dsh-review-diff-btn", onClick: () => void load(), disabled: loading, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dsh-review-wt-title", children: t2("review.workspace") }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dsh-review-wt-meta", children: loading ? t2("review.loadingChanges") : t2("review.filesCount", { count: String(files.length) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { style: { flex: 1 } }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", className: "dsh-review-diff-btn", onClick: () => void load(), disabled: loading, children: [
         icon("refresh", 12),
         " ",
         t2("review.refresh")
       ] })
     ] }),
-    error !== null && files.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-review-wt-empty", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { style: { fontSize: 13, fontWeight: 600 }, children: t2("panel.opFailed") }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { style: { fontSize: 12.5 }, children: error })
-    ] }) : files.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-review-wt-empty", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { style: { fontSize: 13, fontWeight: 600 }, children: t2("review.workspaceClean") }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { style: { fontSize: 12.5 }, children: t2("review.workspaceCleanHint") })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { style: { display: "flex", flex: 1, minHeight: 0, position: "relative" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dsh-review-tree", style: { width: treeWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(CommitFileTree, { files, selectedPath: current, onSelectFile }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+    error !== null && files.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dsh-review-wt-empty", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 13, fontWeight: 600 }, children: t2("panel.opFailed") }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 12.5 }, children: error })
+    ] }) : files.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dsh-review-wt-empty", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 13, fontWeight: 600 }, children: t2("review.workspaceClean") }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 12.5 }, children: t2("review.workspaceCleanHint") })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { style: { display: "flex", flex: 1, minHeight: 0, position: "relative" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dsh-review-tree", style: { width: treeWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(CommitFileTree, { files, selectedPath: current, onSelectFile }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
         "div",
         {
           onMouseDown: handleMouseDown,
@@ -47225,12 +47264,12 @@ var WorkingChangesView = (0, import_react17.memo)(function WorkingChangesView2(p
           title: t2("review.treeWidth")
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: current !== null && props.sessionId !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(WorkingDiff, { api, cwd, sessionId: props.sessionId, file: current, scope }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dsh-review-wt-empty", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { style: { fontSize: 12.5 }, children: t2("review.pickFile") }) }) })
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: current !== null && props.sessionId !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(WorkingDiff, { api, cwd, sessionId: props.sessionId, file: current, scope }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dsh-review-wt-empty", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 12.5 }, children: t2("review.pickFile") }) }) })
     ] })
   ] });
 });
-var WorkingDiff = (0, import_react17.memo)(function WorkingDiff2(props) {
-  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+var WorkingDiff = (0, import_react18.memo)(function WorkingDiff2(props) {
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
     GitDiffView,
     {
       api: props.api,
@@ -47242,12 +47281,12 @@ var WorkingDiff = (0, import_react17.memo)(function WorkingDiff2(props) {
 });
 
 // src/client/review/ReviewView.tsx
-var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
 var STORAGE_TREE_WIDTH_KEY2 = "dsh-git-panel.review.treeWidth";
 var DEFAULT_TREE_WIDTH2 = 220;
 var MIN_TREE_WIDTH2 = 160;
 var MAX_TREE_WIDTH2 = 420;
-var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
+var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
   ensureReviewStyle();
   const t2 = useT();
   const target = useReviewTarget(props.sessionId);
@@ -47255,17 +47294,17 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
   const previewFile = usePreviewFile(props.sessionId);
   const showWorking = (target?.sha ?? "") === "" && hasChangesMode;
   const showPreview = (target?.sha ?? "") === "" && !showWorking && previewFile !== null;
-  const [api] = (0, import_react18.useState)(() => props.api ?? new GitPanelApi());
+  const [api] = (0, import_react19.useState)(() => props.api ?? new GitPanelApi());
   const effectiveCwd = props.cwd || target?.cwd || "";
   const effectiveSha = target?.sha || "";
-  const [detail, setDetail] = (0, import_react18.useState)(null);
-  const [loading, setLoading] = (0, import_react18.useState)(false);
-  const [error, setError] = (0, import_react18.useState)(null);
-  const [graphRefreshSeq, setGraphRefreshSeq] = (0, import_react18.useState)(0);
-  const [graphRefreshing, setGraphRefreshing] = (0, import_react18.useState)(false);
-  const [notRepo, setNotRepo] = (0, import_react18.useState)(false);
-  const [selectedFile, setSelectedFile] = (0, import_react18.useState)(null);
-  const [treeWidth, setTreeWidth] = (0, import_react18.useState)(() => {
+  const [detail, setDetail] = (0, import_react19.useState)(null);
+  const [loading, setLoading] = (0, import_react19.useState)(false);
+  const [error, setError] = (0, import_react19.useState)(null);
+  const [graphRefreshSeq, setGraphRefreshSeq] = (0, import_react19.useState)(0);
+  const [graphRefreshing, setGraphRefreshing] = (0, import_react19.useState)(false);
+  const [notRepo, setNotRepo] = (0, import_react19.useState)(false);
+  const [selectedFile, setSelectedFile] = (0, import_react19.useState)(null);
+  const [treeWidth, setTreeWidth] = (0, import_react19.useState)(() => {
     try {
       const stored = Number(localStorage.getItem(STORAGE_TREE_WIDTH_KEY2));
       if (Number.isFinite(stored) && stored >= MIN_TREE_WIDTH2 && stored <= MAX_TREE_WIDTH2) {
@@ -47275,9 +47314,9 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
     }
     return DEFAULT_TREE_WIDTH2;
   });
-  const isDraggingRef = (0, import_react18.useRef)(false);
-  const dragStartRef = (0, import_react18.useRef)(null);
-  const handleMouseDown = (0, import_react18.useCallback)((e) => {
+  const isDraggingRef = (0, import_react19.useRef)(false);
+  const dragStartRef = (0, import_react19.useRef)(null);
+  const handleMouseDown = (0, import_react19.useCallback)((e) => {
     e.preventDefault();
     isDraggingRef.current = true;
     dragStartRef.current = { startX: e.clientX, startW: treeWidth };
@@ -47300,7 +47339,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("mouseup", onMouseUp);
   }, [treeWidth]);
-  (0, import_react18.useEffect)(() => {
+  (0, import_react19.useEffect)(() => {
     if (!props.sessionId || !effectiveCwd || !effectiveSha) {
       setDetail(null);
       setSelectedFile(null);
@@ -47336,13 +47375,13 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
       cancelled = true;
     };
   }, [api, props.sessionId, effectiveCwd, effectiveSha]);
-  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
     "div",
     {
       className: "dsh-review-root",
       "data-conversation-composer-overlay": "",
       children: [
-        showWorking ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { display: "flex", flex: 1, minHeight: 0, width: "100%", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+        showWorking ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { display: "flex", flex: 1, minHeight: 0, width: "100%", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
           WorkingChangesView,
           {
             sessionId: props.sessionId,
@@ -47351,7 +47390,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
             sessions: props.sessions
           }
         ) }) : null,
-        showPreview && previewFile ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { display: "flex", flex: 1, minHeight: 0, width: "100%", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+        showPreview && previewFile ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { display: "flex", flex: 1, minHeight: 0, width: "100%", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
           FilePreviewPanel,
           {
             sessionId: props.sessionId,
@@ -47361,7 +47400,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
             onBack: () => reviewStore.clearPreviewFile(props.sessionId)
           }
         ) }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
           "div",
           {
             style: {
@@ -47374,10 +47413,10 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
               overflow: "hidden"
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dsh-review-wt-bar", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dsh-review-wt-title", children: t2("tab.graph") }),
-                /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { style: { flex: 1 } }),
-                /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "dsh-review-wt-bar", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsh-review-wt-title", children: t2("tab.graph") }),
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { style: { flex: 1 } }),
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
                   "button",
                   {
                     type: "button",
@@ -47392,7 +47431,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
                     ]
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
                   "button",
                   {
                     type: "button",
@@ -47406,7 +47445,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
                   }
                 )
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
                 ReviewGraphView,
                 {
                   cwd: effectiveCwd,
@@ -47419,7 +47458,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
             ]
           }
         ),
-        effectiveSha ? loading ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+        effectiveSha ? loading ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
           "div",
           {
             style: {
@@ -47433,11 +47472,11 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
               fontSize: 13
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dsh-gp-spinner lg" }),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: t2("review.loading") })
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsh-gp-spinner lg" }),
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("review.loading") })
             ]
           }
-        ) : notRepo ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+        ) : notRepo ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
           "div",
           {
             style: {
@@ -47453,9 +47492,9 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
               textAlign: "center"
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.notRepo") }),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 12.5 }, children: t2("panel.notRepoHint") }),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.notRepo") }),
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 12.5 }, children: t2("panel.notRepoHint") }),
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -47469,7 +47508,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
               )
             ]
           }
-        ) : error || !detail ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+        ) : error || !detail ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
           "div",
           {
             style: {
@@ -47484,9 +47523,9 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
               padding: 24
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.opFailed") }),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 12.5 }, children: error }),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.opFailed") }),
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 12.5 }, children: error }),
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -47500,7 +47539,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
               )
             ]
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+        ) : /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
           "div",
           {
             style: {
@@ -47513,7 +47552,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
               overflow: "hidden"
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
                 CommitHeader,
                 {
                   detail,
@@ -47522,13 +47561,13 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
                   }
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { style: { display: "flex", flex: 1, minHeight: 0, position: "relative" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { style: { display: "flex", flex: 1, minHeight: 0, position: "relative" }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
                   "div",
                   {
                     className: "dsh-review-tree",
                     style: { width: treeWidth },
-                    children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+                    children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
                       CommitFileTree,
                       {
                         files: detail.files,
@@ -47538,7 +47577,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
                     )
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
                   "div",
                   {
                     onMouseDown: handleMouseDown,
@@ -47554,7 +47593,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
                     title: t2("review.treeWidth")
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
                   CommitDiffPanel,
                   {
                     api,
@@ -47574,7 +47613,7 @@ var ReviewView = (0, import_react18.memo)(function ReviewView2(props) {
 });
 
 // src/client/App.tsx
-var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
 var REPOS_WIDTH_KEY = "git-panel.reposWidth";
 var REPOS_COLLAPSED_KEY = "git-panel.reposCollapsed";
 var PANEL_WIDTH_KEY = "git-panel.sidebarWidth";
@@ -47606,38 +47645,38 @@ function readStoredWidth(key, def, min, max) {
 }
 function App() {
   const t2 = useT();
-  const [api] = (0, import_react19.useState)(() => new GitPanelApi());
-  const [snapshot, setSnapshot] = (0, import_react19.useState)({
+  const [api] = (0, import_react20.useState)(() => new GitPanelApi());
+  const [snapshot, setSnapshot] = (0, import_react20.useState)({
     repos: [],
     repoEntries: [],
     activeRepo: "",
     aiModels: []
   });
-  const [loadingState, setLoadingState] = (0, import_react19.useState)(true);
-  const [repoError, setRepoError] = (0, import_react19.useState)(null);
-  const [pathInputOpen, setPathInputOpen] = (0, import_react19.useState)(false);
-  const [manualPath, setManualPath] = (0, import_react19.useState)("");
-  const [scanModalOpen, setScanModalOpen] = (0, import_react19.useState)(false);
-  const [aiModalOpen, setAiModalOpen] = (0, import_react19.useState)(false);
-  const [lang2, setLangState] = (0, import_react19.useState)(() => getLang());
-  const [theme, setTheme] = (0, import_react19.useState)(initialTheme);
-  const [uiZoom, setUiZoom] = (0, import_react19.useState)(readUiZoom);
-  const [picking, setPicking] = (0, import_react19.useState)(false);
-  const [serverPhase, setServerPhase] = (0, import_react19.useState)("idle");
-  const [reposCollapsed, setReposCollapsed] = (0, import_react19.useState)(() => {
+  const [loadingState, setLoadingState] = (0, import_react20.useState)(true);
+  const [repoError, setRepoError] = (0, import_react20.useState)(null);
+  const [pathInputOpen, setPathInputOpen] = (0, import_react20.useState)(false);
+  const [manualPath, setManualPath] = (0, import_react20.useState)("");
+  const [scanModalOpen, setScanModalOpen] = (0, import_react20.useState)(false);
+  const [aiModalOpen, setAiModalOpen] = (0, import_react20.useState)(false);
+  const [lang2, setLangState] = (0, import_react20.useState)(() => getLang());
+  const [theme, setTheme] = (0, import_react20.useState)(initialTheme);
+  const [uiZoom, setUiZoom] = (0, import_react20.useState)(readUiZoom);
+  const [picking, setPicking] = (0, import_react20.useState)(false);
+  const [serverPhase, setServerPhase] = (0, import_react20.useState)("idle");
+  const [reposCollapsed, setReposCollapsed] = (0, import_react20.useState)(() => {
     try {
       return localStorage.getItem(REPOS_COLLAPSED_KEY) === "1";
     } catch {
       return false;
     }
   });
-  const [reposWidth, setReposWidth] = (0, import_react19.useState)(
+  const [reposWidth, setReposWidth] = (0, import_react20.useState)(
     () => readStoredWidth(REPOS_WIDTH_KEY, DEFAULT_REPOS_WIDTH, MIN_REPOS_WIDTH, MAX_REPOS_WIDTH)
   );
-  const [panelWidth, setPanelWidth] = (0, import_react19.useState)(
+  const [panelWidth, setPanelWidth] = (0, import_react20.useState)(
     () => readStoredWidth(PANEL_WIDTH_KEY, DEFAULT_PANEL_WIDTH, MIN_PANEL_WIDTH, MAX_PANEL_WIDTH)
   );
-  (0, import_react19.useEffect)(() => {
+  (0, import_react20.useEffect)(() => {
     const root = document.documentElement;
     if (theme === "dark") {
       root.setAttribute("data-ds-dark-theme", "");
@@ -47651,21 +47690,21 @@ function App() {
     } catch {
     }
   }, [theme]);
-  (0, import_react19.useEffect)(() => {
+  (0, import_react20.useEffect)(() => {
     applyUiZoom(uiZoom);
     window.dispatchEvent(new Event("resize"));
   }, [uiZoom]);
-  const loadState = (0, import_react19.useCallback)(async () => {
+  const loadState = (0, import_react20.useCallback)(async () => {
     const res = await api.getAppState();
     setLoadingState(false);
     if (res.ok) {
       setSnapshot(res.value);
     }
   }, [api]);
-  (0, import_react19.useEffect)(() => {
+  (0, import_react20.useEffect)(() => {
     void loadState();
   }, [loadState]);
-  (0, import_react19.useEffect)(() => {
+  (0, import_react20.useEffect)(() => {
     const readMetrics = () => {
       const x = Math.round(window.screenX);
       const y = Math.round(window.screenY);
@@ -47750,10 +47789,10 @@ function App() {
   const activeRepo = snapshot.activeRepo;
   const activeEntry = entries.find((e) => e.path === activeRepo);
   const activeLabel = activeEntry?.alias || activeRepo.split(/[\\/]/).filter(Boolean).pop() || "";
-  (0, import_react19.useEffect)(() => {
+  (0, import_react20.useEffect)(() => {
     document.title = activeLabel ? `${activeLabel} - Git Panel` : "Git Panel";
   }, [activeLabel]);
-  const handleSelectRepo = (0, import_react19.useCallback)(async (repoPath) => {
+  const handleSelectRepo = (0, import_react20.useCallback)(async (repoPath) => {
     if (repoPath === activeRepo) return;
     setRepoError(null);
     const res = await api.selectRepo(repoPath);
@@ -47776,7 +47815,7 @@ function App() {
       setRepoError(tError(res.error.code, res.error.message));
     }
   };
-  const handlePickDirectory = (0, import_react19.useCallback)(async () => {
+  const handlePickDirectory = (0, import_react20.useCallback)(async () => {
     if (picking) return;
     setPicking(true);
     setRepoError(null);
@@ -47803,7 +47842,7 @@ function App() {
       return next;
     });
   };
-  const dragReposRef = (0, import_react19.useRef)(null);
+  const dragReposRef = (0, import_react20.useRef)(null);
   const startResizeRepos = (e) => {
     e.preventDefault();
     dragReposRef.current = { startX: e.clientX, startW: reposWidth };
@@ -47828,7 +47867,7 @@ function App() {
     document.addEventListener("mousemove", onMove);
     document.addEventListener("mouseup", onUp);
   };
-  const dragPanelRef = (0, import_react19.useRef)(null);
+  const dragPanelRef = (0, import_react20.useRef)(null);
   const startResizePanel = (e) => {
     e.preventDefault();
     dragPanelRef.current = { startX: e.clientX, startW: panelWidth };
@@ -47853,7 +47892,7 @@ function App() {
     document.addEventListener("mousemove", onMove);
     document.addEventListener("mouseup", onUp);
   };
-  const openDiffFromSidebar = (0, import_react19.useCallback)((file, scope) => {
+  const openDiffFromSidebar = (0, import_react20.useCallback)((file, scope) => {
     if (!activeRepo || !file) return false;
     reviewStore.selectChangesFileAndActivate(activeRepo, file, scope);
     return true;
@@ -47905,15 +47944,15 @@ function App() {
     }, 180);
   };
   if (serverPhase === "stopped") {
-    return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "gp-shell", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "gp-empty-stage", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-empty-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("img", { src: "/icon.svg", alt: "", width: 28, height: 28 }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: t2("app.stoppedTitle") }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 12.5, color: "var(--app-muted)", lineHeight: 1.6 }, children: t2("app.stoppedDesc") })
+    return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "gp-shell", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "gp-empty-stage", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-empty-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("img", { src: "/icon.svg", alt: "", width: 28, height: 28 }),
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: t2("app.stoppedTitle") }),
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 12.5, color: "var(--app-muted)", lineHeight: 1.6 }, children: t2("app.stoppedDesc") })
     ] }) }) });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-shell", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("header", { className: "gp-topbar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-shell", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("header", { className: "gp-topbar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
         "button",
         {
           type: "button",
@@ -47922,23 +47961,23 @@ function App() {
           title: reposCollapsed ? t2("app.reposExpand") : t2("app.reposCollapse"),
           children: [
             icon("list", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("app.repos") }),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "gp-badge-count", children: entries.length })
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("app.repos") }),
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-badge-count", children: entries.length })
           ]
         }
       ),
-      activeRepo ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-context-pill", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-current-repo", title: activeRepo, children: [
+      activeRepo ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-context-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-current-repo", title: activeRepo, children: [
           icon("folder", 13),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "gp-current-name", children: activeLabel }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "gp-current-path", children: activeRepo })
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-current-name", children: activeLabel }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-current-path", children: activeRepo })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "gp-context-sep", "aria-hidden": "true" }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(BranchChip, { cwd: activeRepo, api })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(BranchChip, { cwd: activeRepo, api }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { style: { flex: 1 } }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-top-actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-context-sep", "aria-hidden": "true" }),
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(BranchChip, { cwd: activeRepo, api })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(BranchChip, { cwd: activeRepo, api }),
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { flex: 1 } }),
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-top-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
           "button",
           {
             type: "button",
@@ -47947,13 +47986,13 @@ function App() {
             title: t2("app.aiModelsTitle"),
             children: [
               icon("sparkles", 13),
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("app.aiModels") }),
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "gp-badge-count", children: snapshot.aiModels.length })
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("app.aiModels") }),
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-badge-count", children: snapshot.aiModels.length })
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-tool-cluster", role: "toolbar", "aria-label": t2("app.toolbarLabel"), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-tool-cluster", role: "toolbar", "aria-label": t2("app.toolbarLabel"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
             "select",
             {
               className: "gp-select compact",
@@ -47961,11 +48000,11 @@ function App() {
               onChange: (e) => setUiZoom(normalizeUiZoom(Number(e.target.value))),
               title: t2("app.zoomTitle"),
               "aria-label": t2("app.zoomLabel"),
-              children: UI_ZOOM_OPTIONS.map((z) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("option", { value: String(z), children: `${Math.round(z * 100)}%` }, z))
+              children: UI_ZOOM_OPTIONS.map((z) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("option", { value: String(z), children: `${Math.round(z * 100)}%` }, z))
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "gp-cluster-sep", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-cluster-sep", "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
             "select",
             {
               className: "gp-select compact",
@@ -47974,13 +48013,13 @@ function App() {
               title: t2("app.langTitle"),
               "aria-label": t2("app.langLabel"),
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("option", { value: "zh", children: "\u4E2D\u6587" }),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("option", { value: "en", children: "EN" })
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("option", { value: "zh", children: "\u4E2D\u6587" }),
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("option", { value: "en", children: "EN" })
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "gp-cluster-sep", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-cluster-sep", "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
             "button",
             {
               type: "button",
@@ -47991,8 +48030,8 @@ function App() {
               children: icon(theme === "dark" ? "sun" : "moon", 13)
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "gp-cluster-sep", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-cluster-sep", "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
             "button",
             {
               type: "button",
@@ -48001,12 +48040,12 @@ function App() {
               onClick: () => void handleRestartServer(),
               title: t2("app.restartTitle"),
               children: [
-                serverPhase === "restarting" ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsh-gp-spinner" }) : icon("refresh", 13),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: serverPhase === "restarting" ? t2("app.restarting") : t2("app.restart") })
+                serverPhase === "restarting" ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "dsh-gp-spinner" }) : icon("refresh", 13),
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: serverPhase === "restarting" ? t2("app.restarting") : t2("app.restart") })
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
             "button",
             {
               type: "button",
@@ -48016,15 +48055,15 @@ function App() {
               title: t2("app.shutdownTitle"),
               children: [
                 icon("power", 13),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("app.shutdown") })
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("app.shutdown") })
               ]
             }
           )
         ] })
       ] })
     ] }),
-    pathInputOpen ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-path-prompt", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+    pathInputOpen ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-path-prompt", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
         "input",
         {
           className: "gp-path-input",
@@ -48038,19 +48077,19 @@ function App() {
           }
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", className: "gp-btn primary", onClick: () => void handleOpenManual(), children: t2("app.addAndOpen") }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", className: "gp-btn", onClick: () => setPathInputOpen(false), children: t2("menu.cancel") })
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", className: "gp-btn primary", onClick: () => void handleOpenManual(), children: t2("app.addAndOpen") }),
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", className: "gp-btn", onClick: () => setPathInputOpen(false), children: t2("menu.cancel") })
     ] }) : null,
-    repoError ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-error-banner", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: repoError }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", className: "gp-icon-btn", onClick: () => setRepoError(null), children: icon("close", 12) })
+    repoError ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-error-banner", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: repoError }),
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", className: "gp-icon-btn", onClick: () => setRepoError(null), children: icon("close", 12) })
     ] }) : null,
-    loadingState ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-empty-stage", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsh-gp-spinner lg" }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("loading") })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("main", { className: "gp-workspace", children: [
-      !reposCollapsed ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("aside", { className: "gp-repos-col", style: { width: reposWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+    loadingState ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-empty-stage", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "dsh-gp-spinner lg" }),
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("loading") })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("main", { className: "gp-workspace", children: [
+      !reposCollapsed ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("aside", { className: "gp-repos-col", style: { width: reposWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
           RepoSidebar,
           {
             api,
@@ -48064,7 +48103,7 @@ function App() {
             onSnapshotChange: setSnapshot
           }
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
           "div",
           {
             className: "gp-splitter",
@@ -48073,30 +48112,30 @@ function App() {
           }
         )
       ] }) : null,
-      !activeRepo ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "gp-empty-stage", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gp-empty-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("img", { src: "/icon.svg", alt: "", width: 32, height: 32 }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: t2("app.emptyTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { style: { fontSize: 12.5, color: "var(--app-muted)", lineHeight: 1.6 }, children: [
+      !activeRepo ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "gp-empty-stage", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-empty-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("img", { src: "/icon.svg", alt: "", width: 32, height: 32 }),
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: t2("app.emptyTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { fontSize: 12.5, color: "var(--app-muted)", lineHeight: 1.6 }, children: [
           t2("app.emptyDescPrefix"),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("code", { children: "~/.git-panel/state.json" }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("code", { children: "~/.git-panel/state.json" }),
           t2("app.emptyDescSuffix")
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { style: { display: "flex", gap: 8, marginTop: 6, flexWrap: "wrap", justifyContent: "center" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("button", { type: "button", className: "gp-btn primary", onClick: () => setScanModalOpen(true), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", gap: 8, marginTop: 6, flexWrap: "wrap", justifyContent: "center" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("button", { type: "button", className: "gp-btn primary", onClick: () => setScanModalOpen(true), children: [
             icon("folder", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("app.batchScanDir") })
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("app.batchScanDir") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("button", { type: "button", className: "gp-btn", disabled: picking, onClick: () => void handlePickDirectory(), children: [
-            picking ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsh-gp-spinner" }) : icon("plus", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: picking ? t2("app.pickingDir") : t2("app.addSingleRepo") })
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("button", { type: "button", className: "gp-btn", disabled: picking, onClick: () => void handlePickDirectory(), children: [
+            picking ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "dsh-gp-spinner" }) : icon("plus", 13),
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: picking ? t2("app.pickingDir") : t2("app.addSingleRepo") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("button", { type: "button", className: "gp-btn", onClick: () => setPathInputOpen(true), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("button", { type: "button", className: "gp-btn", onClick: () => setPathInputOpen(true), children: [
             icon("edit", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("app.enterPath") })
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("app.enterPath") })
           ] })
         ] })
-      ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("aside", { className: "gp-left", style: { width: panelWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+      ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("aside", { className: "gp-left", style: { width: panelWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
           GitPanel,
           {
             path: activeRepo,
@@ -48107,7 +48146,7 @@ function App() {
           },
           activeRepo
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
           "div",
           {
             className: "gp-splitter",
@@ -48115,7 +48154,7 @@ function App() {
             title: t2("app.splitterPanelTitle")
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("section", { className: "gp-right", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("section", { className: "gp-right", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
           ReviewView,
           {
             sessionId: activeRepo,
@@ -48126,7 +48165,7 @@ function App() {
         ) })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
       RepoScanModal,
       {
         open: scanModalOpen,
@@ -48136,7 +48175,7 @@ function App() {
         onImported: (next) => setSnapshot(next)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
       AiConfigModal,
       {
         open: aiModalOpen,
@@ -48150,12 +48189,12 @@ function App() {
 }
 
 // src/client/main.tsx
-var import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
 applyUiZoom(readUiZoom(), false);
 var container = document.getElementById("root");
 if (container) {
   (0, import_client.createRoot)(container).render(
-    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_react20.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(App, {}) })
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_react21.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(App, {}) })
   );
 }
 /*! Bundled license information:

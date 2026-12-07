@@ -7,6 +7,7 @@ import { memo, useMemo, useState } from 'react'
 import type { CommitFileItem } from '../../core/types.ts'
 import { useT } from '../i18n.ts'
 import { icon } from '../icons.tsx'
+import { FileTypeIcon } from '../FileTypeIcon.tsx'
 
 interface TreeNode {
   name: string
@@ -62,42 +63,6 @@ function buildTree(files: CommitFileItem[]): TreeNode[] {
 
   countAndSort(root)
   return root.children
-}
-
-/** 文件类型彩色徽标（对齐附图中的 vu、js、ts 等样式）。 */
-function fileIcon(name: string) {
-  const ext = name.split('.').pop()?.toLowerCase() || ''
-  let label = ext.slice(0, 2)
-  let bg = 'rgba(128,128,128,0.14)'
-  let color = 'var(--review-muted)'
-
-  if (ext === 'vue') { label = 'vu'; bg = 'rgba(65, 184, 131, 0.16)'; color = '#41b883' }
-  else if (ext === 'ts' || ext === 'tsx') { label = 'ts'; bg = 'rgba(49, 120, 198, 0.16)'; color = '#3178c6' }
-  else if (ext === 'js' || ext === 'jsx') { label = 'js'; bg = 'rgba(229, 160, 13, 0.16)'; color = '#e5a00d' }
-  else if (ext === 'json') { label = '{}'; bg = 'rgba(133, 234, 45, 0.16)'; color = '#70c922' }
-  else if (ext === 'css' || ext === 'scss') { label = '#'; bg = 'rgba(66, 165, 245, 0.16)'; color = '#42a5f5' }
-  else if (ext === 'md') { label = 'md'; bg = 'rgba(171, 71, 188, 0.16)'; color = '#ab47bc' }
-
-  return (
-    <span
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: 15,
-        height: 15,
-        fontSize: 9,
-        fontWeight: 700,
-        borderRadius: 3,
-        color,
-        background: bg,
-        flexShrink: 0,
-        textTransform: 'lowercase',
-      }}
-    >
-      {label}
-    </span>
-  )
 }
 
 function statusBadge(status: string) {
@@ -158,16 +123,17 @@ export const CommitFileTree = memo(function CommitFileTree(props: CommitFileTree
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
                 color: 'var(--review-muted)',
-                fontSize: 11,
                 transform: isCollapsed ? 'rotate(-90deg)' : 'none',
                 transition: 'transform 0.12s ease',
-                width: 10,
+                width: 12,
                 flexShrink: 0,
               }}
             >
-              ↓
+              {icon('chevronDown', 11)}
             </span>
+            <FileTypeIcon kind="folder" name={node.name} open={!isCollapsed} size={15} />
             <span style={{ fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {node.name}
             </span>
@@ -192,10 +158,10 @@ export const CommitFileTree = memo(function CommitFileTree(props: CommitFileTree
         key={node.fullPath}
         onClick={() => onSelectFile(f)}
         className={`dsh-review-file-row${isSelected ? ' active' : ''}`}
-        style={{ paddingLeft: 8 + depth * 14 }}
+        style={{ paddingLeft: 25 + depth * 14 }}
         title={f.path}
       >
-        {fileIcon(node.name)}
+        <FileTypeIcon kind="file" name={node.name} size={15} />
         <span
           style={{
             flex: 1,

@@ -2,9 +2,11 @@ import { build } from 'esbuild'
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { buildFileIcons } from './build-file-icons.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 mkdirSync(`${root}/dist/public`, { recursive: true })
+const { iconCount } = buildFileIcons(root)
 
 const html = `<!doctype html>
 <html lang="zh-CN">
@@ -48,4 +50,4 @@ await Promise.all([
   }),
 ])
 
-console.log('build done: dist/cli.mjs + dist/public/')
+console.log(`build done: dist/cli.mjs + dist/public/ (${iconCount} file icons)`)

@@ -222,11 +222,11 @@ body[data-ds-custom-theme] .dsh-gp-changes-pre {
   display:flex; align-items:center; justify-content:space-between; gap:6px; cursor:pointer; user-select:none; border-radius:5px; }
 .dsh-gp-changes-group-head:hover { background:var(--hover); color:var(--fg); }
 .dsh-gp-group-title { display:inline-flex; align-items:center; gap:4px; }
-.dsh-gp-ft-row { display:flex; align-items:center; gap:6px; height:24px; padding:0 8px; font-size:12px; cursor:pointer; border-radius:5px; margin:0 6px; color:var(--fg); user-select:none; transition:background .1s ease; }
+.dsh-gp-ft-row { display:flex; align-items:center; gap:5px; height:24px; padding:0 8px; font-size:12px; cursor:pointer; border-radius:5px; margin:0 6px; color:var(--fg); user-select:none; transition:background .1s ease; }
 .dsh-gp-ft-row:hover { background:var(--hover); }
 .dsh-gp-ft-row.active { background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); font-weight:500; }
-.dsh-gp-ft-chev, .dsh-gp-ft-ico { display:inline-flex; align-items:center; color:var(--muted); flex:none; }
-.dsh-gp-ft-row.active .dsh-gp-ft-ico { color:var(--accent); }
+.dsh-gp-ft-chev, .dsh-gp-ft-ico { display:inline-flex; align-items:center; justify-content:center; color:var(--muted); flex:none; }
+.dsh-gp-ft-chev { width:12px; }
 .dsh-gp-ft-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .dsh-gp-ft-badge { flex:none; font-size:10.5px; font-weight:700; font-family:var(--ds-font-family-code, ui-monospace, monospace); }
 .dsh-gp-ft-dot { flex:none; font-size:15px; line-height:1; }

@@ -7,6 +7,7 @@ import type { GitPanelApi } from './api.ts'
 import { STATUS_COLORS, statusLetter } from './git-status.ts'
 import { useT } from './i18n.ts'
 import { icon } from './icons.tsx'
+import { FileTypeIcon } from './FileTypeIcon.tsx'
 
 export interface FileTreeTabProps {
   cwd: string
@@ -104,6 +105,9 @@ export const FileTreeTab = memo(function FileTreeTab(props: FileTreeTabProps) {
               title={entry.path}
             >
               <span className="dsh-gp-ft-chev">{icon(isOpen ? 'chevronDown' : 'chevronRight', 11)}</span>
+              <span className="dsh-gp-ft-ico">
+                <FileTypeIcon kind="folder" name={entry.name} open={isOpen} size={15} />
+              </span>
               <span className="dsh-gp-ft-name" style={{ fontWeight: 500 }}>{entry.name}</span>
               {hasDirty ? <span className="dsh-gp-ft-dot" style={{ color: STATUS_COLORS['•'] }}>•</span> : null}
             </div>
@@ -120,11 +124,13 @@ export const FileTreeTab = memo(function FileTreeTab(props: FileTreeTabProps) {
         <div
           key={entry.path}
           className={`dsh-gp-ft-row${isActive ? ' active' : ''}`}
-          style={{ paddingLeft: 22 + depth * 14 }}
+          style={{ paddingLeft: 25 + depth * 14 }}
           onClick={() => onSelectFile(entry.path, letter !== undefined)}
           title={entry.path}
         >
-          <span className="dsh-gp-ft-ico">{icon('file', 12)}</span>
+          <span className="dsh-gp-ft-ico">
+            <FileTypeIcon kind="file" name={entry.name} size={15} />
+          </span>
           <span className="dsh-gp-ft-name" style={color ? { color } : undefined}>{entry.name}</span>
           {letter ? <span className="dsh-gp-ft-badge" style={{ color }}>{letter}</span> : null}
         </div>

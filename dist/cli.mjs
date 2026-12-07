@@ -2928,11 +2928,40 @@ async function main() {
   });
   const distDir = dirname3(fileURLToPath(import.meta.url));
   const publicDir = join3(distDir, "public");
+  let fileIconsCache = null;
+  const readFileIcon = (name) => {
+    if (!/^[a-z0-9_.-]+$/i.test(name)) return null;
+    if (!fileIconsCache) {
+      const packPath = join3(publicDir, "file-icons.json");
+      if (!existsSync3(packPath)) return null;
+      try {
+        fileIconsCache = JSON.parse(readFileSync3(packPath, "utf8"));
+      } catch {
+        fileIconsCache = {};
+      }
+    }
+    return fileIconsCache[name] ?? null;
+  };
   const server = createServer(async (req, res) => {
     try {
       const handled = await apiHandler(req, res);
       if (handled) return;
       const url = new URL(req.url ?? "/", "http://127.0.0.1");
+      if (url.pathname.startsWith("/file-icons/") && url.pathname.endsWith(".svg")) {
+        const iconName = url.pathname.slice("/file-icons/".length, -".svg".length);
+        const svg = readFileIcon(iconName);
+        if (!svg) {
+          res.writeHead(404);
+          res.end("Not found");
+          return;
+        }
+        res.writeHead(200, {
+          "content-type": "image/svg+xml; charset=utf-8",
+          "cache-control": "public, max-age=86400"
+        });
+        res.end(svg);
+        return;
+      }
       const rel = url.pathname === "/" ? "index.html" : url.pathname.replace(/^\/+/, "");
       if (rel.includes("..")) {
         res.writeHead(403);
