@@ -1083,7 +1083,7 @@ var require_react_development = __commonJS({
           }
           return dispatcher.useContext(Context);
         }
-        function useState16(initialState) {
+        function useState17(initialState) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useState(initialState);
         }
@@ -1091,11 +1091,11 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useReducer(reducer, initialArg, init);
         }
-        function useRef9(initialValue) {
+        function useRef11(initialValue) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
-        function useEffect14(create, deps) {
+        function useEffect16(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useEffect(create, deps);
         }
@@ -1111,7 +1111,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useCallback(callback, deps);
         }
-        function useMemo8(create, deps) {
+        function useMemo9(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useMemo(create, deps);
         }
@@ -1878,15 +1878,15 @@ var require_react_development = __commonJS({
         exports.useContext = useContext;
         exports.useDebugValue = useDebugValue;
         exports.useDeferredValue = useDeferredValue;
-        exports.useEffect = useEffect14;
+        exports.useEffect = useEffect16;
         exports.useId = useId2;
         exports.useImperativeHandle = useImperativeHandle;
         exports.useInsertionEffect = useInsertionEffect;
         exports.useLayoutEffect = useLayoutEffect3;
-        exports.useMemo = useMemo8;
+        exports.useMemo = useMemo9;
         exports.useReducer = useReducer;
-        exports.useRef = useRef9;
-        exports.useState = useState16;
+        exports.useRef = useRef11;
+        exports.useState = useState17;
         exports.useSyncExternalStore = useSyncExternalStore4;
         exports.useTransition = useTransition;
         exports.version = ReactVersion;
@@ -23099,7 +23099,7 @@ var require_react_dom_development = __commonJS({
             unmarkContainerAsRoot(container2);
           }
         };
-        function createRoot2(container2, options2) {
+        function createRoot3(container2, options2) {
           if (!isValidContainer(container2)) {
             throw new Error("createRoot(...): Target container is not a DOM element.");
           }
@@ -23482,7 +23482,7 @@ var require_react_dom_development = __commonJS({
               error('You are importing createRoot from "react-dom" which is not supported. You should instead import it from "react-dom/client".');
             }
           }
-          return createRoot2(container2, options2);
+          return createRoot3(container2, options2);
         }
         function hydrateRoot$1(container2, initialChildren, options2) {
           {
@@ -24463,11 +24463,11 @@ var require_react_jsx_runtime_development = __commonJS({
             return jsxWithValidation(type, props, key, false);
           }
         }
-        var jsx18 = jsxWithValidationDynamic;
-        var jsxs16 = jsxWithValidationStatic;
+        var jsx20 = jsxWithValidationDynamic;
+        var jsxs18 = jsxWithValidationStatic;
         exports.Fragment = REACT_FRAGMENT_TYPE;
-        exports.jsx = jsx18;
-        exports.jsxs = jsxs16;
+        exports.jsx = jsx20;
+        exports.jsxs = jsxs18;
       })();
     }
   }
@@ -26040,8 +26040,8 @@ var require_core = __commonJS({
 });
 
 // src/client/main.tsx
-var import_react21 = __toESM(require_react(), 1);
-var import_client = __toESM(require_client(), 1);
+var import_react23 = __toESM(require_react(), 1);
+var import_client2 = __toESM(require_client(), 1);
 
 // src/client/ui-zoom.ts
 var UI_ZOOM_KEY = "git-panel.uiZoom";
@@ -26091,7 +26091,7 @@ function toFixedMenuPos(clientX, clientY, menuWidth, menuHeight) {
 }
 
 // src/client/App.tsx
-var import_react20 = __toESM(require_react(), 1);
+var import_react22 = __toESM(require_react(), 1);
 
 // src/client/AiConfigModal.tsx
 var import_react3 = __toESM(require_react(), 1);
@@ -26411,6 +26411,50 @@ function analyzeGitError(error, fallbackText, lang2) {
 var DICTS = {
   zh: {
     // 顶部工作台与全局外壳
+    // 设置面板 / 主题三态 / 确认框 / 命令面板
+    "app.settings": "\u8BBE\u7F6E",
+    "app.settingsTitle": "\u5DE5\u4F5C\u53F0\u8BBE\u7F6E",
+    "app.theme": "\u4E3B\u9898",
+    "theme.light": "\u6D45\u8272",
+    "theme.dark": "\u6DF1\u8272",
+    "theme.system": "\u8DDF\u968F\u7CFB\u7EDF",
+    "app.retry": "\u91CD\u8BD5",
+    "confirm.ok": "\u786E\u8BA4",
+    "confirm.cancel": "\u53D6\u6D88",
+    "confirm.shutdownTitle": "\u9000\u51FA Git Panel\uFF1F",
+    "confirm.shutdownDesc": "\u5C06\u7ED3\u675F\u540E\u53F0 Node \u670D\u52A1\u5E76\u6E05\u7406\u9501\u6587\u4EF6\uFF0C\u7A97\u53E3\u968F\u540E\u5173\u95ED\u3002",
+    "confirm.removeRepoTitle": "\u79FB\u9664\u4ED3\u5E93\uFF1F",
+    "confirm.removeRepoDesc": "\u4EC5\u4ECE\u5217\u8868\u79FB\u9664\uFF0C\u4E0D\u4F1A\u5220\u9664\u78C1\u76D8\u4E0A\u7684\u4ED3\u5E93\u6587\u4EF6\u3002",
+    "confirm.deleteBranchTitle": "\u5220\u9664\u5206\u652F\uFF1F",
+    "confirm.deleteBranchDesc": "\u8BE5\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002",
+    "cmd.title": "\u547D\u4EE4\u9762\u677F",
+    "cmd.placeholder": "\u8F93\u5165\u547D\u4EE4\u3001\u4ED3\u5E93\u3001\u5206\u652F\u6216\u63D0\u4EA4\u2026",
+    "cmd.empty": "\u6CA1\u6709\u5339\u914D\u9879",
+    "cmd.group.repo": "\u4ED3\u5E93",
+    "cmd.group.branch": "\u5206\u652F",
+    "cmd.group.commit": "\u63D0\u4EA4",
+    "cmd.group.app": "\u5916\u89C2\u4E0E\u7CFB\u7EDF",
+    "cmd.switchTo": "\u5207\u6362",
+    "cmd.addRepo": "\u6DFB\u52A0\u4ED3\u5E93\u2026",
+    "cmd.scanRepo": "\u6279\u91CF\u626B\u63CF\u5BFC\u5165\u2026",
+    "cmd.pinRepo": "\u7F6E\u9876 / \u53D6\u6D88\u7F6E\u9876",
+    "cmd.removeRepo": "\u79FB\u9664\u4ED3\u5E93",
+    "cmd.checkout": "\u5207\u6362\u5206\u652F",
+    "cmd.pull": "\u62C9\u53D6\uFF08Pull\uFF09",
+    "cmd.push": "\u63A8\u9001\uFF08Push\uFF09",
+    "cmd.fetch": "\u6293\u53D6\u5168\u90E8\uFF08Fetch All\uFF09",
+    "cmd.deleteBranch": "\u5220\u9664\u5206\u652F",
+    "cmd.viewCommit": "\u67E5\u770B\u63D0\u4EA4",
+    "cmd.themeLight": "\u4E3B\u9898\uFF1A\u6D45\u8272",
+    "cmd.themeDark": "\u4E3B\u9898\uFF1A\u6DF1\u8272",
+    "cmd.themeSystem": "\u4E3B\u9898\uFF1A\u8DDF\u968F\u7CFB\u7EDF",
+    "cmd.langZh": "\u8BED\u8A00\uFF1A\u4E2D\u6587",
+    "cmd.langEn": "\u8BED\u8A00\uFF1AEnglish",
+    "cmd.aiConfig": "AI \u6A21\u578B\u914D\u7F6E",
+    "cmd.restart": "\u91CD\u542F\u670D\u52A1",
+    "cmd.shutdown": "\u9000\u51FA",
+    "cmd.copied": "\u5DF2\u590D\u5236",
+    "cmd.hint": "\u2191\u2193 \u9009\u62E9 \xB7 Enter \u6267\u884C \xB7 Esc \u5173\u95ED",
     "app.repos": "\u4ED3\u5E93",
     "app.reposExpand": "\u5C55\u5F00\u5DE6\u4FA7\u4ED3\u5E93\u5217\u8868",
     "app.reposCollapse": "\u6536\u8D77\u5DE6\u4FA7\u4ED3\u5E93\u5217\u8868",
@@ -26775,6 +26819,50 @@ var DICTS = {
   },
   en: {
     // Top workbench shell
+    // Settings / theme tri-state / confirm / command palette
+    "app.settings": "Settings",
+    "app.settingsTitle": "Workbench settings",
+    "app.theme": "Theme",
+    "theme.light": "Light",
+    "theme.dark": "Dark",
+    "theme.system": "System",
+    "app.retry": "Retry",
+    "confirm.ok": "Confirm",
+    "confirm.cancel": "Cancel",
+    "confirm.shutdownTitle": "Quit Git Panel?",
+    "confirm.shutdownDesc": "This stops the background Node service and clears the lock file, then closes the window.",
+    "confirm.removeRepoTitle": "Remove repository?",
+    "confirm.removeRepoDesc": "Removes it from the list only; files on disk are untouched.",
+    "confirm.deleteBranchTitle": "Delete branch?",
+    "confirm.deleteBranchDesc": "This action cannot be undone.",
+    "cmd.title": "Command palette",
+    "cmd.placeholder": "Type a command, repo, branch or commit\u2026",
+    "cmd.empty": "No matches",
+    "cmd.group.repo": "Repositories",
+    "cmd.group.branch": "Branches",
+    "cmd.group.commit": "Commits",
+    "cmd.group.app": "Appearance & system",
+    "cmd.switchTo": "Switch",
+    "cmd.addRepo": "Add repository\u2026",
+    "cmd.scanRepo": "Batch scan & import\u2026",
+    "cmd.pinRepo": "Pin / unpin",
+    "cmd.removeRepo": "Remove repository",
+    "cmd.checkout": "Checkout branch",
+    "cmd.pull": "Pull",
+    "cmd.push": "Push",
+    "cmd.fetch": "Fetch all",
+    "cmd.deleteBranch": "Delete branch",
+    "cmd.viewCommit": "View commit",
+    "cmd.themeLight": "Theme: light",
+    "cmd.themeDark": "Theme: dark",
+    "cmd.themeSystem": "Theme: system",
+    "cmd.langZh": "Language: Chinese",
+    "cmd.langEn": "Language: English",
+    "cmd.aiConfig": "AI model settings",
+    "cmd.restart": "Restart service",
+    "cmd.shutdown": "Quit",
+    "cmd.copied": "Copied",
+    "cmd.hint": "\u2191\u2193 select \xB7 Enter run \xB7 Esc close",
     "app.repos": "Repos",
     "app.reposExpand": "Expand repository sidebar",
     "app.reposCollapse": "Collapse repository sidebar",
@@ -27392,6 +27480,11 @@ var SHAPES = {
   power: [
     { d: "M8 2.4v5.2" },
     { d: "M5.2 4.1a5.2 5.2 0 1 0 5.6 0" }
+  ],
+  sliders: [
+    { d: "M3.4 5.2h9.2M3.4 10.8h9.2" },
+    { circle: { cx: 6.2, cy: 5.2, r: 1.5 } },
+    { circle: { cx: 9.8, cy: 10.8, r: 1.5 } }
   ]
 };
 function icon(name, size = 14) {
@@ -28991,9 +29084,9 @@ var STYLE = `
   --panel-bg:var(--dsw-alias-bg-base,#FFFFFF);
   color:var(--fg);
   background:var(--bg);
-  --dsh-gp-lane-0:#2563EB; --dsh-gp-lane-1:#DC2626; --dsh-gp-lane-2:#15803D; --dsh-gp-lane-3:#7C3AED;
-  --dsh-gp-lane-4:#0891B2; --dsh-gp-lane-5:#D97706; --dsh-gp-lane-6:#4F46E5; --dsh-gp-lane-7:#65A30D;
-  --dsh-gp-lane-8:#DB2777; --dsh-gp-lane-9:#0284C7; --dsh-gp-lane-10:#EA580C; --dsh-gp-lane-11:#0D9488;
+  --dsh-gp-lane-0:#5B6570; --dsh-gp-lane-1:#0F766E; --dsh-gp-lane-2:#B45309; --dsh-gp-lane-3:#9D174D;
+  --dsh-gp-lane-4:#5B21B6; --dsh-gp-lane-5:#3F6212; --dsh-gp-lane-6:#0369A1; --dsh-gp-lane-7:#A16207;
+  --dsh-gp-lane-8:#BE123C; --dsh-gp-lane-9:#075985; --dsh-gp-lane-10:#9A3412; --dsh-gp-lane-11:#115E59;
   display:flex; flex-direction:column; height:100%; font-size:12.5px; font-family:var(--ds-font-family-ui,inherit); }
 [data-ds-dark-theme] .dsh-gp { --bg:var(--dsw-alias-bg-layer-2,#131720);
   --fg:var(--dsw-alias-label-primary,#EDF2F7);
@@ -29006,9 +29099,9 @@ var STYLE = `
   --danger:var(--dsw-alias-state-error-primary,#F85149);
   --panel-bg:var(--dsw-alias-bg-base,#171C26);
   --dsh-gp-modified:var(--dsw-alias-state-business-primary,#E3B341);
-  --dsh-gp-lane-0:#58A6FF; --dsh-gp-lane-1:#FF7B72; --dsh-gp-lane-2:#3FB950; --dsh-gp-lane-3:#BC8CFF;
-  --dsh-gp-lane-4:#39C5CF; --dsh-gp-lane-5:#F0883E; --dsh-gp-lane-6:#A371F7; --dsh-gp-lane-7:#7EE787;
-  --dsh-gp-lane-8:#FFA198; --dsh-gp-lane-9:#76E3EA; --dsh-gp-lane-10:#E3B341; --dsh-gp-lane-11:#56D364; }
+  --dsh-gp-lane-0:#8A94A4; --dsh-gp-lane-1:#2DD4BF; --dsh-gp-lane-2:#E3B341; --dsh-gp-lane-3:#F472B6;
+  --dsh-gp-lane-4:#A78BFA; --dsh-gp-lane-5:#A3E635; --dsh-gp-lane-6:#38BDF8; --dsh-gp-lane-7:#FACC15;
+  --dsh-gp-lane-8:#FB7185; --dsh-gp-lane-9:#7DD3FC; --dsh-gp-lane-10:#FB923C; --dsh-gp-lane-11:#34D399; }
 body[data-ds-custom-theme] .dsh-gp { background:transparent; }
 body[data-ds-custom-theme] .dsh-gp-changes-pre {
   background:color-mix(in srgb, var(--panel-bg) 55%, transparent);
@@ -32048,12 +32141,80 @@ function RepoScanModal(props) {
 }
 
 // src/client/RepoSidebar.tsx
+var import_react11 = __toESM(require_react(), 1);
+
+// src/client/ConfirmDialog.tsx
 var import_react10 = __toESM(require_react(), 1);
+var import_client = __toESM(require_client(), 1);
 var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+function ConfirmHost({ opts, onDone }) {
+  const okRef = (0, import_react10.useRef)(null);
+  (0, import_react10.useEffect)(() => {
+    okRef.current?.focus();
+  }, []);
+  (0, import_react10.useEffect)(() => {
+    const onKey = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onDone(false);
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        onDone(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onDone]);
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+    "div",
+    {
+      className: "gp-confirm-backdrop",
+      onMouseDown: (event) => {
+        if (event.target === event.currentTarget) onDone(false);
+      },
+      children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-confirm", role: "alertdialog", "aria-modal": "true", "aria-label": opts.title, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "gp-confirm-title", children: opts.title }),
+        opts.description ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "gp-confirm-desc", children: opts.description }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-confirm-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "gp-btn", onClick: () => onDone(false), children: opts.cancelLabel ?? "Cancel" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+            "button",
+            {
+              ref: okRef,
+              type: "button",
+              className: `gp-btn ${opts.danger === true ? "primary danger-fill" : "primary"}`,
+              onClick: () => onDone(true),
+              children: opts.confirmLabel ?? "Confirm"
+            }
+          )
+        ] })
+      ] })
+    }
+  );
+}
+function confirmAction(opts) {
+  return new Promise((resolve) => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = (0, import_client.createRoot)(host);
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      root.unmount();
+      host.remove();
+      resolve(value);
+    };
+    root.render(/* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ConfirmHost, { opts, onDone: finish }));
+  });
+}
+
+// src/client/RepoSidebar.tsx
+var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
 function defaultName(path) {
   return path.split(/[\\/]/).filter(Boolean).pop() ?? path;
 }
-var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
+var RepoSidebar = (0, import_react11.memo)(function RepoSidebar2(props) {
   const {
     api,
     entries,
@@ -32066,12 +32227,12 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
     onSnapshotChange
   } = props;
   const t2 = useT();
-  const [filter, setFilter] = (0, import_react10.useState)("");
-  const [summaries, setSummaries] = (0, import_react10.useState)({});
-  const [refreshing, setRefreshing] = (0, import_react10.useState)(false);
-  const [editingPath, setEditingPath] = (0, import_react10.useState)(null);
-  const [aliasDraft, setAliasDraft] = (0, import_react10.useState)("");
-  const refreshSummaries = (0, import_react10.useCallback)(async (paths) => {
+  const [filter, setFilter] = (0, import_react11.useState)("");
+  const [summaries, setSummaries] = (0, import_react11.useState)({});
+  const [refreshing, setRefreshing] = (0, import_react11.useState)(false);
+  const [editingPath, setEditingPath] = (0, import_react11.useState)(null);
+  const [aliasDraft, setAliasDraft] = (0, import_react11.useState)("");
+  const refreshSummaries = (0, import_react11.useCallback)(async (paths) => {
     if (entries.length === 0) {
       setSummaries({});
       return;
@@ -32083,17 +32244,17 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
       setSummaries((prev) => paths ? { ...prev, ...res.value } : res.value);
     }
   }, [api, entries.length]);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     void refreshSummaries();
   }, [entries.length, refreshSummaries]);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     const onSwitched = () => {
       if (activeRepo) void refreshSummaries([activeRepo]);
     };
     window.addEventListener("dsh-git-panel:switched", onSwitched);
     return () => window.removeEventListener("dsh-git-panel:switched", onSwitched);
   }, [activeRepo, refreshSummaries]);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     const onStatusSync = (event) => {
       const detail = event.detail;
       const targetPath = detail?.path;
@@ -32127,6 +32288,14 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
     if (res.ok) onSnapshotChange(res.value);
   };
   const removeOne = async (path) => {
+    const ok = await confirmAction({
+      title: t2("confirm.removeRepoTitle"),
+      description: t2("confirm.removeRepoDesc"),
+      confirmLabel: t2("confirm.ok"),
+      cancelLabel: t2("confirm.cancel"),
+      danger: true
+    });
+    if (!ok) return;
     const res = await api.removeRepo(path);
     if (res.ok) onSnapshotChange(res.value);
   };
@@ -32141,11 +32310,11 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
     const title = (e.alias || defaultName(e.path)).toLowerCase();
     return title.includes(q) || e.path.toLowerCase().includes(q);
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repos", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repos-head", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repos-title", children: t2("repos.title", { count: String(entries.length) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { style: { flex: 1 } }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "gp-repos", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "gp-repos-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "gp-repos-title", children: t2("repos.title", { count: String(entries.length) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { style: { flex: 1 } }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
         "button",
         {
           type: "button",
@@ -32153,10 +32322,10 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
           disabled: refreshing || entries.length === 0,
           onClick: () => void refreshSummaries(),
           title: t2("repos.refreshAll"),
-          children: refreshing ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dsh-gp-spinner" }) : icon("refresh", 13)
+          children: refreshing ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-gp-spinner" }) : icon("refresh", 13)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
         "button",
         {
           type: "button",
@@ -32166,7 +32335,7 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
           children: icon("edit", 13)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
         "button",
         {
           type: "button",
@@ -32174,12 +32343,12 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
           disabled: picking,
           onClick: onPickRepo,
           title: picking ? t2("repos.pickingWait") : t2("repos.pickSingle"),
-          children: picking ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dsh-gp-spinner" }) : icon("plus", 13)
+          children: picking ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-gp-spinner" }) : icon("plus", 13)
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repos-tools", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "gp-repos-tools", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
         "input",
         {
           className: "gp-repos-search",
@@ -32188,7 +32357,7 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
           onChange: (e) => setFilter(e.target.value)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
         "button",
         {
           type: "button",
@@ -32199,26 +32368,26 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
         }
       )
     ] }),
-    missingCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repos-prune", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t2("repos.missingCount", { count: String(missingCount) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "gp-mini-btn danger", onClick: () => void pruneMissing(), children: t2("repos.prune") })
+    missingCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "gp-repos-prune", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: t2("repos.missingCount", { count: String(missingCount) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "gp-mini-btn danger", onClick: () => void pruneMissing(), children: t2("repos.prune") })
     ] }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "gp-repos-list", children: entries.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repos-empty", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { children: t2("repos.emptyTitle") }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { style: { fontSize: 11.5, marginTop: 4 }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "gp-repos-list", children: entries.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "gp-repos-empty", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { children: t2("repos.emptyTitle") }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { style: { fontSize: 11.5, marginTop: 4 }, children: [
         t2("repos.emptyAddPre"),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "+" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: "+" }),
         t2("repos.emptyAddMid"),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: t2("repos.batchScan") }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: t2("repos.batchScan") }),
         t2("repos.emptyAddPost")
       ] })
-    ] }) : filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "gp-repos-empty", children: t2("repos.noMatch") }) : filtered.map((entry) => {
+    ] }) : filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "gp-repos-empty", children: t2("repos.noMatch") }) : filtered.map((entry) => {
       const active = entry.path === activeRepo;
       const summary = summaries[entry.path];
       const missing = summary?.exists === false;
       const title = entry.alias || defaultName(entry.path);
       const isEditing = editingPath === entry.path;
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
         "div",
         {
           role: "button",
@@ -32235,9 +32404,9 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
           },
           title: entry.path,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repo-card-top", children: [
-              entry.pinned ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-pin", title: t2("repos.pinned"), children: icon("pin", 11) }) : null,
-              isEditing ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "gp-repo-card-top", children: [
+              entry.pinned ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "gp-repo-pin", title: t2("repos.pinned"), children: icon("pin", 11) }) : null,
+              isEditing ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
                 "input",
                 {
                   className: "gp-repo-alias-input",
@@ -32251,9 +32420,9 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
                   },
                   onBlur: () => void commitRename()
                 }
-              ) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-name", children: title }),
-              !isEditing ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repo-actions", onClick: (e) => e.stopPropagation(), children: [
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              ) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "gp-repo-name", children: title }),
+              !isEditing ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "gp-repo-actions", onClick: (e) => e.stopPropagation(), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
                   "button",
                   {
                     type: "button",
@@ -32263,7 +32432,7 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
                     children: icon("pin", 11)
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
                   "button",
                   {
                     type: "button",
@@ -32273,7 +32442,7 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
                     children: icon("edit", 11)
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
                   "button",
                   {
                     type: "button",
@@ -32285,14 +32454,14 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
                 )
               ] }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "gp-repo-card-sub", children: [
-              missing ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-badge err", children: t2("repos.missingPath") }) : summary && !summary.isGit ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-badge", children: t2("repos.notGit") }) : summary?.branch ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "gp-repo-badge branch", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "gp-repo-card-sub", children: [
+              missing ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "gp-repo-badge err", children: t2("repos.missingPath") }) : summary && !summary.isGit ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "gp-repo-badge", children: t2("repos.notGit") }) : summary?.branch ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "gp-repo-badge branch", children: [
                 icon("branch", 10),
                 " ",
                 summary.branch
               ] }) : null,
-              summary && summary.changedCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-badge dirty", title: t2("repos.dirtyCount", { count: String(summary.changedCount) }), children: summary.changedCount }) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "gp-repo-path", children: entry.path })
+              summary && summary.changedCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "gp-repo-badge dirty", title: t2("repos.dirtyCount", { count: String(summary.changedCount) }), children: summary.changedCount }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "gp-repo-path", children: entry.path })
             ] })
           ]
         },
@@ -32303,10 +32472,10 @@ var RepoSidebar = (0, import_react10.memo)(function RepoSidebar2(props) {
 });
 
 // src/client/review/ReviewView.tsx
-var import_react19 = __toESM(require_react(), 1);
+var import_react20 = __toESM(require_react(), 1);
 
 // src/client/review/CommitDiffPanel.tsx
-var import_react12 = __toESM(require_react(), 1);
+var import_react13 = __toESM(require_react(), 1);
 
 // src/client/diff.ts
 var LCS_CELL_CAP = 32e6;
@@ -32464,8 +32633,8 @@ function diffStat(rows) {
 }
 
 // src/client/review/DiffTable.tsx
-var import_react11 = __toESM(require_react(), 1);
-var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
+var import_react12 = __toESM(require_react(), 1);
+var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
 var DIFF_CONTEXT_LINES = 3;
 function buildDiffDisplay(rows, expanded, expandAll = false) {
   if (expandAll) return rows.map((row, index2) => ({ kind: "row", row, key: `r${index2}` }));
@@ -32502,15 +32671,15 @@ function buildDiffDisplay(rows, expanded, expandAll = false) {
   }
   return items;
 }
-var DiffTable = (0, import_react11.memo)(function DiffTable2(props) {
+var DiffTable = (0, import_react12.memo)(function DiffTable2(props) {
   const { items, mode, onExpandGap, gapLabel, fontSize, wrap = true } = props;
   const style = fontSize === void 0 ? void 0 : { fontSize: `${fontSize}px` };
   return (
     // 使用 <article> 而非 <div>：避开 dsh-perf-boost 的 querySelectorAll('div,ul,ol,section,main') 误扫，
     // 防止其每 2.5s 给高密度 diff 表注入 .dpb-cv (content-visibility:auto + 48px 错估行高) 引发闪烁。
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("article", { className: `dsh-review-table${wrap ? " wrap" : ""}`, style, children: items.map((item) => {
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("article", { className: `dsh-review-table${wrap ? " wrap" : ""}`, style, children: items.map((item) => {
       if (item.kind === "gap") {
-        return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+        return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           "button",
           {
             type: "button",
@@ -32528,9 +32697,9 @@ var DiffTable = (0, import_react11.memo)(function DiffTable2(props) {
         const num = isDel2 ? row.left?.num : row.right?.num ?? row.left?.num;
         const text = isDel2 ? row.left?.text : row.right?.text ?? row.left?.text;
         const rowCls2 = isIns ? " dsh-review-row-u-add" : isDel2 ? " dsh-review-row-u-del" : "";
-        return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: `dsh-review-row-u${rowCls2}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-review-cell-no-u", children: num ?? "" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-review-cell-txt", children: text ?? "" })
+        return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: `dsh-review-row-u${rowCls2}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "dsh-review-cell-no-u", children: num ?? "" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "dsh-review-cell-txt", children: text ?? "" })
         ] }, item.key);
       }
       const isAdd = row.kind === "ins";
@@ -32539,18 +32708,18 @@ var DiffTable = (0, import_react11.memo)(function DiffTable2(props) {
       const rowCls = isAdd ? " dsh-review-row-add" : isDel ? " dsh-review-row-del" : isPair ? " dsh-review-row-pair" : "";
       const leftHatched = row.left === void 0;
       const rightHatched = row.right === void 0;
-      return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: `dsh-review-row${rowCls}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: `dsh-review-cell-no${leftHatched ? " dsh-review-hatched" : ""}`, children: row.left ? row.left.num : "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: `dsh-review-cell-txt${leftHatched ? " dsh-review-hatched" : ""}`, children: row.left ? row.left.text : "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: `dsh-review-cell-no${rightHatched ? " dsh-review-hatched" : ""}`, children: row.right ? row.right.num : "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: `dsh-review-cell-txt${rightHatched ? " dsh-review-hatched" : ""}`, children: row.right ? row.right.text : "" })
+      return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: `dsh-review-row${rowCls}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `dsh-review-cell-no${leftHatched ? " dsh-review-hatched" : ""}`, children: row.left ? row.left.num : "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `dsh-review-cell-txt${leftHatched ? " dsh-review-hatched" : ""}`, children: row.left ? row.left.text : "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `dsh-review-cell-no${rightHatched ? " dsh-review-hatched" : ""}`, children: row.right ? row.right.num : "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `dsh-review-cell-txt${rightHatched ? " dsh-review-hatched" : ""}`, children: row.right ? row.right.text : "" })
       ] }, item.key);
     }) })
   );
 });
 
 // src/client/review/CommitDiffPanel.tsx
-var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
 var fileDiffCache = /* @__PURE__ */ new Map();
 var FILE_DIFF_CACHE_LIMIT = 120;
 var PREFETCH_CONCURRENCY = 4;
@@ -32569,17 +32738,17 @@ function fetchFileDiff(api, cwd, sha, file) {
     return res.value;
   });
 }
-var CommitDiffPanel = (0, import_react12.memo)(function CommitDiffPanel2(props) {
+var CommitDiffPanel = (0, import_react13.memo)(function CommitDiffPanel2(props) {
   const { api, cwd, sha, file, siblings } = props;
   const t2 = useT();
-  const [loading, setLoading] = (0, import_react12.useState)(false);
-  const [diffData, setDiffData] = (0, import_react12.useState)(null);
-  const [error, setError] = (0, import_react12.useState)(null);
-  const [mode, setMode] = (0, import_react12.useState)("split");
-  const [ignoreWhitespace, setIgnoreWhitespace] = (0, import_react12.useState)(false);
-  const [expandAll, setExpandAll] = (0, import_react12.useState)(false);
-  const [expandedGaps, setExpandedGaps] = (0, import_react12.useState)(() => /* @__PURE__ */ new Set());
-  (0, import_react12.useEffect)(() => {
+  const [loading, setLoading] = (0, import_react13.useState)(false);
+  const [diffData, setDiffData] = (0, import_react13.useState)(null);
+  const [error, setError] = (0, import_react13.useState)(null);
+  const [mode, setMode] = (0, import_react13.useState)("split");
+  const [ignoreWhitespace, setIgnoreWhitespace] = (0, import_react13.useState)(false);
+  const [expandAll, setExpandAll] = (0, import_react13.useState)(false);
+  const [expandedGaps, setExpandedGaps] = (0, import_react13.useState)(() => /* @__PURE__ */ new Set());
+  (0, import_react13.useEffect)(() => {
     if (!file || !cwd || !sha) {
       setDiffData(null);
       return;
@@ -32610,7 +32779,7 @@ var CommitDiffPanel = (0, import_react12.memo)(function CommitDiffPanel2(props) 
       cancelled = true;
     };
   }, [api, cwd, sha, file]);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     if (!cwd || !sha || !siblings || siblings.length === 0) return void 0;
     const pending = siblings.filter((f) => f.path !== file?.path).filter((f) => !fileDiffCache.has(fileDiffKey(cwd, sha, f.path))).slice(0, PREFETCH_MAX_FILES);
     if (pending.length === 0) return void 0;
@@ -32631,7 +32800,7 @@ var CommitDiffPanel = (0, import_react12.memo)(function CommitDiffPanel2(props) 
       cancelled = true;
     };
   }, [api, cwd, sha, siblings, file?.path]);
-  const rows = (0, import_react12.useMemo)(() => {
+  const rows = (0, import_react13.useMemo)(() => {
     if (!diffData || diffData.binary) return [];
     let oldText = diffData.oldContent;
     let newText = diffData.newContent;
@@ -32641,18 +32810,18 @@ var CommitDiffPanel = (0, import_react12.memo)(function CommitDiffPanel2(props) 
     }
     return diffRows(oldText, newText);
   }, [diffData, ignoreWhitespace]);
-  const displayItems = (0, import_react12.useMemo)(
+  const displayItems = (0, import_react13.useMemo)(
     () => buildDiffDisplay(rows, expandedGaps, expandAll),
     [rows, expandedGaps, expandAll]
   );
   if (!file) {
-    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("diff.empty") });
+    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { style: { flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("diff.empty") });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "dsh-review-diff-pane", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "dsh-review-diff-header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flex: 1, minWidth: 0 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { style: { color: "var(--review-muted)", display: "flex" }, children: icon("file", 14) }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-review-diff-pane", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-review-diff-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flex: 1, minWidth: 0 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { style: { color: "var(--review-muted)", display: "flex" }, children: icon("file", 14) }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
           "span",
           {
             style: {
@@ -32667,19 +32836,19 @@ var CommitDiffPanel = (0, import_react12.memo)(function CommitDiffPanel2(props) 
             children: file.path
           }
         ),
-        (file.added > 0 || file.deleted > 0) && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { style: { fontSize: 11.5, display: "inline-flex", gap: 4, flexShrink: 0, fontFamily: "monospace" }, children: [
-          file.added > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { style: { color: "var(--review-add-color)" }, children: [
+        (file.added > 0 || file.deleted > 0) && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { style: { fontSize: 11.5, display: "inline-flex", gap: 4, flexShrink: 0, fontFamily: "monospace" }, children: [
+          file.added > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { style: { color: "var(--review-add-color)" }, children: [
             "+",
             file.added
           ] }),
-          file.deleted > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { style: { color: "var(--review-del-color)" }, children: [
+          file.deleted > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { style: { color: "var(--review-del-color)" }, children: [
             "-",
             file.deleted
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
           "button",
           {
             type: "button",
@@ -32688,7 +32857,7 @@ var CommitDiffPanel = (0, import_react12.memo)(function CommitDiffPanel2(props) 
             children: t2("review.splitDiff")
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
           "button",
           {
             type: "button",
@@ -32697,7 +32866,7 @@ var CommitDiffPanel = (0, import_react12.memo)(function CommitDiffPanel2(props) 
             children: t2("review.unifiedDiff")
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
           "button",
           {
             type: "button",
@@ -32707,7 +32876,7 @@ var CommitDiffPanel = (0, import_react12.memo)(function CommitDiffPanel2(props) 
             children: t2("review.ignoreWhitespace")
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
           "button",
           {
             type: "button",
@@ -32719,10 +32888,10 @@ var CommitDiffPanel = (0, import_react12.memo)(function CommitDiffPanel2(props) 
         )
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dsh-review-diff-scroll", children: loading ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "var(--review-muted)", fontSize: 13, gap: 8 }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "dsh-gp-spinner lg" }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: t2("review.diffLoading") })
-    ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-del-color)", fontSize: 13 }, children: error }) : diffData?.binary ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("review.binary") }) : rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("diff.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-review-diff-scroll", children: loading ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "var(--review-muted)", fontSize: 13, gap: 8 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-gp-spinner lg" }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: t2("review.diffLoading") })
+    ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-del-color)", fontSize: 13 }, children: error }) : diffData?.binary ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("review.binary") }) : rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { style: { padding: 24, textAlign: "center", color: "var(--review-muted)", fontSize: 13 }, children: t2("diff.empty") }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
       DiffTable,
       {
         items: displayItems,
@@ -32735,8 +32904,8 @@ var CommitDiffPanel = (0, import_react12.memo)(function CommitDiffPanel2(props) 
 });
 
 // src/client/review/CommitFileTree.tsx
-var import_react13 = __toESM(require_react(), 1);
-var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
+var import_react14 = __toESM(require_react(), 1);
+var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
 function buildTree(files) {
   const root = { name: "", fullPath: "", isDir: true, children: [], totalFiles: 0 };
   for (const file of files) {
@@ -32784,19 +32953,19 @@ function statusBadge(status) {
   if (s === "A") cls = "dsh-review-badge-a";
   else if (s === "D") cls = "dsh-review-badge-d";
   else if (s === "R") cls = "dsh-review-badge-r";
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: `dsh-review-badge ${cls}`, title: `Status: ${status}`, children: s || "M" });
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: `dsh-review-badge ${cls}`, title: `Status: ${status}`, children: s || "M" });
 }
-var CommitFileTree = (0, import_react13.memo)(function CommitFileTree2(props) {
+var CommitFileTree = (0, import_react14.memo)(function CommitFileTree2(props) {
   const { files, selectedPath, onSelectFile } = props;
   const t2 = useT();
-  const [filterText, setFilterText] = (0, import_react13.useState)("");
-  const [collapsedDirs, setCollapsedDirs] = (0, import_react13.useState)(() => /* @__PURE__ */ new Set());
-  const filteredFiles = (0, import_react13.useMemo)(() => {
+  const [filterText, setFilterText] = (0, import_react14.useState)("");
+  const [collapsedDirs, setCollapsedDirs] = (0, import_react14.useState)(() => /* @__PURE__ */ new Set());
+  const filteredFiles = (0, import_react14.useMemo)(() => {
     const q = filterText.trim().toLowerCase();
     if (!q) return files;
     return files.filter((f) => f.path.toLowerCase().includes(q));
   }, [files, filterText]);
-  const tree = (0, import_react13.useMemo)(() => buildTree(filteredFiles), [filteredFiles]);
+  const tree = (0, import_react14.useMemo)(() => buildTree(filteredFiles), [filteredFiles]);
   const toggleDir = (dirPath) => {
     setCollapsedDirs((prev) => {
       const next = new Set(prev);
@@ -32808,8 +32977,8 @@ var CommitFileTree = (0, import_react13.memo)(function CommitFileTree2(props) {
   function renderNode(node2, depth) {
     if (node2.isDir) {
       const isCollapsed = collapsedDirs.has(node2.fullPath);
-      return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { display: "flex", flexDirection: "column" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { style: { display: "flex", flexDirection: "column" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
           "button",
           {
             type: "button",
@@ -32817,7 +32986,7 @@ var CommitFileTree = (0, import_react13.memo)(function CommitFileTree2(props) {
             className: "dsh-review-dir-row",
             style: { paddingLeft: 8 + depth * 14 },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
                 "span",
                 {
                   style: {
@@ -32833,18 +33002,18 @@ var CommitFileTree = (0, import_react13.memo)(function CommitFileTree2(props) {
                   children: icon("chevronDown", 11)
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(FileTypeIcon, { kind: "folder", name: node2.name, open: !isCollapsed, size: 15 }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { style: { fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: node2.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { style: { fontSize: 11.5, color: "var(--review-muted)", marginLeft: 3 }, children: node2.totalFiles })
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(FileTypeIcon, { kind: "folder", name: node2.name, open: !isCollapsed, size: 15 }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: node2.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { fontSize: 11.5, color: "var(--review-muted)", marginLeft: 3 }, children: node2.totalFiles })
             ]
           }
         ),
-        !isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { children: node2.children.map((child) => renderNode(child, depth + 1)) })
+        !isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { children: node2.children.map((child) => renderNode(child, depth + 1)) })
       ] }, node2.fullPath);
     }
     const isSelected = selectedPath === node2.fullPath;
     const f = node2.file;
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
       "button",
       {
         type: "button",
@@ -32853,8 +33022,8 @@ var CommitFileTree = (0, import_react13.memo)(function CommitFileTree2(props) {
         style: { paddingLeft: 25 + depth * 14 },
         title: f.path,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(FileTypeIcon, { kind: "file", name: node2.name, size: 15 }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(FileTypeIcon, { kind: "file", name: node2.name, size: 15 }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
             "span",
             {
               style: {
@@ -32867,12 +33036,12 @@ var CommitFileTree = (0, import_react13.memo)(function CommitFileTree2(props) {
               children: node2.name
             }
           ),
-          (f.added > 0 || f.deleted > 0) && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-review-delta", children: [
-            f.added > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-review-delta-add", children: [
+          (f.added > 0 || f.deleted > 0) && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dsh-review-delta", children: [
+            f.added > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dsh-review-delta-add", children: [
               "+",
               f.added
             ] }),
-            f.deleted > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-review-delta-del", children: [
+            f.deleted > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dsh-review-delta-del", children: [
               "-",
               f.deleted
             ] })
@@ -32883,10 +33052,10 @@ var CommitFileTree = (0, import_react13.memo)(function CommitFileTree2(props) {
       node2.fullPath
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { display: "flex", flexDirection: "column", height: "100%", minWidth: 180 }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-review-tree-search", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { position: "relative", display: "flex", alignItems: "center" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { style: { position: "absolute", left: 7, color: "var(--review-muted)", display: "flex", pointerEvents: "none" }, children: icon("search", 11) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { style: { display: "flex", flexDirection: "column", height: "100%", minWidth: 180 }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dsh-review-tree-search", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { style: { position: "relative", display: "flex", alignItems: "center" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { position: "absolute", left: 7, color: "var(--review-muted)", display: "flex", pointerEvents: "none" }, children: icon("search", 11) }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
         "input",
         {
           type: "text",
@@ -32896,7 +33065,7 @@ var CommitFileTree = (0, import_react13.memo)(function CommitFileTree2(props) {
           className: "dsh-review-tree-input"
         }
       ),
-      filterText && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      filterText && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
         "button",
         {
           type: "button",
@@ -32915,18 +33084,18 @@ var CommitFileTree = (0, import_react13.memo)(function CommitFileTree2(props) {
         }
       )
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-review-tree-scroll", children: tree.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { style: { padding: "24px 12px", textAlign: "center", color: "var(--review-muted)", fontSize: 12 }, children: filterText ? t2("graph.filter.empty") : t2("diff.empty") }) : tree.map((node2) => renderNode(node2, 0)) })
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dsh-review-tree-scroll", children: tree.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { style: { padding: "24px 12px", textAlign: "center", color: "var(--review-muted)", fontSize: 12 }, children: filterText ? t2("graph.filter.empty") : t2("diff.empty") }) : tree.map((node2) => renderNode(node2, 0)) })
   ] });
 });
 
 // src/client/review/CommitHeader.tsx
-var import_react14 = __toESM(require_react(), 1);
-var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
-var CommitHeader = (0, import_react14.memo)(function CommitHeader2(props) {
+var import_react15 = __toESM(require_react(), 1);
+var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
+var CommitHeader = (0, import_react15.memo)(function CommitHeader2(props) {
   const { detail, onBack } = props;
   const t2 = useT();
-  const [expanded, setExpanded] = (0, import_react14.useState)(false);
-  const [copied, setCopied] = (0, import_react14.useState)(false);
+  const [expanded, setExpanded] = (0, import_react15.useState)(false);
+  const [copied, setCopied] = (0, import_react15.useState)(false);
   const copyHash = () => {
     if (navigator?.clipboard?.writeText) {
       void navigator.clipboard.writeText(detail.sha);
@@ -32934,9 +33103,9 @@ var CommitHeader = (0, import_react14.memo)(function CommitHeader2(props) {
       setTimeout(() => setCopied(false), 2e3);
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-header", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-header-top", children: [
-      onBack && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-review-header", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-review-header-top", children: [
+      onBack && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
         "button",
         {
           type: "button",
@@ -32960,7 +33129,7 @@ var CommitHeader = (0, import_react14.memo)(function CommitHeader2(props) {
           ]
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
         "button",
         {
           type: "button",
@@ -32968,28 +33137,28 @@ var CommitHeader = (0, import_react14.memo)(function CommitHeader2(props) {
           className: "dsh-review-toggle",
           title: expanded ? t2("review.collapseDetails") : t2("review.expandDetails"),
           "aria-expanded": expanded,
-          children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: `dsh-review-toggle-icon${expanded ? " dsh-review-toggle-open" : ""}`, children: icon("arrowRight", 11) })
+          children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: `dsh-review-toggle-icon${expanded ? " dsh-review-toggle-open" : ""}`, children: icon("arrowRight", 11) })
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-label", children: t2("review.description") }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-review-subject", title: detail.subject, children: detail.subject }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-stats", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dsh-review-stat-add", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-review-label", children: t2("review.description") }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-review-subject", title: detail.subject, children: detail.subject }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-review-stats", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-review-stat-add", children: [
           "+",
           detail.totals.added
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dsh-review-stat-del", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-review-stat-del", children: [
           "-",
           detail.totals.deleted
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "dsh-review-stat-count", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-review-stat-count", children: [
           "\xB7 ",
           t2("review.filesCount", { count: String(detail.totals.fileCount) })
         ] })
       ] })
     ] }),
-    expanded && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-review-info-grid", children: [
-      detail.body && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+    expanded && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-review-info-grid", children: [
+      detail.body && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
         "div",
         {
           style: {
@@ -33003,13 +33172,13 @@ var CommitHeader = (0, import_react14.memo)(function CommitHeader2(props) {
           children: detail.body
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
         t2("review.commit"),
         ":"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { fontFamily: "var(--ds-font-family-code, monospace)" }, children: detail.sha }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { style: { fontFamily: "var(--ds-font-family-code, monospace)" }, children: detail.sha }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
           "button",
           {
             type: "button",
@@ -33020,33 +33189,33 @@ var CommitHeader = (0, import_react14.memo)(function CommitHeader2(props) {
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
         t2("review.author"),
         ":"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
         detail.authorName,
         " ",
         detail.authorEmail ? `<${detail.authorEmail}>` : ""
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
         t2("review.date"),
         ":"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: detail.date }),
-      detail.parents.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: detail.date }),
+      detail.parents.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { style: { color: "var(--review-muted)" }, children: [
           t2("review.parents"),
           ":"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { style: { fontFamily: "var(--ds-font-family-code, monospace)" }, children: detail.parents.map((p) => p.slice(0, 7)).join(", ") })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { style: { fontFamily: "var(--ds-font-family-code, monospace)" }, children: detail.parents.map((p) => p.slice(0, 7)).join(", ") })
       ] })
     ] })
   ] });
 });
 
 // src/client/review/FilePreviewPanel.tsx
-var import_react15 = __toESM(require_react(), 1);
+var import_react16 = __toESM(require_react(), 1);
 var import_react_dom4 = __toESM(require_react_dom(), 1);
 
 // node_modules/.pnpm/highlight.js@11.12.0/node_modules/highlight.js/es/core.js
@@ -44969,26 +45138,26 @@ function toggleBlockCommentLines(block, blockStart, blockEnd, selStart, selEnd, 
 }
 
 // src/client/review/FilePreviewPanel.tsx
-var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
 var unsavedDrafts = /* @__PURE__ */ new Map();
-var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props) {
+var FilePreviewPanel = (0, import_react16.memo)(function FilePreviewPanel2(props) {
   const { sessionId, api, cwd, file, onBack } = props;
   ensureStyle();
   const t2 = useT();
-  const [baselineText, setBaselineText] = (0, import_react15.useState)("");
-  const [draft, setDraft] = (0, import_react15.useState)("");
-  const [binary, setBinary] = (0, import_react15.useState)(false);
-  const [truncated, setTruncated] = (0, import_react15.useState)(false);
-  const [loading, setLoading] = (0, import_react15.useState)(true);
-  const [error, setError] = (0, import_react15.useState)(null);
-  const [actionNote, setActionNote] = (0, import_react15.useState)(null);
-  const [saving, setSaving] = (0, import_react15.useState)(false);
-  const [wrap, setWrap] = (0, import_react15.useState)(false);
-  const [fontSize, setFontSize] = (0, import_react15.useState)(12.5);
-  const [confirmLeaveOpen, setConfirmLeaveOpen] = (0, import_react15.useState)(false);
-  const pendingLeaveActionRef = (0, import_react15.useRef)(null);
+  const [baselineText, setBaselineText] = (0, import_react16.useState)("");
+  const [draft, setDraft] = (0, import_react16.useState)("");
+  const [binary, setBinary] = (0, import_react16.useState)(false);
+  const [truncated, setTruncated] = (0, import_react16.useState)(false);
+  const [loading, setLoading] = (0, import_react16.useState)(true);
+  const [error, setError] = (0, import_react16.useState)(null);
+  const [actionNote, setActionNote] = (0, import_react16.useState)(null);
+  const [saving, setSaving] = (0, import_react16.useState)(false);
+  const [wrap, setWrap] = (0, import_react16.useState)(false);
+  const [fontSize, setFontSize] = (0, import_react16.useState)(12.5);
+  const [confirmLeaveOpen, setConfirmLeaveOpen] = (0, import_react16.useState)(false);
+  const pendingLeaveActionRef = (0, import_react16.useRef)(null);
   const draftKey = `${cwd}::${file}`;
-  (0, import_react15.useEffect)(() => {
+  (0, import_react16.useEffect)(() => {
     let cancelled = false;
     pendingLeaveActionRef.current = null;
     setConfirmLeaveOpen(false);
@@ -45023,13 +45192,13 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
       cancelled = true;
     };
   }, [api, cwd, file, t2]);
-  const normalizedBaseline = (0, import_react15.useMemo)(() => baselineText.replace(/\r\n?/gu, "\n"), [baselineText]);
-  const originalEol = (0, import_react15.useMemo)(() => detectEol(baselineText), [baselineText]);
+  const normalizedBaseline = (0, import_react16.useMemo)(() => baselineText.replace(/\r\n?/gu, "\n"), [baselineText]);
+  const originalEol = (0, import_react16.useMemo)(() => detectEol(baselineText), [baselineText]);
   const editable = !loading && error === null && !binary && !truncated;
   const dirty = editable && draft !== normalizedBaseline;
-  const dirtyRef = (0, import_react15.useRef)(dirty);
+  const dirtyRef = (0, import_react16.useRef)(dirty);
   dirtyRef.current = dirty;
-  (0, import_react15.useEffect)(() => {
+  (0, import_react16.useEffect)(() => {
     return reviewStore.setPreviewLeaveGuard(sessionId, (proceed) => {
       if (!dirtyRef.current) return false;
       pendingLeaveActionRef.current = proceed;
@@ -45037,7 +45206,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
       return true;
     });
   }, [sessionId]);
-  (0, import_react15.useEffect)(() => {
+  (0, import_react16.useEffect)(() => {
     if (!dirty) return;
     const onBeforeUnload = (e) => {
       e.preventDefault();
@@ -45046,7 +45215,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
     window.addEventListener("beforeunload", onBeforeUnload);
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [dirty]);
-  const handleChange = (0, import_react15.useCallback)((next) => {
+  const handleChange = (0, import_react16.useCallback)((next) => {
     setDraft(next);
     setActionNote(null);
     if (next === normalizedBaseline) {
@@ -45055,17 +45224,17 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
       unsavedDrafts.set(draftKey, next);
     }
   }, [draftKey, normalizedBaseline]);
-  const handleRevert = (0, import_react15.useCallback)(() => {
+  const handleRevert = (0, import_react16.useCallback)(() => {
     if (!dirty || saving) return;
     unsavedDrafts.delete(draftKey);
     setDraft(normalizedBaseline);
     setActionNote(null);
   }, [dirty, saving, draftKey, normalizedBaseline]);
-  const cancelLeaveConfirm = (0, import_react15.useCallback)(() => {
+  const cancelLeaveConfirm = (0, import_react16.useCallback)(() => {
     pendingLeaveActionRef.current = null;
     setConfirmLeaveOpen(false);
   }, []);
-  const handleBackClick = (0, import_react15.useCallback)(() => {
+  const handleBackClick = (0, import_react16.useCallback)(() => {
     if (!onBack) return;
     if (dirty) {
       pendingLeaveActionRef.current = null;
@@ -45074,7 +45243,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
     }
     onBack();
   }, [onBack, dirty]);
-  const confirmDiscardAndLeave = (0, import_react15.useCallback)(() => {
+  const confirmDiscardAndLeave = (0, import_react16.useCallback)(() => {
     unsavedDrafts.delete(draftKey);
     setDraft(normalizedBaseline);
     setActionNote(null);
@@ -45087,7 +45256,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
       onBack?.();
     }
   }, [draftKey, normalizedBaseline, onBack]);
-  (0, import_react15.useEffect)(() => {
+  (0, import_react16.useEffect)(() => {
     if (!confirmLeaveOpen) return;
     const onKey = (e) => {
       if (e.key === "Escape") cancelLeaveConfirm();
@@ -45095,7 +45264,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [confirmLeaveOpen, cancelLeaveConfirm]);
-  const save = (0, import_react15.useCallback)(async () => {
+  const save = (0, import_react16.useCallback)(async () => {
     if (!editable || !dirty || saving) return;
     setSaving(true);
     setActionNote(null);
@@ -45117,7 +45286,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
       setSaving(false);
     }
   }, [api, cwd, file, editable, dirty, saving, originalEol, draft, draftKey, t2]);
-  const replaceRange = (0, import_react15.useCallback)((el, replaceStart, replaceEnd, replacement, nextStart, nextEnd) => {
+  const replaceRange = (0, import_react16.useCallback)((el, replaceStart, replaceEnd, replacement, nextStart, nextEnd) => {
     el.focus();
     el.setSelectionRange(replaceStart, replaceEnd);
     let inserted = false;
@@ -45133,7 +45302,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
       el.setSelectionRange(nextStart, nextEnd);
     });
   }, [draft, handleChange]);
-  const handleKeyDown = (0, import_react15.useCallback)((e) => {
+  const handleKeyDown = (0, import_react16.useCallback)((e) => {
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "s") {
       e.preventDefault();
       void save();
@@ -45159,23 +45328,23 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
       replaceRange(el, start, el.selectionEnd, "  ", start + 2, start + 2);
     }
   }, [save, editable, file, replaceRange]);
-  const highlighted = (0, import_react15.useMemo)(
+  const highlighted = (0, import_react16.useMemo)(
     () => loading || error !== null || binary ? null : highlightPreviewHtml(draft, file),
     [loading, error, binary, draft, file]
   );
-  const lineCount = (0, import_react15.useMemo)(() => {
+  const lineCount = (0, import_react16.useMemo)(() => {
     let count = 1;
     for (let i = 0; i < draft.length; i += 1) {
       if (draft.charCodeAt(i) === 10) count += 1;
     }
     return count;
   }, [draft]);
-  const gutterText = (0, import_react15.useMemo)(
+  const gutterText = (0, import_react16.useMemo)(
     () => Array.from({ length: lineCount }, (_, i) => i + 1).join("\n"),
     [lineCount]
   );
   const gutterWidth = Math.max(48, String(lineCount).length * 9 + 18);
-  const textFlowStyle = (0, import_react15.useMemo)(
+  const textFlowStyle = (0, import_react16.useMemo)(
     () => ({
       fontSize,
       whiteSpace: wrap ? "pre-wrap" : "pre",
@@ -45185,10 +45354,10 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
     [fontSize, wrap]
   );
   const plainRender = draft === "" || draft.endsWith("\n") ? `${draft}\u200B` : draft;
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-review-root", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-review-wt-bar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: "1 1 240px" }, children: [
-        onBack ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-review-root", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-review-wt-bar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: "1 1 240px" }, children: [
+        onBack ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
           "button",
           {
             type: "button",
@@ -45203,8 +45372,8 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
             ]
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { style: { display: "inline-flex", flex: "none", color: "var(--review-muted)" }, children: icon("file", 14) }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { style: { display: "inline-flex", flex: "none", color: "var(--review-muted)" }, children: icon("file", 14) }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
           "span",
           {
             className: "dsh-review-wt-title",
@@ -45213,10 +45382,10 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
             children: file
           }
         ),
-        highlighted?.languageLabel ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-review-lang-badge", children: highlighted.languageLabel }) : null,
-        highlighted?.skippedTooLarge ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.highlightSkipped", { limit: "200KB / 5000L" }) }) : null,
-        truncated ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.truncatedReadonly") }) : null,
-        actionNote ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+        highlighted?.languageLabel ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-review-lang-badge", children: highlighted.languageLabel }) : null,
+        highlighted?.skippedTooLarge ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.highlightSkipped", { limit: "200KB / 5000L" }) }) : null,
+        truncated ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-review-wt-meta", children: t2("diff.truncatedReadonly") }) : null,
+        actionNote ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
           "span",
           {
             className: "dsh-review-wt-meta",
@@ -45226,8 +45395,8 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
           }
         ) : null
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", maxWidth: "100%" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", maxWidth: "100%" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
           "button",
           {
             type: "button",
@@ -45241,7 +45410,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
           "button",
           {
             type: "button",
@@ -45251,7 +45420,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
             children: "A-"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
           "button",
           {
             type: "button",
@@ -45261,7 +45430,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
             children: "A+"
           }
         ),
-        dirty ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+        dirty ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
           "button",
           {
             type: "button",
@@ -45276,7 +45445,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
             ]
           }
         ) : null,
-        !truncated && !binary && error === null ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+        !truncated && !binary && error === null ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
           "button",
           {
             type: "button",
@@ -45291,7 +45460,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
             ]
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
           "button",
           {
             type: "button",
@@ -45305,7 +45474,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
           "button",
           {
             type: "button",
@@ -45321,11 +45490,11 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
         )
       ] })
     ] }),
-    loading ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-review-wt-empty", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-gp-spinner lg" }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: t2("diff.loading") })
-    ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-review-wt-empty", style: { color: "var(--review-del-color)" }, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: error }) }) : binary ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-review-wt-empty", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: t2("diff.binary") }) }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-review-editor-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: `dsh-review-editor-body${wrap ? " wrap" : ""}`, children: [
-      !wrap ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+    loading ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-review-wt-empty", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-gp-spinner lg" }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { children: t2("diff.loading") })
+    ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dsh-review-wt-empty", style: { color: "var(--review-del-color)" }, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { children: error }) }) : binary ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dsh-review-wt-empty", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { children: t2("diff.binary") }) }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dsh-review-editor-scroll", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: `dsh-review-editor-body${wrap ? " wrap" : ""}`, children: [
+      !wrap ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
         "div",
         {
           className: "dsh-review-editor-gutter",
@@ -45334,17 +45503,17 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
           children: gutterText
         }
       ) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: `dsh-review-editor-stage${wrap ? " wrap" : ""}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: `dsh-review-editor-stage${wrap ? " wrap" : ""}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
           "pre",
           {
             className: "dsh-review-editor-layer dsh-review-editor-pre",
             "aria-hidden": "true",
             style: textFlowStyle,
-            children: highlighted?.html !== null && highlighted?.html !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("code", { className: "dsh-review-code-pre", dangerouslySetInnerHTML: { __html: highlighted.html } }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("code", { children: plainRender })
+            children: highlighted?.html !== null && highlighted?.html !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("code", { className: "dsh-review-code-pre", dangerouslySetInnerHTML: { __html: highlighted.html } }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("code", { children: plainRender })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
           "textarea",
           {
             className: "dsh-review-editor-layer dsh-review-editor-input",
@@ -45364,7 +45533,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
       ] })
     ] }) }),
     confirmLeaveOpen && typeof document !== "undefined" ? (0, import_react_dom4.createPortal)(
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
         "div",
         {
           className: "dsh-gp-modal-backdrop",
@@ -45372,7 +45541,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
           onKeyDown: (e) => {
             if (e.key === "Enter") confirmDiscardAndLeave();
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
             "div",
             {
               className: "dsh-gp-modal",
@@ -45382,13 +45551,13 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
               "aria-describedby": "dsh-gp-preview-leave-desc",
               onClick: (e) => e.stopPropagation(),
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { id: "dsh-gp-preview-leave-title", className: "dsh-gp-modal-title", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { style: { color: "var(--danger)", display: "inline-flex" }, children: icon("undo", 15) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: t2("review.unsavedLeaveTitle") })
+                /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { id: "dsh-gp-preview-leave-title", className: "dsh-gp-modal-title", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { style: { color: "var(--danger)", display: "inline-flex" }, children: icon("undo", 15) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: t2("review.unsavedLeaveTitle") })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { id: "dsh-gp-preview-leave-desc", className: "dsh-gp-modal-desc", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: t2("review.unsavedLeaveDesc", { file }) }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-gp-modal-actions", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { id: "dsh-gp-preview-leave-desc", className: "dsh-gp-modal-desc", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { children: t2("review.unsavedLeaveDesc", { file }) }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-gp-modal-actions", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
                     "button",
                     {
                       type: "button",
@@ -45397,7 +45566,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
                       children: t2("menu.cancel")
                     }
                   ),
-                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
                     "button",
                     {
                       type: "button",
@@ -45419,7 +45588,7 @@ var FilePreviewPanel = (0, import_react15.memo)(function FilePreviewPanel2(props
 });
 
 // src/client/review/ReviewGraphView.tsx
-var import_react16 = __toESM(require_react(), 1);
+var import_react17 = __toESM(require_react(), 1);
 
 // src/client/review/review.css.ts
 var REVIEW_STYLE = `
@@ -45452,9 +45621,9 @@ var REVIEW_STYLE = `
 [data-ds-dark-theme] .dsh-review-root {
   --review-add-color: #3FB950;
   --review-del-color: #F85149;
-  --review-biz-color: #E3B341;
-  --review-muted: #8794A6;
-  --review-secondary: #BCC6D4;
+  --review-biz-color: #D29922;
+  --review-muted: #8B8B90;
+  --review-secondary: #C6C6CB;
   --review-add-bg: color-mix(in srgb, var(--review-add-color) 13%, transparent);
   --review-del-bg: color-mix(in srgb, var(--review-del-color) 13%, transparent);
 }
@@ -45697,7 +45866,7 @@ var REVIEW_STYLE = `
 .dsh-review-badge-m { color: #fff; background: var(--review-biz-color); }
 .dsh-review-badge-a { color: #fff; background: var(--review-add-color); }
 .dsh-review-badge-d { color: #fff; background: var(--review-del-color); }
-.dsh-review-badge-r { color: #fff; background: #8250df; }
+.dsh-review-badge-r { color: #fff; background: #6E7781; }
 
 /* 5. \u53F3\u4FA7 Diff \u9762\u677F CommitDiffPanel */
 .dsh-review-diff-pane {
@@ -46143,7 +46312,7 @@ function ensureReviewStyle() {
 }
 
 // src/client/review/ReviewGraphView.tsx
-var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
 var GRAPH_POLL_MS = 15e3;
 var SILENT_THROTTLE_MS = 800;
 var graphDataCache = /* @__PURE__ */ new Map();
@@ -46167,36 +46336,36 @@ function isGraphEqual(a, b) {
   }
   return true;
 }
-var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) {
+var ReviewGraphView = (0, import_react17.memo)(function ReviewGraphView2(props) {
   const { cwd, sessionId, api, refreshSeq = 0, visible = true, onRefreshingChange } = props;
   ensureStyle();
   ensureReviewStyle();
   const t2 = useT();
   const filterBranch = useGraphBranch(sessionId);
   const cached = cwd ? graphDataCache.get(cwd) : void 0;
-  const [graph, setGraph] = (0, import_react16.useState)(() => cached?.graph ?? null);
-  const [branches, setBranches] = (0, import_react16.useState)(() => cached?.branches ?? null);
-  const [loading, setLoading] = (0, import_react16.useState)(() => !cached);
-  const [error, setError] = (0, import_react16.useState)(null);
-  const [notRepo, setNotRepo] = (0, import_react16.useState)(false);
-  const loadSeqRef = (0, import_react16.useRef)(0);
-  const inFlightRef = (0, import_react16.useRef)(false);
-  const lastSilentAtRef = (0, import_react16.useRef)(0);
-  const refreshingPendingRef = (0, import_react16.useRef)(false);
-  const mountedRef = (0, import_react16.useRef)(true);
-  const graphRef = (0, import_react16.useRef)(graph);
-  const branchesRef = (0, import_react16.useRef)(branches);
+  const [graph, setGraph] = (0, import_react17.useState)(() => cached?.graph ?? null);
+  const [branches, setBranches] = (0, import_react17.useState)(() => cached?.branches ?? null);
+  const [loading, setLoading] = (0, import_react17.useState)(() => !cached);
+  const [error, setError] = (0, import_react17.useState)(null);
+  const [notRepo, setNotRepo] = (0, import_react17.useState)(false);
+  const loadSeqRef = (0, import_react17.useRef)(0);
+  const inFlightRef = (0, import_react17.useRef)(false);
+  const lastSilentAtRef = (0, import_react17.useRef)(0);
+  const refreshingPendingRef = (0, import_react17.useRef)(false);
+  const mountedRef = (0, import_react17.useRef)(true);
+  const graphRef = (0, import_react17.useRef)(graph);
+  const branchesRef = (0, import_react17.useRef)(branches);
   graphRef.current = graph;
   branchesRef.current = branches;
-  (0, import_react16.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
     };
   }, []);
-  const containerRef = (0, import_react16.useRef)(null);
-  const [width, setWidth] = (0, import_react16.useState)(() => typeof window !== "undefined" ? Math.round(window.innerWidth / getUiZoom()) - 300 : 800);
-  (0, import_react16.useEffect)(() => {
+  const containerRef = (0, import_react17.useRef)(null);
+  const [width, setWidth] = (0, import_react17.useState)(() => typeof window !== "undefined" ? Math.round(window.innerWidth / getUiZoom()) - 300 : 800);
+  (0, import_react17.useEffect)(() => {
     if (!containerRef.current || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -46208,7 +46377,7 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
     ro.observe(containerRef.current);
     return () => ro.disconnect();
   }, []);
-  (0, import_react16.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     if (!cwd) return;
     const c2 = graphDataCache.get(cwd);
     if (c2) {
@@ -46217,7 +46386,7 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
       setLoading(false);
     }
   }, [cwd]);
-  const loadData = (0, import_react16.useCallback)((opts) => {
+  const loadData = (0, import_react17.useCallback)((opts) => {
     const silent = opts?.silent === true;
     if (!cwd) {
       inFlightRef.current = false;
@@ -46285,18 +46454,18 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
       if (!hasCache) setError(String(err));
     });
   }, [api, cwd, onRefreshingChange]);
-  (0, import_react16.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     loadData();
   }, [loadData, refreshSeq]);
-  const wasVisibleRef = (0, import_react16.useRef)(visible);
-  (0, import_react16.useEffect)(() => {
+  const wasVisibleRef = (0, import_react17.useRef)(visible);
+  (0, import_react17.useEffect)(() => {
     const prev = wasVisibleRef.current;
     wasVisibleRef.current = visible;
     if (!prev && visible) {
       loadData({ silent: true, force: true });
     }
   }, [loadData, visible]);
-  (0, import_react16.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     if (!cwd || !visible) return void 0;
     const onFocusOrVisible = () => {
       if (document.visibilityState === "visible") {
@@ -46316,7 +46485,7 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
       document.removeEventListener("visibilitychange", onFocusOrVisible);
     };
   }, [loadData, cwd, visible]);
-  (0, import_react16.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     const onSwitched = () => {
       loadData({ silent: true, force: true });
     };
@@ -46324,7 +46493,7 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
     return () => window.removeEventListener("dsh-git-panel:switched", onSwitched);
   }, [loadData]);
   if (!cwd) {
-    return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
       "div",
       {
         className: "dsh-review-root",
@@ -46342,7 +46511,7 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
     "div",
     {
       ref: containerRef,
@@ -46359,7 +46528,7 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
         boxSizing: "border-box",
         padding: "6px 14px 20px"
       },
-      children: loading && !graph ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+      children: loading && !graph ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
         "div",
         {
           style: {
@@ -46372,11 +46541,11 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
             fontSize: 13
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-gp-spinner lg" }),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: t2("loading") })
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dsh-gp-spinner lg" }),
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: t2("loading") })
           ]
         }
-      ) : notRepo ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+      ) : notRepo ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
         "div",
         {
           style: {
@@ -46392,11 +46561,11 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
             textAlign: "center"
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.notRepo") }),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { style: { fontSize: 12.5 }, children: t2("panel.notRepoHint") })
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.notRepo") }),
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 12.5 }, children: t2("panel.notRepoHint") })
           ]
         }
-      ) : error && !graph ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+      ) : error && !graph ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
         "div",
         {
           style: {
@@ -46411,11 +46580,11 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
             fontSize: 13
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { children: error }),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "dsh-gp-btn", onClick: () => loadData(), children: t2("op.refresh") })
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { children: error }),
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { type: "button", className: "dsh-gp-btn", onClick: () => loadData(), children: t2("op.refresh") })
           ]
         }
-      ) : graph ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+      ) : graph ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
         GraphViewComponent,
         {
           graph,
@@ -46434,10 +46603,10 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
 });
 
 // src/client/review/WorkingChangesView.tsx
-var import_react18 = __toESM(require_react(), 1);
+var import_react19 = __toESM(require_react(), 1);
 
 // src/client/GitDiffView.tsx
-var import_react17 = __toESM(require_react(), 1);
+var import_react18 = __toESM(require_react(), 1);
 
 // src/client/refs.ts
 var FILE_PREFIX = "dsh-resource://file/";
@@ -46541,7 +46710,7 @@ function glyph(kind) {
   return icon(GLYPH_MAP[kind] ?? "info", 15);
 }
 function iconButton(id, label, active, onClick, kind, danger = false) {
-  return (0, import_react17.createElement)("button", {
+  return (0, import_react18.createElement)("button", {
     type: "button",
     "data-gd-btn": id,
     className: `dsh-gd-ico-btn${active ? " on" : ""}${danger ? " danger" : ""}`,
@@ -46555,37 +46724,37 @@ function GitDiffView(props) {
   useT();
   ensureStyle2();
   const address = typeof props.resourceAddress === "string" ? props.resourceAddress : "";
-  const parsed = (0, import_react17.useMemo)(() => parseFileAddress(address), [address]);
+  const parsed = (0, import_react18.useMemo)(() => parseFileAddress(address), [address]);
   const sessionId = parsed?.sessionId ?? "";
   const file = parsed?.path ?? "";
   const scope = parsed?.scope ?? DEFAULT_DIFF_SCOPE;
-  const [api] = (0, import_react17.useState)(() => props.api ?? new GitPanelApi());
-  const [cwd, setCwd] = (0, import_react17.useState)(() => props.cwd || readCwd(props.sessions, sessionId));
-  const [head, setHead] = (0, import_react17.useState)("");
-  const [index, setIndex] = (0, import_react17.useState)("");
-  const [working, setWorking] = (0, import_react17.useState)("");
-  const [baseline, setBaseline] = (0, import_react17.useState)("");
-  const [status, setStatus] = (0, import_react17.useState)(void 0);
-  const [statusCode, setStatusCode] = (0, import_react17.useState)(void 0);
-  const [notInIndex, setNotInIndex] = (0, import_react17.useState)(false);
-  const [isNew, setIsNew] = (0, import_react17.useState)(false);
-  const [missing, setMissing] = (0, import_react17.useState)(false);
-  const [binary, setBinary] = (0, import_react17.useState)(false);
-  const [hostStat, setHostStat] = (0, import_react17.useState)(null);
-  const [error, setError] = (0, import_react17.useState)(null);
-  const [loading, setLoading] = (0, import_react17.useState)(true);
-  const [mode, setMode] = (0, import_react17.useState)("split");
-  const [wrap, setWrap] = (0, import_react17.useState)(true);
-  const [collapse, setCollapse] = (0, import_react17.useState)(true);
-  const [expanded, setExpanded] = (0, import_react17.useState)(() => /* @__PURE__ */ new Set());
-  const [busy, setBusy] = (0, import_react17.useState)(false);
-  const [note, setNote] = (0, import_react17.useState)(null);
-  const [fontSize, setFontSize] = (0, import_react17.useState)(12);
-  const scrollRef = (0, import_react17.useRef)(null);
-  const loadSeq = (0, import_react17.useRef)(0);
-  const lastGoodCwdRef = (0, import_react17.useRef)("");
-  const lastLoadRef = (0, import_react17.useRef)({ key: "", at: 0 });
-  (0, import_react17.useEffect)(() => {
+  const [api] = (0, import_react18.useState)(() => props.api ?? new GitPanelApi());
+  const [cwd, setCwd] = (0, import_react18.useState)(() => props.cwd || readCwd(props.sessions, sessionId));
+  const [head, setHead] = (0, import_react18.useState)("");
+  const [index, setIndex] = (0, import_react18.useState)("");
+  const [working, setWorking] = (0, import_react18.useState)("");
+  const [baseline, setBaseline] = (0, import_react18.useState)("");
+  const [status, setStatus] = (0, import_react18.useState)(void 0);
+  const [statusCode, setStatusCode] = (0, import_react18.useState)(void 0);
+  const [notInIndex, setNotInIndex] = (0, import_react18.useState)(false);
+  const [isNew, setIsNew] = (0, import_react18.useState)(false);
+  const [missing, setMissing] = (0, import_react18.useState)(false);
+  const [binary, setBinary] = (0, import_react18.useState)(false);
+  const [hostStat, setHostStat] = (0, import_react18.useState)(null);
+  const [error, setError] = (0, import_react18.useState)(null);
+  const [loading, setLoading] = (0, import_react18.useState)(true);
+  const [mode, setMode] = (0, import_react18.useState)("split");
+  const [wrap, setWrap] = (0, import_react18.useState)(true);
+  const [collapse, setCollapse] = (0, import_react18.useState)(true);
+  const [expanded, setExpanded] = (0, import_react18.useState)(() => /* @__PURE__ */ new Set());
+  const [busy, setBusy] = (0, import_react18.useState)(false);
+  const [note, setNote] = (0, import_react18.useState)(null);
+  const [fontSize, setFontSize] = (0, import_react18.useState)(12);
+  const scrollRef = (0, import_react18.useRef)(null);
+  const loadSeq = (0, import_react18.useRef)(0);
+  const lastGoodCwdRef = (0, import_react18.useRef)("");
+  const lastLoadRef = (0, import_react18.useRef)({ key: "", at: 0 });
+  (0, import_react18.useEffect)(() => {
     if (props.cwd !== void 0 && props.cwd !== "") {
       lastGoodCwdRef.current = props.cwd;
       setCwd((prev) => prev === props.cwd ? prev : props.cwd);
@@ -46593,7 +46762,7 @@ function GitDiffView(props) {
     }
     return void 0;
   }, [props.cwd, props.sessions, sessionId]);
-  const load = (0, import_react17.useCallback)(async () => {
+  const load = (0, import_react18.useCallback)(async () => {
     if (cwd === "" || file === "") return;
     const dedupKey = `${file}|${scope}|${cwd}`;
     if (lastLoadRef.current.key === dedupKey && Date.now() - lastLoadRef.current.at < 800) return;
@@ -46655,32 +46824,32 @@ function GitDiffView(props) {
       }
     }
   }, [api, cwd, file, scope]);
-  (0, import_react17.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     void load();
   }, [load]);
-  const sources = (0, import_react17.useMemo)(
+  const sources = (0, import_react18.useMemo)(
     () => resolveScopeSources({ scope, head, index, working, statusCode }),
     [scope, head, index, working, statusCode]
   );
-  const rows = (0, import_react17.useMemo)(() => diffRows(sources.left, sources.right), [sources]);
-  const localStat = (0, import_react17.useMemo)(() => diffStat(rows), [rows]);
+  const rows = (0, import_react18.useMemo)(() => diffRows(sources.left, sources.right), [sources]);
+  const localStat = (0, import_react18.useMemo)(() => diffStat(rows), [rows]);
   const stat = hostStat ?? localStat;
-  const conflicts = (0, import_react17.useMemo)(
+  const conflicts = (0, import_react18.useMemo)(
     () => sources.editable ? parseConflicts(sources.right).blocks : [],
     [sources]
   );
   const dirty = sources.editable && working !== baseline;
-  const display = (0, import_react17.useMemo)(
+  const display = (0, import_react18.useMemo)(
     () => buildDiffDisplay(rows, expanded, !collapse),
     [rows, collapse, expanded]
   );
-  (0, import_react17.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     if (conflicts.length > 0) setMode("conflict");
   }, [conflicts.length]);
-  (0, import_react17.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     if (!sources.editable && (mode === "edit" || mode === "conflict")) setMode("split");
   }, [sources.editable, mode]);
-  const save = (0, import_react17.useCallback)(async () => {
+  const save = (0, import_react18.useCallback)(async () => {
     if (busy) return;
     setBusy(true);
     setNote(null);
@@ -46699,7 +46868,7 @@ function GitDiffView(props) {
     }
   }, [api, busy, cwd, file, load, working]);
   const toggle = sources.toggle;
-  const stage = (0, import_react17.useCallback)(async () => {
+  const stage = (0, import_react18.useCallback)(async () => {
     if (busy) return;
     setBusy(true);
     setNote(null);
@@ -46721,46 +46890,46 @@ function GitDiffView(props) {
   }, [api, busy, cwd, file, toggle, load]);
   const color = status === void 0 ? void 0 : STATUS_COLORS[status];
   const name = basenameOf(file);
-  return (0, import_react17.createElement)(
+  return (0, import_react18.createElement)(
     "div",
     { className: "dsh-gd" },
-    (0, import_react17.createElement)(
+    (0, import_react18.createElement)(
       "div",
       { className: "dsh-gd-head" },
       // ---- 左：身份区（文件名 / 状态 / 完整路径 / 增删统计）----
-      (0, import_react17.createElement)(
+      (0, import_react18.createElement)(
         "div",
         { className: "dsh-gd-id" },
-        (0, import_react17.createElement)("span", { className: "dsh-gd-glyph", "aria-hidden": "true" }, glyph("file")),
-        (0, import_react17.createElement)("span", { className: "dsh-gd-name", title: file }, name),
-        status !== void 0 && (0, import_react17.createElement)("span", {
+        (0, import_react18.createElement)("span", { className: "dsh-gd-glyph", "aria-hidden": "true" }, glyph("file")),
+        (0, import_react18.createElement)("span", { className: "dsh-gd-name", title: file }, name),
+        status !== void 0 && (0, import_react18.createElement)("span", {
           className: "dsh-gd-badge",
           style: { color, borderColor: `${color}66`, background: `${color}1f` },
           title: t("diff.gitStatus", { status })
         }, status),
         // 作用域徽标：只在与默认总览不同的入口显示，说明当前比的是哪两份内容。
-        scope !== DEFAULT_DIFF_SCOPE && (0, import_react17.createElement)("span", {
+        scope !== DEFAULT_DIFF_SCOPE && (0, import_react18.createElement)("span", {
           className: "dsh-gd-tag",
           title: t(scope === "staged" ? "diff.scope.stagedHint" : "diff.scope.unstagedHint")
         }, t(scope === "staged" ? "diff.scope.staged" : "diff.scope.unstaged")),
-        isNew && (0, import_react17.createElement)("span", {
+        isNew && (0, import_react18.createElement)("span", {
           className: "dsh-gd-tag",
           title: t(scope === "unstaged" ? "diff.notInIndexHint" : "diff.notInHead")
         }, t(scope === "unstaged" ? "diff.notInIndex" : "diff.tagNew")),
-        (0, import_react17.createElement)("span", { className: "dsh-gd-path", title: file }, file),
-        (0, import_react17.createElement)(
+        (0, import_react18.createElement)("span", { className: "dsh-gd-path", title: file }, file),
+        (0, import_react18.createElement)(
           "span",
           { className: "dsh-gd-stat" },
-          (0, import_react17.createElement)("span", { className: "dsh-gd-add", title: t("diff.linesAdded", { count: String(stat.added) }) }, `+${stat.added}`),
-          (0, import_react17.createElement)("span", { className: "dsh-gd-del", title: t("diff.linesRemoved", { count: String(stat.removed) }) }, `\u2212${stat.removed}`)
+          (0, import_react18.createElement)("span", { className: "dsh-gd-add", title: t("diff.linesAdded", { count: String(stat.added) }) }, `+${stat.added}`),
+          (0, import_react18.createElement)("span", { className: "dsh-gd-del", title: t("diff.linesRemoved", { count: String(stat.removed) }) }, `\u2212${stat.removed}`)
         )
       ),
-      (0, import_react17.createElement)("span", { className: "dsh-gd-spacer" }),
+      (0, import_react18.createElement)("span", { className: "dsh-gd-spacer" }),
       // ---- 右：控件区（视图 / 选项 / 动作）----
-      (0, import_react17.createElement)(
+      (0, import_react18.createElement)(
         "div",
         { className: "dsh-gd-tools" },
-        (0, import_react17.createElement)(
+        (0, import_react18.createElement)(
           "div",
           { className: "dsh-gd-seg", role: "group", "aria-label": t("diff.viewSwitch") },
           iconButton("dsh-gd-split", t("diff.split"), mode === "split", () => setMode("split"), "split"),
@@ -46776,25 +46945,25 @@ function GitDiffView(props) {
             true
           )
         ),
-        (0, import_react17.createElement)("span", { className: "dsh-gd-sep", "aria-hidden": "true" }),
-        (0, import_react17.createElement)(
+        (0, import_react18.createElement)("span", { className: "dsh-gd-sep", "aria-hidden": "true" }),
+        (0, import_react18.createElement)(
           "div",
           { className: "dsh-gd-seg", role: "group", "aria-label": t("diff.displayOptions") },
           iconButton("dsh-gd-wrap", t("diff.wrap"), wrap, () => setWrap((value) => !value), "wrap"),
           iconButton("dsh-gd-fold", t("diff.fold"), collapse, () => setCollapse((value) => !value), "fold")
         ),
-        (0, import_react17.createElement)(
+        (0, import_react18.createElement)(
           "div",
           { className: "dsh-gd-stepper", role: "group", "aria-label": t("diff.fontSizeGroup") },
-          (0, import_react17.createElement)("button", {
+          (0, import_react18.createElement)("button", {
             type: "button",
             className: "dsh-gd-step",
             title: t("diff.fontSmaller"),
             "aria-label": t("diff.fontSmaller"),
             onClick: () => setFontSize((value) => Math.max(10, value - 1))
           }, "A\u2212"),
-          (0, import_react17.createElement)("span", { className: "dsh-gd-size", title: t("diff.fontCurrent", { size: String(fontSize) }) }, String(fontSize)),
-          (0, import_react17.createElement)("button", {
+          (0, import_react18.createElement)("span", { className: "dsh-gd-size", title: t("diff.fontCurrent", { size: String(fontSize) }) }, String(fontSize)),
+          (0, import_react18.createElement)("button", {
             type: "button",
             className: "dsh-gd-step",
             title: t("diff.fontLarger"),
@@ -46802,51 +46971,51 @@ function GitDiffView(props) {
             onClick: () => setFontSize((value) => Math.min(20, value + 1))
           }, "A+")
         ),
-        (0, import_react17.createElement)("span", { className: "dsh-gd-sep", "aria-hidden": "true" }),
-        (0, import_react17.createElement)(
+        (0, import_react18.createElement)("span", { className: "dsh-gd-sep", "aria-hidden": "true" }),
+        (0, import_react18.createElement)(
           "div",
           { className: "dsh-gd-actions" },
-          (0, import_react17.createElement)("button", {
+          (0, import_react18.createElement)("button", {
             type: "button",
             className: "dsh-gd-btn",
             title: toggle === "unstage" ? t("diff.unstageFile") : t("diff.stageFile"),
             disabled: busy,
             onClick: () => void stage()
-          }, glyph(toggle === "unstage" ? "undo" : "stage"), (0, import_react17.createElement)("span", null, toggle === "unstage" ? t("diff.unstage") : t("diff.stage"))),
-          sources.editable && (0, import_react17.createElement)("button", {
+          }, glyph(toggle === "unstage" ? "undo" : "stage"), (0, import_react18.createElement)("span", null, toggle === "unstage" ? t("diff.unstage") : t("diff.stage"))),
+          sources.editable && (0, import_react18.createElement)("button", {
             type: "button",
             "data-gd-btn": "save",
             className: `dsh-gd-btn${dirty ? " primary dirty" : " synced"}`,
             title: dirty ? t("diff.saveToWorkspace") : t("diff.inSync"),
             disabled: busy || !dirty,
             onClick: () => void save()
-          }, glyph(dirty ? "save" : "check"), (0, import_react17.createElement)("span", null, busy ? t("diff.processing") : dirty ? t("diff.save") : t("diff.synced")))
+          }, glyph(dirty ? "save" : "check"), (0, import_react18.createElement)("span", null, busy ? t("diff.processing") : dirty ? t("diff.save") : t("diff.synced")))
         )
       )
     ),
-    (note !== null || error !== null || binary || missing || isNew) && (0, import_react17.createElement)(
+    (note !== null || error !== null || binary || missing || isNew) && (0, import_react18.createElement)(
       "div",
       { className: "dsh-gd-notes" },
-      error !== null && (0, import_react17.createElement)("span", { className: "dsh-gd-note err" }, error),
-      binary && (0, import_react17.createElement)("span", { className: "dsh-gd-note" }, t("diff.binary")),
-      missing && (0, import_react17.createElement)("span", { className: "dsh-gd-note" }, t("diff.missing")),
-      isNew && (0, import_react17.createElement)("span", { className: "dsh-gd-note" }, t("diff.newFile")),
-      note !== null && (0, import_react17.createElement)("span", { className: `dsh-gd-note ${note.kind}` }, note.text)
+      error !== null && (0, import_react18.createElement)("span", { className: "dsh-gd-note err" }, error),
+      binary && (0, import_react18.createElement)("span", { className: "dsh-gd-note" }, t("diff.binary")),
+      missing && (0, import_react18.createElement)("span", { className: "dsh-gd-note" }, t("diff.missing")),
+      isNew && (0, import_react18.createElement)("span", { className: "dsh-gd-note" }, t("diff.newFile")),
+      note !== null && (0, import_react18.createElement)("span", { className: `dsh-gd-note ${note.kind}` }, note.text)
     ),
-    (0, import_react17.createElement)(
+    (0, import_react18.createElement)(
       "div",
       { className: "dsh-gd-body", ref: scrollRef },
       // 静默刷新：已有内容时即使正在加载也不遮住正文，避免周期性刷新时整块闪一下。
-      loading && rows.length === 0 ? (0, import_react17.createElement)("div", { className: "dsh-gd-empty" }, t("diff.loading")) : rows.length === 0 ? (0, import_react17.createElement)("div", { className: "dsh-gd-empty" }, t("diff.emptyScope")) : mode === "conflict" ? renderConflicts(conflicts, working, setWorking, setNote) : mode === "edit" ? (0, import_react17.createElement)("textarea", {
+      loading && rows.length === 0 ? (0, import_react18.createElement)("div", { className: "dsh-gd-empty" }, t("diff.loading")) : rows.length === 0 ? (0, import_react18.createElement)("div", { className: "dsh-gd-empty" }, t("diff.emptyScope")) : mode === "conflict" ? renderConflicts(conflicts, working, setWorking, setNote) : mode === "edit" ? (0, import_react18.createElement)("textarea", {
         className: "dsh-gd-editor",
         style: { fontSize: `${fontSize}px`, whiteSpace: wrap ? "pre-wrap" : "pre" },
         spellCheck: false,
         value: working,
         onChange: (event) => setWorking(event.target.value)
-      }) : (0, import_react17.createElement)(
+      }) : (0, import_react18.createElement)(
         "div",
         { className: "dsh-gd-scroll" },
-        (0, import_react17.createElement)(DiffTable, {
+        (0, import_react18.createElement)(DiffTable, {
           items: display,
           mode: mode === "unified" ? "unified" : "split",
           onExpandGap: (from) => setExpanded((held) => /* @__PURE__ */ new Set([...held, from])),
@@ -46860,14 +47029,14 @@ function GitDiffView(props) {
 }
 function renderConflicts(conflicts, working, setWorking, setNote) {
   if (conflicts.length === 0) {
-    return (0, import_react17.createElement)("div", { className: "dsh-gd-empty ok" }, icon("check", 14), t("diff.allResolved"));
+    return (0, import_react18.createElement)("div", { className: "dsh-gd-empty ok" }, icon("check", 14), t("diff.allResolved"));
   }
   const lines = working.split("\n");
   const CONTEXT_AROUND = 8;
   const elements = [];
   let lineIdx = 0;
   elements.push(
-    (0, import_react17.createElement)(
+    (0, import_react18.createElement)(
       "div",
       {
         className: "dsh-gd-conflict-hint",
@@ -46892,7 +47061,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
       const fromLine = lineIdx + 1;
       const toLine = contextStart;
       elements.push(
-        (0, import_react17.createElement)(
+        (0, import_react18.createElement)(
           "div",
           {
             className: "dsh-gd-gap",
@@ -46916,7 +47085,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
           icon("fold", 13),
           t("diff.foldedAbove", { from: String(fromLine), to: String(toLine), count: String(skippedCount) })
         ),
-        (0, import_react17.createElement)(
+        (0, import_react18.createElement)(
           "div",
           {
             id: `gap-body-${cIdx}`,
@@ -46925,12 +47094,12 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
           },
           lines.slice(lineIdx, contextStart).map((lText, i) => {
             const num = lineIdx + i + 1;
-            return (0, import_react17.createElement)(
+            return (0, import_react18.createElement)(
               "div",
               { className: "dsh-gd-row normal", key: `line-${num}` },
-              (0, import_react17.createElement)("span", { className: "dsh-gd-marker" }, " "),
-              (0, import_react17.createElement)("span", { className: "dsh-gd-num" }, String(num)),
-              (0, import_react17.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, lText)
+              (0, import_react18.createElement)("span", { className: "dsh-gd-marker" }, " "),
+              (0, import_react18.createElement)("span", { className: "dsh-gd-num" }, String(num)),
+              (0, import_react18.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, lText)
             );
           })
         )
@@ -46941,18 +47110,18 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
       const num = lineIdx + 1;
       const text = lines[lineIdx] ?? "";
       elements.push(
-        (0, import_react17.createElement)(
+        (0, import_react18.createElement)(
           "div",
           { className: "dsh-gd-row normal", key: `line-${num}` },
-          (0, import_react17.createElement)("span", { className: "dsh-gd-marker" }, " "),
-          (0, import_react17.createElement)("span", { className: "dsh-gd-num" }, String(num)),
-          (0, import_react17.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, text)
+          (0, import_react18.createElement)("span", { className: "dsh-gd-marker" }, " "),
+          (0, import_react18.createElement)("span", { className: "dsh-gd-num" }, String(num)),
+          (0, import_react18.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, text)
         )
       );
       lineIdx += 1;
     }
     elements.push(
-      (0, import_react17.createElement)(
+      (0, import_react18.createElement)(
         "div",
         {
           id: `conflict-block-${cIdx}`,
@@ -46966,7 +47135,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
             background: "rgba(239, 68, 68, 0.04)"
           }
         },
-        (0, import_react17.createElement)(
+        (0, import_react18.createElement)(
           "div",
           {
             className: "dsh-gd-conflict-head",
@@ -46980,9 +47149,9 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
               fontSize: 11.5
             }
           },
-          (0, import_react17.createElement)("span", { style: { display: "inline-flex", alignItems: "center", gap: 5, fontWeight: 600, color: "var(--danger, #ef4444)" } }, icon("conflict", 14), t("diff.conflictHeader", { index: String(cIdx + 1), total: String(conflicts.length), from: String(block.start + 1), to: String(block.end + 1) })),
-          (0, import_react17.createElement)("span", { className: "dsh-gd-spacer", style: { flex: 1 } }),
-          (0, import_react17.createElement)(
+          (0, import_react18.createElement)("span", { style: { display: "inline-flex", alignItems: "center", gap: 5, fontWeight: 600, color: "var(--danger, #ef4444)" } }, icon("conflict", 14), t("diff.conflictHeader", { index: String(cIdx + 1), total: String(conflicts.length), from: String(block.start + 1), to: String(block.end + 1) })),
+          (0, import_react18.createElement)("span", { className: "dsh-gd-spacer", style: { flex: 1 } }),
+          (0, import_react18.createElement)(
             "button",
             {
               type: "button",
@@ -46996,7 +47165,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
             icon("check", 13),
             t("diff.takeOurs")
           ),
-          (0, import_react17.createElement)(
+          (0, import_react18.createElement)(
             "button",
             {
               type: "button",
@@ -47010,7 +47179,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
             icon("check", 13),
             t("diff.takeTheirs", { label: block.label })
           ),
-          (0, import_react17.createElement)(
+          (0, import_react18.createElement)(
             "button",
             {
               type: "button",
@@ -47025,20 +47194,20 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
             t("diff.takeBoth")
           )
         ),
-        (0, import_react17.createElement)(
+        (0, import_react18.createElement)(
           "div",
           { className: "dsh-gd-conflict-panes", style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "rgba(128,128,128,0.15)" } },
-          (0, import_react17.createElement)(
+          (0, import_react18.createElement)(
             "div",
             { style: { padding: "8px 10px", background: "rgba(59, 130, 246, 0.08)" } },
-            (0, import_react17.createElement)("div", { style: { fontSize: 10.5, color: "var(--accent, #3b82f6)", marginBottom: 4, fontWeight: 600 } }, t("diff.oursLabel")),
-            (0, import_react17.createElement)("pre", { style: { margin: 0, fontSize: 12, fontFamily: "ui-monospace, monospace", whiteSpace: "pre-wrap" } }, block.ours || t("diff.empty"))
+            (0, import_react18.createElement)("div", { style: { fontSize: 10.5, color: "var(--accent, #3b82f6)", marginBottom: 4, fontWeight: 600 } }, t("diff.oursLabel")),
+            (0, import_react18.createElement)("pre", { style: { margin: 0, fontSize: 12, fontFamily: "ui-monospace, monospace", whiteSpace: "pre-wrap" } }, block.ours || t("diff.empty"))
           ),
-          (0, import_react17.createElement)(
+          (0, import_react18.createElement)(
             "div",
             { style: { padding: "8px 10px", background: "rgba(34, 197, 94, 0.08)" } },
-            (0, import_react17.createElement)("div", { style: { fontSize: 10.5, color: "var(--current, #22c55e)", marginBottom: 4, fontWeight: 600 } }, t("diff.theirsLabel", { label: block.label })),
-            (0, import_react17.createElement)("pre", { style: { margin: 0, fontSize: 12, fontFamily: "ui-monospace, monospace", whiteSpace: "pre-wrap" } }, block.theirs || t("diff.empty"))
+            (0, import_react18.createElement)("div", { style: { fontSize: 10.5, color: "var(--current, #22c55e)", marginBottom: 4, fontWeight: 600 } }, t("diff.theirsLabel", { label: block.label })),
+            (0, import_react18.createElement)("pre", { style: { margin: 0, fontSize: 12, fontFamily: "ui-monospace, monospace", whiteSpace: "pre-wrap" } }, block.theirs || t("diff.empty"))
           )
         )
       )
@@ -47049,12 +47218,12 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
       const num = lineIdx + 1;
       const text = lines[lineIdx] ?? "";
       elements.push(
-        (0, import_react17.createElement)(
+        (0, import_react18.createElement)(
           "div",
           { className: "dsh-gd-row normal", key: `line-${num}` },
-          (0, import_react17.createElement)("span", { className: "dsh-gd-marker" }, " "),
-          (0, import_react17.createElement)("span", { className: "dsh-gd-num" }, String(num)),
-          (0, import_react17.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, text)
+          (0, import_react18.createElement)("span", { className: "dsh-gd-marker" }, " "),
+          (0, import_react18.createElement)("span", { className: "dsh-gd-num" }, String(num)),
+          (0, import_react18.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, text)
         )
       );
       lineIdx += 1;
@@ -47065,7 +47234,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
     const fromLine = lineIdx + 1;
     const toLine = lines.length;
     elements.push(
-      (0, import_react17.createElement)(
+      (0, import_react18.createElement)(
         "div",
         {
           className: "dsh-gd-gap",
@@ -47089,7 +47258,7 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
         icon("fold", 13),
         t("diff.foldedBelow", { from: String(fromLine), to: String(toLine), count: String(remainingCount) })
       ),
-      (0, import_react17.createElement)(
+      (0, import_react18.createElement)(
         "div",
         {
           id: "gap-body-after-last",
@@ -47098,18 +47267,18 @@ function renderConflicts(conflicts, working, setWorking, setNote) {
         },
         lines.slice(lineIdx).map((lText, i) => {
           const num = lineIdx + i + 1;
-          return (0, import_react17.createElement)(
+          return (0, import_react18.createElement)(
             "div",
             { className: "dsh-gd-row normal", key: `line-${num}` },
-            (0, import_react17.createElement)("span", { className: "dsh-gd-marker" }, " "),
-            (0, import_react17.createElement)("span", { className: "dsh-gd-num" }, String(num)),
-            (0, import_react17.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, lText)
+            (0, import_react18.createElement)("span", { className: "dsh-gd-marker" }, " "),
+            (0, import_react18.createElement)("span", { className: "dsh-gd-num" }, String(num)),
+            (0, import_react18.createElement)("span", { className: "dsh-gd-txt", style: { whiteSpace: "pre-wrap", fontFamily: "ui-monospace, monospace" } }, lText)
           );
         })
       )
     );
   }
-  return (0, import_react17.createElement)("div", { className: "dsh-gd-conflicts-flow", style: { padding: "8px 12px", overflowY: "auto" } }, elements);
+  return (0, import_react18.createElement)("div", { className: "dsh-gd-conflicts-flow", style: { padding: "8px 12px", overflowY: "auto" } }, elements);
 }
 var STYLE2 = `
 .dsh-gd { --gd-bg:var(--dsw-alias-bg-base, #FFFFFF); --gd-fg:var(--dsw-alias-label-primary, #0F172A);
@@ -47169,7 +47338,7 @@ var STYLE2 = `
 .dsh-gd-btn:hover:not(:disabled) { background:var(--dsw-alias-interactive-bg-hover, rgba(128,128,128,0.12)); }
 .dsh-gd-btn:disabled { opacity:.48; cursor:default; }
 .dsh-gd-btn.on { border-color:var(--dsw-alias-brand-primary, #2563EB); color:var(--dsw-alias-brand-primary, #2563EB); }
-.dsh-gd-btn.primary { background:var(--dsw-alias-brand-primary, #2563EB); border-color:transparent; color:#fff; font-weight:600; }
+.dsh-gd-btn.primary { background:var(--dsw-alias-brand-primary, #2563EB); border-color:transparent; color:var(--app-on-accent, #fff); font-weight:600; }
 .dsh-gd-btn.primary:hover:not(:disabled) { filter:brightness(1.08); }
 .dsh-gd-btn.primary:disabled { opacity:.5; }
 .dsh-gd-btn.synced { color:var(--gd-muted); border-color:var(--gd-border); background:transparent; }
@@ -47227,7 +47396,7 @@ var STYLE2 = `
 `;
 
 // src/client/review/WorkingChangesView.tsx
-var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
 var STORAGE_TREE_WIDTH_KEY = "dsh-git-panel.review.treeWidth";
 var DEFAULT_TREE_WIDTH = 220;
 var MIN_TREE_WIDTH = 160;
@@ -47240,24 +47409,24 @@ function readTreeWidth() {
   }
   return DEFAULT_TREE_WIDTH;
 }
-var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(props) {
+var WorkingChangesView = (0, import_react19.memo)(function WorkingChangesView2(props) {
   const t2 = useT();
-  const [api] = (0, import_react18.useState)(() => props.api ?? new GitPanelApi());
+  const [api] = (0, import_react19.useState)(() => props.api ?? new GitPanelApi());
   const selected = useChangesFile(props.sessionId);
   const scope = useChangesScope(props.sessionId);
   const changesSeq = useChangesSeq(props.sessionId);
-  const [files, setFiles] = (0, import_react18.useState)([]);
-  const [loading, setLoading] = (0, import_react18.useState)(true);
-  const [error, setError] = (0, import_react18.useState)(null);
-  const [treeWidth, setTreeWidth] = (0, import_react18.useState)(readTreeWidth);
-  const [settledChangesSeq, setSettledChangesSeq] = (0, import_react18.useState)(-1);
-  const [manualRefreshSeq, setManualRefreshSeq] = (0, import_react18.useState)(0);
-  const loadTokenRef = (0, import_react18.useRef)(0);
-  const loadedCwdRef = (0, import_react18.useRef)(null);
-  const changesSeqRef = (0, import_react18.useRef)(changesSeq);
+  const [files, setFiles] = (0, import_react19.useState)([]);
+  const [loading, setLoading] = (0, import_react19.useState)(true);
+  const [error, setError] = (0, import_react19.useState)(null);
+  const [treeWidth, setTreeWidth] = (0, import_react19.useState)(readTreeWidth);
+  const [settledChangesSeq, setSettledChangesSeq] = (0, import_react19.useState)(-1);
+  const [manualRefreshSeq, setManualRefreshSeq] = (0, import_react19.useState)(0);
+  const loadTokenRef = (0, import_react19.useRef)(0);
+  const loadedCwdRef = (0, import_react19.useRef)(null);
+  const changesSeqRef = (0, import_react19.useRef)(changesSeq);
   changesSeqRef.current = changesSeq;
   const cwd = props.cwd ?? "";
-  const load = (0, import_react18.useCallback)(async (opts) => {
+  const load = (0, import_react19.useCallback)(async (opts) => {
     const token = ++loadTokenRef.current;
     const targetSeq = opts?.forChangesSeq ?? changesSeqRef.current;
     if (!cwd || !props.sessionId) {
@@ -47304,11 +47473,11 @@ var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(p
     });
     window.dispatchEvent(new CustomEvent("dsh-git-panel:status-sync", { detail: { path: cwd, changedCount: nextFiles.length } }));
   }, [api, cwd, props.sessionId]);
-  (0, import_react18.useEffect)(() => {
+  (0, import_react19.useEffect)(() => {
     const silent = loadedCwdRef.current === cwd;
     void load({ silent, forChangesSeq: changesSeq });
   }, [load, cwd, changesSeq]);
-  (0, import_react18.useEffect)(() => {
+  (0, import_react19.useEffect)(() => {
     const onSwitched = () => {
       void load({ silent: true });
     };
@@ -47326,24 +47495,24 @@ var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(p
     };
   }, [load, cwd]);
   const pendingSelectionSync = selected !== null && selected !== "" && settledChangesSeq !== changesSeq;
-  const current = (0, import_react18.useMemo)(() => {
+  const current = (0, import_react19.useMemo)(() => {
     if (selected !== null && selected !== "") {
       if (files.some((file) => file.path === selected)) return selected;
       if (loading || pendingSelectionSync) return selected;
     }
     return files[0]?.path ?? null;
   }, [selected, files, loading, pendingSelectionSync]);
-  (0, import_react18.useEffect)(() => {
+  (0, import_react19.useEffect)(() => {
     if ((selected === null || selected === "") && current !== null) {
       reviewStore.setChangesFile(props.sessionId, current, "worktree");
     } else if (!loading && !pendingSelectionSync && current !== null && current !== selected) {
       reviewStore.setChangesFile(props.sessionId, current, "worktree");
     }
   }, [selected, current, loading, pendingSelectionSync, props.sessionId]);
-  const onSelectFile = (0, import_react18.useCallback)((file) => {
+  const onSelectFile = (0, import_react19.useCallback)((file) => {
     reviewStore.setChangesFile(props.sessionId, file.path, "worktree");
   }, [props.sessionId]);
-  const handleMouseDown = (0, import_react18.useCallback)((event) => {
+  const handleMouseDown = (0, import_react19.useCallback)((event) => {
     event.preventDefault();
     const startX = event.clientX;
     const startWidth = treeWidth;
@@ -47365,9 +47534,9 @@ var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(p
     document.addEventListener("mousemove", onMove);
     document.addEventListener("mouseup", onUp);
   }, [treeWidth]);
-  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dsh-review-root", "data-conversation-composer-overlay": "", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dsh-review-wt-bar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "dsh-review-root", "data-conversation-composer-overlay": "", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "dsh-review-wt-bar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
         "button",
         {
           type: "button",
@@ -47381,10 +47550,10 @@ var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(p
           ]
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dsh-review-wt-title", children: t2("review.workspace") }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dsh-review-wt-meta", children: loading ? t2("review.loadingChanges") : t2("review.filesCount", { count: String(files.length) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { style: { flex: 1 } }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsh-review-wt-title", children: t2("review.workspace") }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsh-review-wt-meta", children: loading ? t2("review.loadingChanges") : t2("review.filesCount", { count: String(files.length) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { style: { flex: 1 } }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
         "button",
         {
           type: "button",
@@ -47402,15 +47571,15 @@ var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(p
         }
       )
     ] }),
-    error !== null && files.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dsh-review-wt-empty", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 13, fontWeight: 600 }, children: t2("panel.opFailed") }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 12.5 }, children: error })
-    ] }) : files.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dsh-review-wt-empty", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 13, fontWeight: 600 }, children: t2("review.workspaceClean") }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 12.5 }, children: t2("review.workspaceCleanHint") })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { style: { display: "flex", flex: 1, minHeight: 0, position: "relative" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dsh-review-tree", style: { width: treeWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(CommitFileTree, { files, selectedPath: current, onSelectFile }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+    error !== null && files.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "dsh-review-wt-empty", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 13, fontWeight: 600 }, children: t2("panel.opFailed") }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 12.5 }, children: error })
+    ] }) : files.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "dsh-review-wt-empty", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 13, fontWeight: 600 }, children: t2("review.workspaceClean") }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 12.5 }, children: t2("review.workspaceCleanHint") })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { style: { display: "flex", flex: 1, minHeight: 0, position: "relative" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "dsh-review-tree", style: { width: treeWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(CommitFileTree, { files, selectedPath: current, onSelectFile }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
         "div",
         {
           onMouseDown: handleMouseDown,
@@ -47418,7 +47587,7 @@ var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(p
           title: t2("review.treeWidth")
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: current !== null && props.sessionId !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: current !== null && props.sessionId !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
         WorkingDiff,
         {
           api,
@@ -47428,12 +47597,12 @@ var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(p
           scope,
           refreshKey: `${changesSeq}:${manualRefreshSeq}`
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dsh-review-wt-empty", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 12.5 }, children: t2("review.pickFile") }) }) })
+      ) : /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "dsh-review-wt-empty", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 12.5 }, children: t2("review.pickFile") }) }) })
     ] })
   ] });
 });
-var WorkingDiff = (0, import_react18.memo)(function WorkingDiff2(props) {
-  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+var WorkingDiff = (0, import_react19.memo)(function WorkingDiff2(props) {
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
     GitDiffView,
     {
       api: props.api,
@@ -47445,12 +47614,12 @@ var WorkingDiff = (0, import_react18.memo)(function WorkingDiff2(props) {
 });
 
 // src/client/review/ReviewView.tsx
-var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
 var STORAGE_TREE_WIDTH_KEY2 = "dsh-git-panel.review.treeWidth";
 var DEFAULT_TREE_WIDTH2 = 220;
 var MIN_TREE_WIDTH2 = 160;
 var MAX_TREE_WIDTH2 = 420;
-var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
+var ReviewView = (0, import_react20.memo)(function ReviewView2(props) {
   ensureReviewStyle();
   const t2 = useT();
   const target = useReviewTarget(props.sessionId);
@@ -47458,17 +47627,17 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
   const previewFile = usePreviewFile(props.sessionId);
   const showWorking = (target?.sha ?? "") === "" && hasChangesMode;
   const showPreview = (target?.sha ?? "") === "" && !showWorking && previewFile !== null;
-  const [api] = (0, import_react19.useState)(() => props.api ?? new GitPanelApi());
+  const [api] = (0, import_react20.useState)(() => props.api ?? new GitPanelApi());
   const effectiveCwd = props.cwd || target?.cwd || "";
   const effectiveSha = target?.sha || "";
-  const [detail, setDetail] = (0, import_react19.useState)(null);
-  const [loading, setLoading] = (0, import_react19.useState)(false);
-  const [error, setError] = (0, import_react19.useState)(null);
-  const [graphRefreshSeq, setGraphRefreshSeq] = (0, import_react19.useState)(0);
-  const [graphRefreshing, setGraphRefreshing] = (0, import_react19.useState)(false);
-  const [notRepo, setNotRepo] = (0, import_react19.useState)(false);
-  const [selectedFile, setSelectedFile] = (0, import_react19.useState)(null);
-  const [treeWidth, setTreeWidth] = (0, import_react19.useState)(() => {
+  const [detail, setDetail] = (0, import_react20.useState)(null);
+  const [loading, setLoading] = (0, import_react20.useState)(false);
+  const [error, setError] = (0, import_react20.useState)(null);
+  const [graphRefreshSeq, setGraphRefreshSeq] = (0, import_react20.useState)(0);
+  const [graphRefreshing, setGraphRefreshing] = (0, import_react20.useState)(false);
+  const [notRepo, setNotRepo] = (0, import_react20.useState)(false);
+  const [selectedFile, setSelectedFile] = (0, import_react20.useState)(null);
+  const [treeWidth, setTreeWidth] = (0, import_react20.useState)(() => {
     try {
       const stored = Number(localStorage.getItem(STORAGE_TREE_WIDTH_KEY2));
       if (Number.isFinite(stored) && stored >= MIN_TREE_WIDTH2 && stored <= MAX_TREE_WIDTH2) {
@@ -47478,9 +47647,9 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
     }
     return DEFAULT_TREE_WIDTH2;
   });
-  const isDraggingRef = (0, import_react19.useRef)(false);
-  const dragStartRef = (0, import_react19.useRef)(null);
-  const handleMouseDown = (0, import_react19.useCallback)((e) => {
+  const isDraggingRef = (0, import_react20.useRef)(false);
+  const dragStartRef = (0, import_react20.useRef)(null);
+  const handleMouseDown = (0, import_react20.useCallback)((e) => {
     e.preventDefault();
     isDraggingRef.current = true;
     dragStartRef.current = { startX: e.clientX, startW: treeWidth };
@@ -47503,7 +47672,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("mouseup", onMouseUp);
   }, [treeWidth]);
-  (0, import_react19.useEffect)(() => {
+  (0, import_react20.useEffect)(() => {
     if (!props.sessionId || !effectiveCwd || !effectiveSha) {
       setDetail(null);
       setSelectedFile(null);
@@ -47539,13 +47708,13 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
       cancelled = true;
     };
   }, [api, props.sessionId, effectiveCwd, effectiveSha]);
-  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
     "div",
     {
       className: "dsh-review-root",
       "data-conversation-composer-overlay": "",
       children: [
-        showWorking ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { display: "flex", flex: 1, minHeight: 0, width: "100%", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+        showWorking ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { display: "flex", flex: 1, minHeight: 0, width: "100%", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
           WorkingChangesView,
           {
             sessionId: props.sessionId,
@@ -47554,7 +47723,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
             sessions: props.sessions
           }
         ) }) : null,
-        showPreview && previewFile ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { display: "flex", flex: 1, minHeight: 0, width: "100%", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+        showPreview && previewFile ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { display: "flex", flex: 1, minHeight: 0, width: "100%", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
           FilePreviewPanel,
           {
             sessionId: props.sessionId,
@@ -47564,7 +47733,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
             onBack: () => reviewStore.clearPreviewFile(props.sessionId)
           }
         ) }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
           "div",
           {
             style: {
@@ -47577,10 +47746,10 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
               overflow: "hidden"
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "dsh-review-wt-bar", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsh-review-wt-title", children: t2("tab.graph") }),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { style: { flex: 1 } }),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "dsh-review-wt-bar", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "dsh-review-wt-title", children: t2("tab.graph") }),
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { flex: 1 } }),
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
                   "button",
                   {
                     type: "button",
@@ -47595,7 +47764,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
                     ]
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
                   "button",
                   {
                     type: "button",
@@ -47609,7 +47778,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
                   }
                 )
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
                 ReviewGraphView,
                 {
                   cwd: effectiveCwd,
@@ -47623,7 +47792,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
             ]
           }
         ),
-        effectiveSha ? loading ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+        effectiveSha ? loading ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
           "div",
           {
             style: {
@@ -47637,11 +47806,11 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
               fontSize: 13
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "dsh-gp-spinner lg" }),
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: t2("review.loading") })
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "dsh-gp-spinner lg" }),
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("review.loading") })
             ]
           }
-        ) : notRepo ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+        ) : notRepo ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
           "div",
           {
             style: {
@@ -47657,9 +47826,9 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
               textAlign: "center"
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.notRepo") }),
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 12.5 }, children: t2("panel.notRepoHint") }),
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.notRepo") }),
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 12.5 }, children: t2("panel.notRepoHint") }),
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -47673,7 +47842,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
               )
             ]
           }
-        ) : error || !detail ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+        ) : error || !detail ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
           "div",
           {
             style: {
@@ -47688,9 +47857,9 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
               padding: 24
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.opFailed") }),
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { fontSize: 12.5 }, children: error }),
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 14, fontWeight: 600 }, children: t2("panel.opFailed") }),
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 12.5 }, children: error }),
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -47704,7 +47873,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
               )
             ]
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+        ) : /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
           "div",
           {
             style: {
@@ -47717,7 +47886,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
               overflow: "hidden"
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
                 CommitHeader,
                 {
                   detail,
@@ -47726,13 +47895,13 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
                   }
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { style: { display: "flex", flex: 1, minHeight: 0, position: "relative" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", flex: 1, minHeight: 0, position: "relative" }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
                   "div",
                   {
                     className: "dsh-review-tree",
                     style: { width: treeWidth },
-                    children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+                    children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
                       CommitFileTree,
                       {
                         files: detail.files,
@@ -47742,7 +47911,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
                     )
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
                   "div",
                   {
                     onMouseDown: handleMouseDown,
@@ -47758,7 +47927,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
                     title: t2("review.treeWidth")
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
                   CommitDiffPanel,
                   {
                     api,
@@ -47777,8 +47946,258 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
   );
 });
 
+// src/client/CommandPalette.tsx
+var import_react21 = __toESM(require_react(), 1);
+var import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
+var MAX_COMMITS = 50;
+function CommandPalette(props) {
+  const {
+    open,
+    onClose,
+    api,
+    activeRepo,
+    repoEntries,
+    theme,
+    onSetTheme,
+    lang: lang2,
+    onChangeLang,
+    onSelectRepo,
+    onAddRepo,
+    onOpenScan,
+    onOpenAi,
+    onRestart,
+    onShutdown,
+    onAfterGit
+  } = props;
+  const t2 = useT();
+  const [query, setQuery] = (0, import_react21.useState)("");
+  const [active, setActive] = (0, import_react21.useState)(0);
+  const [branches, setBranches] = (0, import_react21.useState)(null);
+  const [commits, setCommits] = (0, import_react21.useState)([]);
+  const inputRef = (0, import_react21.useRef)(null);
+  const listRef = (0, import_react21.useRef)(null);
+  (0, import_react21.useEffect)(() => {
+    if (!open) return;
+    setQuery("");
+    setActive(0);
+    setBranches(null);
+    setCommits([]);
+    window.setTimeout(() => inputRef.current?.focus(), 0);
+    if (!activeRepo) return;
+    let cancelled = false;
+    void (async () => {
+      const [b, g] = await Promise.all([api.branches(activeRepo), api.graph(activeRepo)]);
+      if (cancelled) return;
+      if (b.ok) setBranches(b.value);
+      if (g.ok) setCommits(g.value.commits.slice(0, MAX_COMMITS));
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [open, activeRepo, api]);
+  const commands = (0, import_react21.useMemo)(() => {
+    const list = [];
+    const gRepo = t2("cmd.group.repo");
+    const gBranch = t2("cmd.group.branch");
+    const gCommit = t2("cmd.group.commit");
+    const gApp = t2("cmd.group.app");
+    for (const entry of repoEntries) {
+      const name = entry.alias || entry.path.split(/[\\/]/).filter(Boolean).pop() || entry.path;
+      if (entry.path === activeRepo) continue;
+      list.push({ id: `repo:${entry.path}`, group: gRepo, label: `${t2("cmd.switchTo")} \xB7 ${name}`, hint: entry.path, icon: "folder", run: () => onSelectRepo(entry.path) });
+    }
+    list.push({ id: "repo:add", group: gRepo, label: t2("cmd.addRepo"), icon: "plus", run: () => onAddRepo() });
+    list.push({ id: "repo:scan", group: gRepo, label: t2("cmd.scanRepo"), icon: "search", run: () => onOpenScan() });
+    for (const entry of repoEntries) {
+      const name = entry.alias || entry.path.split(/[\\/]/).filter(Boolean).pop() || entry.path;
+      list.push({
+        id: `pin:${entry.path}`,
+        group: gRepo,
+        label: `${t2("cmd.pinRepo")} \xB7 ${name}`,
+        icon: "pin",
+        run: async () => {
+          await api.updateRepo(entry.path, { pinned: entry.pinned !== true });
+          onAfterGit();
+        }
+      });
+    }
+    for (const entry of repoEntries) {
+      const name = entry.alias || entry.path.split(/[\\/]/).filter(Boolean).pop() || entry.path;
+      list.push({
+        id: `remove:${entry.path}`,
+        group: gRepo,
+        label: `${t2("cmd.removeRepo")} \xB7 ${name}`,
+        icon: "trash",
+        run: async () => {
+          const ok = await confirmAction({
+            title: t2("confirm.removeRepoTitle"),
+            description: t2("confirm.removeRepoDesc"),
+            confirmLabel: t2("confirm.ok"),
+            cancelLabel: t2("confirm.cancel"),
+            danger: true
+          });
+          if (!ok) return;
+          await api.removeRepo(entry.path);
+          onAfterGit();
+        }
+      });
+    }
+    if (activeRepo) {
+      const local = branches?.local ?? [];
+      const current = branches?.current;
+      for (const b of local) {
+        if (b.name === current) continue;
+        list.push({
+          id: `checkout:${b.name}`,
+          group: gBranch,
+          label: `${t2("cmd.checkout")} \xB7 ${b.name}`,
+          icon: "branch",
+          run: async () => {
+            await api.switchBranch(activeRepo, b.name);
+            onAfterGit();
+          }
+        });
+      }
+      list.push({ id: "git:pull", group: gBranch, label: t2("cmd.pull"), icon: "arrowDown", run: async () => {
+        await api.pull(activeRepo);
+        onAfterGit();
+      } });
+      list.push({ id: "git:push", group: gBranch, label: t2("cmd.push"), icon: "arrowUp", run: async () => {
+        await api.push(activeRepo);
+        onAfterGit();
+      } });
+      list.push({ id: "git:fetch", group: gBranch, label: t2("cmd.fetch"), icon: "fetch", run: async () => {
+        await api.fetchAll(activeRepo);
+        onAfterGit();
+      } });
+      for (const b of local) {
+        if (b.name === current) continue;
+        list.push({
+          id: `delbranch:${b.name}`,
+          group: gBranch,
+          label: `${t2("cmd.deleteBranch")} \xB7 ${b.name}`,
+          icon: "trash",
+          run: async () => {
+            const ok = await confirmAction({
+              title: t2("confirm.deleteBranchTitle"),
+              description: t2("confirm.deleteBranchDesc"),
+              confirmLabel: t2("confirm.ok"),
+              cancelLabel: t2("confirm.cancel"),
+              danger: true
+            });
+            if (!ok) return;
+            await api.deleteBranch(activeRepo, b.name);
+            onAfterGit();
+          }
+        });
+      }
+      for (const c2 of commits) {
+        list.push({
+          id: `commit:${c2.sha}`,
+          group: gCommit,
+          label: t2("cmd.viewCommit") + " \xB7 " + c2.subject,
+          hint: c2.sha.slice(0, 7),
+          icon: "file",
+          run: () => reviewStore.selectCommitAndActivate({
+            sessionId: activeRepo,
+            cwd: activeRepo,
+            sha: c2.sha,
+            subject: c2.subject,
+            author: c2.author,
+            date: c2.date
+          })
+        });
+      }
+    }
+    list.push({ id: "app:theme-light", group: gApp, label: t2("cmd.themeLight"), icon: "sun", keepOpen: true, run: () => onSetTheme("light") });
+    list.push({ id: "app:theme-dark", group: gApp, label: t2("cmd.themeDark"), icon: "moon", keepOpen: true, run: () => onSetTheme("dark") });
+    list.push({ id: "app:theme-system", group: gApp, label: t2("cmd.themeSystem"), icon: "sliders", keepOpen: true, run: () => onSetTheme("system") });
+    list.push({ id: "app:lang-zh", group: gApp, label: t2("cmd.langZh"), icon: "info", keepOpen: true, run: () => onChangeLang("zh") });
+    list.push({ id: "app:lang-en", group: gApp, label: t2("cmd.langEn"), icon: "info", keepOpen: true, run: () => onChangeLang("en") });
+    list.push({ id: "app:ai", group: gApp, label: t2("cmd.aiConfig"), icon: "sparkles", run: () => onOpenAi() });
+    list.push({ id: "app:restart", group: gApp, label: t2("cmd.restart"), icon: "refresh", run: () => onRestart() });
+    list.push({ id: "app:shutdown", group: gApp, label: t2("cmd.shutdown"), icon: "power", run: () => onShutdown() });
+    return list;
+  }, [t2, repoEntries, activeRepo, branches, commits, api, onSelectRepo, onAddRepo, onOpenScan, onAfterGit, onSetTheme, onChangeLang, onOpenAi, onRestart, onShutdown]);
+  const items = (0, import_react21.useMemo)(() => {
+    const q = query.trim().toLowerCase();
+    if (q === "") return commands;
+    return commands.filter((c2) => c2.label.toLowerCase().includes(q) || (c2.hint ? c2.hint.toLowerCase().includes(q) : false));
+  }, [commands, query]);
+  const activeIdx = items.length === 0 ? -1 : Math.min(active, items.length - 1);
+  (0, import_react21.useEffect)(() => {
+    if (activeIdx < 0) return;
+    const el = listRef.current?.querySelector(`[data-idx="${activeIdx}"]`);
+    el?.scrollIntoView({ block: "nearest" });
+  }, [activeIdx]);
+  const execute = (item) => {
+    if (!item) return;
+    void Promise.resolve(item.run()).finally(() => {
+      if (item.keepOpen !== true) onClose();
+    });
+  };
+  if (!open) return null;
+  let lastGroup = "";
+  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "gp-cmd-backdrop", onMouseDown: (event) => {
+    if (event.target === event.currentTarget) onClose();
+  }, children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "gp-cmd", role: "dialog", "aria-modal": "true", "aria-label": t2("cmd.title"), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "gp-cmd-search", children: [
+      icon("search", 15),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+        "input",
+        {
+          ref: inputRef,
+          value: query,
+          placeholder: t2("cmd.placeholder"),
+          onChange: (event) => {
+            setQuery(event.target.value);
+            setActive(0);
+          },
+          onKeyDown: (event) => {
+            if (event.key === "ArrowDown") {
+              event.preventDefault();
+              setActive((i) => Math.min(items.length - 1, activeIdx < 0 ? 0 : i + 1));
+            } else if (event.key === "ArrowUp") {
+              event.preventDefault();
+              setActive((i) => Math.max(0, activeIdx < 0 ? 0 : i - 1));
+            } else if (event.key === "Enter") {
+              event.preventDefault();
+              execute(items[activeIdx]);
+            } else if (event.key === "Escape") {
+              event.preventDefault();
+              onClose();
+            }
+          }
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "gp-cmd-list", ref: listRef, children: items.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "gp-cmd-empty", children: t2("cmd.empty") }) : items.map((item, idx) => {
+      const header = item.group !== lastGroup ? item.group : null;
+      lastGroup = item.group;
+      return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { children: [
+        header ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "gp-cmd-group", children: header }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
+          "div",
+          {
+            className: `gp-cmd-item${idx === activeIdx ? " active" : ""}`,
+            "data-idx": idx,
+            onMouseMove: () => setActive(idx),
+            onClick: () => execute(item),
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "cmd-ico", children: icon(item.icon, 14) }),
+              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "cmd-label", children: item.label }),
+              item.hint ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "cmd-hint", children: item.hint }) : null
+            ]
+          }
+        )
+      ] }, item.id);
+    }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "gp-cmd-foot", children: t2("cmd.hint") })
+  ] }) });
+}
+
 // src/client/App.tsx
-var import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1);
 var REPOS_WIDTH_KEY = "git-panel.reposWidth";
 var REPOS_COLLAPSED_KEY = "git-panel.reposCollapsed";
 var PANEL_WIDTH_KEY = "git-panel.sidebarWidth";
@@ -47792,13 +48211,10 @@ var MAX_PANEL_WIDTH = 620;
 function initialTheme() {
   try {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === "light" || saved === "dark") return saved;
+    if (saved === "light" || saved === "dark" || saved === "system") return saved;
   } catch {
   }
-  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches) {
-    return "dark";
-  }
-  return "light";
+  return "system";
 }
 function readStoredWidth(key, def, min, max) {
   try {
@@ -47810,66 +48226,103 @@ function readStoredWidth(key, def, min, max) {
 }
 function App() {
   const t2 = useT();
-  const [api] = (0, import_react20.useState)(() => new GitPanelApi());
-  const [snapshot, setSnapshot] = (0, import_react20.useState)({
+  const [api] = (0, import_react22.useState)(() => new GitPanelApi());
+  const [snapshot, setSnapshot] = (0, import_react22.useState)({
     repos: [],
     repoEntries: [],
     activeRepo: "",
     aiModels: []
   });
-  const [loadingState, setLoadingState] = (0, import_react20.useState)(true);
-  const [repoError, setRepoError] = (0, import_react20.useState)(null);
-  const [pathInputOpen, setPathInputOpen] = (0, import_react20.useState)(false);
-  const [manualPath, setManualPath] = (0, import_react20.useState)("");
-  const [scanModalOpen, setScanModalOpen] = (0, import_react20.useState)(false);
-  const [aiModalOpen, setAiModalOpen] = (0, import_react20.useState)(false);
-  const [lang2, setLangState] = (0, import_react20.useState)(() => getLang());
-  const [theme, setTheme] = (0, import_react20.useState)(initialTheme);
-  const [uiZoom, setUiZoom] = (0, import_react20.useState)(readUiZoom);
-  const [picking, setPicking] = (0, import_react20.useState)(false);
-  const [serverPhase, setServerPhase] = (0, import_react20.useState)("idle");
-  const [reposCollapsed, setReposCollapsed] = (0, import_react20.useState)(() => {
+  const [loadingState, setLoadingState] = (0, import_react22.useState)(true);
+  const [repoError, setRepoError] = (0, import_react22.useState)(null);
+  const [pathInputOpen, setPathInputOpen] = (0, import_react22.useState)(false);
+  const [manualPath, setManualPath] = (0, import_react22.useState)("");
+  const [scanModalOpen, setScanModalOpen] = (0, import_react22.useState)(false);
+  const [aiModalOpen, setAiModalOpen] = (0, import_react22.useState)(false);
+  const [lang2, setLangState] = (0, import_react22.useState)(() => getLang());
+  const [theme, setTheme] = (0, import_react22.useState)(initialTheme);
+  const [uiZoom, setUiZoom] = (0, import_react22.useState)(readUiZoom);
+  const [picking, setPicking] = (0, import_react22.useState)(false);
+  const [serverPhase, setServerPhase] = (0, import_react22.useState)("idle");
+  const [settingsOpen, setSettingsOpen] = (0, import_react22.useState)(false);
+  const [cmdOpen, setCmdOpen] = (0, import_react22.useState)(false);
+  const [gitNonce, setGitNonce] = (0, import_react22.useState)(0);
+  const [reposCollapsed, setReposCollapsed] = (0, import_react22.useState)(() => {
     try {
       return localStorage.getItem(REPOS_COLLAPSED_KEY) === "1";
     } catch {
       return false;
     }
   });
-  const [reposWidth, setReposWidth] = (0, import_react20.useState)(
+  const [reposWidth, setReposWidth] = (0, import_react22.useState)(
     () => readStoredWidth(REPOS_WIDTH_KEY, DEFAULT_REPOS_WIDTH, MIN_REPOS_WIDTH, MAX_REPOS_WIDTH)
   );
-  const [panelWidth, setPanelWidth] = (0, import_react20.useState)(
+  const [panelWidth, setPanelWidth] = (0, import_react22.useState)(
     () => readStoredWidth(PANEL_WIDTH_KEY, DEFAULT_PANEL_WIDTH, MIN_PANEL_WIDTH, MAX_PANEL_WIDTH)
   );
-  (0, import_react20.useEffect)(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.setAttribute("data-ds-dark-theme", "");
-      document.body.setAttribute("data-ds-dark-theme", "");
-    } else {
-      root.removeAttribute("data-ds-dark-theme");
-      document.body.removeAttribute("data-ds-dark-theme");
-    }
+  (0, import_react22.useEffect)(() => {
+    const mq = typeof window !== "undefined" ? window.matchMedia?.("(prefers-color-scheme: dark)") : void 0;
+    const apply = () => {
+      const dark = theme === "dark" || theme === "system" && mq?.matches === true;
+      const root = document.documentElement;
+      if (dark) {
+        root.setAttribute("data-ds-dark-theme", "");
+        document.body.setAttribute("data-ds-dark-theme", "");
+      } else {
+        root.removeAttribute("data-ds-dark-theme");
+        document.body.removeAttribute("data-ds-dark-theme");
+      }
+    };
+    apply();
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
     }
+    if (theme === "system" && mq) {
+      const onChange = () => apply();
+      mq.addEventListener?.("change", onChange);
+      return () => mq.removeEventListener?.("change", onChange);
+    }
+    return void 0;
   }, [theme]);
-  (0, import_react20.useEffect)(() => {
+  (0, import_react22.useEffect)(() => {
     applyUiZoom(uiZoom);
     window.dispatchEvent(new Event("resize"));
   }, [uiZoom]);
-  const loadState = (0, import_react20.useCallback)(async () => {
+  const loadState = (0, import_react22.useCallback)(async () => {
     const res = await api.getAppState();
     setLoadingState(false);
     if (res.ok) {
       setSnapshot(res.value);
     }
   }, [api]);
-  (0, import_react20.useEffect)(() => {
+  (0, import_react22.useEffect)(() => {
     void loadState();
   }, [loadState]);
-  (0, import_react20.useEffect)(() => {
+  const refreshAfterGit = (0, import_react22.useCallback)(() => {
+    setGitNonce((n) => n + 1);
+    void loadState();
+  }, [loadState]);
+  const handleRetry = (0, import_react22.useCallback)(async () => {
+    setRepoError(null);
+    await loadState();
+  }, [loadState]);
+  (0, import_react22.useEffect)(() => {
+    const onKey = (event) => {
+      if ((event.ctrlKey || event.metaKey) && (event.key === "k" || event.key === "K")) {
+        event.preventDefault();
+        setCmdOpen(true);
+        return;
+      }
+      if (event.key === "Escape") {
+        setCmdOpen(false);
+        setSettingsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  (0, import_react22.useEffect)(() => {
     const readMetrics = () => {
       const x = Math.round(window.screenX);
       const y = Math.round(window.screenY);
@@ -47954,10 +48407,10 @@ function App() {
   const activeRepo = snapshot.activeRepo;
   const activeEntry = entries.find((e) => e.path === activeRepo);
   const activeLabel = activeEntry?.alias || activeRepo.split(/[\\/]/).filter(Boolean).pop() || "";
-  (0, import_react20.useEffect)(() => {
+  (0, import_react22.useEffect)(() => {
     document.title = activeLabel ? `${activeLabel} - Git Panel` : "Git Panel";
   }, [activeLabel]);
-  const handleSelectRepo = (0, import_react20.useCallback)(async (repoPath) => {
+  const handleSelectRepo = (0, import_react22.useCallback)(async (repoPath) => {
     if (repoPath === activeRepo) return;
     setRepoError(null);
     const res = await api.selectRepo(repoPath);
@@ -47980,7 +48433,7 @@ function App() {
       setRepoError(tError(res.error.code, res.error.message));
     }
   };
-  const handlePickDirectory = (0, import_react20.useCallback)(async () => {
+  const handlePickDirectory = (0, import_react22.useCallback)(async () => {
     if (picking) return;
     setPicking(true);
     setRepoError(null);
@@ -48007,7 +48460,7 @@ function App() {
       return next;
     });
   };
-  const dragReposRef = (0, import_react20.useRef)(null);
+  const dragReposRef = (0, import_react22.useRef)(null);
   const startResizeRepos = (e) => {
     e.preventDefault();
     dragReposRef.current = { startX: e.clientX, startW: reposWidth };
@@ -48032,7 +48485,7 @@ function App() {
     document.addEventListener("mousemove", onMove);
     document.addEventListener("mouseup", onUp);
   };
-  const dragPanelRef = (0, import_react20.useRef)(null);
+  const dragPanelRef = (0, import_react22.useRef)(null);
   const startResizePanel = (e) => {
     e.preventDefault();
     dragPanelRef.current = { startX: e.clientX, startW: panelWidth };
@@ -48057,7 +48510,7 @@ function App() {
     document.addEventListener("mousemove", onMove);
     document.addEventListener("mouseup", onUp);
   };
-  const openDiffFromSidebar = (0, import_react20.useCallback)((file, scope) => {
+  const openDiffFromSidebar = (0, import_react22.useCallback)((file, scope) => {
     if (!activeRepo || !file) return false;
     reviewStore.selectChangesFileAndActivate(activeRepo, file, scope);
     return true;
@@ -48093,6 +48546,14 @@ function App() {
   };
   const handleShutdownServer = async () => {
     if (serverPhase !== "idle") return;
+    const ok = await confirmAction({
+      title: t2("confirm.shutdownTitle"),
+      description: t2("confirm.shutdownDesc"),
+      confirmLabel: t2("app.shutdown"),
+      cancelLabel: t2("confirm.cancel"),
+      danger: true
+    });
+    if (!ok) return;
     setRepoError(null);
     setServerPhase("stopped");
     const res = await api.shutdownServer();
@@ -48109,15 +48570,15 @@ function App() {
     }, 180);
   };
   if (serverPhase === "stopped") {
-    return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "gp-shell", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "gp-empty-stage", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-empty-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("img", { src: "/icon.svg", alt: "", width: 28, height: 28 }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: t2("app.stoppedTitle") }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 12.5, color: "var(--app-muted)", lineHeight: 1.6 }, children: t2("app.stoppedDesc") })
+    return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "gp-shell", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "gp-empty-stage", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-empty-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("img", { src: "/icon.svg", alt: "", width: 28, height: 28 }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: t2("app.stoppedTitle") }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { style: { fontSize: 12.5, color: "var(--app-muted)", lineHeight: 1.6 }, children: t2("app.stoppedDesc") })
     ] }) }) });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-shell", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("header", { className: "gp-topbar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-shell", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("header", { className: "gp-topbar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
         "button",
         {
           type: "button",
@@ -48126,23 +48587,23 @@ function App() {
           title: reposCollapsed ? t2("app.reposExpand") : t2("app.reposCollapse"),
           children: [
             icon("list", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("app.repos") }),
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-badge-count", children: entries.length })
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: t2("app.repos") }),
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "gp-badge-count", children: entries.length })
           ]
         }
       ),
-      activeRepo ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-context-pill", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-current-repo", title: activeRepo, children: [
+      activeRepo ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-context-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-current-repo", title: activeRepo, children: [
           icon("folder", 13),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-current-name", children: activeLabel }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-current-path", children: activeRepo })
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "gp-current-name", children: activeLabel }),
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "gp-current-path", children: activeRepo })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-context-sep", "aria-hidden": "true" }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(BranchChip, { cwd: activeRepo, api })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(BranchChip, { cwd: activeRepo, api }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { flex: 1 } }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-top-actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "gp-context-sep", "aria-hidden": "true" }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(BranchChip, { cwd: activeRepo, api })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(BranchChip, { cwd: activeRepo, api }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { style: { flex: 1 } }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-top-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
           "button",
           {
             type: "button",
@@ -48151,84 +48612,98 @@ function App() {
             title: t2("app.aiModelsTitle"),
             children: [
               icon("sparkles", 13),
-              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("app.aiModels") }),
-              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-badge-count", children: snapshot.aiModels.length })
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: t2("app.aiModels") }),
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "gp-badge-count", children: snapshot.aiModels.length })
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-tool-cluster", role: "toolbar", "aria-label": t2("app.toolbarLabel"), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
-            "select",
-            {
-              className: "gp-select compact",
-              value: String(uiZoom),
-              onChange: (e) => setUiZoom(normalizeUiZoom(Number(e.target.value))),
-              title: t2("app.zoomTitle"),
-              "aria-label": t2("app.zoomLabel"),
-              children: UI_ZOOM_OPTIONS.map((z) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("option", { value: String(z), children: `${Math.round(z * 100)}%` }, z))
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-cluster-sep", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
-            "select",
-            {
-              className: "gp-select compact",
-              value: lang2,
-              onChange: (e) => changeLang(e.target.value),
-              title: t2("app.langTitle"),
-              "aria-label": t2("app.langLabel"),
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("option", { value: "zh", children: "\u4E2D\u6587" }),
-                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("option", { value: "en", children: "EN" })
-              ]
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-cluster-sep", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-settings-wrap", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
             "button",
             {
               type: "button",
-              className: "gp-cluster-btn icon-only",
-              onClick: () => setTheme((prev) => prev === "dark" ? "light" : "dark"),
-              title: theme === "dark" ? t2("app.themeLight") : t2("app.themeDark"),
-              "aria-label": theme === "dark" ? t2("app.themeLight") : t2("app.themeDark"),
-              children: icon(theme === "dark" ? "sun" : "moon", 13)
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "gp-cluster-sep", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
-            "button",
-            {
-              type: "button",
-              className: "gp-cluster-btn",
-              disabled: serverPhase !== "idle",
-              onClick: () => void handleRestartServer(),
-              title: t2("app.restartTitle"),
+              className: `gp-btn${settingsOpen ? " active-soft" : ""}`,
+              onClick: () => setSettingsOpen((v) => !v),
+              title: t2("app.settingsTitle"),
+              "aria-label": t2("app.settingsTitle"),
+              "aria-expanded": settingsOpen,
               children: [
-                serverPhase === "restarting" ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "dsh-gp-spinner" }) : icon("refresh", 13),
-                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: serverPhase === "restarting" ? t2("app.restarting") : t2("app.restart") })
+                icon("sliders", 13),
+                /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: t2("app.settings") })
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
-            "button",
-            {
-              type: "button",
-              className: "gp-cluster-btn danger",
-              disabled: serverPhase !== "idle",
-              onClick: () => void handleShutdownServer(),
-              title: t2("app.shutdownTitle"),
-              children: [
-                icon("power", 13),
-                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("app.shutdown") })
-              ]
-            }
-          )
+          settingsOpen ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "gp-set-backdrop", onClick: () => setSettingsOpen(false) }),
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-settings-pop", role: "menu", "aria-label": t2("app.settingsTitle"), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-set-row", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "gp-set-label", children: t2("app.theme") }),
+                /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-seg", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { type: "button", className: theme === "light" ? "on" : "", onClick: () => setTheme("light"), children: t2("theme.light") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { type: "button", className: theme === "dark" ? "on" : "", onClick: () => setTheme("dark"), children: t2("theme.dark") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { type: "button", className: theme === "system" ? "on" : "", onClick: () => setTheme("system"), children: t2("theme.system") })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-set-row", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "gp-set-label", children: t2("app.langLabel") }),
+                /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-seg", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { type: "button", className: lang2 === "zh" ? "on" : "", onClick: () => changeLang("zh"), children: "\u4E2D\u6587" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { type: "button", className: lang2 === "en" ? "on" : "", onClick: () => changeLang("en"), children: "EN" })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-set-row", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "gp-set-label", children: t2("app.zoomLabel") }),
+                /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+                  "select",
+                  {
+                    className: "gp-select compact",
+                    value: String(uiZoom),
+                    onChange: (e) => setUiZoom(normalizeUiZoom(Number(e.target.value))),
+                    "aria-label": t2("app.zoomLabel"),
+                    children: UI_ZOOM_OPTIONS.map((z) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("option", { value: String(z), children: `${Math.round(z * 100)}%` }, z))
+                  }
+                )
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "gp-set-divider" }),
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  className: "gp-set-action",
+                  disabled: serverPhase !== "idle",
+                  onClick: () => {
+                    setSettingsOpen(false);
+                    void handleRestartServer();
+                  },
+                  children: [
+                    serverPhase === "restarting" ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "dsh-gp-spinner" }) : icon("refresh", 13),
+                    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: serverPhase === "restarting" ? t2("app.restarting") : t2("app.restart") })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  className: "gp-set-action danger",
+                  disabled: serverPhase !== "idle",
+                  onClick: () => {
+                    setSettingsOpen(false);
+                    void handleShutdownServer();
+                  },
+                  children: [
+                    icon("power", 13),
+                    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: t2("app.shutdown") })
+                  ]
+                }
+              )
+            ] })
+          ] }) : null
         ] })
       ] })
     ] }),
-    pathInputOpen ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-path-prompt", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+    pathInputOpen ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-path-prompt", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
         "input",
         {
           className: "gp-path-input",
@@ -48242,19 +48717,22 @@ function App() {
           }
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", className: "gp-btn primary", onClick: () => void handleOpenManual(), children: t2("app.addAndOpen") }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", className: "gp-btn", onClick: () => setPathInputOpen(false), children: t2("menu.cancel") })
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { type: "button", className: "gp-btn primary", onClick: () => void handleOpenManual(), children: t2("app.addAndOpen") }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { type: "button", className: "gp-btn", onClick: () => setPathInputOpen(false), children: t2("menu.cancel") })
     ] }) : null,
-    repoError ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-error-banner", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: repoError }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", className: "gp-icon-btn", onClick: () => setRepoError(null), children: icon("close", 12) })
+    repoError ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-error-banner", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: repoError }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-error-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { type: "button", className: "gp-mini-btn", onClick: () => void handleRetry(), children: t2("app.retry") }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { type: "button", className: "gp-icon-btn", onClick: () => setRepoError(null), children: icon("close", 12) })
+      ] })
     ] }) : null,
-    loadingState ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-empty-stage", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "dsh-gp-spinner lg" }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("loading") })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("main", { className: "gp-workspace", children: [
-      !reposCollapsed ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("aside", { className: "gp-repos-col", style: { width: reposWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+    loadingState ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-empty-stage", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "dsh-gp-spinner lg" }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: t2("loading") })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("main", { className: "gp-workspace", children: [
+      !reposCollapsed ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("aside", { className: "gp-repos-col", style: { width: reposWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
           RepoSidebar,
           {
             api,
@@ -48268,7 +48746,7 @@ function App() {
             onSnapshotChange: setSnapshot
           }
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
           "div",
           {
             className: "gp-splitter",
@@ -48277,30 +48755,30 @@ function App() {
           }
         )
       ] }) : null,
-      !activeRepo ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "gp-empty-stage", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gp-empty-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("img", { src: "/icon.svg", alt: "", width: 32, height: 32 }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: t2("app.emptyTitle") }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { fontSize: 12.5, color: "var(--app-muted)", lineHeight: 1.6 }, children: [
+      !activeRepo ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "gp-empty-stage", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "gp-empty-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("img", { src: "/icon.svg", alt: "", width: 32, height: 32 }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { style: { fontSize: 15.5, fontWeight: 600 }, children: t2("app.emptyTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { style: { fontSize: 12.5, color: "var(--app-muted)", lineHeight: 1.6 }, children: [
           t2("app.emptyDescPrefix"),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("code", { children: "~/.git-panel/state.json" }),
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("code", { children: "~/.git-panel/state.json" }),
           t2("app.emptyDescSuffix")
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", gap: 8, marginTop: 6, flexWrap: "wrap", justifyContent: "center" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("button", { type: "button", className: "gp-btn primary", onClick: () => setScanModalOpen(true), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { style: { display: "flex", gap: 8, marginTop: 6, flexWrap: "wrap", justifyContent: "center" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("button", { type: "button", className: "gp-btn primary", onClick: () => setScanModalOpen(true), children: [
             icon("folder", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("app.batchScanDir") })
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: t2("app.batchScanDir") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("button", { type: "button", className: "gp-btn", disabled: picking, onClick: () => void handlePickDirectory(), children: [
-            picking ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "dsh-gp-spinner" }) : icon("plus", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: picking ? t2("app.pickingDir") : t2("app.addSingleRepo") })
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("button", { type: "button", className: "gp-btn", disabled: picking, onClick: () => void handlePickDirectory(), children: [
+            picking ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "dsh-gp-spinner" }) : icon("plus", 13),
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: picking ? t2("app.pickingDir") : t2("app.addSingleRepo") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("button", { type: "button", className: "gp-btn", onClick: () => setPathInputOpen(true), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("button", { type: "button", className: "gp-btn", onClick: () => setPathInputOpen(true), children: [
             icon("edit", 13),
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: t2("app.enterPath") })
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: t2("app.enterPath") })
           ] })
         ] })
-      ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("aside", { className: "gp-left", style: { width: panelWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+      ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("aside", { className: "gp-left", style: { width: panelWidth }, children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
           GitPanel,
           {
             path: activeRepo,
@@ -48309,9 +48787,9 @@ function App() {
             onOpenDiff: openDiffFromSidebar,
             onOpenAiSettings: () => setAiModalOpen(true)
           },
-          activeRepo
+          `${activeRepo}:${gitNonce}`
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
           "div",
           {
             className: "gp-splitter",
@@ -48319,18 +48797,18 @@ function App() {
             title: t2("app.splitterPanelTitle")
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("section", { className: "gp-right", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("section", { className: "gp-right", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
           ReviewView,
           {
             sessionId: activeRepo,
             cwd: activeRepo,
             api
           },
-          activeRepo
+          `${activeRepo}:${gitNonce}`
         ) })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
       RepoScanModal,
       {
         open: scanModalOpen,
@@ -48340,7 +48818,7 @@ function App() {
         onImported: (next) => setSnapshot(next)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
       AiConfigModal,
       {
         open: aiModalOpen,
@@ -48349,17 +48827,39 @@ function App() {
         onClose: () => setAiModalOpen(false),
         onSaved: (next) => setSnapshot(next)
       }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+      CommandPalette,
+      {
+        open: cmdOpen,
+        onClose: () => setCmdOpen(false),
+        api,
+        activeRepo,
+        activeLabel,
+        repoEntries: entries,
+        theme,
+        onSetTheme: setTheme,
+        lang: lang2,
+        onChangeLang: changeLang,
+        onSelectRepo: (p) => void handleSelectRepo(p),
+        onAddRepo: () => void handlePickDirectory(),
+        onOpenScan: () => setScanModalOpen(true),
+        onOpenAi: () => setAiModalOpen(true),
+        onRestart: () => void handleRestartServer(),
+        onShutdown: () => void handleShutdownServer(),
+        onAfterGit: refreshAfterGit
+      }
     )
   ] });
 }
 
 // src/client/main.tsx
-var import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
 applyUiZoom(readUiZoom(), false);
 var container = document.getElementById("root");
 if (container) {
-  (0, import_client.createRoot)(container).render(
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_react21.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(App, {}) })
+  (0, import_client2.createRoot)(container).render(
+    /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_react23.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(App, {}) })
   );
 }
 /*! Bundled license information:

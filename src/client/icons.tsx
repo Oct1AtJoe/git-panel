@@ -53,6 +53,7 @@ export type IconName =
   | 'sun'
   | 'moon'
   | 'power'
+  | 'sliders'
 
 /** 每个图标由若干 SVG 子元素描述（与绘制顺序一致）。 */
 const SHAPES: Record<IconName, Array<Record<string, unknown>>> = {
@@ -166,6 +167,11 @@ const SHAPES: Record<IconName, Array<Record<string, unknown>>> = {
   power: [
     { d: 'M8 2.4v5.2' },
     { d: 'M5.2 4.1a5.2 5.2 0 1 0 5.6 0' },
+  ],
+  sliders: [
+    { d: 'M3.4 5.2h9.2M3.4 10.8h9.2' },
+    { circle: { cx: 6.2, cy: 5.2, r: 1.5 } },
+    { circle: { cx: 9.8, cy: 10.8, r: 1.5 } },
   ],
 }
 

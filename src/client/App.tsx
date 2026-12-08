@@ -16,6 +16,8 @@ import { RepoScanModal } from './RepoScanModal.tsx'
 import { RepoSidebar } from './RepoSidebar.tsx'
 import { reviewStore } from './review/review-store.ts'
 import { ReviewView } from './review/ReviewView.tsx'
+import { CommandPalette } from './CommandPalette.tsx'
+import { confirmAction } from './ConfirmDialog.tsx'
 import { applyUiZoom, getUiZoom, normalizeUiZoom, readUiZoom, UI_ZOOM_OPTIONS } from './ui-zoom.ts'
 
 const REPOS_WIDTH_KEY = 'git-panel.reposWidth'
@@ -31,17 +33,14 @@ const DEFAULT_PANEL_WIDTH = 360
 const MIN_PANEL_WIDTH = 280
 const MAX_PANEL_WIDTH = 620
 
-type ThemeMode = 'light' | 'dark'
+type ThemeMode = 'light' | 'dark' | 'system'
 
 function initialTheme(): ThemeMode {
   try {
     const saved = localStorage.getItem(THEME_STORAGE_KEY)
-    if (saved === 'light' || saved === 'dark') return saved
+    if (saved === 'light' || saved === 'dark' || saved === 'system') return saved
   } catch {}
-  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-    return 'dark'
-  }
-  return 'light'
+  return 'system'
 }
 
 function readStoredWidth(key: string, def: number, min: number, max: number): number {
@@ -72,6 +71,9 @@ export function App(): React.ReactElement {
   const [uiZoom, setUiZoom] = useState<number>(readUiZoom)
   const [picking, setPicking] = useState(false)
   const [serverPhase, setServerPhase] = useState<'idle' | 'restarting' | 'stopped'>('idle')
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [cmdOpen, setCmdOpen] = useState(false)
+  const [gitNonce, setGitNonce] = useState(0)
 
   const [reposCollapsed, setReposCollapsed] = useState<boolean>(() => {
     try {
@@ -88,17 +90,28 @@ export function App(): React.ReactElement {
   )
 
   useEffect(() => {
-    const root = document.documentElement
-    if (theme === 'dark') {
-      root.setAttribute('data-ds-dark-theme', '')
-      document.body.setAttribute('data-ds-dark-theme', '')
-    } else {
-      root.removeAttribute('data-ds-dark-theme')
-      document.body.removeAttribute('data-ds-dark-theme')
+    const mq = typeof window !== 'undefined' ? window.matchMedia?.('(prefers-color-scheme: dark)') : undefined
+    const apply = (): void => {
+      const dark = theme === 'dark' || (theme === 'system' && mq?.matches === true)
+      const root = document.documentElement
+      if (dark) {
+        root.setAttribute('data-ds-dark-theme', '')
+        document.body.setAttribute('data-ds-dark-theme', '')
+      } else {
+        root.removeAttribute('data-ds-dark-theme')
+        document.body.removeAttribute('data-ds-dark-theme')
+      }
     }
+    apply()
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme)
     } catch {}
+    if (theme === 'system' && mq) {
+      const onChange = (): void => apply()
+      mq.addEventListener?.('change', onChange)
+      return () => mq.removeEventListener?.('change', onChange)
+    }
+    return undefined
   }, [theme])
 
   useEffect(() => {
@@ -117,6 +130,32 @@ export function App(): React.ReactElement {
   useEffect(() => {
     void loadState()
   }, [loadState])
+
+  const refreshAfterGit = useCallback((): void => {
+    setGitNonce((n) => n + 1)
+    void loadState()
+  }, [loadState])
+
+  const handleRetry = useCallback(async (): Promise<void> => {
+    setRepoError(null)
+    await loadState()
+  }, [loadState])
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent): void => {
+      if ((event.ctrlKey || event.metaKey) && (event.key === 'k' || event.key === 'K')) {
+        event.preventDefault()
+        setCmdOpen(true)
+        return
+      }
+      if (event.key === 'Escape') {
+        setCmdOpen(false)
+        setSettingsOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   useEffect(() => {
     const readMetrics = (): Partial<WindowState> | null => {
@@ -373,6 +412,14 @@ export function App(): React.ReactElement {
 
   const handleShutdownServer = async (): Promise<void> => {
     if (serverPhase !== 'idle') return
+    const ok = await confirmAction({
+      title: t('confirm.shutdownTitle'),
+      description: t('confirm.shutdownDesc'),
+      confirmLabel: t('app.shutdown'),
+      cancelLabel: t('confirm.cancel'),
+      danger: true,
+    })
+    if (!ok) return
     setRepoError(null)
     setServerPhase('stopped')
     const res = await api.shutdownServer()
@@ -444,67 +491,73 @@ export function App(): React.ReactElement {
             <span className="gp-badge-count">{snapshot.aiModels.length}</span>
           </button>
 
-          <div className="gp-tool-cluster" role="toolbar" aria-label={t('app.toolbarLabel')}>
-            <select
-              className="gp-select compact"
-              value={String(uiZoom)}
-              onChange={(e) => setUiZoom(normalizeUiZoom(Number(e.target.value)))}
-              title={t('app.zoomTitle')}
-              aria-label={t('app.zoomLabel')}
-            >
-              {UI_ZOOM_OPTIONS.map((z) => (
-                <option key={z} value={String(z)}>{`${Math.round(z * 100)}%`}</option>
-              ))}
-            </select>
-
-            <span className="gp-cluster-sep" aria-hidden="true" />
-
-            <select
-              className="gp-select compact"
-              value={lang}
-              onChange={(e) => changeLang(e.target.value as Lang)}
-              title={t('app.langTitle')}
-              aria-label={t('app.langLabel')}
-            >
-              <option value="zh">中文</option>
-              <option value="en">EN</option>
-            </select>
-
-            <span className="gp-cluster-sep" aria-hidden="true" />
-
+          <div className="gp-settings-wrap">
             <button
               type="button"
-              className="gp-cluster-btn icon-only"
-              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-              title={theme === 'dark' ? t('app.themeLight') : t('app.themeDark')}
-              aria-label={theme === 'dark' ? t('app.themeLight') : t('app.themeDark')}
+              className={`gp-btn${settingsOpen ? ' active-soft' : ''}`}
+              onClick={() => setSettingsOpen((v) => !v)}
+              title={t('app.settingsTitle')}
+              aria-label={t('app.settingsTitle')}
+              aria-expanded={settingsOpen}
             >
-              {icon(theme === 'dark' ? 'sun' : 'moon', 13)}
+              {icon('sliders', 13)}
+              <span>{t('app.settings')}</span>
             </button>
 
-            <span className="gp-cluster-sep" aria-hidden="true" />
-
-            <button
-              type="button"
-              className="gp-cluster-btn"
-              disabled={serverPhase !== 'idle'}
-              onClick={() => void handleRestartServer()}
-              title={t('app.restartTitle')}
-            >
-              {serverPhase === 'restarting' ? <span className="dsh-gp-spinner" /> : icon('refresh', 13)}
-              <span>{serverPhase === 'restarting' ? t('app.restarting') : t('app.restart')}</span>
-            </button>
-
-            <button
-              type="button"
-              className="gp-cluster-btn danger"
-              disabled={serverPhase !== 'idle'}
-              onClick={() => void handleShutdownServer()}
-              title={t('app.shutdownTitle')}
-            >
-              {icon('power', 13)}
-              <span>{t('app.shutdown')}</span>
-            </button>
+            {settingsOpen ? (
+              <>
+                <div className="gp-set-backdrop" onClick={() => setSettingsOpen(false)} />
+                <div className="gp-settings-pop" role="menu" aria-label={t('app.settingsTitle')}>
+                  <div className="gp-set-row">
+                    <span className="gp-set-label">{t('app.theme')}</span>
+                    <div className="gp-seg">
+                      <button type="button" className={theme === 'light' ? 'on' : ''} onClick={() => setTheme('light')}>{t('theme.light')}</button>
+                      <button type="button" className={theme === 'dark' ? 'on' : ''} onClick={() => setTheme('dark')}>{t('theme.dark')}</button>
+                      <button type="button" className={theme === 'system' ? 'on' : ''} onClick={() => setTheme('system')}>{t('theme.system')}</button>
+                    </div>
+                  </div>
+                  <div className="gp-set-row">
+                    <span className="gp-set-label">{t('app.langLabel')}</span>
+                    <div className="gp-seg">
+                      <button type="button" className={lang === 'zh' ? 'on' : ''} onClick={() => changeLang('zh')}>中文</button>
+                      <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => changeLang('en')}>EN</button>
+                    </div>
+                  </div>
+                  <div className="gp-set-row">
+                    <span className="gp-set-label">{t('app.zoomLabel')}</span>
+                    <select
+                      className="gp-select compact"
+                      value={String(uiZoom)}
+                      onChange={(e) => setUiZoom(normalizeUiZoom(Number(e.target.value)))}
+                      aria-label={t('app.zoomLabel')}
+                    >
+                      {UI_ZOOM_OPTIONS.map((z) => (
+                        <option key={z} value={String(z)}>{`${Math.round(z * 100)}%`}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="gp-set-divider" />
+                  <button
+                    type="button"
+                    className="gp-set-action"
+                    disabled={serverPhase !== 'idle'}
+                    onClick={() => { setSettingsOpen(false); void handleRestartServer() }}
+                  >
+                    {serverPhase === 'restarting' ? <span className="dsh-gp-spinner" /> : icon('refresh', 13)}
+                    <span>{serverPhase === 'restarting' ? t('app.restarting') : t('app.restart')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="gp-set-action danger"
+                    disabled={serverPhase !== 'idle'}
+                    onClick={() => { setSettingsOpen(false); void handleShutdownServer() }}
+                  >
+                    {icon('power', 13)}
+                    <span>{t('app.shutdown')}</span>
+                  </button>
+                </div>
+              </>
+            ) : null}
           </div>
         </div>
       </header>
@@ -530,7 +583,10 @@ export function App(): React.ReactElement {
       {repoError ? (
         <div className="gp-error-banner">
           <span>{repoError}</span>
-          <button type="button" className="gp-icon-btn" onClick={() => setRepoError(null)}>{icon('close', 12)}</button>
+          <div className="gp-error-actions">
+            <button type="button" className="gp-mini-btn" onClick={() => void handleRetry()}>{t('app.retry')}</button>
+            <button type="button" className="gp-icon-btn" onClick={() => setRepoError(null)}>{icon('close', 12)}</button>
+          </div>
         </div>
       ) : null}
 
@@ -592,7 +648,7 @@ export function App(): React.ReactElement {
             <>
               <aside className="gp-left" style={{ width: panelWidth }}>
                 <GitPanel
-                  key={activeRepo}
+                  key={`${activeRepo}:${gitNonce}`}
                   path={activeRepo}
                   api={api}
                   sessionId={activeRepo}
@@ -609,7 +665,7 @@ export function App(): React.ReactElement {
 
               <section className="gp-right">
                 <ReviewView
-                  key={activeRepo}
+                  key={`${activeRepo}:${gitNonce}`}
                   sessionId={activeRepo}
                   cwd={activeRepo}
                   api={api}
@@ -634,6 +690,26 @@ export function App(): React.ReactElement {
         initialModels={snapshot.aiModels}
         onClose={() => setAiModalOpen(false)}
         onSaved={(next) => setSnapshot(next)}
+      />
+
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        api={api}
+        activeRepo={activeRepo}
+        activeLabel={activeLabel}
+        repoEntries={entries}
+        theme={theme}
+        onSetTheme={setTheme}
+        lang={lang}
+        onChangeLang={changeLang}
+        onSelectRepo={(p) => void handleSelectRepo(p)}
+        onAddRepo={() => void handlePickDirectory()}
+        onOpenScan={() => setScanModalOpen(true)}
+        onOpenAi={() => setAiModalOpen(true)}
+        onRestart={() => void handleRestartServer()}
+        onShutdown={() => void handleShutdownServer()}
+        onAfterGit={refreshAfterGit}
       />
     </div>
   )

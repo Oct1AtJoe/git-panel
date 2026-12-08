@@ -7,6 +7,7 @@ import type { AppConfigSnapshot, RepoEntry, RepoSummary } from '../core/types.ts
 import type { GitPanelApi } from './api.ts'
 import { useT } from './i18n.ts'
 import { icon } from './icons.tsx'
+import { confirmAction } from './ConfirmDialog.tsx'
 
 export interface RepoSidebarProps {
   api: GitPanelApi
@@ -107,6 +108,14 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
   }
 
   const removeOne = async (path: string): Promise<void> => {
+    const ok = await confirmAction({
+      title: t('confirm.removeRepoTitle'),
+      description: t('confirm.removeRepoDesc'),
+      confirmLabel: t('confirm.ok'),
+      cancelLabel: t('confirm.cancel'),
+      danger: true,
+    })
+    if (!ok) return
     const res = await api.removeRepo(path)
     if (res.ok) onSnapshotChange(res.value)
   }

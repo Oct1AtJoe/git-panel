@@ -847,7 +847,7 @@ const STYLE = `
 .dsh-gd-btn:hover:not(:disabled) { background:var(--dsw-alias-interactive-bg-hover, rgba(128,128,128,0.12)); }
 .dsh-gd-btn:disabled { opacity:.48; cursor:default; }
 .dsh-gd-btn.on { border-color:var(--dsw-alias-brand-primary, #2563EB); color:var(--dsw-alias-brand-primary, #2563EB); }
-.dsh-gd-btn.primary { background:var(--dsw-alias-brand-primary, #2563EB); border-color:transparent; color:#fff; font-weight:600; }
+.dsh-gd-btn.primary { background:var(--dsw-alias-brand-primary, #2563EB); border-color:transparent; color:var(--app-on-accent, #fff); font-weight:600; }
 .dsh-gd-btn.primary:hover:not(:disabled) { filter:brightness(1.08); }
 .dsh-gd-btn.primary:disabled { opacity:.5; }
 .dsh-gd-btn.synced { color:var(--gd-muted); border-color:var(--gd-border); background:transparent; }

@@ -48,9 +48,9 @@ const STYLE = `
   --panel-bg:var(--dsw-alias-bg-base,#FFFFFF);
   color:var(--fg);
   background:var(--bg);
-  --dsh-gp-lane-0:#2563EB; --dsh-gp-lane-1:#DC2626; --dsh-gp-lane-2:#15803D; --dsh-gp-lane-3:#7C3AED;
-  --dsh-gp-lane-4:#0891B2; --dsh-gp-lane-5:#D97706; --dsh-gp-lane-6:#4F46E5; --dsh-gp-lane-7:#65A30D;
-  --dsh-gp-lane-8:#DB2777; --dsh-gp-lane-9:#0284C7; --dsh-gp-lane-10:#EA580C; --dsh-gp-lane-11:#0D9488;
+  --dsh-gp-lane-0:#5B6570; --dsh-gp-lane-1:#0F766E; --dsh-gp-lane-2:#B45309; --dsh-gp-lane-3:#9D174D;
+  --dsh-gp-lane-4:#5B21B6; --dsh-gp-lane-5:#3F6212; --dsh-gp-lane-6:#0369A1; --dsh-gp-lane-7:#A16207;
+  --dsh-gp-lane-8:#BE123C; --dsh-gp-lane-9:#075985; --dsh-gp-lane-10:#9A3412; --dsh-gp-lane-11:#115E59;
   display:flex; flex-direction:column; height:100%; font-size:12.5px; font-family:var(--ds-font-family-ui,inherit); }
 [data-ds-dark-theme] .dsh-gp { --bg:var(--dsw-alias-bg-layer-2,#131720);
   --fg:var(--dsw-alias-label-primary,#EDF2F7);
@@ -63,9 +63,9 @@ const STYLE = `
   --danger:var(--dsw-alias-state-error-primary,#F85149);
   --panel-bg:var(--dsw-alias-bg-base,#171C26);
   --dsh-gp-modified:var(--dsw-alias-state-business-primary,#E3B341);
-  --dsh-gp-lane-0:#58A6FF; --dsh-gp-lane-1:#FF7B72; --dsh-gp-lane-2:#3FB950; --dsh-gp-lane-3:#BC8CFF;
-  --dsh-gp-lane-4:#39C5CF; --dsh-gp-lane-5:#F0883E; --dsh-gp-lane-6:#A371F7; --dsh-gp-lane-7:#7EE787;
-  --dsh-gp-lane-8:#FFA198; --dsh-gp-lane-9:#76E3EA; --dsh-gp-lane-10:#E3B341; --dsh-gp-lane-11:#56D364; }
+  --dsh-gp-lane-0:#8A94A4; --dsh-gp-lane-1:#2DD4BF; --dsh-gp-lane-2:#E3B341; --dsh-gp-lane-3:#F472B6;
+  --dsh-gp-lane-4:#A78BFA; --dsh-gp-lane-5:#A3E635; --dsh-gp-lane-6:#38BDF8; --dsh-gp-lane-7:#FACC15;
+  --dsh-gp-lane-8:#FB7185; --dsh-gp-lane-9:#7DD3FC; --dsh-gp-lane-10:#FB923C; --dsh-gp-lane-11:#34D399; }
 body[data-ds-custom-theme] .dsh-gp { background:transparent; }
 body[data-ds-custom-theme] .dsh-gp-changes-pre {
   background:color-mix(in srgb, var(--panel-bg) 55%, transparent);

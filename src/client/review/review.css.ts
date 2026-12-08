@@ -33,9 +33,9 @@ export const REVIEW_STYLE = `
 [data-ds-dark-theme] .dsh-review-root {
   --review-add-color: #3FB950;
   --review-del-color: #F85149;
-  --review-biz-color: #E3B341;
-  --review-muted: #8794A6;
-  --review-secondary: #BCC6D4;
+  --review-biz-color: #D29922;
+  --review-muted: #8B8B90;
+  --review-secondary: #C6C6CB;
   --review-add-bg: color-mix(in srgb, var(--review-add-color) 13%, transparent);
   --review-del-bg: color-mix(in srgb, var(--review-del-color) 13%, transparent);
 }
@@ -278,7 +278,7 @@ export const REVIEW_STYLE = `
 .dsh-review-badge-m { color: #fff; background: var(--review-biz-color); }
 .dsh-review-badge-a { color: #fff; background: var(--review-add-color); }
 .dsh-review-badge-d { color: #fff; background: var(--review-del-color); }
-.dsh-review-badge-r { color: #fff; background: #8250df; }
+.dsh-review-badge-r { color: #fff; background: #6E7781; }
 
 /* 5. 右侧 Diff 面板 CommitDiffPanel */
 .dsh-review-diff-pane {
