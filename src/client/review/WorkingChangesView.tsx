@@ -10,7 +10,7 @@
  * @module dsh-git-panel/client/review/WorkingChangesView
  */
 
-import { memo, useCallback, useEffect, useMemo, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { CommitFileItem, DiffScope } from '../../core/types.ts'
 import { GitPanelApi } from '../api.ts'
 import { GitDiffView } from '../GitDiffView.tsx'
@@ -20,7 +20,7 @@ import { icon } from '../icons.tsx'
 import { addressOf } from '../refs.ts'
 import { getUiZoom } from '../ui-zoom.ts'
 import { CommitFileTree } from './CommitFileTree.tsx'
-import { reviewStore, useChangesFile, useChangesScope } from './review-store.ts'
+import { reviewStore, useChangesFile, useChangesScope, useChangesSeq } from './review-store.ts'
 
 export interface WorkingChangesViewProps {
   sessionId?: string
@@ -50,33 +50,49 @@ export const WorkingChangesView = memo(function WorkingChangesView(props: Workin
   const selected = useChangesFile(props.sessionId)
   // 作用域由 Git 面板的入口决定（已暂存组 / 更改组）；从本 Tab 的文件树点进来是工作区总览。
   const scope = useChangesScope(props.sessionId)
+  // 左侧点击变更文件的递增序号：用于触发清单刷新并在同文件同分组二次点击时强刷 Diff。
+  const changesSeq = useChangesSeq(props.sessionId)
   const [files, setFiles] = useState<CommitFileItem[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [treeWidth, setTreeWidth] = useState<number>(readTreeWidth)
+  /** 已随列表拉取对齐过的 changesSeq：刷新落地前锁定目标文件，避免回落首项造成作用域错配。 */
+  const [settledChangesSeq, setSettledChangesSeq] = useState(-1)
+  /** 手动点击右上「刷新」按钮的序号：后台静默同步文件树时不变，避免打断滚动与编辑。 */
+  const [manualRefreshSeq, setManualRefreshSeq] = useState(0)
+  const loadTokenRef = useRef(0)
+  const loadedCwdRef = useRef<string | null>(null)
+  const changesSeqRef = useRef(changesSeq)
+  changesSeqRef.current = changesSeq
 
   const cwd = props.cwd ?? ''
 
   /** 拉取工作区变更清单，并折算成文件树需要的条目（无增删统计）。 */
-  const load = useCallback(async (): Promise<void> => {
+  const load = useCallback(async (opts?: { silent?: boolean; forChangesSeq?: number }): Promise<void> => {
+    const token = ++loadTokenRef.current
+    const targetSeq = opts?.forChangesSeq ?? changesSeqRef.current
     if (!cwd || !props.sessionId) {
       setFiles([])
       setLoading(false)
+      setSettledChangesSeq(targetSeq)
       return
     }
-    setLoading(true)
+    if (!opts?.silent) setLoading(true)
     // status 同时给出变更清单与两套 numstat；fileStatus 只有状态码没有行数，
     // 文件树要显示 +N/-N 就只能走这里。
     const [result, statusResult] = await Promise.all([
       api.fileStatus(cwd),
       api.status(cwd),
     ])
+    if (token !== loadTokenRef.current) return
     setLoading(false)
+    setSettledChangesSeq(targetSeq)
     if (!result.ok) {
       setError(tError(result.error.code, result.error.message) || t('panel.opFailed'))
       setFiles([])
       return
     }
+    loadedCwdRef.current = cwd
     setError(null)
     const stagedStats = statusResult.ok
       ? (statusResult.value as { stagedStats?: Record<string, { insertions: number; deletions: number }> }).stagedStats ?? {}
@@ -109,25 +125,45 @@ export const WorkingChangesView = memo(function WorkingChangesView(props: Workin
   }, [api, cwd, props.sessionId])
 
   useEffect(() => {
-    void load()
-  }, [load])
+    const silent = loadedCwdRef.current === cwd
+    void load({ silent, forChangesSeq: changesSeq })
+  }, [load, cwd, changesSeq])
 
   useEffect(() => {
-    const onSwitched = (): void => { void load() }
+    const onSwitched = (): void => { void load({ silent: true }) }
+    const onStatusSync = (event: Event): void => {
+      const detail = (event as CustomEvent<{ path?: string; changed?: boolean }>).detail
+      if (detail?.path === cwd && detail?.changed === true) {
+        void load({ silent: true })
+      }
+    }
     window.addEventListener('dsh-git-panel:switched', onSwitched)
-    return () => window.removeEventListener('dsh-git-panel:switched', onSwitched)
-  }, [load])
+    window.addEventListener('dsh-git-panel:status-sync', onStatusSync)
+    return () => {
+      window.removeEventListener('dsh-git-panel:switched', onSwitched)
+      window.removeEventListener('dsh-git-panel:status-sync', onStatusSync)
+    }
+  }, [load, cwd])
 
-  /** 选中项：优先会话里绑定的那个，否则第一个变更文件。 */
+  const pendingSelectionSync = selected !== null && selected !== '' && settledChangesSeq !== changesSeq
+
+  /** 选中项：优先会话里绑定的那个（刷新落地前绝不回 fallback 到首文件），否则第一个变更文件。 */
   const current = useMemo(() => {
-    if (selected !== null && files.some((file) => file.path === selected)) return selected
+    if (selected !== null && selected !== '') {
+      if (files.some((file) => file.path === selected)) return selected
+      if (loading || pendingSelectionSync) return selected
+    }
     return files[0]?.path ?? null
-  }, [selected, files])
+  }, [selected, files, loading, pendingSelectionSync])
 
-  /** 首次有清单时把默认选中写回 store，保证左树高亮与右侧一致。 */
+  /** 首次有清单时写回默认选中；或当已选文件确实从工作区消失时对齐到真实首文件与作用域。 */
   useEffect(() => {
-    if ((selected === null || selected === '') && current !== null) reviewStore.setChangesFile(props.sessionId, current, 'worktree')
-  }, [selected, current, props.sessionId])
+    if ((selected === null || selected === '') && current !== null) {
+      reviewStore.setChangesFile(props.sessionId, current, 'worktree')
+    } else if (!loading && !pendingSelectionSync && current !== null && current !== selected) {
+      reviewStore.setChangesFile(props.sessionId, current, 'worktree')
+    }
+  }, [selected, current, loading, pendingSelectionSync, props.sessionId])
 
   const onSelectFile = useCallback((file: CommitFileItem): void => {
     reviewStore.setChangesFile(props.sessionId, file.path, 'worktree')
@@ -175,7 +211,15 @@ export const WorkingChangesView = memo(function WorkingChangesView(props: Workin
           {loading ? t('review.loadingChanges') : t('review.filesCount', { count: String(files.length) })}
         </span>
         <span style={{ flex: 1 }} />
-        <button type="button" className="dsh-review-diff-btn" onClick={() => void load()} disabled={loading}>
+        <button
+          type="button"
+          className="dsh-review-diff-btn"
+          onClick={() => {
+            setManualRefreshSeq((n) => n + 1)
+            void load()
+          }}
+          disabled={loading}
+        >
           {icon('refresh', 12)} {t('review.refresh')}
         </button>
       </div>
@@ -202,7 +246,14 @@ export const WorkingChangesView = memo(function WorkingChangesView(props: Workin
           />
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
             {current !== null && props.sessionId !== undefined ? (
-              <WorkingDiff api={api} cwd={cwd} sessionId={props.sessionId} file={current} scope={scope} />
+              <WorkingDiff
+                api={api}
+                cwd={cwd}
+                sessionId={props.sessionId}
+                file={current}
+                scope={scope}
+                refreshKey={`${changesSeq}:${manualRefreshSeq}`}
+              />
             ) : (
               <div className="dsh-review-wt-empty">
                 <div style={{ fontSize: 12.5 }}>{t('review.pickFile')}</div>
@@ -215,12 +266,19 @@ export const WorkingChangesView = memo(function WorkingChangesView(props: Workin
   )
 })
 
-/** 单文件差异：GitDiffView 只吃一条资源地址，跨文件切换时按 key 重挂载即可重新取数。 */
-const WorkingDiff = memo(function WorkingDiff(props: { api: GitPanelApi; cwd: string; sessionId: string; file: string; scope: DiffScope }) {
+/** 单文件差异：GitDiffView 只吃一条资源地址，跨文件/显式刷新时按 key 重挂载即可重新取数。 */
+const WorkingDiff = memo(function WorkingDiff(props: {
+  api: GitPanelApi
+  cwd: string
+  sessionId: string
+  file: string
+  scope: DiffScope
+  refreshKey: string
+}) {
   return (
     <GitDiffView
-      // 作用域进 key：同一文件在两个分组间切换时必须重挂载，不能沿用旧取数。
-      key={`${props.cwd}:${props.file}:${props.scope}`}
+      // 作用域与显式刷新号进 key：切换或点击刷新时重挂载重新取数，后台静默同步文件树时不变。
+      key={`${props.cwd}:${props.file}:${props.scope}:${props.refreshKey}`}
       api={props.api}
       cwd={props.cwd}
       resourceAddress={addressOf(props.sessionId, props.file, props.scope)}

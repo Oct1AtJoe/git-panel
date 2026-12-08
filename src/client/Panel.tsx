@@ -1739,6 +1739,8 @@ export function GitPanel(props: {
   const statusInFlightRef = useRef(false)
   const stashInFlightRef = useRef(false)
   const lastAutoRefreshRef = useRef(0)
+  /** 上一次 status 签名（porcelain 输出 + 双侧 numstat），用于通知工作区变更树按需静默同步。 */
+  const lastStatusSigRef = useRef<string | null>(null)
 
   const load = useCallback(async (silent = false) => {
     if (!path || loadInFlightRef.current) return
@@ -1783,9 +1785,11 @@ export function GitPanel(props: {
       setStatusText(output)
       const nextStaged = result.ok && result.value.stagedStats ? result.value.stagedStats : {}
       const nextUnstaged = result.ok && result.value.unstagedStats ? result.value.unstagedStats : {}
+      const nextStagedJson = JSON.stringify(nextStaged)
+      const nextUnstagedJson = JSON.stringify(nextUnstaged)
       // 值相同就复用旧对象：status 每 6 秒一轮，新对象会让右侧变更列表每轮重渲染（闪烁）。
-      setStagedStats((prev) => (JSON.stringify(prev) === JSON.stringify(nextStaged) ? prev : nextStaged))
-      setUnstagedStats((prev) => (JSON.stringify(prev) === JSON.stringify(nextUnstaged) ? prev : nextUnstaged))
+      setStagedStats((prev) => (JSON.stringify(prev) === nextStagedJson ? prev : nextStaged))
+      setUnstagedStats((prev) => (JSON.stringify(prev) === nextUnstagedJson ? prev : nextUnstaged))
       // porcelain 固定宽度：前 2 字符是 XY 状态码，第 3 字符是分隔空格，其余是路径。
       // 不能用 /^(\S+)\s+/：未暂存修改的 X 位本身是空格（" M path"），会被整行漏掉，
       // 导致「仅工作区修改」的文件在变更列表里彻底消失。
@@ -1814,7 +1818,10 @@ export function GitPanel(props: {
       // 早已单独补的 setDiffState(null)，改在唯一的公共刷新出口收口。
       if (result.ok && list.length === 0) setDiffState(null)
       if (result.ok) {
-        window.dispatchEvent(new CustomEvent('dsh-git-panel:status-sync', { detail: { path, changedCount: list.length } }))
+        const signature = `${output}\n${nextStagedJson}\n${nextUnstagedJson}`
+        const changed = lastStatusSigRef.current !== null && lastStatusSigRef.current !== signature
+        lastStatusSigRef.current = signature
+        window.dispatchEvent(new CustomEvent('dsh-git-panel:status-sync', { detail: { path, changedCount: list.length, changed } }))
       }
       const viewing = diffStateRef.current
       if (viewing !== null) {
@@ -1879,6 +1886,7 @@ export function GitPanel(props: {
   }, [sessionId, path])
 
   useEffect(() => {
+    lastStatusSigRef.current = null
     void (async () => {
       await refreshStatus()
       await refreshStash()
@@ -2078,6 +2086,7 @@ export function GitPanel(props: {
     void refreshStash()
     void load(true)
     onRefreshStatus?.()
+    window.dispatchEvent(new CustomEvent('dsh-git-panel:switched'))
     setPendingOp(null)
     setBusy(false)
   }, [path, busy, unstaged, t, api, refreshStatus, refreshStash, load, onRefreshStatus])
@@ -2131,6 +2140,7 @@ export function GitPanel(props: {
     void refreshStatus()
     void load(true)
     onRefreshStatus?.()
+    window.dispatchEvent(new CustomEvent('dsh-git-panel:switched'))
     setPendingOp(null)
     setBusy(false)
   }, [path, api, busy, t, refreshStatus, load, onRefreshStatus])

@@ -1091,7 +1091,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useReducer(reducer, initialArg, init);
         }
-        function useRef8(initialValue) {
+        function useRef9(initialValue) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
@@ -1885,7 +1885,7 @@ var require_react_development = __commonJS({
         exports.useLayoutEffect = useLayoutEffect3;
         exports.useMemo = useMemo8;
         exports.useReducer = useReducer;
-        exports.useRef = useRef8;
+        exports.useRef = useRef9;
         exports.useState = useState16;
         exports.useSyncExternalStore = useSyncExternalStore4;
         exports.useTransition = useTransition;
@@ -28747,6 +28747,8 @@ var ReviewStore = class {
    * 与提交审查共用同一个中间 Tab：有提交目标时看提交，否则看工作区。
    */
   changesBySession = /* @__PURE__ */ new Map();
+  /** 每次从左侧变更区点击打开的递增序号：用于触发工作区刷新与同文件二次点击重拉 Diff。 */
+  changesSeqBySession = /* @__PURE__ */ new Map();
   /** 只读源码预览目标（供全量文件树点击未改动文件时展示）。 */
   previewBySession = /* @__PURE__ */ new Map();
   /** 按会话隔离的右侧图谱当前筛选分支（null / 缺省表示全部分支）。 */
@@ -28794,6 +28796,11 @@ var ReviewStore = class {
   hasChangesMode(sessionId) {
     if (!sessionId) return false;
     return this.changesBySession.has(sessionId);
+  }
+  /** 读取当前会话从左侧激活变更文件的序号。 */
+  getChangesSeq(sessionId) {
+    if (!sessionId) return 0;
+    return this.changesSeqBySession.get(sessionId) ?? 0;
   }
   /** 读取当前会话选中文件的 diff 作用域（无选中时为默认作用域）。 */
   getChangesScope(sessionId) {
@@ -28894,6 +28901,7 @@ var ReviewStore = class {
     this.targetsBySession.delete(sessionId);
     this.previewBySession.delete(sessionId);
     this.changesBySession.set(sessionId, { file, scope });
+    this.changesSeqBySession.set(sessionId, (this.changesSeqBySession.get(sessionId) ?? 0) + 1);
     this.notify();
     this.activateTab();
   }
@@ -28934,6 +28942,12 @@ function useHasChangesMode(sessionId) {
   return (0, import_react7.useSyncExternalStore)(
     (cb) => reviewStore.subscribe(cb),
     () => reviewStore.hasChangesMode(sessionId)
+  );
+}
+function useChangesSeq(sessionId) {
+  return (0, import_react7.useSyncExternalStore)(
+    (cb) => reviewStore.subscribe(cb),
+    () => reviewStore.getChangesSeq(sessionId)
   );
 }
 function useChangesScope(sessionId) {
@@ -30364,6 +30378,7 @@ function GitPanel(props) {
   const statusInFlightRef = (0, import_react8.useRef)(false);
   const stashInFlightRef = (0, import_react8.useRef)(false);
   const lastAutoRefreshRef = (0, import_react8.useRef)(0);
+  const lastStatusSigRef = (0, import_react8.useRef)(null);
   const load = (0, import_react8.useCallback)(async (silent = false) => {
     if (!path || loadInFlightRef.current) return;
     loadInFlightRef.current = true;
@@ -30401,8 +30416,10 @@ function GitPanel(props) {
       setStatusText(output);
       const nextStaged = result.ok && result.value.stagedStats ? result.value.stagedStats : {};
       const nextUnstaged = result.ok && result.value.unstagedStats ? result.value.unstagedStats : {};
-      setStagedStats((prev) => JSON.stringify(prev) === JSON.stringify(nextStaged) ? prev : nextStaged);
-      setUnstagedStats((prev) => JSON.stringify(prev) === JSON.stringify(nextUnstaged) ? prev : nextUnstaged);
+      const nextStagedJson = JSON.stringify(nextStaged);
+      const nextUnstagedJson = JSON.stringify(nextUnstaged);
+      setStagedStats((prev) => JSON.stringify(prev) === nextStagedJson ? prev : nextStaged);
+      setUnstagedStats((prev) => JSON.stringify(prev) === nextUnstagedJson ? prev : nextUnstaged);
       const list = [];
       for (const line of output.split("\n")) {
         if (line.trim() === "" || line.length < 4) continue;
@@ -30422,7 +30439,12 @@ function GitPanel(props) {
       });
       if (result.ok && list.length === 0) setDiffState(null);
       if (result.ok) {
-        window.dispatchEvent(new CustomEvent("dsh-git-panel:status-sync", { detail: { path, changedCount: list.length } }));
+        const signature = `${output}
+${nextStagedJson}
+${nextUnstagedJson}`;
+        const changed = lastStatusSigRef.current !== null && lastStatusSigRef.current !== signature;
+        lastStatusSigRef.current = signature;
+        window.dispatchEvent(new CustomEvent("dsh-git-panel:status-sync", { detail: { path, changedCount: list.length, changed } }));
       }
       const viewing = diffStateRef.current;
       if (viewing !== null) {
@@ -30467,6 +30489,7 @@ function GitPanel(props) {
     if (sid && file) reviewStore.selectPreviewFile(sid, file);
   }, [sessionId, path]);
   (0, import_react8.useEffect)(() => {
+    lastStatusSigRef.current = null;
     void (async () => {
       await refreshStatus();
       await refreshStash();
@@ -30646,6 +30669,7 @@ function GitPanel(props) {
     void refreshStash();
     void load(true);
     onRefreshStatus?.();
+    window.dispatchEvent(new CustomEvent("dsh-git-panel:switched"));
     setPendingOp(null);
     setBusy(false);
   }, [path, busy, unstaged, t2, api, refreshStatus, refreshStash, load, onRefreshStatus]);
@@ -30687,6 +30711,7 @@ function GitPanel(props) {
     void refreshStatus();
     void load(true);
     onRefreshStatus?.();
+    window.dispatchEvent(new CustomEvent("dsh-git-panel:switched"));
     setPendingOp(null);
     setBusy(false);
   }, [path, api, busy, t2, refreshStatus, load, onRefreshStatus]);
@@ -47135,28 +47160,41 @@ var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(p
   const [api] = (0, import_react18.useState)(() => props.api ?? new GitPanelApi());
   const selected = useChangesFile(props.sessionId);
   const scope = useChangesScope(props.sessionId);
+  const changesSeq = useChangesSeq(props.sessionId);
   const [files, setFiles] = (0, import_react18.useState)([]);
   const [loading, setLoading] = (0, import_react18.useState)(true);
   const [error, setError] = (0, import_react18.useState)(null);
   const [treeWidth, setTreeWidth] = (0, import_react18.useState)(readTreeWidth);
+  const [settledChangesSeq, setSettledChangesSeq] = (0, import_react18.useState)(-1);
+  const [manualRefreshSeq, setManualRefreshSeq] = (0, import_react18.useState)(0);
+  const loadTokenRef = (0, import_react18.useRef)(0);
+  const loadedCwdRef = (0, import_react18.useRef)(null);
+  const changesSeqRef = (0, import_react18.useRef)(changesSeq);
+  changesSeqRef.current = changesSeq;
   const cwd = props.cwd ?? "";
-  const load = (0, import_react18.useCallback)(async () => {
+  const load = (0, import_react18.useCallback)(async (opts) => {
+    const token = ++loadTokenRef.current;
+    const targetSeq = opts?.forChangesSeq ?? changesSeqRef.current;
     if (!cwd || !props.sessionId) {
       setFiles([]);
       setLoading(false);
+      setSettledChangesSeq(targetSeq);
       return;
     }
-    setLoading(true);
+    if (!opts?.silent) setLoading(true);
     const [result, statusResult] = await Promise.all([
       api.fileStatus(cwd),
       api.status(cwd)
     ]);
+    if (token !== loadTokenRef.current) return;
     setLoading(false);
+    setSettledChangesSeq(targetSeq);
     if (!result.ok) {
       setError(tError(result.error.code, result.error.message) || t2("panel.opFailed"));
       setFiles([]);
       return;
     }
+    loadedCwdRef.current = cwd;
     setError(null);
     const stagedStats = statusResult.ok ? statusResult.value.stagedStats ?? {} : {};
     const unstagedStats = statusResult.ok ? statusResult.value.unstagedStats ?? {} : {};
@@ -47182,22 +47220,41 @@ var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(p
     window.dispatchEvent(new CustomEvent("dsh-git-panel:status-sync", { detail: { path: cwd, changedCount: nextFiles.length } }));
   }, [api, cwd, props.sessionId]);
   (0, import_react18.useEffect)(() => {
-    void load();
-  }, [load]);
+    const silent = loadedCwdRef.current === cwd;
+    void load({ silent, forChangesSeq: changesSeq });
+  }, [load, cwd, changesSeq]);
   (0, import_react18.useEffect)(() => {
     const onSwitched = () => {
-      void load();
+      void load({ silent: true });
+    };
+    const onStatusSync = (event) => {
+      const detail = event.detail;
+      if (detail?.path === cwd && detail?.changed === true) {
+        void load({ silent: true });
+      }
     };
     window.addEventListener("dsh-git-panel:switched", onSwitched);
-    return () => window.removeEventListener("dsh-git-panel:switched", onSwitched);
-  }, [load]);
+    window.addEventListener("dsh-git-panel:status-sync", onStatusSync);
+    return () => {
+      window.removeEventListener("dsh-git-panel:switched", onSwitched);
+      window.removeEventListener("dsh-git-panel:status-sync", onStatusSync);
+    };
+  }, [load, cwd]);
+  const pendingSelectionSync = selected !== null && selected !== "" && settledChangesSeq !== changesSeq;
   const current = (0, import_react18.useMemo)(() => {
-    if (selected !== null && files.some((file) => file.path === selected)) return selected;
+    if (selected !== null && selected !== "") {
+      if (files.some((file) => file.path === selected)) return selected;
+      if (loading || pendingSelectionSync) return selected;
+    }
     return files[0]?.path ?? null;
-  }, [selected, files]);
+  }, [selected, files, loading, pendingSelectionSync]);
   (0, import_react18.useEffect)(() => {
-    if ((selected === null || selected === "") && current !== null) reviewStore.setChangesFile(props.sessionId, current, "worktree");
-  }, [selected, current, props.sessionId]);
+    if ((selected === null || selected === "") && current !== null) {
+      reviewStore.setChangesFile(props.sessionId, current, "worktree");
+    } else if (!loading && !pendingSelectionSync && current !== null && current !== selected) {
+      reviewStore.setChangesFile(props.sessionId, current, "worktree");
+    }
+  }, [selected, current, loading, pendingSelectionSync, props.sessionId]);
   const onSelectFile = (0, import_react18.useCallback)((file) => {
     reviewStore.setChangesFile(props.sessionId, file.path, "worktree");
   }, [props.sessionId]);
@@ -47242,11 +47299,23 @@ var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(p
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dsh-review-wt-title", children: t2("review.workspace") }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "dsh-review-wt-meta", children: loading ? t2("review.loadingChanges") : t2("review.filesCount", { count: String(files.length) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { style: { flex: 1 } }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", className: "dsh-review-diff-btn", onClick: () => void load(), disabled: loading, children: [
-        icon("refresh", 12),
-        " ",
-        t2("review.refresh")
-      ] })
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+        "button",
+        {
+          type: "button",
+          className: "dsh-review-diff-btn",
+          onClick: () => {
+            setManualRefreshSeq((n) => n + 1);
+            void load();
+          },
+          disabled: loading,
+          children: [
+            icon("refresh", 12),
+            " ",
+            t2("review.refresh")
+          ]
+        }
+      )
     ] }),
     error !== null && files.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dsh-review-wt-empty", children: [
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 13, fontWeight: 600 }, children: t2("panel.opFailed") }),
@@ -47264,7 +47333,17 @@ var WorkingChangesView = (0, import_react18.memo)(function WorkingChangesView2(p
           title: t2("review.treeWidth")
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: current !== null && props.sessionId !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(WorkingDiff, { api, cwd, sessionId: props.sessionId, file: current, scope }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dsh-review-wt-empty", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 12.5 }, children: t2("review.pickFile") }) }) })
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }, children: current !== null && props.sessionId !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+        WorkingDiff,
+        {
+          api,
+          cwd,
+          sessionId: props.sessionId,
+          file: current,
+          scope,
+          refreshKey: `${changesSeq}:${manualRefreshSeq}`
+        }
+      ) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "dsh-review-wt-empty", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { style: { fontSize: 12.5 }, children: t2("review.pickFile") }) }) })
     ] })
   ] });
 });
@@ -47276,7 +47355,7 @@ var WorkingDiff = (0, import_react18.memo)(function WorkingDiff2(props) {
       cwd: props.cwd,
       resourceAddress: addressOf(props.sessionId, props.file, props.scope)
     },
-    `${props.cwd}:${props.file}:${props.scope}`
+    `${props.cwd}:${props.file}:${props.scope}:${props.refreshKey}`
   );
 });
 

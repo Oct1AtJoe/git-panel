@@ -24,6 +24,8 @@ class ReviewStore {
    * 与提交审查共用同一个中间 Tab：有提交目标时看提交，否则看工作区。
    */
   private changesBySession = new Map<string, { file: string; scope: DiffScope }>()
+  /** 每次从左侧变更区点击打开的递增序号：用于触发工作区刷新与同文件二次点击重拉 Diff。 */
+  private changesSeqBySession = new Map<string, number>()
   /** 只读源码预览目标（供全量文件树点击未改动文件时展示）。 */
   private previewBySession = new Map<string, string>()
   /** 按会话隔离的右侧图谱当前筛选分支（null / 缺省表示全部分支）。 */
@@ -79,6 +81,12 @@ class ReviewStore {
   hasChangesMode(sessionId?: string): boolean {
     if (!sessionId) return false
     return this.changesBySession.has(sessionId)
+  }
+
+  /** 读取当前会话从左侧激活变更文件的序号。 */
+  getChangesSeq(sessionId?: string): number {
+    if (!sessionId) return 0
+    return this.changesSeqBySession.get(sessionId) ?? 0
   }
 
   /** 读取当前会话选中文件的 diff 作用域（无选中时为默认作用域）。 */
@@ -192,6 +200,7 @@ class ReviewStore {
     this.targetsBySession.delete(sessionId)
     this.previewBySession.delete(sessionId)
     this.changesBySession.set(sessionId, { file, scope })
+    this.changesSeqBySession.set(sessionId, (this.changesSeqBySession.get(sessionId) ?? 0) + 1)
     this.notify()
     this.activateTab()
   }
@@ -243,6 +252,14 @@ export function useHasChangesMode(sessionId?: string): boolean {
   return useSyncExternalStore(
     (cb) => reviewStore.subscribe(cb),
     () => reviewStore.hasChangesMode(sessionId),
+  )
+}
+
+/** React Hook：响应式获取当前会话从左侧激活变更文件的序号。 */
+export function useChangesSeq(sessionId?: string): number {
+  return useSyncExternalStore(
+    (cb) => reviewStore.subscribe(cb),
+    () => reviewStore.getChangesSeq(sessionId),
   )
 }
 
