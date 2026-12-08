@@ -46144,9 +46144,31 @@ function ensureReviewStyle() {
 
 // src/client/review/ReviewGraphView.tsx
 var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
+var GRAPH_POLL_MS = 15e3;
+var SILENT_THROTTLE_MS = 800;
 var graphDataCache = /* @__PURE__ */ new Map();
+function isGraphEqual(a, b) {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  if (a.repo !== b.repo || a.current !== b.current) return false;
+  if (a.commits.length !== b.commits.length) return false;
+  const aTips = Object.entries(a.tips);
+  if (aTips.length !== Object.keys(b.tips).length) return false;
+  for (const [name, sha] of aTips) {
+    if (b.tips[name] !== sha) return false;
+  }
+  for (let i = 0; i < a.commits.length; i += 1) {
+    const c1 = a.commits[i];
+    const c2 = b.commits[i];
+    if (c1.sha !== c2.sha || c1.parents.length !== c2.parents.length) return false;
+    for (let j = 0; j < c1.parents.length; j += 1) {
+      if (c1.parents[j] !== c2.parents[j]) return false;
+    }
+  }
+  return true;
+}
 var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) {
-  const { cwd, sessionId, api, refreshSeq = 0, onRefreshingChange } = props;
+  const { cwd, sessionId, api, refreshSeq = 0, visible = true, onRefreshingChange } = props;
   ensureStyle();
   ensureReviewStyle();
   const t2 = useT();
@@ -46158,7 +46180,14 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
   const [error, setError] = (0, import_react16.useState)(null);
   const [notRepo, setNotRepo] = (0, import_react16.useState)(false);
   const loadSeqRef = (0, import_react16.useRef)(0);
+  const inFlightRef = (0, import_react16.useRef)(false);
+  const lastSilentAtRef = (0, import_react16.useRef)(0);
+  const refreshingPendingRef = (0, import_react16.useRef)(false);
   const mountedRef = (0, import_react16.useRef)(true);
+  const graphRef = (0, import_react16.useRef)(graph);
+  const branchesRef = (0, import_react16.useRef)(branches);
+  graphRef.current = graph;
+  branchesRef.current = branches;
   (0, import_react16.useEffect)(() => {
     mountedRef.current = true;
     return () => {
@@ -46188,30 +46217,54 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
       setLoading(false);
     }
   }, [cwd]);
-  const loadData = (0, import_react16.useCallback)(() => {
-    const seq = ++loadSeqRef.current;
+  const loadData = (0, import_react16.useCallback)((opts) => {
+    const silent = opts?.silent === true;
     if (!cwd) {
+      inFlightRef.current = false;
       setGraph(null);
       setBranches(null);
       setLoading(false);
-      onRefreshingChange?.(false);
+      if (refreshingPendingRef.current) {
+        refreshingPendingRef.current = false;
+        onRefreshingChange?.(false);
+      }
       return;
     }
-    const hasCache = graphDataCache.has(cwd);
+    if (silent && !opts?.force) {
+      const now = Date.now();
+      if (inFlightRef.current || now - lastSilentAtRef.current < SILENT_THROTTLE_MS) return;
+      lastSilentAtRef.current = now;
+    }
+    const seq = ++loadSeqRef.current;
+    inFlightRef.current = true;
+    const hasCache = graphDataCache.has(cwd) || graphRef.current !== null;
     if (!hasCache) {
       setLoading(true);
     }
-    setError(null);
-    setNotRepo(false);
-    onRefreshingChange?.(true);
+    if (!silent) {
+      setError(null);
+      setNotRepo(false);
+      refreshingPendingRef.current = true;
+      onRefreshingChange?.(true);
+    }
     Promise.all([api.graph(cwd), api.branches(cwd)]).then(([gRes, bRes]) => {
       if (!mountedRef.current || seq !== loadSeqRef.current) return;
+      inFlightRef.current = false;
       setLoading(false);
-      onRefreshingChange?.(false);
+      if (refreshingPendingRef.current) {
+        refreshingPendingRef.current = false;
+        onRefreshingChange?.(false);
+      }
       if (gRes.ok && bRes.ok) {
-        setGraph(gRes.value);
-        setBranches(bRes.value);
-        graphDataCache.set(cwd, { graph: gRes.value, branches: bRes.value });
+        setError(null);
+        setNotRepo(false);
+        const nextGraph = isGraphEqual(graphRef.current, gRes.value) ? graphRef.current : gRes.value;
+        const nextBranches = areBranchesEqual(branchesRef.current, bRes.value) ? branchesRef.current : bRes.value;
+        if (nextGraph !== graphRef.current) setGraph(nextGraph);
+        if (nextBranches !== branchesRef.current) setBranches(nextBranches);
+        if (nextGraph !== graphRef.current || nextBranches !== branchesRef.current) {
+          graphDataCache.set(cwd, { graph: nextGraph, branches: nextBranches });
+        }
       } else {
         const notRepoHit = !gRes.ok && gRes.error.code === "not-a-repo" || !bRes.ok && bRes.error.code === "not-a-repo";
         if (notRepoHit) {
@@ -46223,17 +46276,49 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
       }
     }).catch((err) => {
       if (!mountedRef.current || seq !== loadSeqRef.current) return;
+      inFlightRef.current = false;
       setLoading(false);
-      onRefreshingChange?.(false);
+      if (refreshingPendingRef.current) {
+        refreshingPendingRef.current = false;
+        onRefreshingChange?.(false);
+      }
       if (!hasCache) setError(String(err));
     });
   }, [api, cwd, onRefreshingChange]);
   (0, import_react16.useEffect)(() => {
     loadData();
   }, [loadData, refreshSeq]);
+  const wasVisibleRef = (0, import_react16.useRef)(visible);
+  (0, import_react16.useEffect)(() => {
+    const prev = wasVisibleRef.current;
+    wasVisibleRef.current = visible;
+    if (!prev && visible) {
+      loadData({ silent: true, force: true });
+    }
+  }, [loadData, visible]);
+  (0, import_react16.useEffect)(() => {
+    if (!cwd || !visible) return void 0;
+    const onFocusOrVisible = () => {
+      if (document.visibilityState === "visible") {
+        loadData({ silent: true });
+      }
+    };
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        loadData({ silent: true });
+      }
+    }, GRAPH_POLL_MS);
+    window.addEventListener("focus", onFocusOrVisible);
+    document.addEventListener("visibilitychange", onFocusOrVisible);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", onFocusOrVisible);
+      document.removeEventListener("visibilitychange", onFocusOrVisible);
+    };
+  }, [loadData, cwd, visible]);
   (0, import_react16.useEffect)(() => {
     const onSwitched = () => {
-      loadData();
+      loadData({ silent: true, force: true });
     };
     window.addEventListener("dsh-git-panel:switched", onSwitched);
     return () => window.removeEventListener("dsh-git-panel:switched", onSwitched);
@@ -46327,7 +46412,7 @@ var ReviewGraphView = (0, import_react16.memo)(function ReviewGraphView2(props) 
           },
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { children: error }),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "dsh-gp-btn", onClick: loadData, children: t2("op.refresh") })
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "dsh-gp-btn", onClick: () => loadData(), children: t2("op.refresh") })
           ]
         }
       ) : graph ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
@@ -47531,6 +47616,7 @@ var ReviewView = (0, import_react19.memo)(function ReviewView2(props) {
                   sessionId: props.sessionId,
                   api,
                   refreshSeq: graphRefreshSeq,
+                  visible: !showWorking && !showPreview && !effectiveSha,
                   onRefreshingChange: setGraphRefreshing
                 }
               ) })

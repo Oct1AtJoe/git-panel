@@ -496,7 +496,7 @@ function RowAction(props: {
 }
 
 /** 比较两次拉取的分支数据是否完全一致（用于后台静默刷新防抖）。 */
-function areBranchesEqual(a: BranchesView | null, b: BranchesView | null): boolean {
+export function areBranchesEqual(a: BranchesView | null, b: BranchesView | null): boolean {
   if (a === b) return true
   if (!a || !b) return false
   if (a.repo !== b.repo || a.current !== b.current) return false

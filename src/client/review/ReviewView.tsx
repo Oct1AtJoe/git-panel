@@ -210,6 +210,7 @@ export const ReviewView = memo(function ReviewView(props: ReviewViewProps) {
             sessionId={props.sessionId}
             api={api}
             refreshSeq={graphRefreshSeq}
+            visible={!showWorking && !showPreview && !effectiveSha}
             onRefreshingChange={setGraphRefreshing}
           />
         </div>
