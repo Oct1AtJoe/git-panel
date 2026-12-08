@@ -1,6 +1,6 @@
 /**
  * 从开发依赖 material-icon-theme 提取离线 SVG 包与精简客户端规则索引。
- * 产出的 dist/public/file-icons.json 由本地 HTTP 静态按 key 内存分发，
+ * 产出的 dist/tauri-assets/file-icons.json 供 Rust 编译期内嵌分发，
  * src/client/generated/file-icon-manifest.json 由前端同步导入用于零闪烁匹配。
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -59,7 +59,7 @@ export function buildFileIcons(root) {
   const manifestJson = JSON.stringify(compact)
   writeFileSync(outManifest, manifestJson, 'utf8')
 
-  const outPack = join(root, 'dist', 'public', 'file-icons.json')
+  const outPack = join(root, 'dist', 'tauri-assets', 'file-icons.json')
   mkdirSync(dirname(outPack), { recursive: true })
   writeFileSync(outPack, JSON.stringify(svgs), 'utf8')
 

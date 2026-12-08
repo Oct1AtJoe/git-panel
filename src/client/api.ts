@@ -1,4 +1,5 @@
-/** /git-panel 与 /api/* 路由的类型化传输层。 */
+/** Tauri 2 IPC 传输层（Rust 后端命令 + 流式事件）。 */
+import { Channel, invoke } from '@tauri-apps/api/core'
 import type { AiModelConfig, AppConfigSnapshot, BranchesView, CommitDetail, CommitFileDiffResult, DiffScope, FileStatusView, FileTreeEntry, GitError, GraphView, OpResult, RepoSummary, ScannedRepo, WindowState, WorkspaceFileRead } from '../core/types.ts'
 import { getLang } from './i18n.ts'
 
@@ -21,25 +22,33 @@ type GenerateStreamFrame =
   | { type: 'done'; value?: { message: string }; error?: GitError }
 
 async function post<T>(path: string, payload: unknown, signal?: AbortSignal): Promise<Envelope<T>> {
-  let response: Response
+  if (signal?.aborted === true) {
+    return { ok: false, error: { code: 'cancelled', message: 'request cancelled' } }
+  }
+  let aborted = false
+  const onAbort = (): void => {
+    aborted = true
+    if (path.startsWith('/git-panel/')) {
+      const repoPath = typeof payload === 'object' && payload !== null ? (payload as Record<string, unknown>).path : undefined
+      if (typeof repoPath === 'string' && repoPath !== '') {
+        void invoke('rpc', { route: '/git-panel/cancel', payload: { path: repoPath } })
+      }
+    }
+  }
+  signal?.addEventListener('abort', onAbort, { once: true })
   try {
-    response = await fetch(path, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(payload),
-      ...(signal !== undefined ? { signal } : {}),
-    })
-  } catch (error) {
-    // 用户主动取消不是故障：给稳定错误码，由调用方静默处理（不弹错误提示）。
-    if (signal?.aborted === true || (error instanceof DOMException && error.name === 'AbortError')) {
+    const res = await invoke<Envelope<T>>('rpc', { route: path, payload: payload ?? {} })
+    if (aborted) {
       return { ok: false, error: { code: 'cancelled', message: 'request cancelled' } }
     }
-    return { ok: false, error: { code: 'internal', message: 'git route unavailable' } }
-  }
-  try {
-    return (await response.json()) as Envelope<T>
-  } catch {
-    return { ok: false, error: { code: 'internal', message: `bad response (HTTP ${response.status})` } }
+    return res
+  } catch (error) {
+    if (aborted) {
+      return { ok: false, error: { code: 'cancelled', message: 'request cancelled' } }
+    }
+    return { ok: false, error: { code: 'internal', message: error instanceof Error ? error.message : String(error) } }
+  } finally {
+    signal?.removeEventListener('abort', onAbort)
   }
 }
 
@@ -165,7 +174,7 @@ export class GitPanelApi {
 
   /** 读取暂存区内容，由当前默认模型生成一条提交信息。传 signal 可中途取消。 */
   generateCommitMessage(path: string, signal?: AbortSignal) {
-    return post<{ message: string }>('/git-panel/generate-commit-message', { path, lang: getLang() }, signal)
+    return this.generateCommitMessageStream(path, () => {}, signal)
   }
 
   /**
@@ -182,79 +191,38 @@ export class GitPanelApi {
     onEvent: (event: GenerateStreamEvent) => void,
     signal?: AbortSignal,
   ): Promise<Envelope<{ message: string }>> {
-    let response: Response
-    try {
-      response = await fetch('/git-panel/generate-commit-message', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ path, lang: getLang() }),
-        ...(signal !== undefined ? { signal } : {}),
-      })
-    } catch (error) {
-      if (signal?.aborted === true || (error instanceof DOMException && error.name === 'AbortError')) {
-        return { ok: false, error: { code: 'cancelled', message: 'request cancelled' } }
-      }
-      return { ok: false, error: { code: 'internal', message: 'git route unavailable' } }
+    if (signal?.aborted === true) {
+      return { ok: false, error: { code: 'cancelled', message: 'request cancelled' } }
     }
-
-    if (response.body === null) {
-      return { ok: false, error: { code: 'internal', message: 'response has no body' } }
-    }
-
+    const opId = `ai-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
     let final: Envelope<{ message: string }> | null = null
-    const reader = response.body.getReader()
-    const decoder = new TextDecoder()
-    let buffer = ''
-
-    /** 处理一行 NDJSON；返回 true 表示已收到终结帧。 */
-    const handleLine = (line: string): boolean => {
-      const trimmed = line.trim()
-      if (trimmed === '') return false
-      let frame: GenerateStreamFrame
-      try {
-        frame = JSON.parse(trimmed) as GenerateStreamFrame
-      } catch {
-        return false
-      }
+    let aborted = false
+    const channel = new Channel<GenerateStreamFrame>()
+    channel.onmessage = (frame) => {
       if (frame.type === 'done') {
         final = frame.error !== undefined
           ? { ok: false, error: frame.error }
           : { ok: true, value: frame.value ?? { message: '' } }
-        return true
+        return
       }
       onEvent(frame)
-      return false
     }
-
+    const onAbort = (): void => {
+      aborted = true
+      void invoke('cancel_ai_stream', { opId })
+    }
+    signal?.addEventListener('abort', onAbort, { once: true })
     try {
-      for (;;) {
-        const { done, value } = await reader.read()
-        if (done) break
-        buffer += decoder.decode(value, { stream: true })
-        let nl = buffer.indexOf('\n')
-        while (nl !== -1) {
-          const line = buffer.slice(0, nl)
-          buffer = buffer.slice(nl + 1)
-          if (handleLine(line)) {
-            void reader.cancel()
-            return final ?? { ok: false, error: { code: 'internal', message: 'no result frame' } }
-          }
-          nl = buffer.indexOf('\n')
-        }
-      }
-      // 收尾：最后一行可能没有换行符
-      if (buffer !== '' && handleLine(buffer)) {
-        return final ?? { ok: false, error: { code: 'internal', message: 'no result frame' } }
-      }
+      await invoke('generate_commit_stream', { path, lang: getLang(), opId, onEvent: channel })
     } catch (error) {
-      if (signal?.aborted === true || (error instanceof DOMException && error.name === 'AbortError')) {
+      if (aborted) {
         return { ok: false, error: { code: 'cancelled', message: 'request cancelled' } }
       }
       return { ok: false, error: { code: 'internal', message: error instanceof Error ? error.message : String(error) } }
+    } finally {
+      signal?.removeEventListener('abort', onAbort)
     }
-
     if (final !== null) return final
-    // 流结束却没有终结帧（服务端中断）：按失败处理，避免界面永远转圈
     return { ok: false, error: { code: 'internal', message: 'stream ended without a result' } }
   }
 

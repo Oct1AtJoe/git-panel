@@ -3,6 +3,7 @@
  * 顶部栏（仓库栏开关 + 当前仓库 + BranchChip + AI 模型 + 语言/主题）
  * 左栏（常驻多仓库列表）｜ 中栏（分支/图谱/文件 + 变更/提交）｜ 右栏（双栏 Diff / 冲突 / 审查）
  */
+import { listen } from '@tauri-apps/api/event'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AppConfigSnapshot, RepoEntry, WindowState } from '../core/types.ts'
 import { AiConfigModal } from './AiConfigModal.tsx'
@@ -131,6 +132,21 @@ export function App(): React.ReactElement {
     void loadState()
   }, [loadState])
 
+  useEffect(() => {
+    let disposed = false
+    let unlisten: (() => void) | undefined
+    void listen('git-panel://repo-opened', () => {
+      if (!disposed) void loadState()
+    }).then((fn) => {
+      if (disposed) fn()
+      else unlisten = fn
+    })
+    return () => {
+      disposed = true
+      unlisten?.()
+    }
+  }, [loadState])
+
   const refreshAfterGit = useCallback((): void => {
     setGitNonce((n) => n + 1)
     void loadState()
@@ -180,23 +196,20 @@ export function App(): React.ReactElement {
     let lastSent = ''
     let debounceTimer: number | undefined
 
-    const flush = (beacon = false): void => {
+    const flush = (): void => {
       if (!armed) return
       const metrics = readMetrics()
       if (!metrics) return
       const body = JSON.stringify(metrics)
       if (body === lastSent) return
       lastSent = body
-      if (beacon && typeof navigator.sendBeacon === 'function') {
-        if (navigator.sendBeacon('/api/window/state', new Blob([body], { type: 'application/json' }))) return
-      }
       void api.saveWindowState(metrics)
     }
 
     const scheduleFlush = (): void => {
       if (!armed) return
       if (debounceTimer !== undefined) window.clearTimeout(debounceTimer)
-      debounceTimer = window.setTimeout(() => flush(false), 350)
+      debounceTimer = window.setTimeout(() => flush(), 350)
     }
 
     // 挂载即刻检查是否落在了已拔除副屏的离屏坐标外，发现即后台拉回主屏
@@ -234,9 +247,9 @@ export function App(): React.ReactElement {
       if (init) lastSent = JSON.stringify(init)
     }, 800)
 
-    const onBlurOrHide = (): void => flush(true)
+    const onBlurOrHide = (): void => flush()
     const onVisibility = (): void => {
-      if (document.visibilityState === 'hidden') flush(true)
+      if (document.visibilityState === 'hidden') flush()
     }
 
     // 浏览器无原生 move 事件，低频对比捕捉纯拖拽移动标题栏的位置变化
@@ -391,23 +404,7 @@ export function App(): React.ReactElement {
     if (!res.ok) {
       setServerPhase('idle')
       setRepoError(tError(res.error.code, res.error.message))
-      return
     }
-    const deadline = Date.now() + 7000
-    while (Date.now() < deadline) {
-      await new Promise((r) => setTimeout(r, 220))
-      try {
-        const probe = await fetch('/api/repos/state', { cache: 'no-store' })
-        if (probe.ok) {
-          window.location.reload()
-          return
-        }
-      } catch {
-        /* 端口接力重绑中，继续等待 */
-      }
-    }
-    setServerPhase('idle')
-    setRepoError(t('app.restartTimeout'))
   }
 
   const handleShutdownServer = async (): Promise<void> => {

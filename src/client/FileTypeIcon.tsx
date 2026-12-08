@@ -2,6 +2,7 @@
  * VS Code Material Icon Theme 风格文件与文件夹前缀图标组件。
  * 纯本地解析文件名/复合扩展名/目录名，并监听亮暗主题切换。
  */
+import { convertFileSrc } from '@tauri-apps/api/core'
 import { memo, useSyncExternalStore } from 'react'
 import rawManifest from './generated/file-icon-manifest.json'
 
@@ -97,7 +98,7 @@ export const FileTypeIcon = memo(function FileTypeIcon(props: FileTypeIconProps)
 
   return (
     <img
-      src={`/file-icons/${iconKey}.svg`}
+      src={convertFileSrc(`${iconKey}.svg`, 'fileicons')}
       width={size}
       height={size}
       alt=""
