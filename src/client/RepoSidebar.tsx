@@ -2,7 +2,7 @@
  * 常驻多仓库管理侧边栏：显示全部已持久化存储的仓库（别名/置顶/当前分支/变更数），
  * 支持搜索过滤、点击秒切、内联重命名、置顶排序、移除以及扫描批量导入。
  */
-import { memo, useCallback, useEffect, useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import type { AppConfigSnapshot, RepoEntry, RepoSummary } from '../core/types.ts'
 import type { GitPanelApi } from './api.ts'
 import { useT } from './i18n.ts'
@@ -45,16 +45,42 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
   const [editingPath, setEditingPath] = useState<string | null>(null)
   const [aliasDraft, setAliasDraft] = useState('')
 
-  const refreshSummaries = useCallback(async (paths?: string[]) => {
+  const summariesInFlightRef = useRef(false)
+
+  const refreshSummaries = useCallback(async (paths?: string[], silent = false) => {
     if (entries.length === 0) {
       setSummaries({})
       return
     }
-    setRefreshing(true)
-    const res = await api.getRepoSummaries(paths)
-    setRefreshing(false)
-    if (res.ok) {
-      setSummaries((prev) => (paths ? { ...prev, ...res.value } : res.value))
+    if (summariesInFlightRef.current) return
+    summariesInFlightRef.current = true
+    if (!silent) setRefreshing(true)
+    try {
+      const res = await api.getRepoSummaries(paths)
+      if (res.ok) {
+        setSummaries((prev) => {
+          if (!paths) return res.value
+          let changed = false
+          const next = { ...prev }
+          for (const [target, item] of Object.entries(res.value)) {
+            const held = prev[target]
+            if (
+              !held ||
+              held.exists !== item.exists ||
+              held.isGit !== item.isGit ||
+              held.branch !== item.branch ||
+              held.changedCount !== item.changedCount
+            ) {
+              next[target] = item
+              changed = true
+            }
+          }
+          return changed ? next : prev
+        })
+      }
+    } finally {
+      summariesInFlightRef.current = false
+      if (!silent) setRefreshing(false)
     }
   }, [api, entries.length])
 
@@ -85,6 +111,26 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
     window.addEventListener('dsh-git-panel:status-sync', onStatusSync)
     return () => window.removeEventListener('dsh-git-panel:status-sync', onStatusSync)
   }, [])
+
+  // 非活动仓库没有 status 轮询：定时静默拉取其摘要，让左侧改动数字自动更新，
+  // 不必切过去才刷新。活动仓库由面板 6 秒 status 轮询经 status-sync 回写，此处不重复。
+  // 不按 visibilityState 跳过：窗口被遮罩时 Chromium 会把定时器节流到约每分钟一次，
+  // 靠「重新可见/聚焦时立即刷一次」保证回到应用时数字马上是最新的。
+  useEffect(() => {
+    if (entries.length === 0) return undefined
+    const refreshOthers = (): void => {
+      const others = entries.filter((e) => e.path !== activeRepo).map((e) => e.path)
+      if (others.length > 0) void refreshSummaries(others, true)
+    }
+    const timer = window.setInterval(refreshOthers, 15000)
+    window.addEventListener('focus', refreshOthers)
+    document.addEventListener('visibilitychange', refreshOthers)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('focus', refreshOthers)
+      document.removeEventListener('visibilitychange', refreshOthers)
+    }
+  }, [entries, activeRepo, refreshSummaries])
 
   const startRename = (entry: RepoEntry): void => {
     setEditingPath(entry.path)
