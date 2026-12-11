@@ -1885,6 +1885,15 @@ export function GitPanel(props: {
     if (sid && file) reviewStore.selectPreviewFile(sid, file)
   }, [sessionId, path])
 
+  /** 在系统文件管理器中打开所在文件夹并选中文件，复用宿主已有 openPath(reveal)。 */
+  const revealInFolder = useCallback(async (file: string): Promise<void> => {
+    if (!path) return
+    const result = await api.openPath(path, file, true)
+    if (!result.ok) {
+      setMessage(buildErrorMessage(result.error, result.error?.message || t('op.failed')))
+    }
+  }, [path, api, buildErrorMessage, t])
+
   useEffect(() => {
     lastStatusSigRef.current = null
     void (async () => {
@@ -2497,6 +2506,8 @@ export function GitPanel(props: {
                                 e.stopPropagation()
                                 openFileInEditor(c.file)
                               }} />
+                            <RowAction icon="folder" label={t('diff.openInFolder')}
+                              onClick={(e) => { e.stopPropagation(); void revealInFolder(c.file) }} />
                           </div>
                         ))}
                       </div>
@@ -2545,6 +2556,8 @@ export function GitPanel(props: {
                                 e.stopPropagation()
                                 openFileInEditor(c.file)
                               }} />
+                            <RowAction icon="folder" label={t('diff.openInFolder')}
+                              onClick={(e) => { e.stopPropagation(); void revealInFolder(c.file) }} />
                             <RowAction icon="minus" label={t('changes.unstage')}
                               onClick={(e) => { e.stopPropagation(); void runWrite('unstage', c.file) }} />
                           </div>
@@ -2601,6 +2614,8 @@ export function GitPanel(props: {
                                 e.stopPropagation()
                                 openFileInEditor(c.file)
                               }} />
+                            <RowAction icon="folder" label={t('diff.openInFolder')}
+                              onClick={(e) => { e.stopPropagation(); void revealInFolder(c.file) }} />
                             <RowAction icon="plus" label={t('changes.stage')}
                               onClick={(e) => { e.stopPropagation(); void runWrite('stage', c.file) }} />
                             <RowAction icon="undo" danger label={t('changes.discard')}
