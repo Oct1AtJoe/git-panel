@@ -1,17 +1,30 @@
 /**
- * 常驻多仓库管理侧边栏：显示全部已持久化存储的仓库（别名/置顶/当前分支/变更数），
- * 支持搜索过滤、点击秒切、内联重命名、置顶排序、移除以及扫描批量导入。
+ * 常驻多仓库管理侧边栏：显示全部已持久化存储的仓库（别名/置顶/当前分支/变更数）
+ * 以及自动探测出的嵌套子仓库树，支持折叠展开、搜索过滤、点击秒切、内联重命名、
+ * 置顶排序、移除以及扫描批量导入。
  */
-import { memo, useCallback, useEffect, useRef, useState } from 'react'
-import type { AppConfigSnapshot, RepoEntry, RepoSummary } from '../core/types.ts'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { AppConfigSnapshot, NestedRepo, RepoEntry, RepoSummary } from '../core/types.ts'
 import type { GitPanelApi } from './api.ts'
 import { useT } from './i18n.ts'
 import { icon } from './icons.tsx'
 import { confirmAction } from './ConfirmDialog.tsx'
+import {
+  buildRepoTree,
+  countSubtreeNodes,
+  filterRepoTree,
+  findTreeAncestors,
+  flattenTreePaths,
+  repoPathKey,
+  sumSubtreeChanges,
+  type RepoTreeNode,
+} from './repo-tree.ts'
 
 export interface RepoSidebarProps {
   api: GitPanelApi
   entries: RepoEntry[]
+  nestedRepos: NestedRepo[]
+  nestedAliases: Record<string, string>
   activeRepo: string
   picking: boolean
   onSelectRepo: (path: string) => void
@@ -19,16 +32,39 @@ export interface RepoSidebarProps {
   onOpenManualInput: () => void
   onOpenScanModal: () => void
   onSnapshotChange: (snapshot: AppConfigSnapshot) => void
+  onNestedReposChange: (list: NestedRepo[]) => void
 }
+
+const EXPANDED_STORAGE_KEY = 'git-panel.repoTreeExpanded'
 
 function defaultName(path: string): string {
   return path.split(/[\\/]/).filter(Boolean).pop() ?? path
+}
+
+function readExpanded(): Set<string> {
+  try {
+    const raw = localStorage.getItem(EXPANDED_STORAGE_KEY)
+    if (!raw) return new Set()
+    const parsed: unknown = JSON.parse(raw)
+    if (Array.isArray(parsed)) {
+      return new Set(parsed.filter((v): v is string => typeof v === 'string'))
+    }
+  } catch {}
+  return new Set()
+}
+
+function persistExpanded(next: Set<string>): void {
+  try {
+    localStorage.setItem(EXPANDED_STORAGE_KEY, JSON.stringify(Array.from(next)))
+  } catch {}
 }
 
 export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
   const {
     api,
     entries,
+    nestedRepos,
+    nestedAliases,
     activeRepo,
     picking,
     onSelectRepo,
@@ -36,6 +72,7 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
     onOpenManualInput,
     onOpenScanModal,
     onSnapshotChange,
+    onNestedReposChange,
   } = props
   const t = useT()
 
@@ -44,15 +81,35 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
   const [refreshing, setRefreshing] = useState(false)
   const [editingPath, setEditingPath] = useState<string | null>(null)
   const [aliasDraft, setAliasDraft] = useState('')
+  const [expanded, setExpanded] = useState<Set<string>>(() => readExpanded())
 
   const summariesInFlightRef = useRef(false)
+  const pendingFullRefreshRef = useRef(false)
+  const refreshSummariesRef = useRef<((paths?: string[], silent?: boolean) => Promise<boolean>) | null>(null)
 
-  const refreshSummaries = useCallback(async (paths?: string[], silent = false) => {
-    if (entries.length === 0) {
+  const entriesKey = entries
+    .map((e) => `${e.path}\u0000${e.alias ?? ''}\u0000${e.pinned ? '1' : '0'}`)
+    .join('\n')
+  const nestedKey = nestedRepos.map((n) => `${n.path}\u0000${n.relativePath}`).join('\n')
+  const aliasesKey = JSON.stringify(nestedAliases)
+  const tree = useMemo(
+    () => buildRepoTree(entries, nestedRepos, nestedAliases),
+    [entriesKey, nestedKey, aliasesKey],
+  )
+  const treePaths = useMemo(() => flattenTreePaths(tree), [tree])
+  const treePathsKey = treePaths.join('\n')
+  const treePathsRef = useRef<string[]>([])
+  treePathsRef.current = treePaths
+
+  const refreshSummaries = useCallback(async (paths?: string[], silent = false): Promise<boolean> => {
+    if ((paths ?? treePathsRef.current).length === 0) {
       setSummaries({})
-      return
+      return true
     }
-    if (summariesInFlightRef.current) return
+    if (summariesInFlightRef.current) {
+      if (!silent) pendingFullRefreshRef.current = true
+      return false
+    }
     summariesInFlightRef.current = true
     if (!silent) setRefreshing(true)
     try {
@@ -81,12 +138,32 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
     } finally {
       summariesInFlightRef.current = false
       if (!silent) setRefreshing(false)
+      if (pendingFullRefreshRef.current) {
+        pendingFullRefreshRef.current = false
+        void refreshSummariesRef.current?.(undefined, false)
+      }
     }
-  }, [api, entries.length])
+    return true
+  }, [api])
+  refreshSummariesRef.current = refreshSummaries
 
   useEffect(() => {
     void refreshSummaries()
-  }, [entries.length, refreshSummaries])
+  }, [treePathsKey, refreshSummaries])
+
+  // 激活仓库落在某个子节点下时，自动展开并持久化其祖先链路。
+  useEffect(() => {
+    if (!activeRepo) return
+    const ancestors = findTreeAncestors(tree, activeRepo).map(repoPathKey)
+    if (ancestors.length === 0) return
+    setExpanded((prev) => {
+      if (ancestors.every((p) => prev.has(p))) return prev
+      const next = new Set(prev)
+      for (const p of ancestors) next.add(p)
+      persistExpanded(next)
+      return next
+    })
+  }, [activeRepo, tree])
 
   useEffect(() => {
     const onSwitched = (): void => {
@@ -117,9 +194,10 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
   // 不按 visibilityState 跳过：窗口被遮罩时 Chromium 会把定时器节流到约每分钟一次，
   // 靠「重新可见/聚焦时立即刷一次」保证回到应用时数字马上是最新的。
   useEffect(() => {
-    if (entries.length === 0) return undefined
+    if (treePathsRef.current.length === 0) return undefined
     const refreshOthers = (): void => {
-      const others = entries.filter((e) => e.path !== activeRepo).map((e) => e.path)
+      const activeKey = repoPathKey(activeRepo)
+      const others = treePathsRef.current.filter((p) => repoPathKey(p) !== activeKey)
       if (others.length > 0) void refreshSummaries(others, true)
     }
     const timer = window.setInterval(refreshOthers, 15000)
@@ -130,11 +208,22 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
       window.removeEventListener('focus', refreshOthers)
       document.removeEventListener('visibilitychange', refreshOthers)
     }
-  }, [entries, activeRepo, refreshSummaries])
+  }, [treePathsKey, activeRepo, refreshSummaries])
 
-  const startRename = (entry: RepoEntry): void => {
-    setEditingPath(entry.path)
-    setAliasDraft(entry.alias ?? defaultName(entry.path))
+  const toggleExpand = (path: string): void => {
+    const key = repoPathKey(path)
+    setExpanded((prev) => {
+      const next = new Set(prev)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      persistExpanded(next)
+      return next
+    })
+  }
+
+  const startRename = (node: RepoTreeNode): void => {
+    setEditingPath(node.path)
+    setAliasDraft(node.alias ?? defaultName(node.path))
   }
 
   const commitRename = async (): Promise<void> => {
@@ -148,47 +237,214 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
     if (res.ok) onSnapshotChange(res.value)
   }
 
-  const togglePin = async (entry: RepoEntry): Promise<void> => {
-    const res = await api.updateRepo(entry.path, { pinned: entry.pinned !== true })
+  const togglePin = async (node: RepoTreeNode): Promise<void> => {
+    const res = await api.updateRepo(node.path, { pinned: node.pinned !== true })
     if (res.ok) onSnapshotChange(res.value)
   }
 
-  const removeOne = async (path: string): Promise<void> => {
+  const removeOne = async (node: RepoTreeNode, hasChildren: boolean): Promise<void> => {
     const ok = await confirmAction({
       title: t('confirm.removeRepoTitle'),
-      description: t('confirm.removeRepoDesc'),
+      description: hasChildren ? t('confirm.removeRepoWithChildrenDesc') : t('confirm.removeRepoDesc'),
       confirmLabel: t('confirm.ok'),
       cancelLabel: t('confirm.cancel'),
       danger: true,
     })
     if (!ok) return
-    const res = await api.removeRepo(path)
+    const res = await api.removeRepo(node.path)
     if (res.ok) onSnapshotChange(res.value)
   }
 
   const pruneMissing = async (): Promise<void> => {
     const res = await api.pruneMissingRepos()
-    if (res.ok) onSnapshotChange(res.value.snapshot)
+    if (!res.ok) return
+    onSnapshotChange(res.value.snapshot)
+    const nestedRes = await api.getNestedRepos(3)
+    if (nestedRes.ok) onNestedReposChange(nestedRes.value)
+  }
+
+  const refreshAll = async (): Promise<void> => {
+    setRefreshing(true)
+    let handoff = false
+    try {
+      const res = await api.getNestedRepos(3)
+      let nextNested = nestedRepos
+      if (res.ok) {
+        nextNested = res.value
+        onNestedReposChange(res.value)
+      }
+      const paths = flattenTreePaths(buildRepoTree(entries, nextNested, nestedAliases))
+      const completed = await refreshSummaries(paths)
+      // 遭遇 in-flight 时已置位 pendingFullRefreshRef，由补发的全量刷新接管 refreshing 状态
+      handoff = !completed
+    } finally {
+      if (!handoff) setRefreshing(false)
+    }
   }
 
   const missingCount = entries.filter((e) => summaries[e.path]?.exists === false).length
-  const q = filter.trim().toLowerCase()
-  const filtered = entries.filter((e) => {
-    if (!q) return true
-    const title = (e.alias || defaultName(e.path)).toLowerCase()
-    return title.includes(q) || e.path.toLowerCase().includes(q)
-  })
+  const filteredRoots = useMemo(() => filterRepoTree(tree, filter), [tree, filter])
+
+  const renderNode = (node: RepoTreeNode): React.ReactNode => {
+    const key = repoPathKey(node.path)
+    const hasChildren = node.children.length > 0
+    const isExpanded = hasChildren && (expanded.has(key) || node.forceExpand === true)
+    const isCollapsed = hasChildren && !isExpanded
+    const active = key === repoPathKey(activeRepo)
+    const summary = summaries[node.path]
+    const missing = summary?.exists === false
+    const title = node.alias || defaultName(node.path)
+    const isEditing = editingPath === node.path
+    const isRoot = node.depth === 0
+    const groupOnly = hasChildren && summary !== undefined && !summary.isGit
+    const subtreeDirty = isCollapsed ? sumSubtreeChanges(node, summaries) : 0
+    const subCount = hasChildren ? countSubtreeNodes(node) : 0
+    const displayPath = node.depth > 0 ? node.relativePath : node.path
+    const selectNode = (): void => {
+      if (isEditing) return
+      if (groupOnly) toggleExpand(node.path)
+      else onSelectRepo(node.path)
+    }
+
+    return (
+      <div key={node.path} className="gp-repo-node">
+        <div
+          role="button"
+          tabIndex={0}
+          className={`gp-repo-card${node.depth > 0 ? ' child' : ''}${active ? ' active' : ''}${missing ? ' missing' : ''}`}
+          onClick={selectNode}
+          onKeyDown={(e) => {
+            if (!isEditing && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault()
+              selectNode()
+            }
+          }}
+          title={node.path}
+        >
+          <div className="gp-repo-card-top">
+            {hasChildren ? (
+              <button
+                type="button"
+                className="gp-repo-toggle"
+                title={isExpanded ? t('repos.collapseChildren') : t('repos.expandChildren')}
+                aria-expanded={isExpanded}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  toggleExpand(node.path)
+                }}
+                onKeyDown={(e) => e.stopPropagation()}
+              >
+                {icon(isExpanded ? 'chevronDown' : 'chevronRight', 11)}
+              </button>
+            ) : null}
+            {isRoot && node.pinned ? (
+              <span className="gp-repo-pin" title={t('repos.pinned')}>{icon('pin', 11)}</span>
+            ) : null}
+            {isEditing ? (
+              <input
+                className="gp-repo-alias-input"
+                value={aliasDraft}
+                autoFocus
+                onClick={(e) => e.stopPropagation()}
+                onChange={(e) => setAliasDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') void commitRename()
+                  if (e.key === 'Escape') setEditingPath(null)
+                }}
+                onBlur={() => void commitRename()}
+              />
+            ) : (
+              <span className="gp-repo-name">{title}</span>
+            )}
+
+            {!isEditing && hasChildren ? (
+              <span
+                className="gp-repo-subcount"
+                title={t('repos.subRepoCount', { count: String(subCount) })}
+              >
+                {subCount}
+              </span>
+            ) : null}
+
+            {!isEditing ? (
+              <div className="gp-repo-actions" onClick={(e) => e.stopPropagation()}>
+                {isRoot ? (
+                  <button
+                    type="button"
+                    className="gp-repo-act-btn"
+                    title={node.pinned ? t('repos.unpin') : t('repos.pin')}
+                    onClick={() => void togglePin(node)}
+                  >
+                    {icon('pin', 11)}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="gp-repo-act-btn"
+                  title={t('repos.renameAlias')}
+                  onClick={() => startRename(node)}
+                >
+                  {icon('edit', 11)}
+                </button>
+                {isRoot ? (
+                  <button
+                    type="button"
+                    className="gp-repo-act-btn danger"
+                    title={t('repos.removeHint')}
+                    onClick={() => void removeOne(node, hasChildren)}
+                  >
+                    {icon('close', 11)}
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+
+          <div className="gp-repo-card-sub">
+            {missing ? (
+              <span className="gp-repo-badge err">{t('repos.missingPath')}</span>
+            ) : summary && !summary.isGit ? (
+              <span className="gp-repo-badge">{groupOnly ? t('repos.dirGroup') : t('repos.notGit')}</span>
+            ) : summary?.branch ? (
+              <span className="gp-repo-badge branch">
+                {icon('branch', 10)} {summary.branch}
+              </span>
+            ) : null}
+
+            {summary && summary.changedCount > 0 ? (
+              <span className="gp-repo-badge dirty" title={t('repos.dirtyCount', { count: String(summary.changedCount) })}>
+                {summary.changedCount}
+              </span>
+            ) : null}
+
+            {subtreeDirty > 0 ? (
+              <span className="gp-repo-badge subtree" title={t('repos.subtreeDirty', { count: String(subtreeDirty) })}>
+                +{subtreeDirty}
+              </span>
+            ) : null}
+
+            <span className="gp-repo-path" title={node.path}>{displayPath}</span>
+          </div>
+        </div>
+        {hasChildren && isExpanded ? (
+          <div className={`gp-repo-children${node.depth >= 3 ? ' flat' : ''}`}>
+            {node.children.map((child) => renderNode(child))}
+          </div>
+        ) : null}
+      </div>
+    )
+  }
 
   return (
     <div className="gp-repos">
       <div className="gp-repos-head">
-        <span className="gp-repos-title">{t('repos.title', { count: String(entries.length) })}</span>
+        <span className="gp-repos-title">{t('repos.title', { count: String(treePaths.length) })}</span>
         <span style={{ flex: 1 }} />
         <button
           type="button"
           className="gp-icon-btn"
-          disabled={refreshing || entries.length === 0}
-          onClick={() => void refreshSummaries()}
+          disabled={refreshing || treePaths.length === 0}
+          onClick={() => void refreshAll()}
           title={t('repos.refreshAll')}
         >
           {refreshing ? <span className="dsh-gp-spinner" /> : icon('refresh', 13)}
@@ -239,113 +495,17 @@ export const RepoSidebar = memo(function RepoSidebar(props: RepoSidebarProps) {
       ) : null}
 
       <div className="gp-repos-list">
-        {entries.length === 0 ? (
+        {tree.length === 0 ? (
           <div className="gp-repos-empty">
             <div>{t('repos.emptyTitle')}</div>
             <div style={{ fontSize: 11.5, marginTop: 4 }}>
               {t('repos.emptyAddPre')}<strong>+</strong>{t('repos.emptyAddMid')}<strong>{t('repos.batchScan')}</strong>{t('repos.emptyAddPost')}
             </div>
           </div>
-        ) : filtered.length === 0 ? (
+        ) : filteredRoots.length === 0 ? (
           <div className="gp-repos-empty">{t('repos.noMatch')}</div>
         ) : (
-          filtered.map((entry) => {
-            const active = entry.path === activeRepo
-            const summary = summaries[entry.path]
-            const missing = summary?.exists === false
-            const title = entry.alias || defaultName(entry.path)
-            const isEditing = editingPath === entry.path
-
-            return (
-              <div
-                key={entry.path}
-                role="button"
-                tabIndex={0}
-                className={`gp-repo-card${active ? ' active' : ''}${missing ? ' missing' : ''}`}
-                onClick={() => {
-                  if (!isEditing) onSelectRepo(entry.path)
-                }}
-                onKeyDown={(e) => {
-                  if (!isEditing && (e.key === 'Enter' || e.key === ' ')) {
-                    e.preventDefault()
-                    onSelectRepo(entry.path)
-                  }
-                }}
-                title={entry.path}
-              >
-                <div className="gp-repo-card-top">
-                  {entry.pinned ? (
-                    <span className="gp-repo-pin" title={t('repos.pinned')}>{icon('pin', 11)}</span>
-                  ) : null}
-                  {isEditing ? (
-                    <input
-                      className="gp-repo-alias-input"
-                      value={aliasDraft}
-                      autoFocus
-                      onClick={(e) => e.stopPropagation()}
-                      onChange={(e) => setAliasDraft(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') void commitRename()
-                        if (e.key === 'Escape') setEditingPath(null)
-                      }}
-                      onBlur={() => void commitRename()}
-                    />
-                  ) : (
-                    <span className="gp-repo-name">{title}</span>
-                  )}
-
-                  {!isEditing ? (
-                    <div className="gp-repo-actions" onClick={(e) => e.stopPropagation()}>
-                      <button
-                        type="button"
-                        className="gp-repo-act-btn"
-                        title={entry.pinned ? t('repos.unpin') : t('repos.pin')}
-                        onClick={() => void togglePin(entry)}
-                      >
-                        {icon('pin', 11)}
-                      </button>
-                      <button
-                        type="button"
-                        className="gp-repo-act-btn"
-                        title={t('repos.renameAlias')}
-                        onClick={() => startRename(entry)}
-                      >
-                        {icon('edit', 11)}
-                      </button>
-                      <button
-                        type="button"
-                        className="gp-repo-act-btn danger"
-                        title={t('repos.removeHint')}
-                        onClick={() => void removeOne(entry.path)}
-                      >
-                        {icon('close', 11)}
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
-
-                <div className="gp-repo-card-sub">
-                  {missing ? (
-                    <span className="gp-repo-badge err">{t('repos.missingPath')}</span>
-                  ) : summary && !summary.isGit ? (
-                    <span className="gp-repo-badge">{t('repos.notGit')}</span>
-                  ) : summary?.branch ? (
-                    <span className="gp-repo-badge branch">
-                      {icon('branch', 10)} {summary.branch}
-                    </span>
-                  ) : null}
-
-                  {summary && summary.changedCount > 0 ? (
-                    <span className="gp-repo-badge dirty" title={t('repos.dirtyCount', { count: String(summary.changedCount) })}>
-                      {summary.changedCount}
-                    </span>
-                  ) : null}
-
-                  <span className="gp-repo-path">{entry.path}</span>
-                </div>
-              </div>
-            )
-          })
+          filteredRoots.map((node) => renderNode(node))
         )}
       </div>
     </div>

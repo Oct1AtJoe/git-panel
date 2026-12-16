@@ -5,7 +5,7 @@
  */
 import { listen } from '@tauri-apps/api/event'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { AppConfigSnapshot, RepoEntry, WindowState } from '../core/types.ts'
+import type { AppConfigSnapshot, NestedRepo, RepoEntry, WindowState } from '../core/types.ts'
 import { AiConfigModal } from './AiConfigModal.tsx'
 import { GitPanelApi } from './api.ts'
 import { BranchChip } from './BranchChip.tsx'
@@ -19,6 +19,7 @@ import { reviewStore } from './review/review-store.ts'
 import { ReviewView } from './review/ReviewView.tsx'
 import { CommandPalette } from './CommandPalette.tsx'
 import { confirmAction } from './ConfirmDialog.tsx'
+import { buildRepoTree, flattenTreePaths, resolveNestedAlias } from './repo-tree.ts'
 import { applyUiZoom, getUiZoom, normalizeUiZoom, readUiZoom, UI_ZOOM_OPTIONS } from './ui-zoom.ts'
 
 const REPOS_WIDTH_KEY = 'git-panel.reposWidth'
@@ -59,8 +60,10 @@ export function App(): React.ReactElement {
     repos: [],
     repoEntries: [],
     activeRepo: '',
+    nestedAliases: {},
     aiModels: [],
   })
+  const [nestedRepos, setNestedRepos] = useState<NestedRepo[]>([])
   const [loadingState, setLoadingState] = useState(true)
   const [repoError, setRepoError] = useState<string | null>(null)
   const [pathInputOpen, setPathInputOpen] = useState(false)
@@ -156,6 +159,21 @@ export function App(): React.ReactElement {
     setRepoError(null)
     await loadState()
   }, [loadState])
+
+  const entries: RepoEntry[] = snapshot.repoEntries?.length
+    ? snapshot.repoEntries
+    : snapshot.repos.map((path) => ({ path }))
+  const nestedAliases = snapshot.nestedAliases ?? {}
+  const entriesKey = entries.map((e) => e.path).join('\n')
+
+  const loadNestedRepos = useCallback(async (): Promise<void> => {
+    const res = await api.getNestedRepos(3)
+    if (res.ok) setNestedRepos(res.value)
+  }, [api])
+
+  useEffect(() => {
+    void loadNestedRepos()
+  }, [entriesKey, loadNestedRepos])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
@@ -277,12 +295,14 @@ export function App(): React.ReactElement {
     }
   }, [api])
 
-  const entries: RepoEntry[] = snapshot.repoEntries?.length
-    ? snapshot.repoEntries
-    : snapshot.repos.map((path) => ({ path }))
   const activeRepo = snapshot.activeRepo
   const activeEntry = entries.find((e) => e.path === activeRepo)
-  const activeLabel = activeEntry?.alias || activeRepo.split(/[\\/]/).filter(Boolean).pop() || ''
+  const activeLabel =
+    activeEntry?.alias ||
+    resolveNestedAlias(nestedAliases, activeRepo) ||
+    activeRepo.split(/[\\/]/).filter(Boolean).pop() ||
+    ''
+  const totalRepos = flattenTreePaths(buildRepoTree(entries, nestedRepos, nestedAliases)).length
 
   useEffect(() => {
     document.title = activeLabel ? `${activeLabel} - Git Panel` : 'Git Panel'
@@ -457,7 +477,7 @@ export function App(): React.ReactElement {
         >
           {icon('list', 13)}
           <span>{t('app.repos')}</span>
-          <span className="gp-badge-count">{entries.length}</span>
+          <span className="gp-badge-count">{totalRepos}</span>
         </button>
 
         {activeRepo ? (
@@ -600,6 +620,8 @@ export function App(): React.ReactElement {
                 <RepoSidebar
                   api={api}
                   entries={entries}
+                  nestedRepos={nestedRepos}
+                  nestedAliases={nestedAliases}
                   activeRepo={activeRepo}
                   picking={picking}
                   onSelectRepo={(p) => void handleSelectRepo(p)}
@@ -607,6 +629,7 @@ export function App(): React.ReactElement {
                   onOpenManualInput={() => setPathInputOpen((v) => !v)}
                   onOpenScanModal={() => setScanModalOpen(true)}
                   onSnapshotChange={setSnapshot}
+                  onNestedReposChange={setNestedRepos}
                 />
               </aside>
               <div
@@ -696,6 +719,8 @@ export function App(): React.ReactElement {
         activeRepo={activeRepo}
         activeLabel={activeLabel}
         repoEntries={entries}
+        nestedRepos={nestedRepos}
+        nestedAliases={nestedAliases}
         theme={theme}
         onSetTheme={setTheme}
         lang={lang}

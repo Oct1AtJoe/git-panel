@@ -1,6 +1,6 @@
 /** Tauri 2 IPC 传输层（Rust 后端命令 + 流式事件）。 */
 import { Channel, invoke } from '@tauri-apps/api/core'
-import type { AiModelConfig, AppConfigSnapshot, BranchesView, CommitDetail, CommitFileDiffResult, DiffScope, FileStatusView, FileTreeEntry, GitError, GraphView, OpResult, RepoSummary, ScannedRepo, WindowState, WorkspaceFileRead } from '../core/types.ts'
+import type { AiModelConfig, AppConfigSnapshot, BranchesView, CommitDetail, CommitFileDiffResult, DiffScope, FileStatusView, FileTreeEntry, GitError, GraphView, NestedRepo, OpResult, RepoSummary, ScannedRepo, WindowState, WorkspaceFileRead } from '../core/types.ts'
 import { getLang } from './i18n.ts'
 
 export type { GitError }
@@ -285,6 +285,10 @@ export class GitPanelApi {
 
   removeRepo(path: string) {
     return post<AppConfigSnapshot>('/api/repos/remove', { path })
+  }
+
+  getNestedRepos(maxDepth = 3) {
+    return post<NestedRepo[]>('/api/repos/nested', { maxDepth })
   }
 
   pickRepo(initialDir?: string, title?: string) {

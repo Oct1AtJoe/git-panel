@@ -94,6 +94,15 @@ async fn handle_api_route(
             state.store.remove_repo(input_path);
             ok_val(state.store.get_snapshot())
         }
+        "/api/repos/nested" => {
+            let raw_depth = payload.get("maxDepth").and_then(|v| v.as_u64()).unwrap_or(3);
+            let max_depth = if (1..=5).contains(&raw_depth) {
+                raw_depth as usize
+            } else {
+                3
+            };
+            ok_val(state.store.discover_nested_repos(max_depth))
+        }
         "/api/repos/pick" => {
             let snapshot = state.store.get_snapshot();
             let initial_dir = field_str(&payload, "initialDir")

@@ -30,6 +30,7 @@ const DICTS: Record<Lang, Dict> = {
     'confirm.shutdownDesc': '将结束后台 Node 服务并清理锁文件，窗口随后关闭。',
     'confirm.removeRepoTitle': '移除仓库？',
     'confirm.removeRepoDesc': '仅从列表移除，不会删除磁盘上的仓库文件。',
+    'confirm.removeRepoWithChildrenDesc': '将从此列表移除该仓库及其全部嵌套子仓库（不会删除磁盘上的仓库文件）。',
     'confirm.deleteBranchTitle': '删除分支？',
     'confirm.deleteBranchDesc': '该操作不可撤销。',
     'cmd.title': '命令面板',
@@ -116,7 +117,12 @@ const DICTS: Record<Lang, Dict> = {
     'repos.removeHint': '从列表移除（不会删除本地文件）',
     'repos.missingPath': '路径失效',
     'repos.notGit': '非 Git',
+    'repos.dirGroup': '目录 / 非 Git',
     'repos.dirtyCount': '{count} 个未提交改动',
+    'repos.subtreeDirty': '子仓库共有 {count} 个未提交改动',
+    'repos.subRepoCount': '包含 {count} 个子仓库',
+    'repos.expandChildren': '展开子仓库',
+    'repos.collapseChildren': '折叠子仓库',
 
     // AI 模型配置弹窗
     'ai.title': 'AI 提交信息模型配置（支持多模型优先级 fallback）',
@@ -450,6 +456,7 @@ const DICTS: Record<Lang, Dict> = {
     'confirm.shutdownDesc': 'This stops the background Node service and clears the lock file, then closes the window.',
     'confirm.removeRepoTitle': 'Remove repository?',
     'confirm.removeRepoDesc': 'Removes it from the list only; files on disk are untouched.',
+    'confirm.removeRepoWithChildrenDesc': 'Removes this repository and all nested child repositories from the list; files on disk are untouched.',
     'confirm.deleteBranchTitle': 'Delete branch?',
     'confirm.deleteBranchDesc': 'This action cannot be undone.',
     'cmd.title': 'Command palette',
@@ -536,7 +543,12 @@ const DICTS: Record<Lang, Dict> = {
     'repos.removeHint': 'Remove from list (keeps local files on disk)',
     'repos.missingPath': 'Missing',
     'repos.notGit': 'Not Git',
+    'repos.dirGroup': 'Folder / Not Git',
     'repos.dirtyCount': '{count} uncommitted change(s)',
+    'repos.subtreeDirty': '{count} uncommitted change(s) in child repositories',
+    'repos.subRepoCount': '{count} nested repos',
+    'repos.expandChildren': 'Expand child repositories',
+    'repos.collapseChildren': 'Collapse child repositories',
 
     // AI model modal
     'ai.title': 'AI Commit Message Models (priority fallback supported)',

@@ -190,6 +190,13 @@ export interface ScannedRepo {
   alreadyAdded: boolean
 }
 
+/** 自动探测到的嵌套 Git 仓库（位于某个已登记仓库目录内部）。 */
+export interface NestedRepo {
+  path: string
+  parentPath: string
+  relativePath: string
+}
+
 /** 独立桌面窗位置、尺寸与最大化记忆（持久化于 ~/.git-panel/state.json）。 */
 export interface WindowState {
   x?: number
@@ -204,6 +211,7 @@ export interface AppConfigSnapshot {
   repos: string[]
   repoEntries: RepoEntry[]
   activeRepo: string
+  nestedAliases?: Record<string, string>
   aiModels: Array<Omit<AiModelConfig, 'apiKey'> & { hasApiKey: boolean; apiKey?: string }>
   windowState?: WindowState
 }

@@ -268,6 +268,14 @@ pub struct RepoSummary {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct NestedRepo {
+    pub path: String,
+    pub parent_path: String,
+    pub relative_path: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ScannedRepo {
     pub path: String,
     pub name: String,
@@ -293,6 +301,8 @@ pub struct AppConfigSnapshot {
     pub repos: Vec<String>,
     pub repo_entries: Vec<RepoEntry>,
     pub active_repo: String,
+    #[serde(default)]
+    pub nested_aliases: HashMap<String, String>,
     pub ai_models: Vec<AiModelSnapshot>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub window_state: Option<WindowState>,

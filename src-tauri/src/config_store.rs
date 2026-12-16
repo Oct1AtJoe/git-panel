@@ -9,7 +9,7 @@ use serde_json::Value;
 
 use crate::git_runner::GitRunner;
 use crate::models::{
-    AiModelConfig, AiModelSnapshot, AppConfigSnapshot, GitError, RepoEntry, RepoSummary,
+    AiModelConfig, AiModelSnapshot, AppConfigSnapshot, GitError, NestedRepo, RepoEntry, RepoSummary,
     ScannedRepo, WindowState,
 };
 
@@ -40,6 +40,8 @@ struct PersistedState {
     repos: Option<Vec<String>>,
     #[serde(default)]
     active_repo: String,
+    #[serde(default)]
+    nested_aliases: HashMap<String, String>,
     #[serde(default)]
     ai_models: Vec<AiModelConfig>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -170,10 +172,59 @@ fn sort_entries(entries: Vec<RepoEntry>) -> Vec<RepoEntry> {
     pinned
 }
 
+fn path_compare_key(path: &str) -> String {
+    let mut s = path.replace('\\', "/");
+    while s.len() > 1 && s.ends_with('/') {
+        s.pop();
+    }
+    #[cfg(windows)]
+    {
+        s = s.to_lowercase();
+    }
+    s
+}
+
+fn is_strict_child_path(parent: &str, child: &str) -> bool {
+    let p = path_compare_key(parent);
+    let c = path_compare_key(child);
+    if p.is_empty() || c == p {
+        return false;
+    }
+    c.starts_with(&format!("{}/", p))
+}
+
+fn is_nested_repo_candidate(entries: &[RepoEntry], candidate: &str) -> bool {
+    if !Path::new(candidate).join(".git").exists() {
+        return false;
+    }
+    entries
+        .iter()
+        .any(|e| is_strict_child_path(&e.path, candidate))
+}
+
+fn relative_path_under(parent: &str, child: &str) -> String {
+    let p = parent.replace('\\', "/");
+    let p = p.trim_end_matches('/');
+    let c = child.replace('\\', "/");
+    let c = c.trim_end_matches('/');
+    let pk = path_compare_key(p);
+    let ck = path_compare_key(c);
+    let prefix = format!("{}/", pk);
+    if ck.starts_with(&prefix) {
+        let skip = p.chars().count() + 1;
+        let rel: String = c.chars().skip(skip).collect();
+        if !rel.is_empty() {
+            return rel;
+        }
+    }
+    c.rsplit('/').next().unwrap_or(c).to_string()
+}
+
 fn resolve_valid_active_repo(entries: &[RepoEntry], candidate: &str) -> String {
     if !candidate.is_empty()
-        && entries.iter().any(|e| e.path == candidate)
         && Path::new(candidate).exists()
+        && (entries.iter().any(|e| e.path == candidate)
+            || is_nested_repo_candidate(entries, candidate))
     {
         return candidate.to_string();
     }
@@ -265,10 +316,23 @@ impl StoreInner {
             .get("windowState")
             .and_then(sanitize_window_state_value);
 
+        let mut nested_aliases = HashMap::new();
+        if let Some(obj) = raw_obj.get("nestedAliases").and_then(|v| v.as_object()) {
+            for (key, val) in obj {
+                let k = key.trim();
+                if let Some(alias) = val.as_str().map(|s| s.trim()).filter(|s| !s.is_empty()) {
+                    if !k.is_empty() {
+                        nested_aliases.insert(key.clone(), alias.to_string());
+                    }
+                }
+            }
+        }
+
         Some(PersistedState {
             repo_entries: ordered,
             repos: None,
             active_repo,
+            nested_aliases,
             ai_models,
             window_state,
         })
@@ -364,6 +428,7 @@ impl StoreInner {
             repos,
             repo_entries: entries,
             active_repo: self.state.active_repo.clone(),
+            nested_aliases: self.state.nested_aliases.clone(),
             ai_models,
             window_state: self.state.window_state.clone(),
         }
@@ -466,7 +531,8 @@ impl ConfigStore {
         let mut guard = self.inner.lock().unwrap();
         guard.sync_if_newer();
         let key = guard.resolve_stored_path(canonical);
-        if !guard.state.repo_entries.iter().any(|e| e.path == key) {
+        let is_entry = guard.state.repo_entries.iter().any(|e| e.path == key);
+        if !is_entry && !is_nested_repo_candidate(&guard.state.repo_entries, &key) {
             return false;
         }
         guard.state.active_repo = key;
@@ -478,22 +544,44 @@ impl ConfigStore {
         let mut guard = self.inner.lock().unwrap();
         guard.sync_if_newer();
         let key = guard.resolve_stored_path(canonical);
-        let Some(entry) = guard
+        if let Some(entry) = guard
             .state
             .repo_entries
             .iter_mut()
             .find(|e| e.path == key)
-        else {
+        {
+            if let Some(a) = alias {
+                let clean = a.trim().to_string();
+                entry.alias = if clean.is_empty() { None } else { Some(clean) };
+            }
+            if let Some(p) = pinned {
+                entry.pinned = if p { Some(true) } else { None };
+            }
+            guard.save();
+            return true;
+        }
+        if !is_nested_repo_candidate(&guard.state.repo_entries, &key) {
             return false;
-        };
+        }
+        // 嵌套子仓库：仅持久化别名，忽略 pinned（置顶按根组控制）。
         if let Some(a) = alias {
             let clean = a.trim().to_string();
-            entry.alias = if clean.is_empty() { None } else { Some(clean) };
+            let key_id = path_compare_key(&key);
+            let stale: Vec<String> = guard
+                .state
+                .nested_aliases
+                .keys()
+                .filter(|k| path_compare_key(k) == key_id)
+                .cloned()
+                .collect();
+            for k in stale {
+                guard.state.nested_aliases.remove(&k);
+            }
+            if !clean.is_empty() {
+                guard.state.nested_aliases.insert(key, clean);
+            }
+            guard.save();
         }
-        if let Some(p) = pinned {
-            entry.pinned = if p { Some(true) } else { None };
-        }
-        guard.save();
         true
     }
 
@@ -501,8 +589,24 @@ impl ConfigStore {
         let mut guard = self.inner.lock().unwrap();
         guard.sync_if_newer();
         let key = guard.resolve_stored_path(canonical);
-        guard.state.repo_entries.retain(|e| e.path != key);
-        if guard.state.active_repo == key {
+        let key_id = path_compare_key(&key);
+        guard.state.repo_entries.retain(|e| {
+            path_compare_key(&e.path) != key_id && !is_strict_child_path(&key, &e.path)
+        });
+        let stale_keys: Vec<String> = guard
+            .state
+            .nested_aliases
+            .keys()
+            .filter(|k| path_compare_key(k) == key_id || is_strict_child_path(&key, k))
+            .cloned()
+            .collect();
+        for k in stale_keys {
+            guard.state.nested_aliases.remove(&k);
+        }
+        let active = guard.state.active_repo.clone();
+        if !active.is_empty()
+            && (path_compare_key(&active) == key_id || is_strict_child_path(&key, &active))
+        {
             let ordered = sort_entries(guard.state.repo_entries.clone());
             guard.state.active_repo = resolve_valid_active_repo(&ordered, "");
         }
@@ -565,6 +669,84 @@ impl ConfigStore {
         Ok((root, found))
     }
 
+    pub fn discover_nested_repos(&self, max_depth: usize) -> Vec<NestedRepo> {
+        let depth_limit = if (1..=5).contains(&max_depth) {
+            max_depth
+        } else {
+            3
+        };
+        let roots: Vec<String> = {
+            let mut guard = self.inner.lock().unwrap();
+            guard.sync_if_newer();
+            guard
+                .state
+                .repo_entries
+                .iter()
+                .map(|e| e.path.clone())
+                .filter(|p| Path::new(p).is_dir())
+                .collect()
+        };
+        if roots.is_empty() {
+            return Vec::new();
+        }
+
+        let mut found: Vec<String> = Vec::new();
+        let mut seen: HashSet<String> = HashSet::new();
+        for root in &roots {
+            let mut visited = HashSet::new();
+            collect_nested_repos(
+                Path::new(root),
+                0,
+                depth_limit,
+                &path_compare_key(root),
+                &mut visited,
+                &mut found,
+                &mut seen,
+            );
+        }
+
+        let mut pool: Vec<String> = roots.clone();
+        for f in &found {
+            let fk = path_compare_key(f);
+            if !pool.iter().any(|p| path_compare_key(p) == fk) {
+                pool.push(f.clone());
+            }
+        }
+
+        let mut out = Vec::new();
+        for path in found {
+            let path_key = path_compare_key(&path);
+            let mut best: Option<(usize, String)> = None;
+            for candidate in &pool {
+                let cand_key = path_compare_key(candidate);
+                if cand_key == path_key {
+                    continue;
+                }
+                if is_strict_child_path(candidate, &path) {
+                    let len = cand_key.len();
+                    if best.as_ref().map(|(l, _)| len > *l).unwrap_or(true) {
+                        best = Some((len, candidate.clone()));
+                    }
+                }
+            }
+            let Some((_, parent_path)) = best else {
+                continue;
+            };
+            let relative_path = relative_path_under(&parent_path, &path);
+            out.push(NestedRepo {
+                path,
+                parent_path,
+                relative_path,
+            });
+        }
+        out.sort_by(|a, b| {
+            path_compare_key(&a.path)
+                .cmp(&path_compare_key(&b.path))
+                .then_with(|| a.path.cmp(&b.path))
+        });
+        out
+    }
+
     pub async fn summarize_repos(
         &self,
         runner: &GitRunner,
@@ -573,14 +755,29 @@ impl ConfigStore {
         let paths = match target_paths {
             Some(list) if !list.is_empty() => list,
             _ => {
-                let mut guard = self.inner.lock().unwrap();
-                guard.sync_if_newer();
-                guard
-                    .state
-                    .repo_entries
-                    .iter()
-                    .map(|e| e.path.clone())
-                    .collect()
+                let mut seen = HashSet::new();
+                let mut all = Vec::new();
+                let entries_paths: Vec<String> = {
+                    let mut guard = self.inner.lock().unwrap();
+                    guard.sync_if_newer();
+                    guard
+                        .state
+                        .repo_entries
+                        .iter()
+                        .map(|e| e.path.clone())
+                        .collect()
+                };
+                for p in entries_paths {
+                    if seen.insert(path_compare_key(&p)) {
+                        all.push(p);
+                    }
+                }
+                for nested in self.discover_nested_repos(3) {
+                    if seen.insert(path_compare_key(&nested.path)) {
+                        all.push(nested.path);
+                    }
+                }
+                all
             }
         };
 
@@ -772,7 +969,9 @@ impl ConfigStore {
         };
         let mut guard = self.inner.lock().unwrap();
         guard.sync_if_newer();
-        if guard.state.repo_entries.iter().any(|e| e.path == canonical) {
+        if guard.state.repo_entries.iter().any(|e| e.path == canonical)
+            || is_nested_repo_candidate(&guard.state.repo_entries, &canonical)
+        {
             Ok(canonical)
         } else {
             Err(GitError::simple(
@@ -780,6 +979,57 @@ impl ConfigStore {
                 "path is not an opened repository",
             ))
         }
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn collect_nested_repos(
+    dir: &Path,
+    depth: usize,
+    max_depth: usize,
+    root_key: &str,
+    visited: &mut HashSet<String>,
+    found: &mut Vec<String>,
+    seen: &mut HashSet<String>,
+) {
+    if depth >= max_depth {
+        return;
+    }
+    let dir_key = path_compare_key(&normalize_path_str(dir));
+    if !visited.insert(dir_key) {
+        return;
+    }
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let Ok(ft) = entry.file_type() else {
+            continue;
+        };
+        if !ft.is_dir() {
+            continue;
+        }
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if name.starts_with('.') || SKIP_SCAN_DIRS.contains(&name.as_str()) {
+            continue;
+        }
+        let child_path = normalize_path_str(&entry.path());
+        let child_key = path_compare_key(&child_path);
+        if child_key == root_key {
+            continue;
+        }
+        if entry.path().join(".git").exists() && seen.insert(child_key) {
+            found.push(child_path);
+        }
+        collect_nested_repos(
+            &entry.path(),
+            depth + 1,
+            max_depth,
+            root_key,
+            visited,
+            found,
+            seen,
+        );
     }
 }
 
@@ -807,7 +1057,7 @@ fn walk_scan_dir(
             name,
             already_added,
         });
-        return;
+        // 不再早退：继续向下发现嵌套子仓库。
     }
     if depth >= max_depth {
         return;

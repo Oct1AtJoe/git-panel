@@ -628,6 +628,87 @@ textarea:focus-visible,
   opacity: 0.72;
 }
 
+/* 嵌套仓库树：节点容器、子节点引导竖线与紧凑子卡片 */
+.gp-repo-node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gp-repo-children {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-left: 2px;
+  padding-left: 12px;
+  border-left: 1px solid var(--app-border);
+}
+
+.gp-repo-children.flat {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+}
+
+.gp-repo-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: -3px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--app-muted);
+  cursor: pointer;
+}
+
+.gp-repo-toggle:hover {
+  background: var(--app-hover);
+  color: var(--app-fg);
+}
+
+.gp-repo-card.child {
+  padding: 5px 8px;
+  gap: 2px;
+}
+
+.gp-repo-card.child .gp-repo-name {
+  font-size: 12px;
+}
+
+.gp-repo-card.child .gp-repo-path {
+  font-size: 10px;
+}
+
+.gp-repo-card.child.active::before {
+  top: 5px;
+  bottom: 5px;
+}
+
+.gp-repo-badge.subtree {
+  color: var(--app-accent);
+  background: color-mix(in srgb, var(--app-accent) 12%, transparent);
+  font-weight: 600;
+}
+
+.gp-repo-subcount {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  font-weight: 600;
+  height: 16px;
+  line-height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--app-fg) 8%, transparent);
+  color: var(--app-muted);
+}
+
 .gp-repo-card-top {
   display: flex;
   align-items: center;
@@ -788,6 +869,19 @@ textarea:focus-visible,
 
 .gp-scan-path {
   font-size: 11px;
+  font-family: var(--ds-font-family-code);
+  color: var(--app-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gp-scan-item.nested {
+  border-left: 2px solid color-mix(in srgb, var(--app-accent) 45%, var(--app-border));
+}
+
+.gp-scan-rel {
+  font-size: 10.5px;
   font-family: var(--ds-font-family-code);
   color: var(--app-muted);
   overflow: hidden;

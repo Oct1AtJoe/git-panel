@@ -7,6 +7,7 @@ import type { AppConfigSnapshot, ScannedRepo } from '../core/types.ts'
 import type { GitPanelApi } from './api.ts'
 import { tError, useT } from './i18n.ts'
 import { icon } from './icons.tsx'
+import { isDescendantPath, relativeRepoPath } from './repo-tree.ts'
 
 export interface RepoScanModalProps {
   open: boolean
@@ -77,8 +78,66 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
     })
   }
 
+  const findParent = (item: ScannedRepo, pool: ScannedRepo[] = repos): ScannedRepo | undefined => {
+    let best: ScannedRepo | undefined
+    for (const cand of pool) {
+      if (cand.path === item.path) continue
+      if (isDescendantPath(cand.path, item.path)) {
+        if (!best || cand.path.length > best.path.length) best = cand
+      }
+    }
+    return best
+  }
+
+  const nestingDepth = (item: ScannedRepo): number => {
+    let depth = 0
+    let cur: ScannedRepo | undefined = item
+    while (cur) {
+      const parent = findParent(cur)
+      if (!parent) break
+      depth += 1
+      cur = parent
+    }
+    return depth
+  }
+
+  // 按父子树 DFS 展平（同级按名称字母序），保证每个嵌套条目紧跟在其父仓库下方
+  const flattenByHierarchy = (items: ScannedRepo[]): ScannedRepo[] => {
+    const byName = (a: ScannedRepo, b: ScannedRepo): number => {
+      const an = a.name.toLowerCase()
+      const bn = b.name.toLowerCase()
+      if (an !== bn) return an < bn ? -1 : 1
+      return a.name.localeCompare(b.name) || a.path.localeCompare(b.path)
+    }
+    const childMap = new Map<string, ScannedRepo[]>()
+    const roots: ScannedRepo[] = []
+    for (const item of items) {
+      const parent = findParent(item, items)
+      if (parent) {
+        const list = childMap.get(parent.path) ?? []
+        list.push(item)
+        childMap.set(parent.path, list)
+      } else {
+        roots.push(item)
+      }
+    }
+    const ordered: ScannedRepo[] = []
+    const walk = (item: ScannedRepo): void => {
+      ordered.push(item)
+      const kids = childMap.get(item.path)
+      if (kids) {
+        kids.sort(byName)
+        for (const kid of kids) walk(kid)
+      }
+    }
+    roots.sort(byName)
+    for (const root of roots) walk(root)
+    return ordered
+  }
+
   const q = filter.trim().toLowerCase()
-  const visible = repos.filter((r) => !q || r.name.toLowerCase().includes(q) || r.path.toLowerCase().includes(q))
+  const orderedRepos = flattenByHierarchy(repos)
+  const visible = orderedRepos.filter((r) => !q || r.name.toLowerCase().includes(q) || r.path.toLowerCase().includes(q))
 
   const importSelected = async (): Promise<void> => {
     const targets = Array.from(selected)
@@ -175,8 +234,16 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
                 <div className="gp-scan-list">
                   {visible.map((item) => {
                     const checked = selected.has(item.path)
+                    const parent = findParent(item)
+                    const level = parent ? Math.min(nestingDepth(item), 3) : 0
+
+                    const rel = parent ? relativeRepoPath(parent.path, item.path) : ''
                     return (
-                      <label key={item.path} className={`gp-scan-item${checked ? ' checked' : ''}`}>
+                      <label
+                        key={item.path}
+                        className={`gp-scan-item${checked ? ' checked' : ''}${parent ? ' nested' : ''}`}
+                        style={level > 0 ? { marginLeft: level * 14 } : undefined}
+                      >
                         <input
                           type="checkbox"
                           checked={checked}
@@ -187,6 +254,9 @@ export function RepoScanModal(props: RepoScanModalProps): React.ReactElement | n
                             <span style={{ fontWeight: 600, fontSize: 12.5 }}>{item.name}</span>
                             {item.alreadyAdded ? (
                               <span className="gp-tag-muted">{t('scan.alreadyAdded')}</span>
+                            ) : null}
+                            {parent ? (
+                              <span className="gp-scan-rel" title={item.path}>{rel}</span>
                             ) : null}
                           </div>
                           <div className="gp-scan-path" title={item.path}>{item.path}</div>

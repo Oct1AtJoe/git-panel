@@ -4,12 +4,13 @@
  * @module dsh-git-panel/client/CommandPalette
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { BranchesView, GraphCommit, RepoEntry } from '../core/types.ts'
+import type { BranchesView, GraphCommit, NestedRepo, RepoEntry } from '../core/types.ts'
 import type { GitPanelApi } from './api.ts'
 import { confirmAction } from './ConfirmDialog.tsx'
 import { icon, type IconName } from './icons.tsx'
 import { useT, type Lang } from './i18n.ts'
 import { reviewStore } from './review/review-store.ts'
+import { buildRepoTree, repoBasename, type RepoTreeNode } from './repo-tree.ts'
 
 export type PaletteTheme = 'light' | 'dark' | 'system'
 
@@ -20,6 +21,8 @@ export interface CommandPaletteProps {
   activeRepo: string
   activeLabel: string
   repoEntries: RepoEntry[]
+  nestedRepos: NestedRepo[]
+  nestedAliases: Record<string, string>
   theme: PaletteTheme
   onSetTheme: (theme: PaletteTheme) => void
   lang: Lang
@@ -47,7 +50,7 @@ const MAX_COMMITS = 50
 
 export function CommandPalette(props: CommandPaletteProps): React.ReactElement | null {
   const {
-    open, onClose, api, activeRepo, repoEntries, theme,
+    open, onClose, api, activeRepo, repoEntries, nestedRepos, nestedAliases, theme,
     onSetTheme, lang, onChangeLang, onSelectRepo, onAddRepo, onOpenScan,
     onOpenAi, onRestart, onShutdown, onAfterGit,
   } = props
@@ -79,6 +82,20 @@ export function CommandPalette(props: CommandPaletteProps): React.ReactElement |
     }
   }, [open, activeRepo, api])
 
+  const repoTree = useMemo(
+    () => buildRepoTree(repoEntries, nestedRepos, nestedAliases),
+    [repoEntries, nestedRepos, nestedAliases],
+  )
+  const allRepoNodes = useMemo(() => {
+    const out: RepoTreeNode[] = []
+    const walk = (node: RepoTreeNode): void => {
+      out.push(node)
+      for (const child of node.children) walk(child)
+    }
+    for (const root of repoTree) walk(root)
+    return out
+  }, [repoTree])
+
   const commands = useMemo<Cmd[]>(() => {
     const list: Cmd[] = []
     const gRepo = t('cmd.group.repo')
@@ -87,34 +104,37 @@ export function CommandPalette(props: CommandPaletteProps): React.ReactElement |
     const gApp = t('cmd.group.app')
 
     // —— 仓库 ——
-    for (const entry of repoEntries) {
-      const name = entry.alias || entry.path.split(/[\\/]/).filter(Boolean).pop() || entry.path
-      if (entry.path === activeRepo) continue
-      list.push({ id: `repo:${entry.path}`, group: gRepo, label: `${t('cmd.switchTo')} · ${name}`, hint: entry.path, icon: 'folder', run: () => onSelectRepo(entry.path) })
+    for (const node of allRepoNodes) {
+      if (node.path === activeRepo) continue
+      const name = node.alias || repoBasename(node.path)
+      const hint = node.explicit ? node.path : `${node.relativePath} · ${node.parentPath}`
+      list.push({ id: `repo:${node.path}`, group: gRepo, label: `${t('cmd.switchTo')} · ${name}`, hint, icon: 'folder', run: () => onSelectRepo(node.path) })
     }
     list.push({ id: 'repo:add', group: gRepo, label: t('cmd.addRepo'), icon: 'plus', run: () => onAddRepo() })
     list.push({ id: 'repo:scan', group: gRepo, label: t('cmd.scanRepo'), icon: 'search', run: () => onOpenScan() })
-    for (const entry of repoEntries) {
-      const name = entry.alias || entry.path.split(/[\\/]/).filter(Boolean).pop() || entry.path
+    for (const node of repoTree) {
+      if (!node.explicit) continue
+      const name = node.alias || repoBasename(node.path)
       list.push({
-        id: `pin:${entry.path}`, group: gRepo, label: `${t('cmd.pinRepo')} · ${name}`, icon: 'pin',
-        run: async () => { await api.updateRepo(entry.path, { pinned: entry.pinned !== true }); onAfterGit() },
+        id: `pin:${node.path}`, group: gRepo, label: `${t('cmd.pinRepo')} · ${name}`, icon: 'pin',
+        run: async () => { await api.updateRepo(node.path, { pinned: node.pinned !== true }); onAfterGit() },
       })
     }
-    for (const entry of repoEntries) {
-      const name = entry.alias || entry.path.split(/[\\/]/).filter(Boolean).pop() || entry.path
+    for (const node of repoTree) {
+      if (!node.explicit) continue
+      const name = node.alias || repoBasename(node.path)
       list.push({
-        id: `remove:${entry.path}`, group: gRepo, label: `${t('cmd.removeRepo')} · ${name}`, icon: 'trash',
+        id: `remove:${node.path}`, group: gRepo, label: `${t('cmd.removeRepo')} · ${name}`, icon: 'trash',
         run: async () => {
           const ok = await confirmAction({
             title: t('confirm.removeRepoTitle'),
-            description: t('confirm.removeRepoDesc'),
+            description: node.children.length > 0 ? t('confirm.removeRepoWithChildrenDesc') : t('confirm.removeRepoDesc'),
             confirmLabel: t('confirm.ok'),
             cancelLabel: t('confirm.cancel'),
             danger: true,
           })
           if (!ok) return
-          await api.removeRepo(entry.path)
+          await api.removeRepo(node.path)
           onAfterGit()
         },
       })
@@ -175,7 +195,7 @@ export function CommandPalette(props: CommandPaletteProps): React.ReactElement |
     list.push({ id: 'app:restart', group: gApp, label: t('cmd.restart'), icon: 'refresh', run: () => onRestart() })
     list.push({ id: 'app:shutdown', group: gApp, label: t('cmd.shutdown'), icon: 'power', run: () => onShutdown() })
     return list
-  }, [t, repoEntries, activeRepo, branches, commits, api, onSelectRepo, onAddRepo, onOpenScan, onAfterGit, onSetTheme, onChangeLang, onOpenAi, onRestart, onShutdown])
+  }, [t, repoTree, allRepoNodes, activeRepo, branches, commits, api, onSelectRepo, onAddRepo, onOpenScan, onAfterGit, onSetTheme, onChangeLang, onOpenAi, onRestart, onShutdown])
 
   const items = useMemo<Cmd[]>(() => {
     const q = query.trim().toLowerCase()
